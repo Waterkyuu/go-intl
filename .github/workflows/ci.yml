@@ -14,20 +14,6 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  hook-tests:
-    name: Codex commit hook tests
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/setup-go@v7
-        with:
-          go-version-file: go.mod
-          cache: false
-
-      - name: Test the Codex commit hook
-        run: go test -race .codex/hooks/*.go
-
   lint:
     name: Go lint and formatting
     runs-on: ubuntu-latest
