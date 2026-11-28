@@ -35,8 +35,8 @@ jobs:
           git ls-files -z -- '*.go' | xargs -0 golangci-lint fmt
           git diff --exit-code -- '*.go'
 
-  test-build:
-    name: Go tests and build
+  test:
+    name: Go tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -46,8 +46,21 @@ jobs:
           go-version-file: go.mod
           cache: false
 
-      - name: Verify, test, and build Go packages
+      - name: Verify Go modules and run race tests
         run: |
           go mod verify
           go test -race ./...
-          go build ./...
+
+  build:
+    name: Go build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      - name: Build Go packages
+        run: go build ./...
