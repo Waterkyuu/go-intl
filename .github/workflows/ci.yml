@@ -14,7 +14,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  check:
+  hook-tests:
+    name: Codex commit hook tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -27,6 +28,17 @@ jobs:
       - name: Test the Codex commit hook
         run: go test -race .codex/hooks/*.go
 
+  lint:
+    name: Go lint and formatting
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: false
+
       - name: Lint Go packages
         uses: golangci/golangci-lint-action@v9
         with:
@@ -36,6 +48,17 @@ jobs:
         run: |
           git ls-files -z -- '*.go' | xargs -0 golangci-lint fmt
           git diff --exit-code -- '*.go'
+
+  test-build:
+    name: Go tests and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: false
 
       - name: Verify, test, and build Go packages
         run: |
