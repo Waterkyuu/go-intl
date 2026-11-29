@@ -221,14 +221,6 @@ go test ./...
 
 翻译函数的调用方式和消息语法参考了 next-intl。Go 翻译目录的提取与合并沿用了 go-i18n 用户熟悉的工作流程。[next-intl 翻译 API](https://next-intl.dev/docs/usage/translations) · [go-i18n](https://github.com/nicksnyder/go-i18n)
 
-## 参与贡献
-
-欢迎报告问题、提交补丁或改进性能。[贡献指南](CONTRIBUTING.md) 说明了如何运行测试、对比基准结果和提交拉取请求。参与社区讨论时请遵守[行为准则](CODE_OF_CONDUCT.md)。如需私下报告安全漏洞，请参阅[安全报告指引](SECURITY.md)。
-
-## 许可证
-
-go-intl 使用 [MIT 许可证](LICENSE)。生成的 CLDR 数据使用 [Unicode 许可证 v3](internal/cldrtext/LICENSE)。
-
 ## Agent Skill
 
 安装 [go-intl-best-practice](skills/go-intl-best-practice/SKILL.md)，让 Agent 学习如何使用 go-intl。
@@ -246,3 +238,11 @@ codex plugin add go-intl@go-intl
 claude plugin marketplace add Waterkyuu/go-intl
 claude plugin install go-intl@go-intl
 ```
+
+## 参与贡献
+
+欢迎报告问题、提交补丁或改进性能。[贡献指南](CONTRIBUTING.md) 说明了如何运行测试、对比基准结果和提交拉取请求。参与社区讨论时请遵守[行为准则](CODE_OF_CONDUCT.md)。如需私下报告安全漏洞，请参阅[安全报告指引](SECURITY.md)。
+
+## 许可证
+
+go-intl 使用 [MIT 许可证](LICENSE)。生成的 CLDR 数据使用 [Unicode 许可证 v3](internal/cldrtext/LICENSE)。

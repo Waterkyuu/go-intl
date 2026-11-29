@@ -221,14 +221,6 @@ Run the HTTP example from the repository root with `go test -run ExampleCatalog_
 
 The callable translator and message conventions follow next-intl. Go catalog extraction and merge follow the workflow familiar to go-i18n users. [next-intl translations](https://next-intl.dev/docs/usage/translations) · [go-i18n](https://github.com/nicksnyder/go-i18n)
 
-## Contributing
-
-To report a bug, submit a patch, or benchmark a change, start with the [contributing guide](CONTRIBUTING.md). For community concerns, see the [code of conduct](CODE_OF_CONDUCT.md). To report a vulnerability privately, follow the [security policy](SECURITY.md).
-
-## License
-
-go-intl is available under the [MIT License](LICENSE). The generated CLDR data carries the [Unicode License v3](internal/cldrtext/LICENSE).
-
 ## Agent skill
 
 Install [go-intl-best-practice](skills/go-intl-best-practice/SKILL.md) to teach your agent how to use go-intl.
@@ -246,3 +238,11 @@ codex plugin add go-intl@go-intl
 claude plugin marketplace add Waterkyuu/go-intl
 claude plugin install go-intl@go-intl
 ```
+
+## Contributing
+
+To report a bug, submit a patch, or benchmark a change, start with the [contributing guide](CONTRIBUTING.md). For community concerns, see the [code of conduct](CODE_OF_CONDUCT.md). To report a vulnerability privately, follow the [security policy](SECURITY.md).
+
+## License
+
+go-intl is available under the [MIT License](LICENSE). The generated CLDR data carries the [Unicode License v3](internal/cldrtext/LICENSE).
