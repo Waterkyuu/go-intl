@@ -13,7 +13,7 @@ t := catalog.Translations("en")
 t("Inbox.title") // "Inbox"
 ```
 
-Bubble Tea 模型、MyGo 窗口、NSGo 视图、Wails 应用的本地 Go 后端和 HTTP 处理函数都可以各自选择语言，共享同一个只读的翻译目录。
+Bubble Tea 模型、Fyne 或 MyGo 窗口、NSGo 视图、Wails 应用的本地 Go 后端和 HTTP 处理函数都可以各自选择语言，共享同一个只读的翻译目录。
 
 使用 [go-intl CLI](#翻译目录-cli) 提取、校验和合并翻译目录。
 
@@ -203,6 +203,54 @@ go-intl merge -base "$catalogs/en.json" "$catalogs/es.json"
 - `extract` 从 `intl.Define` 调用中提取翻译，支持导入别名，并将 JSON 写到标准输出。语言标签和 `map[string]string` 字面量中的键和值都必须是字符串字面量。在 Go 程序中调用 `intl.Define` 时仍可传入运行时的值。
 - `check` 校验消息模板。目录无效或缺少基准目录中的键时返回非零退出码，可在 CI 中检查翻译是否完整。
 - `merge` 用源语言文本补齐缺失的键，保留已有译文，并将扁平 JSON 写到标准输出。
+
+## Fyne 示例
+
+创建 Go 模块并安装 `go-intl` 和 Fyne。请参考 [Fyne 安装指南](https://docs.fyne.io/started/)配置当前平台所需的图形环境和 C 编译器。
+
+```sh
+mkdir fyne-intl-demo
+cd fyne-intl-demo
+go mod init example.com/fyne-intl-demo
+go get github.com/waterkyuu/go-intl fyne.io/fyne/v2
+```
+
+将下面的程序保存为 `main.go`，然后运行 `go mod tidy` 和 `go run .`。语言选择器会在选项变化时重新绑定翻译函数，并更新窗口标题和文本。
+
+```go
+package main
+
+import (
+	"log"
+
+	"fyne.io/fyne/v2/app"
+	"fyne.io/fyne/v2/container"
+	"fyne.io/fyne/v2/widget"
+	"github.com/waterkyuu/go-intl"
+)
+
+func main() {
+	catalog, err := intl.New("en",
+		intl.Define("en", map[string]string{"Greeting.title": "Welcome", "Greeting.message": "Hello, {name}!"}),
+		intl.Define("es", map[string]string{"Greeting.title": "Bienvenido", "Greeting.message": "¡Hola, {name}!"}),
+	)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	a := app.New()
+	window := a.NewWindow("")
+	message := widget.NewLabel("")
+	language := widget.NewSelect([]string{"en", "es"}, func(locale string) {
+		t := catalog.Translations(locale, "Greeting")
+		window.SetTitle(t("title"))
+		message.SetText(t("message", intl.Values{"name": "Ada"}))
+	})
+	language.SetSelected("en")
+	window.SetContent(container.NewVBox(language, message))
+	window.ShowAndRun()
+}
+```
 
 ## 运行客户端和服务端示例
 
