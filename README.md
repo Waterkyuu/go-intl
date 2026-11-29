@@ -206,7 +206,7 @@ go-intl merge -base "$catalogs/en.json" "$catalogs/es.json"
 
 ## Runnable integrations
 
-The client examples live in a separate Go module to keep the core independent of UI frameworks. All four examples share one English and Spanish message definition and include headless view tests. The [Fyne example](./examples/clients/fyne) also requires the platform dependencies described in the [Fyne setup guide](https://docs.fyne.io/started/). The client module requires Go 1.27.3 or later.
+The client examples live in a separate Go module to keep the core independent of UI frameworks. All four examples share one English and Spanish message definition and include headless view tests. The client module requires Go 1.27.3 or later.
 
 ```sh
 cd examples/clients

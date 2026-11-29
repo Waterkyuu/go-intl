@@ -206,7 +206,7 @@ go-intl merge -base "$catalogs/en.json" "$catalogs/es.json"
 
 ## 运行客户端和服务端示例
 
-四个客户端示例位于独立的 Go 模块中，共用一份英文和西班牙文翻译，核心库可以独立于 UI 框架使用。该示例模块需要 Go 1.27.3 或更高版本，所有示例都有无需打开窗口的测试。[Fyne 示例](./examples/clients/fyne)还需要安装 [Fyne 安装指南](https://docs.fyne.io/started/)中对应平台的依赖。
+四个客户端示例位于独立的 Go 模块中，共用一份英文和西班牙文翻译，核心库可以独立于 UI 框架使用。该示例模块需要 Go 1.27.3 或更高版本，所有示例都有无需打开窗口的测试。
 
 ```sh
 cd examples/clients
