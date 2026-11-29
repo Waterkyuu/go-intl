@@ -204,61 +204,14 @@ go-intl merge -base "$catalogs/en.json" "$catalogs/es.json"
 - `check` 校验消息模板。目录无效或缺少基准目录中的键时返回非零退出码，可在 CI 中检查翻译是否完整。
 - `merge` 用源语言文本补齐缺失的键，保留已有译文，并将扁平 JSON 写到标准输出。
 
-## Fyne 示例
-
-创建 Go 模块并安装 `go-intl` 和 Fyne。请参考 [Fyne 安装指南](https://docs.fyne.io/started/)配置当前平台所需的图形环境和 C 编译器。
-
-```sh
-mkdir fyne-intl-demo
-cd fyne-intl-demo
-go mod init example.com/fyne-intl-demo
-go get github.com/waterkyuu/go-intl fyne.io/fyne/v2
-```
-
-将下面的程序保存为 `main.go`，然后运行 `go mod tidy` 和 `go run .`。语言选择器会在选项变化时重新绑定翻译函数，并更新窗口标题和文本。
-
-```go
-package main
-
-import (
-	"log"
-
-	"fyne.io/fyne/v2/app"
-	"fyne.io/fyne/v2/container"
-	"fyne.io/fyne/v2/widget"
-	"github.com/waterkyuu/go-intl"
-)
-
-func main() {
-	catalog, err := intl.New("en",
-		intl.Define("en", map[string]string{"Greeting.title": "Welcome", "Greeting.message": "Hello, {name}!"}),
-		intl.Define("es", map[string]string{"Greeting.title": "Bienvenido", "Greeting.message": "¡Hola, {name}!"}),
-	)
-	if err != nil {
-		log.Fatal(err)
-	}
-
-	a := app.New()
-	window := a.NewWindow("")
-	message := widget.NewLabel("")
-	language := widget.NewSelect([]string{"en", "es"}, func(locale string) {
-		t := catalog.Translations(locale, "Greeting")
-		window.SetTitle(t("title"))
-		message.SetText(t("message", intl.Values{"name": "Ada"}))
-	})
-	language.SetSelected("en")
-	window.SetContent(container.NewVBox(language, message))
-	window.ShowAndRun()
-}
-```
-
 ## 运行客户端和服务端示例
 
-三个客户端示例位于独立的 Go 模块中，共用一份英文和西班牙文翻译，核心库可以独立于 UI 框架使用。该示例模块需要 Go 1.27.3 或更高版本。三个示例都有无需打开窗口的测试。
+四个客户端示例位于独立的 Go 模块中，共用一份英文和西班牙文翻译，核心库可以独立于 UI 框架使用。该示例模块需要 Go 1.27.3 或更高版本，所有示例都有无需打开窗口的测试。[Fyne 示例](./examples/clients/fyne)还需要安装 [Fyne 安装指南](https://docs.fyne.io/started/)中对应平台的依赖。
 
 ```sh
 cd examples/clients
 go run ./bubbletea -locale es
+go run ./fyne -locale es
 go run ./mygo -locale es
 go run ./nsgo -locale es
 go test ./...

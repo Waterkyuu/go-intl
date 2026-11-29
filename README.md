@@ -204,61 +204,14 @@ go-intl merge -base "$catalogs/en.json" "$catalogs/es.json"
 - `check` validates message patterns and exits with a nonzero status if a catalog is invalid or missing keys from the base catalog. Run it in CI to catch incomplete translations.
 - `merge` fills missing keys with source text, preserves existing translations and writes flat JSON to standard output.
 
-## Fyne example
-
-Create a Go module and install `go-intl` and Fyne. Follow the [Fyne setup guide](https://docs.fyne.io/started/) for your platform's graphics and C compiler requirements.
-
-```sh
-mkdir fyne-intl-demo
-cd fyne-intl-demo
-go mod init example.com/fyne-intl-demo
-go get github.com/waterkyuu/go-intl fyne.io/fyne/v2
-```
-
-Save the program below as `main.go`, then run `go mod tidy` and `go run .`. The language selector binds a new translator and updates the window title and label when the selection changes.
-
-```go
-package main
-
-import (
-	"log"
-
-	"fyne.io/fyne/v2/app"
-	"fyne.io/fyne/v2/container"
-	"fyne.io/fyne/v2/widget"
-	"github.com/waterkyuu/go-intl"
-)
-
-func main() {
-	catalog, err := intl.New("en",
-		intl.Define("en", map[string]string{"Greeting.title": "Welcome", "Greeting.message": "Hello, {name}!"}),
-		intl.Define("es", map[string]string{"Greeting.title": "Bienvenido", "Greeting.message": "¡Hola, {name}!"}),
-	)
-	if err != nil {
-		log.Fatal(err)
-	}
-
-	a := app.New()
-	window := a.NewWindow("")
-	message := widget.NewLabel("")
-	language := widget.NewSelect([]string{"en", "es"}, func(locale string) {
-		t := catalog.Translations(locale, "Greeting")
-		window.SetTitle(t("title"))
-		message.SetText(t("message", intl.Values{"name": "Ada"}))
-	})
-	language.SetSelected("en")
-	window.SetContent(container.NewVBox(language, message))
-	window.ShowAndRun()
-}
-```
-
 ## Runnable integrations
 
-The client examples live in a separate Go module to keep the core independent of UI frameworks. All three examples share one English and Spanish message definition and include headless view tests. The client module requires Go 1.27.3 or later.
+The client examples live in a separate Go module to keep the core independent of UI frameworks. All four examples share one English and Spanish message definition and include headless view tests. The [Fyne example](./examples/clients/fyne) also requires the platform dependencies described in the [Fyne setup guide](https://docs.fyne.io/started/). The client module requires Go 1.27.3 or later.
 
 ```sh
 cd examples/clients
 go run ./bubbletea -locale es
+go run ./fyne -locale es
 go run ./mygo -locale es
 go run ./nsgo -locale es
 go test ./...
