@@ -228,3 +228,21 @@ To report a bug, submit a patch, or benchmark a change, start with the [contribu
 ## License
 
 go-intl is available under the [MIT License](LICENSE). The generated CLDR data carries the [Unicode License v3](internal/cldrtext/LICENSE).
+
+## Agent skill
+
+Install [go-intl-best-practice](skills/go-intl-best-practice/SKILL.md) to teach your agent how to use go-intl.
+
+[Codex Marketplace](https://developers.openai.com/plugins/build/plugins#add-a-marketplace-from-the-cli):
+
+```bash
+codex plugin marketplace add Waterkyuu/go-intl
+codex plugin add go-intl@go-intl
+```
+
+[Claude Code](https://code.claude.com/docs/en/plugins/create-marketplace):
+
+```bash
+claude plugin marketplace add Waterkyuu/go-intl
+claude plugin install go-intl@go-intl
+```

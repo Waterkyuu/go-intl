@@ -228,3 +228,21 @@ go test ./...
 ## 许可证
 
 go-intl 使用 [MIT 许可证](LICENSE)。生成的 CLDR 数据使用 [Unicode 许可证 v3](internal/cldrtext/LICENSE)。
+
+## Agent Skill
+
+安装 [go-intl-best-practice](skills/go-intl-best-practice/SKILL.md)，让 Agent 学习如何使用 go-intl。
+
+[Codex Marketplace](https://developers.openai.com/plugins/build/plugins#add-a-marketplace-from-the-cli)：
+
+```bash
+codex plugin marketplace add Waterkyuu/go-intl
+codex plugin add go-intl@go-intl
+```
+
+[Claude Code](https://code.claude.com/docs/en/plugins/create-marketplace)：
+
+```bash
+claude plugin marketplace add Waterkyuu/go-intl
+claude plugin install go-intl@go-intl
+```
