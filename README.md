@@ -19,9 +19,9 @@ Use the [go-intl CLI](#catalog-cli) to extract, check and merge translation cata
 
 ## Performance
 
-Apple M3 Pro, Go 1.27.1 (darwin/arm64). The ten interpolation cases use medians from the six-run v0.1.1 comparison. The two static lookups and the English plural retain the original three-run medians. Each cell reports `ns/op · B/op · allocs/op`. Speedup, memory ratio, and allocation ratio are go-i18n divided by go-intl for `ns/op`, `B/op`, and `allocs/op`, respectively. A dash (`—`) means both libraries allocate zero.
+Apple M3 Pro, Go 1.27.1 (darwin/arm64). The ten interpolation cases use medians from the six-run v0.1.1 comparison. The two static lookups and the English plural retain the original three-run medians. Each cell reports `ns/op · B/op · allocs/op`. Speedup and memory ratio are go-i18n divided by go-intl for `ns/op` and `B/op`, respectively. A dash (`—`) means both libraries allocate zero.
 
-<img src="./assets/benchmark.svg" width="100%" alt="13 translation benchmarks comparing go-intl and go-i18n by time, allocated bytes, allocation count, speedup, memory ratio, and allocation ratio"/>
+<img src="./assets/benchmark.svg" width="100%" alt="13 translation benchmarks comparing go-intl and go-i18n by time, allocated bytes, allocation count, speedup, and memory ratio"/>
 
 [v0.1.1 benchmark results](https://github.com/Waterkyuu/go-intl/releases/tag/v0.1.1) · [Original benchmarks and methodology](./PERFORMANCE.md)
 
