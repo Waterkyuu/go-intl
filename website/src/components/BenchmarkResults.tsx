@@ -62,6 +62,7 @@ export default function BenchmarkResults() {
               <colgroup span={3} />
               <colgroup span={3} />
               <colgroup />
+              <colgroup />
               <thead>
                 <tr>
                   <th scope="col" rowSpan={2}>
@@ -75,6 +76,10 @@ export default function BenchmarkResults() {
                   </th>
                   <th scope="col" rowSpan={2}>
                     Speedup
+                  </th>
+                  <th scope="col" rowSpan={2}>
+                    Memory ratio
+                    <span className="ratio-unit">B/op</span>
                   </th>
                 </tr>
                 <tr>
@@ -108,6 +113,13 @@ export default function BenchmarkResults() {
                         />
                       </span>
                     </td>
+                    <td>
+                      {intl[1] === 0 && i18n[1] === 0 ? (
+                        "—"
+                      ) : (
+                        <strong>{(i18n[1] / intl[1]).toFixed(2)}×</strong>
+                      )}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -115,6 +127,10 @@ export default function BenchmarkResults() {
           </div>
         );
       })}
+      <p className="benchmark-note">
+        Ratios = go-i18n ÷ go-intl. A dash (—) means both libraries allocate
+        zero bytes.
+      </p>
     </div>
   );
 }

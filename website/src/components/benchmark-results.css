@@ -8,7 +8,7 @@
 .benchmark-results table {
   display: table;
   width: 100%;
-  min-width: 40rem;
+  min-width: 48rem;
   margin: 0;
   border-collapse: collapse;
   table-layout: auto;
@@ -24,7 +24,7 @@
 
 .benchmark-results :is(th, td) {
   vertical-align: middle;
-  padding: 0.55rem clamp(0.75rem, 1.75cqi, 1.5rem);
+  padding: 0.55rem clamp(0.5rem, 1cqi, 0.8rem);
   text-align: center;
   border: 0;
   border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent);
@@ -65,6 +65,17 @@
 
 .benchmark-results strong {
   color: var(--sl-color-text-accent, #85c4ff);
+}
+
+.benchmark-results .ratio-unit {
+  display: block;
+  font-size: 0.82em;
+  font-weight: 500;
+}
+
+.benchmark-results .benchmark-note {
+  margin-top: 1rem;
+  font-size: 0.875rem;
 }
 
 .benchmark-results .speedup-track {
