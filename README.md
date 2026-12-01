@@ -124,7 +124,7 @@ JSON, TOML and YAML also accept dotted string keys. CSV supports quoted commas a
 
 ### Split files by namespace
 
-Use `intl.LoadNamespacesFS` for a language directory containing one file per business namespace:
+When a translation file grows large, split it by business feature. Use `intl.LoadNamespacesFS` to keep files such as `auth.json` and `common.json` inside each language directory. Each file contains relative keys; the loader adds its filename as the namespace so different features can use the same short keys.
 
 ```text
 locales/
@@ -136,13 +136,34 @@ locales/
     └── common.json
 ```
 
-In the embedded loader above, replace the `LoadFS` call with:
+For example, `locales/en/auth.json` contains:
+
+```json
+{
+  "title": "Sign in",
+  "form": {
+    "submit": "Submit"
+  }
+}
+```
+
+In the embedded loader above, `files` is the `embed.FS` containing the `locales` directory. Replace the `LoadFS` call with:
 
 ```go
 sources, err := intl.LoadNamespacesFS(files, "locales/*/*.json")
 ```
 
-The immediate parent directory supplies the language, and the filename stem supplies the case-sensitive namespace. For example, `locales/en/auth.json` containing `{"title": "Sign in"}` defines `auth.title`; render it with `catalog.Translations("en", "auth")("title")`. Do not repeat the `auth` wrapper inside the file. Nested objects and dotted keys remain relative to that namespace.
+The immediate parent directory supplies the language, and the filename stem supplies the case-sensitive namespace. This file defines `auth.title` and `auth.form.submit`. Do not repeat the `auth` wrapper inside the file. Nested objects and dotted keys remain relative to that namespace.
+
+After compiling the catalog, bind the namespace once for the view:
+
+```go
+t := catalog.Translations("en", "auth")
+fmt.Println(t("title"))       // Sign in
+fmt.Println(t("form.submit")) // Submit
+```
+
+The rendering snippet requires `fmt`.
 
 All `LoadFS` formats and glob rules apply. Compile the returned sources with `intl.New` as above; language fallback and duplicate-key validation are unchanged. The existing `LoadFS` filename convention remains available.
 

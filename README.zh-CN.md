@@ -124,7 +124,7 @@ JSON、TOML 和 YAML 都支持用点分隔的键。CSV 字段用双引号包裹�
 
 ### 按命名空间拆分文件
 
-使用 `intl.LoadNamespacesFS`，可以按语言建目录，再按业务命名空间分别存放翻译文件：
+当一个翻译文件越来越大时，可以按业务功能拆开存放。使用 `intl.LoadNamespacesFS`，在每种语言的目录下分别保存 `auth.json`、`common.json` 等文件。文件内只写相对键，加载器会把文件名作为命名空间前缀，因此不同业务可以使用相同的短键。
 
 ```text
 locales/
@@ -136,13 +136,34 @@ locales/
     └── common.json
 ```
 
-将上面嵌入加载示例中的 `LoadFS` 调用替换为：
+例如，`locales/en/auth.json` 的内容是：
+
+```json
+{
+  "title": "Sign in",
+  "form": {
+    "submit": "Submit"
+  }
+}
+```
+
+上面嵌入加载示例中的 `files` 是包含 `locales` 目录的 `embed.FS`。将其中的 `LoadFS` 调用替换为：
 
 ```go
 sources, err := intl.LoadNamespacesFS(files, "locales/*/*.json")
 ```
 
-文件的直接父目录提供语言标签，文件名（去掉扩展名）提供区分大小写的命名空间。例如，`locales/en/auth.json` 中的 `{"title": "Sign in"}` 会定义 `auth.title`，通过 `catalog.Translations("en", "auth")("title")` 调用。文件内容不需要再包一层 `auth`；嵌套对象和点分键都相对于该命名空间解析。
+文件的直接父目录提供语言标签，文件名（去掉扩展名）提供区分大小写的命名空间。上面的文件会定义 `auth.title` 和 `auth.form.submit`。文件内容不需要再包一层 `auth`；嵌套对象和点分键都相对于该命名空间解析。
+
+编译得到 Catalog 后，为当前视图绑定一次命名空间即可：
+
+```go
+t := catalog.Translations("en", "auth")
+fmt.Println(t("title"))       // Sign in
+fmt.Println(t("form.submit")) // Submit
+```
+
+上面的调用示例需要导入 `fmt`。
 
 支持的格式和 glob 规则与 `LoadFS` 相同。返回的翻译源仍交给 `intl.New` 编译，语言回退和重复键检查规则不变。原有的 `LoadFS` 文件名约定仍可继续使用。
 
