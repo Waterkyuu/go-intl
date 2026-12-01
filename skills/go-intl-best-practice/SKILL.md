@@ -1,0 +1,114 @@
+---
+name: go-intl-best-practice
+description: Implement, migrate, or review internationalization in Go applications with github.com/waterkyuu/go-intl. Covers catalog setup, locale negotiation, namespaces, ICU-style messages, formatting, translation files, and the go-intl CLI. Use when the user specifies go-intl or the project already depends on it.
+metadata:
+  version: "0.1.0"
+---
+
+# go-intl Best Practices
+
+Use go-intl to localize Go applications. The import path is `github.com/waterkyuu/go-intl`, and the package name is `intl`. The core module requires Go 1.25 or later.
+
+Read the reference relevant to the task:
+
+- For plurals, branches, rich text, or localized numbers and dates, read [Messages and formatting](references/messages.md).
+- For loading, embedding, splitting a large translation file by namespace, extracting, or checking translations, read [Catalogs and CLI](references/catalogs-and-cli.md).
+
+## Lifecycle: build a catalog, then bind a locale
+
+Call `intl.New` at application startup to compile messages once, then reuse the read-only `*intl.Catalog`.
+
+Terminal and desktop applications can keep an `intl.Translator` in a model or window. HTTP applications bind an `intl.Locale` or translator for each request.
+
+This program runs independently:
+
+```go
+package main
+
+import (
+	"fmt"
+	"log"
+
+	"github.com/waterkyuu/go-intl"
+)
+
+// main compiles the catalog once and binds a translator for one view.
+func main() {
+	catalog, err := intl.New("en",
+		intl.Define("en", map[string]string{
+			"Inbox.title": "Inbox",
+			"Inbox.hello": "Hello, {name}!",
+			"Inbox.count": "{n, plural, =0 {No messages} one {# message} other {# messages}}",
+		}),
+		intl.Define("fr", map[string]string{
+			"Inbox.title": "Boîte de réception",
+		}),
+	)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	t := catalog.Translations("fr", "Inbox")
+	fmt.Println(t("title"))                             // Boîte de réception
+	fmt.Println(t("hello", intl.Values{"name": "Ada"})) // Hello, Ada!
+	fmt.Println(t("count", intl.Values{"n": 2}))        // 2 messages
+}
+```
+
+Install with `go get github.com/waterkyuu/go-intl`.
+
+When the user changes language, bind a new translator from the existing catalog. When translation resources change, build a new catalog and rebind locales and translators; existing bindings still reference the original catalog.
+
+Catalogs can be shared concurrently. During rendering, `intl.Values` remains owned by the caller; the library only reads its values.
+
+## Locale selection and per-key fallback
+
+| Use case | API | Behavior |
+| --- | --- | --- |
+| A configured language tag | `catalog.Locale("fr-CA")` | Match the closest supported language |
+| HTTP language preferences | `catalog.Match(header)` | Negotiate `Accept-Language`, including quality weights |
+| A translator for a view | `catalog.Translations("fr", "Inbox")` | Bind a language and optional namespace |
+| A translator from an existing locale | `locale.Translations("Inbox")` | Keep the existing language selection |
+
+- The first argument to `intl.New` is the application default language. Provide a source for that language.
+- Invalid or unsupported language preferences select the default language, as do empty or malformed request headers.
+- First match a registered language, then resolve each key through the selected language, its registered CLDR parents, and the default language and its registered parents.
+- Plurals and number/date placeholders use **the language that supplies the message**. Standalone helpers such as `locale.Number` use the selected locale.
+- An empty string is a valid translation: `Has` returns true, and fallback stops for that key. Omit the key when a translation is missing.
+- `locale.Tag()` returns the matched supported tag. It can differ from the original preference and from the language supplying an individual message.
+
+In an HTTP handler, set the language and cache headers before writing the response:
+
+```go
+// Inbox renders a title using this request's language preferences.
+func Inbox(catalog *intl.Catalog) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		locale := catalog.Match(r.Header.Get("Accept-Language"))
+		w.Header().Set("Content-Language", locale.Tag().String())
+		w.Header().Add("Vary", "Accept-Language")
+		t := locale.Translations("Inbox")
+		_, _ = io.WriteString(w, t("title"))
+	}
+}
+```
+
+This snippet requires imports for `io`, `net/http`, and go-intl.
+
+## Namespaces and errors
+
+Keys use dotted paths such as `Inbox.title`. Keep complete sentences in messages, pass dynamic data through `intl.Values`, and express word order and plurals in the message pattern.
+
+| Need | Call | Behavior |
+| --- | --- | --- |
+| Render text | `t("hello", intl.Values{"name": "Ada"})` | Accepts at most one Values map per call |
+| Bind a namespace | `locale.Scope("Inbox")` | Returns a new Locale without modifying the original |
+| Nest namespaces | `locale.Scope("Inbox").Scope("toolbar")` | Equivalent to `locale.Scope("Inbox.toolbar")` |
+| Inspect errors | `locale.Scope("Inbox").Format("hello", values)` | Returns `(string, error)` |
+| Check key presence | `locale.Scope("Inbox").Has("title")` | Includes fallback and empty translations |
+| Read the original pattern | `locale.Scope("Inbox").Raw("count")` | Returns `(string, bool)`, including fallback |
+
+After binding `Inbox`, `"title"` resolves to `Inbox.title`, and `"toolbar.save"` resolves to `Inbox.toolbar.save`.
+
+When a translation file grows large, use `intl.LoadNamespacesFS` to load business files such as `locales/en/auth.json` and `locales/en/common.json` into one catalog. The immediate parent directory determines the locale, and the filename stem determines the namespace. Keep keys relative inside each file without an outer namespace object. `intl.LoadFS` still reads the locale from the filename without adding a namespace; `Scope` only binds a lookup prefix. See [Split a large translation file by namespace](references/catalogs-and-cli.md#split-a-large-translation-file-by-namespace) for the layout and loading example.
+
+`Translator` and `Locale.Text` return the fully qualified key for missing messages, missing arguments, or invalid argument types. Use `Format` when the caller needs an error for logging, diagnostics, or strict validation. Detect missing keys with `errors.Is(err, intl.ErrMissingMessage)`. A formatting failure neither tries another language nor returns partial output.

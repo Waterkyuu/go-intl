@@ -13,15 +13,19 @@ t := catalog.Translations("en")
 t("Inbox.title") // "Inbox"
 ```
 
-Bubble Tea 模型、MyGo 窗口、NSGo 视图、Wails 应用的本地 Go 后端和 HTTP 处理函数都可以各自选择语言，共享同一个只读的翻译目录。
+Bubble Tea 模型、Fyne 或 MyGo 窗口、NSGo 视图、Wails 应用的本地 Go 后端和 HTTP 处理函数都可以各自选择语言，共享同一个只读的翻译目录。
+
+使用 [go-intl CLI](#翻译目录-cli) 提取、校验和合并翻译目录。
 
 ## 性能
 
-测试平台为 Apple M3 Pro，Go 1.27.1（darwin/arm64）。10 组插值取 v0.1.1 六轮对照测试的中位数。两组静态查找和一组英文复数沿用原图的三轮中位数。加速倍数为 go-i18n 耗时除以 go-intl 耗时。
+测试平台为 Apple M3 Pro，Go 1.27.1（darwin/arm64）。10 组插值取 v0.1.1 六轮对照测试的中位数。两组静态查找和一组英文复数沿用原图的三轮中位数。每个单元格依次显示单次耗时、分配字节数和分配次数（`ns/op · B/op · allocs/op`）。加速倍数和分配字节倍数分别为 go-i18n 的 `ns/op` 和 `B/op` 除以 go-intl 对应值。破折号（`—`）表示两个库均为零分配。
 
-<img src="./assets/benchmark.zh-CN.svg" width="100%" alt="go-intl 与 go-i18n 在 13 个翻译场景中的耗时、分配次数及加速倍数"/>
+<img src="./assets/benchmark.zh-CN.svg" width="100%" alt="go-intl 与 go-i18n 在 13 个翻译场景中的耗时、分配字节数、分配次数、加速倍数及分配字节倍数"/>
 
 [v0.1.1 基准结果](https://github.com/Waterkyuu/go-intl/releases/tag/v0.1.1) · [原始基准数据与测试方法](./PERFORMANCE.md)
+
+[go-intl 背后的设计思路](https://waterkyuu.hashnode.dev/the-definitive-answer-to-internationalization-in-go-behind-go-intl-s-high-performance-design)
 
 ## 快速开始
 
@@ -31,7 +35,7 @@ Bubble Tea 模型、MyGo 窗口、NSGo 视图、Wails 应用的本地 Go 后端�
 mkdir intl-demo
 cd intl-demo
 go mod init example.com/intl-demo
-go get github.com/waterkyuu/go-intl@v0.1.0
+go get github.com/waterkyuu/go-intl
 ```
 
 将下面的程序保存为示例模块的 `main.go`，然后运行 `go run .`。导入路径以 `go-intl` 结尾，代码中的包名为 `intl`。
@@ -82,7 +86,7 @@ fmt.Println(fr("Inbox.count", intl.Values{"n": 2})) // 2 unread messages
 
 ## 翻译文件
 
-在普通的 `.go` 文件中调用 `intl.Define` 即可定义翻译，它会复制传入的 map。也可以从磁盘加载翻译文件，或将它们嵌入可执行文件。文件名使用 BCP 47 语言标签，例如 `fr-CA.toml`。同一种语言的翻译可以拆成多个文件，每个键只定义一次。
+在普通的 `.go` 文件中调用 `intl.Define` 即可定义翻译，它会复制传入的 map。也可以从磁盘加载翻译文件，或将它们嵌入可执行文件。使用 `intl.LoadFS` 时，文件名使用 BCP 47 语言标签，例如 `fr-CA.toml`。同一种语言的翻译可以拆成多个文件，每个键只定义一次。
 
 下面的示例从 Go 源文件旁边的 `locales/en.json` 加载默认语言。其他语言文件也放在 `locales` 目录中。
 
@@ -117,6 +121,51 @@ func Load() (*intl.Catalog, error) {
 | CSV | 第一行为 `key,message`，接着写入一行 `Inbox.title,Inbox` |
 
 JSON、TOML 和 YAML 都支持用点分隔的键。CSV 字段用双引号包裹后可以包含逗号和换行符。空字符串是有效的译文。解码失败时，错误信息会指出文件名。构建目录时若发现模板无效或键重复，错误信息还会给出语言和键。
+
+### 按命名空间拆分文件
+
+当一个翻译文件越来越大时，可以按业务功能拆开存放。使用 `intl.LoadNamespacesFS`，在每种语言的目录下分别保存 `auth.json`、`common.json` 等文件。文件内只写相对键，加载器会把文件名作为命名空间前缀，因此不同业务可以使用相同的短键。
+
+```text
+locales/
+├── en/
+│   ├── auth.json
+│   └── common.json
+└── fr/
+    ├── auth.json
+    └── common.json
+```
+
+例如，`locales/en/auth.json` 的内容是：
+
+```json
+{
+  "title": "Sign in",
+  "form": {
+    "submit": "Submit"
+  }
+}
+```
+
+上面嵌入加载示例中的 `files` 是包含 `locales` 目录的 `embed.FS`。将其中的 `LoadFS` 调用替换为：
+
+```go
+sources, err := intl.LoadNamespacesFS(files, "locales/*/*.json")
+```
+
+文件的直接父目录提供语言标签，文件名（去掉扩展名）提供区分大小写的命名空间。上面的文件会定义 `auth.title` 和 `auth.form.submit`。文件内容不需要再包一层 `auth`；嵌套对象和点分键都相对于该命名空间解析。
+
+编译得到 Catalog 后，为当前视图绑定一次命名空间即可：
+
+```go
+t := catalog.Translations("en", "auth")
+fmt.Println(t("title"))       // Sign in
+fmt.Println(t("form.submit")) // Submit
+```
+
+上面的调用示例需要导入 `fmt`。
+
+支持的格式和 glob 规则与 `LoadFS` 相同。返回的翻译源仍交给 `intl.New` 编译，语言回退和重复键检查规则不变。原有的 `LoadFS` 文件名约定仍可继续使用。
 
 ## 语言选择、命名空间与错误处理
 
@@ -175,27 +224,39 @@ func Inbox(catalog *intl.Catalog) http.HandlerFunc {
 
 用 `locale.RightToLeft()` 判断当前语言和书写系统是否需要从右向左布局。
 
-## 翻译目录工具
+<a name="翻译目录工具"></a>
+
+## 翻译目录 CLI
+
+使用 Go 1.25 或更高版本安装 `go-intl` 命令。
+
+```sh
+go install github.com/waterkyuu/go-intl/cmd/go-intl@latest
+go-intl --help
+```
 
 从仓库根目录执行以下命令，可以用客户端示例中的英西双语翻译试用提取、检查和合并。
 
 ```sh
 catalogs=$(mktemp -d)
-go run ./cmd/go-intl extract -locale en ./examples/clients/internal/counter > "$catalogs/en.json"
-go run ./cmd/go-intl extract -locale es ./examples/clients/internal/counter > "$catalogs/es.json"
-go run ./cmd/go-intl check -base "$catalogs/en.json" "$catalogs/es.json"
-go run ./cmd/go-intl merge -base "$catalogs/en.json" "$catalogs/es.json"
+go-intl extract -locale en ./examples/clients/internal/counter > "$catalogs/en.json"
+go-intl extract -locale es ./examples/clients/internal/counter > "$catalogs/es.json"
+go-intl check -base "$catalogs/en.json" "$catalogs/es.json"
+go-intl merge -base "$catalogs/en.json" "$catalogs/es.json"
 ```
 
-提取命令解析 Go 语法，支持导入别名。语言标签必须是字面量，翻译表必须是 `map[string]string` 字面量，其中的键和值也要写成字符串字面量。直接在程序中定义翻译时可以使用 Go 表达式。`check` 验证模板并报告缺失的键。`merge` 保留目标语言已有的翻译，用源语言文本补齐缺失的键，并将扁平 JSON 输出到标准输出。
+- `extract` 从 `intl.Define` 调用中提取翻译，支持导入别名，并将 JSON 写到标准输出。语言标签和 `map[string]string` 字面量中的键和值都必须是字符串字面量。在 Go 程序中调用 `intl.Define` 时仍可传入运行时的值。
+- `check` 校验消息模板。目录无效或缺少基准目录中的键时返回非零退出码，可在 CI 中检查翻译是否完整。
+- `merge` 用源语言文本补齐缺失的键，保留已有译文，并将扁平 JSON 写到标准输出。
 
 ## 运行客户端和服务端示例
 
-三个客户端示例位于独立的 Go 模块中，共用一份英文和西班牙文翻译，核心库可以独立于 UI 框架使用。该示例模块需要 Go 1.27.3 或更高版本。三个示例都有无需打开窗口的测试。
+四个客户端示例位于独立的 Go 模块中，共用一份英文和西班牙文翻译，核心库可以独立于 UI 框架使用。该示例模块需要 Go 1.27.3 或更高版本，所有示例都有无需打开窗口的测试。
 
 ```sh
 cd examples/clients
 go run ./bubbletea -locale es
+go run ./fyne -locale es
 go run ./mygo -locale es
 go run ./nsgo -locale es
 go test ./...
@@ -204,6 +265,24 @@ go test ./...
 在仓库根目录运行 `go test -run ExampleCatalog_Match -v` 可以执行 HTTP 语言协商示例。运行 `go test -race ./...` 可以测试核心库和命令行工具，并启用数据竞争检测。
 
 翻译函数的调用方式和消息语法参考了 next-intl。Go 翻译目录的提取与合并沿用了 go-i18n 用户熟悉的工作流程。[next-intl 翻译 API](https://next-intl.dev/docs/usage/translations) · [go-i18n](https://github.com/nicksnyder/go-i18n)
+
+## Agent Skill
+
+安装 [go-intl-best-practice](skills/go-intl-best-practice/SKILL.md)，让 Agent 学习如何使用 go-intl。
+
+[Codex Marketplace](https://developers.openai.com/plugins/build/plugins#add-a-marketplace-from-the-cli)：
+
+```bash
+codex plugin marketplace add Waterkyuu/go-intl
+codex plugin add go-intl@go-intl
+```
+
+[Claude Code](https://code.claude.com/docs/en/plugins/create-marketplace)：
+
+```bash
+claude plugin marketplace add Waterkyuu/go-intl
+claude plugin install go-intl@go-intl
+```
 
 ## 参与贡献
 

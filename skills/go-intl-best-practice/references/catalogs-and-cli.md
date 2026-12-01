@@ -1,0 +1,159 @@
+# Catalogs and CLI
+
+## Choose a source
+
+`intl.Define` copies the map when called. Later changes to the original map do not update the source or a compiled catalog. A source's `Locale()` returns its language tag, and `Messages()` returns a copy of its map.
+
+Use `intl.LoadFS` for one file per language, such as `locales/en.json`, `locales/fr-CA.toml`, or `locales/zh-Hant.yaml`. To split translations by business namespace, use `intl.LoadNamespacesFS` with language directories and namespace filenames such as `locales/en/auth.json`, as shown below.
+
+| Format | Definition of the same key |
+| --- | --- |
+| Go | `intl.Define("en", map[string]string{"Inbox.title": "Inbox"})` |
+| JSON | `{"Inbox": {"title": "Inbox"}}` |
+| TOML | `Inbox.title = "Inbox"` |
+| YAML | `Inbox: {title: Inbox}` |
+| CSV | Header `key,message`, followed by a row `Inbox.title,Inbox` |
+
+JSON, TOML, and YAML accept nested objects or dotted keys with string leaves. Quote numeric or boolean text. CSV supports quoted commas and multiline messages. Empty translations are valid and do not mean a translation is missing.
+
+Duplicate keys, including identical values, collisions between flattened nested and dotted keys, and invalid patterns cause errors. Multiple sources do not override one another in load order. Catalog construction errors include the language, key, and applicable source file information.
+
+## Embed and load files at startup
+
+Place resources such as `locales/en.json` beside this Go file:
+
+```go
+package translations
+
+import (
+	"embed"
+
+	"github.com/waterkyuu/go-intl"
+)
+
+// files holds translation resources embedded into the application binary.
+//
+//go:embed locales/*
+var files embed.FS
+
+// Load compiles embedded messages before the application starts serving users.
+func Load() (*intl.Catalog, error) {
+	sources, err := intl.LoadFS(files, "locales/*.json")
+	if err != nil {
+		return nil, err
+	}
+	return intl.New("en", sources...)
+}
+```
+
+For external files, pass `os.DirFS` to the loader for the chosen layout. Patterns follow `io/fs` globbing with `path.Match` syntax. Every pattern must match at least one path; a file matched more than once is loaded only once.
+
+Point globs at translation files. Both loaders read and decode resources; `intl.New` compiles patterns and checks conflicts across sources.
+
+## Split a large translation file by namespace
+
+When a single `locales/en.json` grows large, split it into smaller business namespace files inside each language directory. Use `intl.LoadNamespacesFS` to load this layout:
+
+```text
+translations/
+├── catalog.go
+└── locales/
+    ├── en/
+    │   ├── auth.json
+    │   └── common.json
+    └── fr/
+        ├── auth.json
+        └── common.json
+```
+
+The immediate parent directory supplies the language tag, and the filename stem supplies the case-sensitive namespace. Use relative keys inside each file without an outer namespace object. For example, move the contents of the original `auth` and `common` objects into these files.
+
+`locales/en/auth.json`:
+
+```json
+{"title": "Sign in", "form": {"submit": "Submit"}}
+```
+
+`locales/en/common.json`:
+
+```json
+{"save": "Save"}
+```
+
+`locales/fr/auth.json`:
+
+```json
+{"title": "Connexion"}
+```
+
+`locales/fr/common.json`:
+
+```json
+{"save": "Enregistrer"}
+```
+
+Replace the flat-directory loader above with this `catalog.go` to load all split files at startup:
+
+```go
+package translations
+
+import (
+	"embed"
+
+	"github.com/waterkyuu/go-intl"
+)
+
+// files holds translation files grouped by business namespace.
+//
+//go:embed locales
+var files embed.FS
+
+// Load compiles all embedded namespaces into one catalog at startup.
+func Load() (*intl.Catalog, error) {
+	sources, err := intl.LoadNamespacesFS(files, "locales/*/*.json")
+	if err != nil {
+		return nil, err
+	}
+	return intl.New("en", sources...)
+}
+```
+
+Bind a translator for each business namespace from the catalog returned by `Load`:
+
+```go
+locale := catalog.Locale("fr")
+auth := locale.Translations("auth")
+common := locale.Translations("common")
+
+fmt.Println(auth("title"))       // Connexion
+fmt.Println(common("save"))      // Enregistrer
+fmt.Println(auth("form.submit")) // Submit (English fallback)
+```
+
+The rendering snippet requires `fmt`. In `en/auth.json`, `title` loads as the English message `auth.title`, and `form.submit` becomes `auth.form.submit`. Both nested objects and dotted keys work. Different namespaces can define their own `title` without conflicts. If the file contains an outer `auth` object, loading produces `auth.auth.title`, so remove that wrapper when splitting. `LoadNamespacesFS` adds the namespace prefix; `Scope` and `Translations` only bind lookup prefixes.
+
+All namespaces for a language compile into one catalog, preserving per-key language fallback. Supported formats, glob rules, and overlapping-pattern deduplication match `LoadFS`. The pattern `locales/*/*.json` matches JSON files inside language directories. For deeper paths, the immediate parent directory must still be a language tag, for example `modules/account/en/auth.json`.
+
+After moving messages into new files, remove their old copies from any monolithic files still being loaded. Duplicate keys cause errors even when their translations match.
+
+## CLI: extract, check, and merge
+
+Install with `go install github.com/waterkyuu/go-intl/cmd/go-intl@latest`.
+
+```sh
+go-intl extract -locale en ./internal/translations > en.json
+go-intl extract -locale fr ./internal/translations > fr.json
+go-intl check -base en.json fr.json
+go-intl merge -base en.json fr.json > fr.merged.json
+```
+
+The extraction example assumes `./internal/translations` contains `intl.Define` calls for en and fr. Substitute the project's actual directory.
+
+- `extract` reads message definitions in `intl.Define` calls through the AST. It supports import aliases and does not execute the Go package.
+- The locale, map keys, and map values must be string literals, and the map must be a direct `map[string]string` literal. Dynamic definitions work at runtime; CLI extraction requires direct literals.
+- Directory scanning recursively reads Go files, skipping hidden subdirectories, vendor, and test files. Arguments are directory or file paths.
+- `check` compiles message patterns and requires each target language to contain every base key. Runtime fallback does not count toward target-language key coverage.
+- `merge` accepts exactly one target file, preserves its keys and translations, including extra keys, and fills missing keys with base text.
+- `extract` and `merge` write flat JSON to stdout. Write merged output to a separate file, then replace the target. When loading the result as a resource, use a language-tag filename such as `locales/fr.json`.
+
+Base text added by `merge` becomes a **target-language** pattern. Runtime fallback uses the source pattern's own language rules, so plural behavior can differ between the two.

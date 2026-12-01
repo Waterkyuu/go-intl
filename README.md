@@ -13,15 +13,19 @@ t := catalog.Translations("en")
 t("Inbox.title") // "Inbox"
 ```
 
-A Bubble Tea model, a MyGo window, an NSGo view, a Wails app’s local Go backend, and an HTTP handler can each select a language from the same immutable catalog.
+A Bubble Tea model, a Fyne or MyGo window, an NSGo view, a Wails app’s local Go backend, and an HTTP handler can each select a language from the same immutable catalog.
+
+Use the [go-intl CLI](#catalog-cli) to extract, check and merge translation catalogs.
 
 ## Performance
 
-Apple M3 Pro, Go 1.27.1 (darwin/arm64). The ten interpolation cases use medians from the six-run v0.1.1 comparison. The two static lookups and the English plural retain the original three-run medians. Speedup is go-i18n time divided by go-intl time.
+Apple M3 Pro, Go 1.27.1 (darwin/arm64). The ten interpolation cases use medians from the six-run v0.1.1 comparison. The two static lookups and the English plural retain the original three-run medians. Each cell reports `ns/op · B/op · allocs/op`. Speedup and memory ratio are go-i18n divided by go-intl for `ns/op` and `B/op`, respectively. A dash (`—`) means both libraries allocate zero.
 
-<img src="./assets/benchmark.svg" width="100%" alt="13 translation benchmarks comparing go-intl and go-i18n by time, allocations, and speedup"/>
+<img src="./assets/benchmark.svg" width="100%" alt="13 translation benchmarks comparing go-intl and go-i18n by time, allocated bytes, allocation count, speedup, and memory ratio"/>
 
 [v0.1.1 benchmark results](https://github.com/Waterkyuu/go-intl/releases/tag/v0.1.1) · [Original benchmarks and methodology](./PERFORMANCE.md)
+
+[The design behind go-intl](https://waterkyuu.hashnode.dev/the-definitive-answer-to-internationalization-in-go-behind-go-intl-s-high-performance-design)
 
 ## Get started
 
@@ -31,7 +35,7 @@ The core package requires Go 1.25 or later. To try the example in a new module, 
 mkdir intl-demo
 cd intl-demo
 go mod init example.com/intl-demo
-go get github.com/waterkyuu/go-intl@v0.1.0
+go get github.com/waterkyuu/go-intl
 ```
 
 Save this program as `main.go` in the demo module and run `go run .`. The import path ends in `go-intl` and the package name is `intl`.
@@ -82,7 +86,7 @@ The first argument to `intl.New` sets the fallback language. Here, `"en"` suppli
 
 ## Translation files
 
-Put native definitions in ordinary `.go` files with `intl.Define`. The function snapshots the map. Load data files from disk or embed them in the application binary. Each filename's stem is its BCP 47 language tag, such as `fr-CA.toml`. Multiple files for one language can contribute disjoint keys.
+Put native definitions in ordinary `.go` files with `intl.Define`. The function snapshots the map. Load data files from disk or embed them in the application binary. With `intl.LoadFS`, each filename's stem is its BCP 47 language tag, such as `fr-CA.toml`. Multiple files for one language can contribute disjoint keys.
 
 Place `locales/en.json` next to this Go file, then add more locales to the directory as needed.
 
@@ -117,6 +121,51 @@ func Load() (*intl.Catalog, error) {
 | CSV | Header `key,message`, followed by a row `Inbox.title,Inbox` |
 
 JSON, TOML and YAML also accept dotted string keys. CSV supports quoted commas and multiline messages. Empty translations are valid. File decoding errors identify the file. Catalog construction reports the locale, key and source for invalid patterns and overlapping definitions.
+
+### Split files by namespace
+
+When a translation file grows large, split it by business feature. Use `intl.LoadNamespacesFS` to keep files such as `auth.json` and `common.json` inside each language directory. Each file contains relative keys; the loader adds its filename as the namespace so different features can use the same short keys.
+
+```text
+locales/
+├── en/
+│   ├── auth.json
+│   └── common.json
+└── fr/
+    ├── auth.json
+    └── common.json
+```
+
+For example, `locales/en/auth.json` contains:
+
+```json
+{
+  "title": "Sign in",
+  "form": {
+    "submit": "Submit"
+  }
+}
+```
+
+In the embedded loader above, `files` is the `embed.FS` containing the `locales` directory. Replace the `LoadFS` call with:
+
+```go
+sources, err := intl.LoadNamespacesFS(files, "locales/*/*.json")
+```
+
+The immediate parent directory supplies the language, and the filename stem supplies the case-sensitive namespace. This file defines `auth.title` and `auth.form.submit`. Do not repeat the `auth` wrapper inside the file. Nested objects and dotted keys remain relative to that namespace.
+
+After compiling the catalog, bind the namespace once for the view:
+
+```go
+t := catalog.Translations("en", "auth")
+fmt.Println(t("title"))       // Sign in
+fmt.Println(t("form.submit")) // Submit
+```
+
+The rendering snippet requires `fmt`.
+
+All `LoadFS` formats and glob rules apply. Compile the returned sources with `intl.New` as above; language fallback and duplicate-key validation are unchanged. The existing `LoadFS` filename convention remains available.
 
 ## Languages, namespaces and errors
 
@@ -175,27 +224,39 @@ Standalone locale helpers include `Number`, `Percent`, `Currency`, `Date`, `Time
 
 Use `locale.RightToLeft()` to choose the layout direction for the selected language and script.
 
-## Catalog tooling
+<a name="catalog-tooling"></a>
 
-From the repository root, try all three commands against the catalogs shared by the client examples.
+## Catalog CLI
+
+Install the `go-intl` command with Go 1.25 or later.
+
+```sh
+go install github.com/waterkyuu/go-intl/cmd/go-intl@latest
+go-intl --help
+```
+
+From the repository root, try all three commands with the English and Spanish messages shared by the client examples.
 
 ```sh
 catalogs=$(mktemp -d)
-go run ./cmd/go-intl extract -locale en ./examples/clients/internal/counter > "$catalogs/en.json"
-go run ./cmd/go-intl extract -locale es ./examples/clients/internal/counter > "$catalogs/es.json"
-go run ./cmd/go-intl check -base "$catalogs/en.json" "$catalogs/es.json"
-go run ./cmd/go-intl merge -base "$catalogs/en.json" "$catalogs/es.json"
+go-intl extract -locale en ./examples/clients/internal/counter > "$catalogs/en.json"
+go-intl extract -locale es ./examples/clients/internal/counter > "$catalogs/es.json"
+go-intl check -base "$catalogs/en.json" "$catalogs/es.json"
+go-intl merge -base "$catalogs/en.json" "$catalogs/es.json"
 ```
 
-Extraction reads Go syntax and supports import aliases. It expects a literal language tag and a `map[string]string` literal with string keys and values. Runtime Go definitions may use any Go expression. The check command validates patterns and reports missing keys. Merge keeps existing translations and fills missing keys with source text, writing flat JSON to standard output.
+- `extract` reads `intl.Define` calls, including calls through an import alias, and writes JSON to standard output. The language tag and the keys and values of the `map[string]string` literal must be string literals. Go code can still call `intl.Define` with runtime values.
+- `check` validates message patterns and exits with a nonzero status if a catalog is invalid or missing keys from the base catalog. Run it in CI to catch incomplete translations.
+- `merge` fills missing keys with source text, preserves existing translations and writes flat JSON to standard output.
 
 ## Runnable integrations
 
-The client examples live in a separate Go module to keep the core independent of UI frameworks. All three examples share one English and Spanish message definition and include headless view tests. The client module requires Go 1.27.3 or later.
+The client examples live in a separate Go module to keep the core independent of UI frameworks. All four examples share one English and Spanish message definition and include headless view tests. The client module requires Go 1.27.3 or later.
 
 ```sh
 cd examples/clients
 go run ./bubbletea -locale es
+go run ./fyne -locale es
 go run ./mygo -locale es
 go run ./nsgo -locale es
 go test ./...
@@ -204,6 +265,24 @@ go test ./...
 Run the HTTP example from the repository root with `go test -run ExampleCatalog_Match -v`. Run all core and CLI tests with `go test -race ./...`.
 
 The callable translator and message conventions follow next-intl. Go catalog extraction and merge follow the workflow familiar to go-i18n users. [next-intl translations](https://next-intl.dev/docs/usage/translations) · [go-i18n](https://github.com/nicksnyder/go-i18n)
+
+## Agent skill
+
+Install [go-intl-best-practice](skills/go-intl-best-practice/SKILL.md) to teach your agent how to use go-intl.
+
+[Codex Marketplace](https://developers.openai.com/plugins/build/plugins#add-a-marketplace-from-the-cli):
+
+```bash
+codex plugin marketplace add Waterkyuu/go-intl
+codex plugin add go-intl@go-intl
+```
+
+[Claude Code](https://code.claude.com/docs/en/plugins/create-marketplace):
+
+```bash
+claude plugin marketplace add Waterkyuu/go-intl
+claude plugin install go-intl@go-intl
+```
 
 ## Contributing
 

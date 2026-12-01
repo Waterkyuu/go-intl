@@ -1,0 +1,13 @@
+{
+  "name": "go-intl",
+  "owner": {
+    "name": "Waterkyuu"
+  },
+  "plugins": [
+    {
+      "name": "go-intl",
+      "source": "./",
+      "description": "Teach agents how to use go-intl for internationalization in Go applications."
+    }
+  ]
+}

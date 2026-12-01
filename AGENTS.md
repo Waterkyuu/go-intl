@@ -1,5 +1,11 @@
 # Go development guidelines
 
+## Repository tooling
+
+- Use Go for repository automation and developer tools. Keep shell usage to short workflow command orchestration.
+- Do not add Python files, scripts, dependencies, or workflow steps. Do not execute Python, including one-off helper commands, for repository tasks.
+- Do not introduce additional programming languages for tooling. Use the existing JavaScript/TypeScript stack for website work only.
+
 ## Package design
 
 - Read the surrounding package, its callers, and its tests before changing behavior. Preserve compatibility unless the task requires an API change.
