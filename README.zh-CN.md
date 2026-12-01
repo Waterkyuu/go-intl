@@ -86,7 +86,7 @@ fmt.Println(fr("Inbox.count", intl.Values{"n": 2})) // 2 unread messages
 
 ## 翻译文件
 
-在普通的 `.go` 文件中调用 `intl.Define` 即可定义翻译，它会复制传入的 map。也可以从磁盘加载翻译文件，或将它们嵌入可执行文件。文件名使用 BCP 47 语言标签，例如 `fr-CA.toml`。同一种语言的翻译可以拆成多个文件，每个键只定义一次。
+在普通的 `.go` 文件中调用 `intl.Define` 即可定义翻译，它会复制传入的 map。也可以从磁盘加载翻译文件，或将它们嵌入可执行文件。使用 `intl.LoadFS` 时，文件名使用 BCP 47 语言标签，例如 `fr-CA.toml`。同一种语言的翻译可以拆成多个文件，每个键只定义一次。
 
 下面的示例从 Go 源文件旁边的 `locales/en.json` 加载默认语言。其他语言文件也放在 `locales` 目录中。
 
@@ -121,6 +121,30 @@ func Load() (*intl.Catalog, error) {
 | CSV | 第一行为 `key,message`，接着写入一行 `Inbox.title,Inbox` |
 
 JSON、TOML 和 YAML 都支持用点分隔的键。CSV 字段用双引号包裹后可以包含逗号和换行符。空字符串是有效的译文。解码失败时，错误信息会指出文件名。构建目录时若发现模板无效或键重复，错误信息还会给出语言和键。
+
+### 按命名空间拆分文件
+
+使用 `intl.LoadNamespacesFS`，可以按语言建目录，再按业务命名空间分别存放翻译文件：
+
+```text
+locales/
+├── en/
+│   ├── auth.json
+│   └── common.json
+└── fr/
+    ├── auth.json
+    └── common.json
+```
+
+将上面嵌入加载示例中的 `LoadFS` 调用替换为：
+
+```go
+sources, err := intl.LoadNamespacesFS(files, "locales/*/*.json")
+```
+
+文件的直接父目录提供语言标签，文件名（去掉扩展名）提供区分大小写的命名空间。例如，`locales/en/auth.json` 中的 `{"title": "Sign in"}` 会定义 `auth.title`，通过 `catalog.Translations("en", "auth")("title")` 调用。文件内容不需要再包一层 `auth`；嵌套对象和点分键都相对于该命名空间解析。
+
+支持的格式和 glob 规则与 `LoadFS` 相同。返回的翻译源仍交给 `intl.New` 编译，语言回退和重复键检查规则不变。原有的 `LoadFS` 文件名约定仍可继续使用。
 
 ## 语言选择、命名空间与错误处理
 

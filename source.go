@@ -38,6 +38,21 @@ func Define(locale string, messages map[string]string) Source {
 // JSON, TOML and YAML accept nested objects with string leaves or dotted keys.
 // CSV requires the header "key,message" followed by one dotted key and message per row.
 func LoadFS(fsys fs.FS, patterns ...string) ([]Source, error) {
+	return loadFS(fsys, patterns, loadSource)
+}
+
+// LoadNamespacesFS reads files named <locale>/<namespace>.<format> from an fs.FS.
+// The immediate parent directory is a BCP 47 tag, and the filename stem is a
+// case-sensitive dotted namespace. For example, "en/auth.json" containing
+// {"title":"Sign in"} defines "auth.title" in English; do not repeat the
+// namespace inside the file. All LoadFS formats and glob rules apply.
+// New checks duplicate keys and compiles patterns across the returned sources.
+func LoadNamespacesFS(fsys fs.FS, patterns ...string) ([]Source, error) {
+	return loadFS(fsys, patterns, loadNamespaceSource)
+}
+
+// loadFS shares file matching, deduplication and all-or-nothing loading across layouts.
+func loadFS(fsys fs.FS, patterns []string, load func(fs.FS, string) (Source, error)) ([]Source, error) {
 	if fsys == nil {
 		return nil, errors.New("load locales: nil filesystem")
 	}
@@ -58,7 +73,7 @@ func LoadFS(fsys fs.FS, patterns ...string) ([]Source, error) {
 			if _, ok := loaded[name]; ok {
 				continue
 			}
-			src, err := loadSource(fsys, name)
+			src, err := load(fsys, name)
 			if err != nil {
 				return nil, fmt.Errorf("load locale file %q: %w", name, err)
 			}
@@ -73,6 +88,31 @@ func LoadFS(fsys fs.FS, patterns ...string) ([]Source, error) {
 func loadSource(fsys fs.FS, name string) (Source, error) {
 	ext := path.Ext(name)
 	locale := strings.TrimSuffix(path.Base(name), ext)
+	return readSource(fsys, name, locale)
+}
+
+// loadNamespaceSource derives a locale from the parent and prefixes each decoded key.
+func loadNamespaceSource(fsys fs.FS, name string) (Source, error) {
+	namespace := strings.TrimSuffix(path.Base(name), path.Ext(name))
+	if !validMessageKey(namespace) {
+		return Source{}, fmt.Errorf("invalid namespace %q", namespace)
+	}
+	locale := path.Base(path.Dir(name))
+	source, err := readSource(fsys, name, locale)
+	if err != nil {
+		return Source{}, err
+	}
+	messages := make(map[string]string, len(source.messages))
+	for key, message := range source.messages {
+		messages[namespace+"."+key] = message
+	}
+	source.messages = messages
+	return source, nil
+}
+
+// readSource validates the supplied locale and decodes a file without changing its keys.
+func readSource(fsys fs.FS, name, locale string) (Source, error) {
+	ext := path.Ext(name)
 	if _, err := language.Parse(locale); err != nil {
 		return Source{}, fmt.Errorf("parse locale %q: %w", locale, err)
 	}

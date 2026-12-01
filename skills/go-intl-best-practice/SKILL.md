@@ -12,7 +12,7 @@ Use go-intl to localize Go applications. The import path is `github.com/waterkyu
 Read the reference relevant to the task:
 
 - For plurals, branches, rich text, or localized numbers and dates, read [Messages and formatting](references/messages.md).
-- For loading, embedding, extracting, or checking translations, read [Catalogs and CLI](references/catalogs-and-cli.md).
+- For loading, embedding, splitting a large translation file by namespace, extracting, or checking translations, read [Catalogs and CLI](references/catalogs-and-cli.md).
 
 ## Lifecycle: build a catalog, then bind a locale
 
@@ -108,5 +108,7 @@ Keys use dotted paths such as `Inbox.title`. Keep complete sentences in messages
 | Read the original pattern | `locale.Scope("Inbox").Raw("count")` | Returns `(string, bool)`, including fallback |
 
 After binding `Inbox`, `"title"` resolves to `Inbox.title`, and `"toolbar.save"` resolves to `Inbox.toolbar.save`.
+
+When a translation file grows large, use `intl.LoadNamespacesFS` to load business files such as `locales/en/auth.json` and `locales/en/common.json` into one catalog. The immediate parent directory determines the locale, and the filename stem determines the namespace. Keep keys relative inside each file without an outer namespace object. `intl.LoadFS` still reads the locale from the filename without adding a namespace; `Scope` only binds a lookup prefix. See [Split a large translation file by namespace](references/catalogs-and-cli.md#split-a-large-translation-file-by-namespace) for the layout and loading example.
 
 `Translator` and `Locale.Text` return the fully qualified key for missing messages, missing arguments, or invalid argument types. Use `Format` when the caller needs an error for logging, diagnostics, or strict validation. Detect missing keys with `errors.Is(err, intl.ErrMissingMessage)`. A formatting failure neither tries another language nor returns partial output.
