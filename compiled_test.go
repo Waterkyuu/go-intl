@@ -54,6 +54,12 @@ func TestCompiledParity(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	checkCompiledParity(t, want, got)
+}
+
+// checkCompiledParity exercises lookup and rendering contracts through any compiled loading path.
+func checkCompiledParity(t *testing.T, want, got *Catalog) {
+	t.Helper()
 	for _, preference := range []string{"", "@", "ja", "en", "en-GB", "fr", "fr-CA", "fr-BE", "ar"} {
 		for _, header := range []string{preference, preference + ";q=1,en;q=0.5"} {
 			if got.Match(header).Tag() != want.Match(header).Tag() {
