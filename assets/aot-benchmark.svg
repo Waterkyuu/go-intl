@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 820" width="1100" height="820" role="img" aria-labelledby="title desc" lang="en">
+  <title id="title">AOT: time to first translation</title>
+  <desc id="desc">A 100,000-key, 19.35 MiB JSON catalog, measured on December 5, 2026. Load plus first translation in milliseconds for JSON, Go-data AOT and binary-file AOT: literal 97.00, 14.64, 36.41; interpolation 98.97, 13.51, 32.11; plural 102.10, 15.84, 33.00. Literal-case startup allocations are 79.86 MiB and 497,086 allocations, 16.95 MiB and 35,997 allocations, and 62.83 MiB and 291,005 allocations respectively. Values are means of two runs with ten fresh catalogs per case per run.</desc>
+  <rect width="1100" height="820" rx="12" fill="#ffffff"/>
+  <g font-family="system-ui, sans-serif" fill="#1f2328" style="font-variant-numeric:tabular-nums">
+    <text x="32" y="45" font-size="27" font-weight="650">AOT: time to first translation</text>
+    <text x="1068" y="43" font-size="14" text-anchor="end" fill="#59636e">Apple M3 Pro · Go 1.27.1</text>
+    <text x="32" y="77" font-size="16" fill="#59636e">100,000 keys · one 19.35 MiB JSON file · three construction paths</text>
+    <text x="250" y="114" font-size="14" fill="#59636e">Load + first translation (ms) · lower is better</text>
+    <text x="1068" y="144" font-size="14" text-anchor="end" fill="#59636e">Speedup vs JSON</text>
+    <g stroke="#d0d7de" stroke-width="1" opacity="0.55">
+      <path d="M250 153V570 M345 153V570 M440 153V570 M535 153V570 M630 153V570 M725 153V570 M820 153V570"/>
+    </g>
+    <g font-size="13" fill="#59636e" text-anchor="middle">
+      <text x="250" y="144">0</text><text x="345" y="144">20</text><text x="440" y="144">40</text>
+      <text x="535" y="144">60</text><text x="630" y="144">80</text><text x="725" y="144">100</text><text x="820" y="144">120</text>
+    </g>
+
+    <text x="32" y="177" font-size="17" font-weight="650">First key: literal</text>
+    <g font-size="14">
+      <text x="48" y="205" fill="#59636e">JSON · no AOT</text>
+      <rect x="250" y="190" width="460.749" height="20" rx="4" fill="#8c959f"/>
+      <text x="722.749" y="205">97.00 ms</text><text x="1068" y="205" text-anchor="end" fill="#59636e">baseline</text>
+      <text x="48" y="237" fill="#096b55">Go-data AOT</text>
+      <rect x="250" y="222" width="69.559" height="20" rx="4" fill="#16856a"/>
+      <text x="331.559" y="237">14.64 ms</text><text x="1068" y="237" text-anchor="end" fill="#096b55" font-weight="650">6.62×</text>
+      <text x="48" y="269" fill="#0969da">Binary-file AOT</text>
+      <rect x="250" y="254" width="172.960" height="20" rx="4" fill="#2677c9"/>
+      <text x="434.960" y="269">36.41 ms</text><text x="1068" y="269" text-anchor="end" fill="#0969da" font-weight="650">2.66×</text>
+    </g>
+    <path d="M32 294H1068" stroke="#d0d7de"/>
+
+    <text x="32" y="321" font-size="17" font-weight="650">First key: interpolation</text>
+    <g font-size="14">
+      <text x="48" y="349" fill="#59636e">JSON · no AOT</text>
+      <rect x="250" y="334" width="470.100" height="20" rx="4" fill="#8c959f"/>
+      <text x="732.100" y="349">98.97 ms</text><text x="1068" y="349" text-anchor="end" fill="#59636e">baseline</text>
+      <text x="48" y="381" fill="#096b55">Go-data AOT</text>
+      <rect x="250" y="366" width="64.170" height="20" rx="4" fill="#16856a"/>
+      <text x="326.170" y="381">13.51 ms</text><text x="1068" y="381" text-anchor="end" fill="#096b55" font-weight="650">7.33×</text>
+      <text x="48" y="413" fill="#0969da">Binary-file AOT</text>
+      <rect x="250" y="398" width="152.525" height="20" rx="4" fill="#2677c9"/>
+      <text x="414.525" y="413">32.11 ms</text><text x="1068" y="413" text-anchor="end" fill="#0969da" font-weight="650">3.08×</text>
+    </g>
+    <path d="M32 438H1068" stroke="#d0d7de"/>
+
+    <text x="32" y="465" font-size="17" font-weight="650">First key: plural</text>
+    <g font-size="14">
+      <text x="48" y="493" fill="#59636e">JSON · no AOT</text>
+      <rect x="250" y="478" width="484.987" height="20" rx="4" fill="#8c959f"/>
+      <text x="746.987" y="493">102.10 ms</text><text x="1068" y="493" text-anchor="end" fill="#59636e">baseline</text>
+      <text x="48" y="525" fill="#096b55">Go-data AOT</text>
+      <rect x="250" y="510" width="75.226" height="20" rx="4" fill="#16856a"/>
+      <text x="337.226" y="525">15.84 ms</text><text x="1068" y="525" text-anchor="end" fill="#096b55" font-weight="650">6.45×</text>
+      <text x="48" y="557" fill="#0969da">Binary-file AOT</text>
+      <rect x="250" y="542" width="156.751" height="20" rx="4" fill="#2677c9"/>
+      <text x="418.751" y="557">33.00 ms</text><text x="1068" y="557" text-anchor="end" fill="#0969da" font-weight="650">3.09×</text>
+    </g>
+
+    <rect x="32" y="602" width="1036" height="120" rx="8" fill="#f0f3f6"/>
+    <text x="48" y="632" font-size="16" font-weight="650">Startup allocations · literal first-key case</text>
+    <g font-size="14">
+      <text x="48" y="660" fill="#59636e">JSON · no AOT</text>
+      <text x="396" y="660" fill="#096b55">Go-data AOT</text>
+      <text x="744" y="660" fill="#0969da">Binary-file AOT</text>
+    </g>
+    <g font-size="19" font-weight="650">
+      <text x="48" y="692">79.86 MiB · 497,086 allocs</text>
+      <text x="396" y="692">16.95 MiB · 35,997 allocs</text>
+      <text x="744" y="692">62.83 MiB · 291,005 allocs</text>
+    </g>
+    <g font-size="13" fill="#59636e">
+      <text x="32" y="752">2026-12-05 · one logical CPU · two-run means · ten fresh catalogs per case per run</text>
+      <text x="32" y="774">Same process; warm filesystem cache. Excludes build time and process startup.</text>
+      <text x="32" y="796">Bytes are cumulative allocations, not peak memory. All paths use the same renderer.</text>
+    </g>
+  </g>
+</svg>
