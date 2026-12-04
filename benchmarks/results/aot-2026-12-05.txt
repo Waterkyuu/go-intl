@@ -1,0 +1,24 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkLargeCatalogFirstTranslation/literal/JSON    	      10	  92994179 ns/op	       646.1 first-key-ns/op	        19.35 source-MiB	83743168 B/op	  497087 allocs/op
+BenchmarkLargeCatalogFirstTranslation/literal/JSON    	      10	 101005508 ns/op	       800.0 first-key-ns/op	        19.35 source-MiB	83729049 B/op	  497086 allocs/op
+BenchmarkLargeCatalogFirstTranslation/literal/AOT     	      10	  14751104 ns/op	       520.6 first-key-ns/op	        19.35 source-MiB	17777473 B/op	   35997 allocs/op
+BenchmarkLargeCatalogFirstTranslation/literal/AOT     	      10	  14536792 ns/op	       475.0 first-key-ns/op	        19.35 source-MiB	17777473 B/op	   35997 allocs/op
+BenchmarkLargeCatalogFirstTranslation/literal/AOTFile 	      10	  35342433 ns/op	       512.6 first-key-ns/op	        19.35 source-MiB	65883275 B/op	  291005 allocs/op
+BenchmarkLargeCatalogFirstTranslation/literal/AOTFile 	      10	  37482733 ns/op	       875.3 first-key-ns/op	        19.35 source-MiB	65883280 B/op	  291005 allocs/op
+BenchmarkLargeCatalogFirstTranslation/interpolation/JSON         	      10	 105592575 ns/op	      2550 first-key-ns/op	        19.35 source-MiB	83740390 B/op	  497087 allocs/op
+BenchmarkLargeCatalogFirstTranslation/interpolation/JSON         	      10	  92344362 ns/op	      1258 first-key-ns/op	        19.35 source-MiB	83729241 B/op	  497087 allocs/op
+BenchmarkLargeCatalogFirstTranslation/interpolation/AOT          	      10	  13517133 ns/op	       795.9 first-key-ns/op	        19.35 source-MiB	17777665 B/op	   35998 allocs/op
+BenchmarkLargeCatalogFirstTranslation/interpolation/AOT          	      10	  13501767 ns/op	       670.8 first-key-ns/op	        19.35 source-MiB	17777665 B/op	   35998 allocs/op
+BenchmarkLargeCatalogFirstTranslation/interpolation/AOTFile      	      10	  32406117 ns/op	       679.4 first-key-ns/op	        19.35 source-MiB	65883472 B/op	  291006 allocs/op
+BenchmarkLargeCatalogFirstTranslation/interpolation/AOTFile      	      10	  31815133 ns/op	       866.6 first-key-ns/op	        19.35 source-MiB	65883472 B/op	  291006 allocs/op
+BenchmarkLargeCatalogFirstTranslation/plural/JSON                	      10	 102743858 ns/op	      2984 first-key-ns/op	        19.35 source-MiB	83737654 B/op	  497087 allocs/op
+BenchmarkLargeCatalogFirstTranslation/plural/JSON                	      10	 101461371 ns/op	      3221 first-key-ns/op	        19.35 source-MiB	83729225 B/op	  497087 allocs/op
+BenchmarkLargeCatalogFirstTranslation/plural/AOT                 	      10	  16346729 ns/op	      2704 first-key-ns/op	        19.35 source-MiB	17777649 B/op	   35998 allocs/op
+BenchmarkLargeCatalogFirstTranslation/plural/AOT                 	      10	  15327383 ns/op	      2629 first-key-ns/op	        19.35 source-MiB	17777649 B/op	   35998 allocs/op
+BenchmarkLargeCatalogFirstTranslation/plural/AOTFile             	      10	  32715212 ns/op	      2125 first-key-ns/op	        19.35 source-MiB	65883456 B/op	  291006 allocs/op
+BenchmarkLargeCatalogFirstTranslation/plural/AOTFile             	      10	  33285392 ns/op	      1654 first-key-ns/op	        19.35 source-MiB	65883452 B/op	  291006 allocs/op
+PASS
+ok  	github.com/waterkyuu/go-intl	9.555s

@@ -62,21 +62,35 @@ Each worker reads the same bound catalog. Additional readers add no shared write
 
 ## Large-file AOT first translation
 
-Measured on 2026-12-04 with Go 1.27.1 on the same Apple M3 Pro, using one logical CPU. The fixture is one English JSON file with 100,000 distinct keys, totaling 19.35 MiB. Messages contain a unique numeric prefix and shared explanatory text; 80% are literals, 15% use ordinary interpolation and 5% use cardinal plurals. The [benchmark](./aot_large_benchmark_test.go) creates the file in a temporary directory instead of committing a large fixture.
+Measured on 2026-12-05 with Go 1.27.1 on the same Apple M3 Pro, using one logical CPU. The fixture is one English JSON file with 100,000 distinct keys, totaling 19.35 MiB. Messages contain a unique numeric prefix and shared explanatory text; 80% are literals, 15% use ordinary interpolation and 5% use cardinal plurals. The [benchmark](./aot_large_benchmark_test.go) creates the JSON and compiled files in a temporary directory instead of committing large fixtures.
 
-Each operation constructs a fresh Catalog and translates exactly one key. The JSON path reads the file with `LoadFS` and compiles it with `New`. The AOT path calls `NewCompiled` with the equivalent data representation emitted by `GenerateGo`, prepared outside timing. The main `ns/op` includes loading, locale and namespace binding, the first `Format` call and output verification. The custom `first-key-ns/op` measures only that first `Format` call after binding; no message is rendered beforehand on that Catalog.
+Each operation constructs a fresh Catalog and translates exactly one key. The JSON path reads the file with `LoadFS` and compiles it with `New`. The Go-data AOT path (`AOT` in benchmark names) calls `NewCompiled` with the equivalent data representation emitted by `GenerateGo`, prepared outside timing. The binary AOT path (`AOTFile`) reads the file produced by `WriteCompiled` and calls `LoadCompiled`, including checksum verification and decoding. The main `ns/op` includes loading, locale and namespace binding, the first `Format` call and output verification. The custom `first-key-ns/op` measures only that first `Format` call after binding; no message is rendered beforehand on that Catalog.
 
-Results below are arithmetic means of two runs, with ten fresh catalogs per case in each run:
+Results below are arithmetic means of two runs, with ten fresh catalogs per case in each run. Values are rounded for display; speedups use unrounded means. See the [raw benchmark output](./benchmarks/results/aot-2026-12-05.txt).
 
-| First message | JSON load + first translation | AOT load + first translation | Total speedup | JSON first Format | AOT first Format |
+| First message | JSON load + first translation | Go-data AOT load + first translation | Binary AOT load + first translation | Go-data speedup | Binary speedup |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Literal | 92.49 ms | 12.92 ms | 7.16× | 0.619 µs | 0.298 µs |
-| Interpolation | 91.16 ms | 13.26 ms | 6.87× | 1.558 µs | 0.604 µs |
-| Plural | 90.95 ms | 17.15 ms | 5.30× | 2.525 µs | 2.702 µs |
+| Literal | 97.00 ms | 14.64 ms | 36.41 ms | 6.62× | 2.66× |
+| Interpolation | 98.97 ms | 13.51 ms | 32.11 ms | 7.33× | 3.08× |
+| Plural | 102.10 ms | 15.84 ms | 33.00 ms | 6.45× | 3.09× |
 
-For the literal case, total startup allocations fell from 83,729,049 B and 497,086 allocations to 17,777,473 B and 35,997 allocations. These are allocated bytes during loading and the first translation, excluding fixture preparation and precompiled input storage; they do not measure peak or retained process memory.
+| First message | JSON first Format | Go-data AOT first Format | Binary AOT first Format |
+| --- | ---: | ---: | ---: |
+| Literal | 0.723 µs | 0.498 µs | 0.694 µs |
+| Interpolation | 1.904 µs | 0.733 µs | 0.773 µs |
+| Plural | 3.103 µs | 2.667 µs | 1.889 µs |
 
-The dominant improvement comes from skipping JSON decoding and ICU compilation. The first render remains a sub-microsecond to few-microsecond operation, and the plural case did not improve. Single-call timings include clock overhead and are sensitive to cache state and scheduling; their differences should not be interpreted as a guaranteed AOT rendering speedup. This benchmark uses fresh catalogs within one process and a warmed filesystem cache, rather than fresh processes or cold disk reads. It excludes Go compilation, generated binary loading and process startup.
+For the literal case, total startup allocations were:
+
+| Construction path | Allocated bytes | Allocation count |
+| --- | ---: | ---: |
+| JSON | 79.86 MiB | 497,086 |
+| Go-data AOT | 16.95 MiB | 35,997 |
+| Binary AOT | 62.83 MiB | 291,005 |
+
+These are allocations during loading and the first translation, excluding fixture preparation and precompiled input storage; they do not measure peak or retained process memory. Binary AOT includes the file read and owned runtime strings and instructions, so its startup allocation savings are smaller than those of Go-data AOT. The binary loader uses direct runtime decoding from commit `cdec05d`.
+
+The dominant improvement comes from skipping JSON decoding and ICU compilation. All paths use the same renderer. Single-call timings include clock overhead and are sensitive to cache state and scheduling; their differences should not be interpreted as a guaranteed AOT rendering speedup. This benchmark uses fresh catalogs within one process and a warmed filesystem cache, rather than fresh processes or cold disk reads. It excludes Go compilation, generated binary loading and process startup.
 
 Reproduce just this comparison without running the warmed translation benchmarks:
 

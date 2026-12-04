@@ -304,6 +304,20 @@ go test -run '^$' -bench '^BenchmarkAOT(Startup|Translate)$' -benchmem -count=2 
 
 Startup benchmarks cover 1,024 literal, interpolation or complex messages. The `retained-B/catalog` metric estimates incremental live Go heap after garbage collection across 32 catalogs; it excludes the already-retained input fixtures and generated static data, and does not measure total process memory or binary size.
 
+### AOT performance
+
+For a single 19.35 MiB JSON file with 100,000 keys, Go-data AOT made loading through the first translation **6.45–7.33× faster**; binary-file AOT made it **2.66–3.09× faster**. Each value is the mean of two runs, with ten fresh catalogs per case per run.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/aot-benchmark.dark.svg"/>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/aot-benchmark.svg"/>
+  <img src="./assets/aot-benchmark.svg" width="100%" alt="Loading through first translation and startup allocations for JSON, Go-data AOT and binary-file AOT with 100,000 keys"/>
+</picture>
+
+The README automatically selects the light or dark SVG to match your device's theme.
+
+These timings include catalog loading and the first translation, with a warm filesystem cache. They exclude Go compilation and process startup, and do not represent warmed single-key rendering speedups. See [PERFORMANCE.md](./PERFORMANCE.md#large-file-aot-first-translation) for full measurements and reproduction commands.
+
 ## Runnable integrations
 
 The client examples live in a separate Go module to keep the core independent of UI frameworks. All four examples share one English and Spanish message definition and include headless view tests. The client module requires Go 1.27.3 or later.

@@ -1,6 +1,7 @@
 package intl
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"io/fs"
@@ -84,6 +85,13 @@ func largeAOTFixture(t testing.TB, size int) (fs.FS, CompiledCatalog, int) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	var compiled bytes.Buffer
+	if err := catalog.WriteCompiled(&compiled); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, "locales.intl"), compiled.Bytes(), 0o600); err != nil {
+		t.Fatal(err)
+	}
 	return files, catalog.compiledData(), len(data)
 }
 
@@ -98,6 +106,13 @@ func largeAOTLoaders(files fs.FS, data CompiledCatalog) []largeAOTLoader {
 			return New("en", sources...)
 		}},
 		{name: "AOT", load: func() (*Catalog, error) { return NewCompiled(data) }},
+		{name: "AOTFile", load: func() (*Catalog, error) {
+			compiled, err := fs.ReadFile(files, "locales.intl")
+			if err != nil {
+				return nil, err
+			}
+			return LoadCompiled(compiled)
+		}},
 	}
 }
 

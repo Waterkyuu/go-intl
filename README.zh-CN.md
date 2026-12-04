@@ -296,6 +296,20 @@ package locales
 
 AOT 主要减少启动耗时和启动分配。加载时仍需校验指令，初始化语言格式器、索引、匹配器和回退链，并复制程序切片，确保调用方后续修改输入数据不会影响 Catalog。生成文件会保留供 `Raw` 使用的原始模板，同时增加已编译数据，因此可能增大二进制体积，不保证降低总内存占用或加快预热后的翻译调用。运行时无需再分发独立的翻译数据文件。
 
+### AOT 性能对比
+
+单个翻译 JSON 文件包含 10 万个 key，大小为 19.35 MiB。加载到首次译文返回，Go 数据 AOT 加速 **6.45–7.33 倍**，独立文件 AOT 加速 **2.66–3.09 倍**。数据取两轮均值，每轮每个场景构建 10 个新 Catalog。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/aot-benchmark.zh-CN.dark.svg"/>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/aot-benchmark.zh-CN.svg"/>
+  <img src="./assets/aot-benchmark.zh-CN.svg" width="100%" alt="10 万个 key 下普通 JSON、Go 数据 AOT 和独立文件 AOT 的加载到首次翻译耗时及启动分配对比"/>
+</picture>
+
+README 会根据设备的浅色或深色主题自动选择对应 SVG。
+
+图中耗时包含 Catalog 加载和第一次翻译，文件缓存已预热；不含 Go 编译或进程启动，也不表示预热后的单次 key 渲染加速倍数。[完整数据与复现命令](./PERFORMANCE.md#large-file-aot-first-translation)。
+
 ## 运行客户端和服务端示例
 
 四个客户端示例位于独立的 Go 模块中，共用一份英文和西班牙文翻译，核心库可以独立于 UI 框架使用。该示例模块需要 Go 1.27.3 或更高版本，所有示例都有无需打开窗口的测试。
