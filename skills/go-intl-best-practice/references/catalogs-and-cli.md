@@ -18,6 +18,75 @@ JSON, TOML, and YAML accept nested objects or dotted keys with string leaves. Qu
 
 Duplicate keys, including identical values, collisions between flattened nested and dotted keys, and invalid patterns cause errors. Multiple sources do not override one another in load order. Catalog construction errors include the language, key, and applicable source file information.
 
+## Split native Go messages and assemble sources
+
+Keep native Go translations in one package and split `intl.Define` declarations into files by language and business namespace. Assemble the returned `Source` values into a slice before passing them to `intl.New`:
+
+```text
+translations/
+├── account_en.go
+├── catalog.go
+└── common_en.go
+```
+
+`common_en.go`:
+
+```go
+package translations
+
+import "github.com/waterkyuu/go-intl"
+
+var enCommon = intl.Define("en", map[string]string{
+	"common.cancel":  "Cancel",
+	"common.confirm": "Confirm",
+})
+```
+
+`account_en.go`:
+
+```go
+package translations
+
+import "github.com/waterkyuu/go-intl"
+
+var enAccount = intl.Define("en", map[string]string{
+	"settings.account.title":   "Account settings",
+	"settings.account.signOut": "Sign out",
+})
+```
+
+`catalog.go`:
+
+```go
+package translations
+
+import "github.com/waterkyuu/go-intl"
+
+var en = []intl.Source{
+	enCommon,
+	enAccount,
+}
+
+// Load compiles the assembled sources once at application startup.
+func Load() (*intl.Catalog, error) {
+	return intl.New("en", en...)
+}
+```
+
+The `en...` expression expands the slice into the variadic source arguments. Add each new source to this assembly list. For multiple languages, combine their source slices into one `[]intl.Source` before calling `intl.New`; each `intl.Define` already specifies its source language. Keep the assembly inside the translations package so callers only need to call `translations.Load()` and handle its error.
+
+After loading the catalog, bind namespaces for rendering:
+
+```go
+common := catalog.Translations("en", "common")
+account := catalog.Translations("en", "settings.account")
+
+fmt.Println(common("cancel")) // Cancel
+fmt.Println(account("title")) // Account settings
+```
+
+The rendering snippet requires `fmt`. Go files are compiled into the application; `LoadFS` and `LoadNamespacesFS` do not read Go source files. Keep full dotted keys in the maps: filenames do not add namespace prefixes. `Scope` and `Translations` bind lookup prefixes, so rendering can use relative keys. Splitting preserves per-key fallback and duplicate-key validation across sources; remove old copies of moved definitions. Keeping direct map literals in `intl.Define` calls also preserves CLI extraction support.
+
 ## Embed and load files at startup
 
 Place resources such as `locales/en.json` beside this Go file:
