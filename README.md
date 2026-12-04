@@ -86,7 +86,7 @@ The first argument to `intl.New` sets the fallback language. Here, `"en"` suppli
 
 ## Translation files
 
-Put native definitions in ordinary `.go` files with `intl.Define`. The function snapshots the map. Load data files from disk or embed them in the application binary. Each filename's stem is its BCP 47 language tag, such as `fr-CA.toml`. Multiple files for one language can contribute disjoint keys.
+Put native definitions in ordinary `.go` files with `intl.Define`. The function snapshots the map. Load data files from disk or embed them in the application binary. With `intl.LoadFS`, each filename's stem is its BCP 47 language tag, such as `fr-CA.toml`. Multiple files for one language can contribute disjoint keys.
 
 Place `locales/en.json` next to this Go file, then add more locales to the directory as needed.
 
@@ -121,6 +121,51 @@ func Load() (*intl.Catalog, error) {
 | CSV | Header `key,message`, followed by a row `Inbox.title,Inbox` |
 
 JSON, TOML and YAML also accept dotted string keys. CSV supports quoted commas and multiline messages. Empty translations are valid. File decoding errors identify the file. Catalog construction reports the locale, key and source for invalid patterns and overlapping definitions.
+
+### Split files by namespace
+
+When a translation file grows large, split it by business feature. Use `intl.LoadNamespacesFS` to keep files such as `auth.json` and `common.json` inside each language directory. Each file contains relative keys; the loader adds its filename as the namespace so different features can use the same short keys.
+
+```text
+locales/
+├── en/
+│   ├── auth.json
+│   └── common.json
+└── fr/
+    ├── auth.json
+    └── common.json
+```
+
+For example, `locales/en/auth.json` contains:
+
+```json
+{
+  "title": "Sign in",
+  "form": {
+    "submit": "Submit"
+  }
+}
+```
+
+In the embedded loader above, `files` is the `embed.FS` containing the `locales` directory. Replace the `LoadFS` call with:
+
+```go
+sources, err := intl.LoadNamespacesFS(files, "locales/*/*.json")
+```
+
+The immediate parent directory supplies the language, and the filename stem supplies the case-sensitive namespace. This file defines `auth.title` and `auth.form.submit`. Do not repeat the `auth` wrapper inside the file. Nested objects and dotted keys remain relative to that namespace.
+
+After compiling the catalog, bind the namespace once for the view:
+
+```go
+t := catalog.Translations("en", "auth")
+fmt.Println(t("title"))       // Sign in
+fmt.Println(t("form.submit")) // Submit
+```
+
+The rendering snippet requires `fmt`.
+
+All `LoadFS` formats and glob rules apply. Compile the returned sources with `intl.New` as above; language fallback and duplicate-key validation are unchanged. The existing `LoadFS` filename convention remains available.
 
 ## Languages, namespaces and errors
 

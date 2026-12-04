@@ -30,6 +30,12 @@ go test . -run '^$' -bench '^BenchmarkTranslate$' -benchmem -count=5
 
 Include the Go version, CPU, and relevant results in the pull request. Identify whether the benchmark reuses a bound translator and argument map. The [benchmark report](PERFORMANCE.md) describes the workloads and reproduction commands.
 
+The **Benchmarks** workflow runs all core and go-i18n comparison benchmarks for relevant pull requests and pushes to `main` or release branches. It builds both revisions with the same Go toolchain, then alternates their run order for six rounds on one runner with one CPU. Pull requests compare against their base commit; pushes compare against the previous branch tip.
+
+Median `ns/op` may regress by at most 3%. Median `B/op` and `allocs/op` must match exactly, including decreases. Missing baseline cases or incomplete results fail the check; new cases are reported without a baseline comparison. Raw measurements, environment details, and the comparison report are retained as workflow artifacts, and the report appears in the job summary. Shared runners can introduce timing noise; review the repeated measurements when a result is close to the limit.
+
+Run the workflow manually to choose a 1%, 2%, or 3% time tolerance and an optional baseline commit or ref. Manual runs default to the selected revision's parent commit. To test the comparison rules locally, run `go test ./.github/scripts -v`. The comparison tool uses only the Go standard library.
+
 ## Open a pull request
 
 Describe the observable change and list the checks you ran. Link a related issue if one exists. Use an English commit subject such as `fix(catalog): preserve empty fallback messages`. Project discussions and reviews follow the [code of conduct](CODE_OF_CONDUCT.md).
