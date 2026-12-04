@@ -21,7 +21,11 @@ Use the [go-intl CLI](#catalog-cli) to extract, check, merge and precompile tran
 
 Apple M3 Pro, Go 1.27.1 (darwin/arm64). The ten interpolation cases use medians from the six-run v0.1.1 comparison. The two static lookups and the English plural retain the original three-run medians. Each cell reports `ns/op · B/op · allocs/op`. Speedup and memory ratio are go-i18n divided by go-intl for `ns/op` and `B/op`, respectively. A dash (`—`) means both libraries allocate zero.
 
-<img src="./assets/benchmark.svg" width="100%" alt="13 translation benchmarks comparing go-intl and go-i18n by time, allocated bytes, allocation count, speedup, and memory ratio"/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/benchmark.dark.svg"/>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/benchmark.svg"/>
+  <img src="./assets/benchmark.svg" width="100%" alt="13 translation benchmarks comparing go-intl and go-i18n by time, allocated bytes, allocation count, speedup, and memory ratio"/>
+</picture>
 
 [v0.1.1 benchmark results](https://github.com/Waterkyuu/go-intl/releases/tag/v0.1.1) · [Original benchmarks and methodology](./PERFORMANCE.md)
 
@@ -248,61 +252,127 @@ go-intl merge -base "$catalogs/en.json" "$catalogs/es.json"
 - `extract` reads `intl.Define` calls, including calls through an import alias, and writes JSON to standard output. The language tag and the keys and values of the `map[string]string` literal must be string literals. Go code can still call `intl.Define` with runtime values.
 - `check` validates message patterns and exits with a nonzero status if a catalog is invalid or missing keys from the base catalog. Run it in CI to catch incomplete translations.
 - `merge` fills missing keys with source text, preserves existing translations and writes flat JSON to standard output.
-- `compile` validates translations at build time and emits Go data containing compiled instructions and interpolation descriptions. See [Ahead-of-time compilation](#ahead-of-time-compilation).
+- `compile` validates translations at build time and emits compiled instructions and interpolation descriptions as Go source (`-format go`) or a binary data file (`-format binary`). See [Ahead-of-time compilation](#ahead-of-time-compilation).
 
 ## Ahead-of-time compilation
 
-AOT moves translation file decoding and ICU pattern parsing into the build process. The generated constructor uses `intl.NewCompiled` and the existing renderer. `Source` and `New` remain available for dynamic loading. Both paths preserve `Raw`, `Has`, empty translations, namespaces, language negotiation and fallback behavior.
+AOT moves translation file decoding and ICU pattern parsing into the build process, with two supported approaches below.
 
-For files such as `locales/en.json` and `locales/fr.yaml`, generate a Go file in your application's `locales` package:
+Both examples use these translations. Save `locales/en.json` as:
+
+```json
+{"hello": "Hello, {name}!"}
+```
+
+Save `locales/fr.json` as:
+
+```json
+{"hello": "Bonjour, {name}!"}
+```
+
+### Approach one: generate Go data
+
+Run this command from your project root:
 
 ```sh
-mkdir -p locales
-go-intl compile -default en -package locales -func NewCatalog \
+go-intl compile -default en -package locales \
   -out locales/locales_gen.go ./locales
 ```
 
-Inputs can be individual files, quoted globs or directories. The default `-layout files` reads supported files directly inside each directory, deriving the locale from the filename. JSON, YAML, TOML and CSV use the same loading rules as `LoadFS`. Overlapping paths load each file once; duplicate keys across different files are rejected. Directory entries and message keys have deterministic ordering, with locale priority retained for language matching ties. Without `-out`, or with `-out -`, the generated file is written to standard output. With `-out`, validation and generation finish before the destination is replaced.
+The command reads the JSON, parses its templates and writes compiled message instructions to `locales/locales_gen.go`. This file belongs to your application's own `locales` package and is built with the application by the Go compiler.
 
-For `locales/en/auth.json` and `locales/fr/auth.json`, use the namespace layout:
-
-```sh
-go-intl compile -default en -layout namespaces -package locales \
-  -out locales/locales_gen.go ./locales
-```
-
-This reads supported files one directory below the locale root, using the parent directory as the language and the filename stem as the namespace, just like `LoadNamespacesFS`.
-
-After generation, call the constructor once during application startup:
+Using the module name `example.com/intl-demo` from the getting-started example, write the application's `main.go` as:
 
 ```go
-catalog, err := locales.NewCatalog()
-if err != nil {
-    log.Fatal(err)
+package main
+
+import (
+    "fmt"
+    "log"
+
+    "example.com/intl-demo/locales"
+    "github.com/waterkyuu/go-intl"
+)
+
+// main loads generated Go data and renders one message.
+func main() {
+    catalog, err := locales.NewCatalog()
+    if err != nil {
+        log.Fatal(err)
+    }
+    t := catalog.Translations("fr")
+    fmt.Println(t("hello", intl.Values{"name": "Ada"})) // Bonjour, Ada!
 }
-t := catalog.Translations("fr", "auth")
-fmt.Println(t("hello", intl.Values{"name": "Ada"}))
 ```
 
-To integrate generation into a package, place this directive in `locales/generate.go`:
+Run `go build .` to build the application. At startup, the generated `locales.NewCatalog()` calls `intl.NewCompiled`, without reading JSON or parsing ICU patterns. Deploy the application binary; after editing translations, regenerate the Go file and rebuild the application.
+
+To use `go generate`, add this to `locales/generate.go`:
 
 ```go
 package locales
 
-//go:generate go run github.com/waterkyuu/go-intl/cmd/go-intl compile -default en -layout namespaces -package locales -out locales_gen.go .
+//go:generate go run github.com/waterkyuu/go-intl/cmd/go-intl compile -default en -package locales -out locales_gen.go .
 ```
 
-Run `go generate ./locales` before `go build ./...`; `go build` does not run generators automatically. This command uses the CLI from your application's selected module version. Keep the generator and runtime versions aligned. Generated data includes a format version; an incompatible runtime returns an error asking you to regenerate it. Treat the exported `Compiled*` types as generator-owned data rather than hand-authoring opcodes. Applications using Go-defined sources can call `catalog.GenerateGo(writer, "locales", "NewCatalog")` after `intl.New` to generate the same representation.
+Then run `go generate ./locales` followed by `go build .`. `go build` does not run generators automatically.
 
-AOT targets startup time and startup allocations. Loading still validates instructions and builds locale formatters, indexes, matchers and fallback chains. It copies program slices so later changes to the supplied data cannot affect the catalog. Generated Go retains original patterns for `Raw` and adds compiled data, so it can increase binary size; it does not promise a lower total memory footprint or faster warmed translations. No separate translation data file is required at runtime.
+For files stored as `locales/en/auth.json` and `locales/fr/auth.json`, add `-layout namespaces` to the generation command and use `catalog.Translations("fr", "auth")`. This is another input directory layout for the same approach.
 
-Compare startup and warmed rendering with the same fixtures:
+### Approach two: generate a separate compiled file
+
+Run this command from your project root:
 
 ```sh
-go test -run '^$' -bench '^BenchmarkAOT(Startup|Translate)$' -benchmem -count=2 .
+go-intl compile -default en -format binary -out locales.intl ./locales
 ```
 
-Startup benchmarks cover 1,024 literal, interpolation or complex messages. The `retained-B/catalog` metric estimates incremental live Go heap after garbage collection across 32 catalogs; it excludes the already-retained input fixtures and generated static data, and does not measure total process memory or binary size.
+The command compiles the same JSON and ICU templates into `locales.intl`, a versioned go-intl binary data file containing compiled message instructions. Write the application's `main.go` as:
+
+```go
+package main
+
+import (
+    "fmt"
+    "log"
+    "os"
+
+    "github.com/waterkyuu/go-intl"
+)
+
+// main loads a compiled file and renders one message.
+func main() {
+    data, err := os.ReadFile("locales.intl")
+    if err != nil {
+        log.Fatal(err)
+    }
+    catalog, err := intl.LoadCompiled(data)
+    if err != nil {
+        log.Fatal(err)
+    }
+    t := catalog.Translations("fr")
+    fmt.Println(t("hello", intl.Values{"name": "Ada"})) // Bonjour, Ada!
+}
+```
+
+After `go build .`, distribute the application binary and `locales.intl` together. This example resolves the file against the process working directory. After editing translations, regenerate `locales.intl` and reload the Catalog without rebuilding the application. Loading validates the file version, lengths, checksum and instruction structure without parsing JSON or ICU patterns.
+
+To distribute only the application binary, replace the file read with `go:embed`, placing `locales.intl` beside the corresponding Go source file:
+
+```go
+import _ "embed"
+
+// compiledLocales stores the embedded precompiled catalog.
+//go:embed locales.intl
+var compiledLocales []byte
+
+// Inside main:
+catalog, err := intl.LoadCompiled(compiledLocales)
+```
+
+Changes to an embedded file require rebuilding the application. `-format go` (the default) generates Go source, while `-format binary` generates a separate data file; the filename extension does not select the format. Both formats support `-layout namespaces`. Build tools using Go-defined sources can call `catalog.GenerateGo` or `catalog.WriteCompiled` to produce the corresponding artifact.
+
+AOT primarily reduces startup time and startup allocations; rendering uses the existing engine. Keep the generator and runtime versions aligned, and regenerate data when its format version is incompatible. Dynamic loading remains available through `Source` and `New`.
 
 ### AOT performance
 

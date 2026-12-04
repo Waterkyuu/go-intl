@@ -21,7 +21,11 @@ Bubble Tea 模型、Fyne 或 MyGo 窗口、NSGo 视图、Wails 应用的本地 G
 
 测试平台为 Apple M3 Pro，Go 1.27.1（darwin/arm64）。10 组插值取 v0.1.1 六轮对照测试的中位数。两组静态查找和一组英文复数沿用原图的三轮中位数。每个单元格依次显示单次耗时、分配字节数和分配次数（`ns/op · B/op · allocs/op`）。加速倍数和分配字节倍数分别为 go-i18n 的 `ns/op` 和 `B/op` 除以 go-intl 对应值。破折号（`—`）表示两个库均为零分配。
 
-<img src="./assets/benchmark.zh-CN.svg" width="100%" alt="go-intl 与 go-i18n 在 13 个翻译场景中的耗时、分配字节数、分配次数、加速倍数及分配字节倍数"/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/benchmark.zh-CN.dark.svg"/>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/benchmark.zh-CN.svg"/>
+  <img src="./assets/benchmark.zh-CN.svg" width="100%" alt="go-intl 与 go-i18n 在 13 个翻译场景中的耗时、分配字节数、分配次数、加速倍数及分配字节倍数"/>
+</picture>
 
 [v0.1.1 基准结果](https://github.com/Waterkyuu/go-intl/releases/tag/v0.1.1) · [原始基准数据与测试方法](./PERFORMANCE.md)
 
@@ -248,53 +252,127 @@ go-intl merge -base "$catalogs/en.json" "$catalogs/es.json"
 - `extract` 从 `intl.Define` 调用中提取翻译，支持导入别名，并将 JSON 写到标准输出。语言标签和 `map[string]string` 字面量中的键和值都必须是字符串字面量。在 Go 程序中调用 `intl.Define` 时仍可传入运行时的值。
 - `check` 校验消息模板。目录无效或缺少基准目录中的键时返回非零退出码，可在 CI 中检查翻译是否完整。
 - `merge` 用源语言文本补齐缺失的键，保留已有译文，并将扁平 JSON 写到标准输出。
-- `compile` 在构建时校验翻译，生成包含已编译指令和插值描述的 Go 数据，详见 [AOT 预编译](#aot-预编译)。
+- `compile` 在构建时校验翻译，将已编译指令和插值描述输出为 Go 源码（`-format go`）或二进制数据文件（`-format binary`），详见 [AOT 预编译](#aot-预编译)。
 
 ## AOT 预编译
 
-AOT（Ahead-of-Time Compilation）把翻译文件解码和 ICU 模板解析移到构建阶段。生成的构造函数通过 `intl.NewCompiled` 加载数据，继续使用现有渲染器。动态加载仍可使用 `Source` 和 `New`。两条路径的 `Raw`、`Has`、空译文、命名空间、语言协商和回退行为保持一致。
+AOT 把翻译文件和 ICU 模板的解析工作移到构建阶段，支持下面两种方式。
 
-对于 `locales/en.json`、`locales/fr.yaml` 这样的文件，可以在应用的 `locales` 包中生成 Go 文件：
+下面两种方案都以这份翻译为例。`locales/en.json`：
+
+```json
+{"hello": "Hello, {name}!"}
+```
+
+`locales/fr.json`：
+
+```json
+{"hello": "Bonjour, {name}!"}
+```
+
+### 方案一：生成 Go 数据
+
+在项目根目录运行：
 
 ```sh
-mkdir -p locales
-go-intl compile -default en -package locales -func NewCatalog \
+go-intl compile -default en -package locales \
   -out locales/locales_gen.go ./locales
 ```
 
-输入可以是单个文件、用引号包裹的 glob 或目录。默认的 `-layout files` 读取目录中直接包含的翻译文件，并从文件名识别语言。JSON、YAML、TOML 和 CSV 的加载规则与 `LoadFS` 相同。重叠路径只加载一次，不同文件中的重复键会报错。目录项和消息键按确定的顺序生成；语言匹配出现同等候选时，保留原有语言优先级。省略 `-out` 或指定 `-out -` 时输出到标准输出；指定输出文件时，先完成校验和生成，再替换目标文件。
+命令读取 JSON，解析模板，把已编译的消息指令写入 `locales/locales_gen.go`。这个文件属于项目自己的 `locales` 包，随应用一起交给 Go 编译器构建。
 
-对于 `locales/en/auth.json`、`locales/fr/auth.json` 这样的命名空间目录，使用：
-
-```sh
-go-intl compile -default en -layout namespaces -package locales \
-  -out locales/locales_gen.go ./locales
-```
-
-此布局读取翻译根目录下各语言目录中的文件，与 `LoadNamespacesFS` 一样，使用文件的直接父目录作为语言，文件名去掉扩展名后作为命名空间。
-
-生成后，在应用启动时调用一次构造函数：
+沿用快速开始中的模块名 `example.com/intl-demo`，应用的 `main.go` 写为：
 
 ```go
-catalog, err := locales.NewCatalog()
-if err != nil {
-    log.Fatal(err)
+package main
+
+import (
+    "fmt"
+    "log"
+
+    "example.com/intl-demo/locales"
+    "github.com/waterkyuu/go-intl"
+)
+
+// main loads generated Go data and renders one message.
+func main() {
+    catalog, err := locales.NewCatalog()
+    if err != nil {
+        log.Fatal(err)
+    }
+    t := catalog.Translations("fr")
+    fmt.Println(t("hello", intl.Values{"name": "Ada"})) // Bonjour, Ada!
 }
-t := catalog.Translations("fr", "auth")
-fmt.Println(t("hello", intl.Values{"name": "Ada"}))
 ```
 
-也可以在 `locales/generate.go` 中加入生成指令：
+执行 `go build .` 构建应用。启动时，生成的 `locales.NewCatalog()` 会调用 `intl.NewCompiled`，不再读取 JSON 或解析 ICU 模板。发布时只需应用二进制；修改翻译后，需要重新生成 Go 文件并重新构建应用。
+
+如果想使用 `go generate`，在 `locales/generate.go` 中加入：
 
 ```go
 package locales
 
-//go:generate go run github.com/waterkyuu/go-intl/cmd/go-intl compile -default en -layout namespaces -package locales -out locales_gen.go .
+//go:generate go run github.com/waterkyuu/go-intl/cmd/go-intl compile -default en -package locales -out locales_gen.go .
 ```
 
-构建前先运行 `go generate ./locales`，再运行 `go build ./...`；`go build` 不会自动执行生成指令。上述指令使用应用当前选定的模块版本，生成器和运行库应保持版本一致。生成数据包含格式版本，运行库遇到不兼容版本时会返回错误，提示重新生成。导出的 `Compiled*` 类型由生成器维护，不建议手写指令。使用 Go 定义翻译源的应用，也可以在调用 `intl.New` 后，通过 `catalog.GenerateGo(writer, "locales", "NewCatalog")` 生成相同的数据表示。
+然后依次运行 `go generate ./locales` 和 `go build .`。`go build` 不会自动执行生成指令。
 
-AOT 主要减少启动耗时和启动分配。加载时仍需校验指令，初始化语言格式器、索引、匹配器和回退链，并复制程序切片，确保调用方后续修改输入数据不会影响 Catalog。生成文件会保留供 `Raw` 使用的原始模板，同时增加已编译数据，因此可能增大二进制体积，不保证降低总内存占用或加快预热后的翻译调用。运行时无需再分发独立的翻译数据文件。
+若文件按 `locales/en/auth.json`、`locales/fr/auth.json` 存放，生成命令增加 `-layout namespaces`，调用时使用 `catalog.Translations("fr", "auth")`。这是同一方案的另一种输入目录布局。
+
+### 方案二：生成独立预编译文件
+
+在项目根目录运行：
+
+```sh
+go-intl compile -default en -format binary -out locales.intl ./locales
+```
+
+命令把相同的 JSON 和 ICU 模板编译为 `locales.intl`。这是 go-intl 的版本化二进制数据文件，包含已编译的消息指令。应用的 `main.go` 写为：
+
+```go
+package main
+
+import (
+    "fmt"
+    "log"
+    "os"
+
+    "github.com/waterkyuu/go-intl"
+)
+
+// main loads a compiled file and renders one message.
+func main() {
+    data, err := os.ReadFile("locales.intl")
+    if err != nil {
+        log.Fatal(err)
+    }
+    catalog, err := intl.LoadCompiled(data)
+    if err != nil {
+        log.Fatal(err)
+    }
+    t := catalog.Translations("fr")
+    fmt.Println(t("hello", intl.Values{"name": "Ada"})) // Bonjour, Ada!
+}
+```
+
+执行 `go build .` 后，将应用二进制和 `locales.intl` 一起发布。示例按进程工作目录查找文件。修改翻译后，重新生成 `locales.intl` 并重新加载 Catalog 即可，无需重新构建应用。加载器校验文件版本、长度、校验和及指令结构，不再解析 JSON 或 ICU 模板。
+
+如果希望只发布应用二进制，可以用 `go:embed` 替换文件读取；将 `locales.intl` 放在对应 Go 源文件旁：
+
+```go
+import _ "embed"
+
+// compiledLocales stores the embedded precompiled catalog.
+//go:embed locales.intl
+var compiledLocales []byte
+
+// Inside main:
+catalog, err := intl.LoadCompiled(compiledLocales)
+```
+
+嵌入文件发生变化时，需要重新构建应用。`-format go`（默认）生成 Go 源码，`-format binary` 生成独立数据文件；文件扩展名不会自动切换格式。两个格式都支持 `-layout namespaces`。使用 Go 定义翻译源时，也可在构建工具中通过 `catalog.GenerateGo` 或 `catalog.WriteCompiled` 生成对应产物。
+
+AOT 的主要收益是减少启动耗时和启动分配，渲染仍由现有引擎完成。生成器与运行库应保持版本一致；生成数据的格式版本不兼容时，需要重新生成。动态加载仍可使用 `Source` 和 `New`。
 
 ### AOT 性能对比
 
