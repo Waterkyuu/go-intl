@@ -74,6 +74,21 @@ func New(defaultLocale string, sources ...Source) (*Catalog, error) {
 	if !hasDefault {
 		return nil, fmt.Errorf("missing source for default locale %q", base)
 	}
+	return assembleCatalog(
+		base,
+		locales,
+		tags,
+		indices,
+	), nil
+}
+
+// assembleCatalog binds matching order and fallback chains for both construction paths.
+func assembleCatalog(
+	base language.Tag,
+	locales []dictionary,
+	tags []language.Tag,
+	indices map[language.Tag]int,
+) *Catalog {
 	// CLDR matching uses input order to break ties. Prefer a general translation
 	// over an equally close sibling dialect, regardless of the source file order.
 	slices.SortStableFunc(locales, func(a, b dictionary) int {
@@ -97,7 +112,7 @@ func New(defaultLocale string, sources ...Source) (*Catalog, error) {
 		}
 		locales[i].chain = chain
 	}
-	return &Catalog{locales: locales, matcher: language.NewMatcher(tags), defaultIndex: indices[base]}, nil
+	return &Catalog{locales: locales, matcher: language.NewMatcher(tags), defaultIndex: indices[base]}
 }
 
 // newDictionary initializes the indexes populated while compiling one locale.
