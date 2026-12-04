@@ -304,6 +304,8 @@ go test -run '^$' -bench '^BenchmarkAOT(Startup|Translate)$' -benchmem -count=2 
 
 Startup benchmarks cover 1,024 literal, interpolation or complex messages. The `retained-B/catalog` metric estimates incremental live Go heap after garbage collection across 32 catalogs; it excludes the already-retained input fixtures and generated static data, and does not measure total process memory or binary size.
 
+The benchmark workflow runs two alternating rounds for each revision and compares arithmetic means for time, bytes and allocation counts. Historical release measurements elsewhere in this README retain their original sampling method.
+
 ## Runnable integrations
 
 The client examples live in a separate Go module to keep the core independent of UI frameworks. All four examples share one English and Spanish message definition and include headless view tests. The client module requires Go 1.27.3 or later.

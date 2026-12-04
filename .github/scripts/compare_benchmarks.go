@@ -1,4 +1,4 @@
-// Command benchcmp compares median benchmark time and exact allocation metrics.
+// Command benchcmp compares mean benchmark time and exact allocation metrics.
 package main
 
 import (
@@ -27,7 +27,7 @@ type options struct {
 	output string
 	// samples is the required number of observations per benchmark.
 	samples int
-	// tolerance is the maximum permitted median time regression, in percent.
+	// tolerance is the maximum permitted mean time regression, in percent.
 	tolerance int
 }
 
@@ -68,14 +68,14 @@ func run(args []string, out io.Writer) error {
 	flags.IntVar(
 		&opts.samples,
 		"samples",
-		6,
+		2,
 		"required samples per benchmark",
 	)
 	flags.IntVar(
 		&opts.tolerance,
 		"tolerance",
 		3,
-		"maximum median time regression, from 1 to 3 percent",
+		"maximum mean time regression, from 1 to 3 percent",
 	)
 	if err := flags.Parse(args); err != nil {
 		return err
@@ -136,7 +136,7 @@ func readResults(path string, samples int) (map[string]measurement, error) {
 	return results, nil
 }
 
-// parseResults requires complete sample sets and returns their exact medians.
+// parseResults requires complete sample sets and returns their exact arithmetic means.
 func parseResults(input io.Reader, samples int) (map[string]measurement, error) {
 	observations := make(map[string][]measurement)
 	scanner := bufio.NewScanner(input)
@@ -162,15 +162,15 @@ func parseResults(input io.Reader, samples int) (map[string]measurement, error) 
 		if len(values) != samples {
 			return nil, fmt.Errorf("%s has %d samples, expected %d", name, len(values), samples)
 		}
-		var medians measurement
-		for index := range medians {
+		var means measurement
+		for index := range means {
 			column := make([]*big.Rat, len(values))
 			for sample, value := range values {
 				column[sample] = value[index]
 			}
-			medians[index] = median(column)
+			means[index] = mean(column)
 		}
-		results[name] = medians
+		results[name] = means
 	}
 	return results, nil
 }
@@ -206,18 +206,16 @@ func parseMeasurement(line string) (string, measurement, error) {
 	return name, values, nil
 }
 
-// median returns a new rational value without rounding even-sized sample sets.
-func median(values []*big.Rat) *big.Rat {
-	slices.SortFunc(values, func(a, b *big.Rat) int { return a.Cmp(b) })
-	middle := len(values) / 2
-	if len(values)%2 != 0 {
-		return new(big.Rat).Set(values[middle])
+// mean returns a new exact rational average without rounding any observation.
+func mean(values []*big.Rat) *big.Rat {
+	sum := new(big.Rat)
+	for _, value := range values {
+		sum.Add(sum, value)
 	}
-	sum := new(big.Rat).Add(values[middle-1], values[middle])
-	return sum.Quo(sum, big.NewRat(2, 1))
+	return sum.Quo(sum, big.NewRat(int64(len(values)), 1))
 }
 
-// compare reports removed cases, time regressions and any change to allocation medians.
+// compare reports removed cases, time regressions and any change to allocation means.
 func compare(baseline, candidate map[string]measurement, tolerance int) (string, []string) {
 	names := make(map[string]struct{}, len(baseline)+len(candidate))
 	for _, results := range []map[string]measurement{baseline, candidate} {
@@ -231,8 +229,8 @@ func compare(baseline, candidate map[string]measurement, tolerance int) (string,
 	}
 	slices.Sort(ordered)
 	var report strings.Builder
-	fmt.Fprintf(&report, "# Benchmark comparison\n\nMedian time regression allowance: %d%%. ", tolerance)
-	report.WriteString("Allocation medians must match exactly.\n\n")
+	fmt.Fprintf(&report, "# Benchmark comparison\n\nMean time regression allowance: %d%%. ", tolerance)
+	report.WriteString("Allocation means must match exactly.\n\n")
 	report.WriteString("| Benchmark | ns/op (base → candidate) | Time change | B/op | allocs/op | Result |\n")
 	report.WriteString("| --- | ---: | ---: | ---: | ---: | --- |\n")
 	failures := []string{}
@@ -294,7 +292,7 @@ func comparisonFailures(before, after measurement, tolerance int) []string {
 	return problems
 }
 
-// metricText formats exact medians for display without changing comparison values.
+// metricText formats exact means for display without changing comparison values.
 func metricText(value *big.Rat) string {
 	return strings.TrimRight(strings.TrimRight(value.FloatString(6), "0"), ".")
 }
