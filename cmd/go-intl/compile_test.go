@@ -168,6 +168,41 @@ func TestCompileFailures(t *testing.T) {
 	}
 }
 
+// TestCompileSourceAliases rejects output paths that reach a source through a link or directory alias.
+func TestCompileSourceAliases(t *testing.T) {
+	for _, format := range []string{"go", "binary"} {
+		for _, alias := range []string{"directory symlink", "file symlink", "hard link"} {
+			t.Run(format+"/"+alias, func(t *testing.T) {
+				dir := t.TempDir()
+				source := putFixture(t, dir, "source/en.json", `{"hello":"Hello"}`)
+				output := filepath.Join(dir, "output.json")
+				var err error
+				switch alias {
+				case "directory symlink":
+					link := filepath.Join(dir, "linked")
+					err = os.Symlink(filepath.Dir(source), link)
+					output = filepath.Join(link, "en.json")
+				case "file symlink":
+					err = os.Symlink(source, output)
+				case "hard link":
+					err = os.Link(source, output)
+				}
+				if err != nil {
+					t.Skipf("cannot create source alias: %v", err)
+				}
+				args := []string{"compile", "-default", "en", "-format", format, "-out", output, source}
+				if err := run(args, io.Discard); err == nil || !strings.Contains(err.Error(), "overwrite a source") {
+					t.Fatalf("source alias was not rejected: %v", err)
+				}
+				data, err := os.ReadFile(source)
+				if err != nil || string(data) != `{"hello":"Hello"}` {
+					t.Fatalf("source was changed through an alias: %q, %v", data, err)
+				}
+			})
+		}
+	}
+}
+
 // TestCompileBinaryCommand checks disk and stdout artifacts for both supported input layouts.
 func TestCompileBinaryCommand(t *testing.T) {
 	for _, layout := range []string{"files", "namespaces"} {

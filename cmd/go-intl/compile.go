@@ -44,12 +44,8 @@ func runCompile(args []string, out io.Writer) error {
 		return err
 	}
 	if *output != "" && *output != "-" {
-		path, err := filepath.Abs(*output)
-		if err != nil {
-			return fmt.Errorf("resolve compile output: %w", err)
-		}
-		if slices.Contains(filenames, path) {
-			return fmt.Errorf("compile output %q would overwrite a source catalog", *output)
+		if err := checkCompileOutput(*output, filenames); err != nil {
+			return err
 		}
 	}
 	sources := make([]intl.Source, 0, len(filenames))
@@ -80,6 +76,35 @@ func runCompile(args []string, out io.Writer) error {
 		return nil
 	}
 	return writeCompiledFile(*output, generated.Bytes())
+}
+
+// checkCompileOutput protects source files even when an output directory or filename is a link.
+// Absolute path comparison alone misses a directory symlink that resolves back to a source.
+func checkCompileOutput(output string, filenames []string) error {
+	path, err := filepath.Abs(output)
+	if err != nil {
+		return fmt.Errorf("resolve compile output: %w", err)
+	}
+	if slices.Contains(filenames, path) {
+		return fmt.Errorf("compile output %q would overwrite a source catalog", output)
+	}
+	destination, err := os.Stat(path)
+	if errors.Is(err, os.ErrNotExist) {
+		return nil
+	}
+	if err != nil {
+		return fmt.Errorf("stat compile output %q: %w", output, err)
+	}
+	for _, filename := range filenames {
+		source, err := os.Stat(filename)
+		if err != nil {
+			return fmt.Errorf("stat compile source %q: %w", filename, err)
+		}
+		if os.SameFile(source, destination) {
+			return fmt.Errorf("compile output %q would overwrite a source catalog", output)
+		}
+	}
+	return nil
 }
 
 // compileFiles expands files, globs and layout-specific directories once in argument order.
