@@ -226,3 +226,26 @@ The extraction example assumes `./internal/translations` contains `intl.Define` 
 - `extract` and `merge` write flat JSON to stdout. Write merged output to a separate file, then replace the target. When loading the result as a resource, use a language-tag filename such as `locales/fr.json`.
 
 Base text added by `merge` becomes a **target-language** pattern. Runtime fallback uses the source pattern's own language rules, so plural behavior can differ between the two.
+
+### Namespace CLI layout
+
+The default `-layout files` keeps the language-tag filename behavior above. Use `-layout namespaces` for explicit paths such as `locales/en/auth.json`, where the immediate parent is the locale and the case-sensitive filename stem is the namespace. Input formats and dotted namespace rules match `LoadNamespacesFS`.
+
+For native definitions containing `auth.*` keys in both languages:
+
+```sh
+mkdir -p locales/en locales/fr
+go-intl extract -layout namespaces -namespace auth -locale en ./internal/translations > locales/en/auth.json
+go-intl extract -layout namespaces -namespace auth -locale fr ./internal/translations > locales/fr/auth.json
+go-intl check -layout namespaces -base locales/en/auth.json locales/fr/auth.json
+merged=$(mktemp -d)
+mkdir -p "$merged/fr"
+go-intl merge -layout namespaces -base locales/en/auth.json locales/fr/auth.json > "$merged/fr/auth.json"
+go-intl check -layout namespaces -base locales/en/auth.json "$merged/fr/auth.json"
+```
+
+- Namespace extraction requires `-namespace`, selects only descendants of the dotted prefix, and removes that prefix once. `auth.title` becomes `title`; with `-namespace auth.errors`, `auth.errors.invalid` becomes `invalid`. A standalone `auth` key is not selected by `-namespace auth`. No matches is an error, and validation still covers all definitions for the chosen locale before filtering.
+- `check` groups full message keys by locale across its explicit input files. Other namespaces do not satisfy missing keys. Runtime fallback does not count as coverage.
+- `merge` requires equal, case-sensitive namespace stems, even across different input formats. It retains extra target keys and empty translations, and outputs relative-key JSON that can be loaded again without a doubled namespace prefix.
+- Keep the target locale as the immediate parent and the original namespace stem with a `.json` extension for merged output. `auth.merged.json` is the `auth.merged` namespace. The `.json` extension makes the output format explicit even when the inputs use YAML, TOML or CSV. Replace the original target only after the temporary JSON passes validation.
+- `check` and `merge` require explicit file paths; directory and quoted-glob expansion remains specific to `compile`. Extraction continues to read Go source paths and writes a single JSON object to stdout, with no automatic directory writes.
