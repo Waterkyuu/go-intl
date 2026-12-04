@@ -22,7 +22,7 @@ const usage = `Usage:
   go-intl extract [-locale en] [file.go|directory ...]      Write Go messages as JSON to stdout
   go-intl merge -base locales/en.json locales/fr.yaml       Fill missing target keys and write JSON to stdout
   go-intl check -base locales/en.json [locale-file ...]     Compile messages and report missing keys
-  go-intl compile -default en [-package locales] [-func NewCatalog] [-layout files|namespaces] [-out locales_gen.go] path ...
+  go-intl compile -default en [-format go|binary] [-package locales] [-func NewCatalog] [-layout files|namespaces] [-out file] path ...
 `
 
 // main reports command failures on stderr and sets a nonzero process exit code.

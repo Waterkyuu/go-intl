@@ -10,6 +10,8 @@ import (
 	"strconv"
 	"strings"
 	"testing"
+
+	intl "github.com/waterkyuu/go-intl"
 )
 
 // TestCompileCommand exercises directory expansion, all loaders, deduplication and deterministic output.
@@ -124,6 +126,9 @@ func TestCompileFailures(t *testing.T) {
 		{"-default", "@", valid}, {"-default", "fr", valid},
 		{"-default", "en", "-package", "for", valid}, {"-default", "en", "-func", "error", valid},
 		{"-default", "en", invalid}, {"-default", "en", valid, duplicate},
+		{"-default", "en", "-format", "unknown", valid},
+		{"-default", "en", "-format", "binary", invalid},
+		{"-default", "en", "-format", "binary", valid, duplicate},
 		{"-default", "en", filepath.Join(dir, "missing.json")},
 		{"-default", "en", "["}, {"-default", "en", filepath.Dir(duplicate) + "/missing"},
 		{"-default", "en", t.TempDir()},
@@ -160,6 +165,48 @@ func TestCompileFailures(t *testing.T) {
 	var help bytes.Buffer
 	if err := run([]string{"compile", "-h"}, &help); err != nil || !strings.Contains(help.String(), "compile") {
 		t.Fatalf("compile help failed: %v", err)
+	}
+}
+
+// TestCompileBinaryCommand checks disk and stdout artifacts for both supported input layouts.
+func TestCompileBinaryCommand(t *testing.T) {
+	for _, layout := range []string{"files", "namespaces"} {
+		t.Run(layout, func(t *testing.T) {
+			dir := t.TempDir()
+			if layout == "files" {
+				putFixture(t, dir, "en.json", `{"auth":{"hello":"Hi {name}"}}`)
+				putFixture(t, dir, "fr.yaml", "auth:\n  hello: Bonjour {name}\n")
+			} else {
+				putFixture(t, dir, "en/auth.json", `{"hello":"Hi {name}"}`)
+				putFixture(t, dir, "fr/auth.yaml", "hello: Bonjour {name}\n")
+			}
+			args := []string{"compile", "-default", "en", "-format", "binary", "-layout", layout}
+			var stdout bytes.Buffer
+			if err := run(append(args, dir), &stdout); err != nil {
+				t.Fatal(err)
+			}
+			catalog, err := intl.LoadCompiled(stdout.Bytes())
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got := catalog.Translations("fr-CA", "auth")("hello", intl.Values{"name": "Ada"}); got != "Bonjour Ada" {
+				t.Fatalf("binary stdout returned %q", got)
+			}
+			path := filepath.Join(dir, "locales.intl")
+			if err := run(append(args, "-out", path, dir), io.Discard); err != nil {
+				t.Fatal(err)
+			}
+			data, err := os.ReadFile(path)
+			if err != nil || !bytes.Equal(data, stdout.Bytes()) {
+				t.Fatalf("binary file and stdout differ: %v", err)
+			}
+			if _, err := intl.LoadCompiled(data); err != nil {
+				t.Fatal(err)
+			}
+			if err := run(append(args, dir), compileFailWriter{}); !errors.Is(err, io.ErrClosedPipe) {
+				t.Fatalf("binary writer error lost its cause: %v", err)
+			}
+		})
 	}
 }
 

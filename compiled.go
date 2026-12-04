@@ -11,7 +11,7 @@ import (
 // compiledFormatVersion changes whenever generated data needs a different runtime interpretation.
 const compiledFormatVersion = 1
 
-// CompiledCatalog is the versioned Go data emitted by GenerateGo.
+// CompiledCatalog is the versioned compiler output accepted by NewCompiled.
 // Its representation is generator-owned; regenerate it when the runtime rejects its version.
 type CompiledCatalog struct {
 	// Version identifies the instruction and interpolation schema.
