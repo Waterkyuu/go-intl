@@ -1,4 +1,4 @@
-// Command go-intl extracts, merges and validates message catalogs.
+// Command go-intl extracts, merges, validates and precompiles message catalogs.
 package main
 
 import (
@@ -22,6 +22,7 @@ const usage = `Usage:
   go-intl extract [-locale en] [file.go|directory ...]      Write Go messages as JSON to stdout
   go-intl merge -base locales/en.json locales/fr.yaml       Fill missing target keys and write JSON to stdout
   go-intl check -base locales/en.json [locale-file ...]     Compile messages and report missing keys
+  go-intl compile -default en [-package locales] [-func NewCatalog] [-layout files|namespaces] [-out locales_gen.go] path ...
 `
 
 // main reports command failures on stderr and sets a nonzero process exit code.
@@ -32,7 +33,7 @@ func main() {
 	}
 }
 
-// run dispatches CLI arguments and keeps user files read-only.
+// run dispatches CLI arguments; only compile with -out writes a file.
 func run(args []string, out io.Writer) error {
 	if len(args) == 0 {
 		return errors.New("expected a command; run go-intl help for usage")
@@ -40,6 +41,9 @@ func run(args []string, out io.Writer) error {
 	if slices.Contains([]string{"help", "-h", "--help"}, args[0]) {
 		_, err := io.WriteString(out, usage)
 		return err
+	}
+	if args[0] == "compile" {
+		return runCompile(args[1:], out)
 	}
 	flags := flag.NewFlagSet(args[0], flag.ContinueOnError)
 	flags.SetOutput(io.Discard)

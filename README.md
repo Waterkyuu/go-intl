@@ -15,7 +15,7 @@ t("Inbox.title") // "Inbox"
 
 A Bubble Tea model, a Fyne or MyGo window, an NSGo view, a Wails app’s local Go backend, and an HTTP handler can each select a language from the same immutable catalog.
 
-Use the [go-intl CLI](#catalog-cli) to extract, check and merge translation catalogs.
+Use the [go-intl CLI](#catalog-cli) to extract, check, merge and precompile translation catalogs.
 
 ## Performance
 
@@ -235,7 +235,7 @@ go install github.com/waterkyuu/go-intl/cmd/go-intl@latest
 go-intl --help
 ```
 
-From the repository root, try all three commands with the English and Spanish messages shared by the client examples.
+From the repository root, try the extraction, validation and merge commands with the English and Spanish messages shared by the client examples.
 
 ```sh
 catalogs=$(mktemp -d)
@@ -248,6 +248,61 @@ go-intl merge -base "$catalogs/en.json" "$catalogs/es.json"
 - `extract` reads `intl.Define` calls, including calls through an import alias, and writes JSON to standard output. The language tag and the keys and values of the `map[string]string` literal must be string literals. Go code can still call `intl.Define` with runtime values.
 - `check` validates message patterns and exits with a nonzero status if a catalog is invalid or missing keys from the base catalog. Run it in CI to catch incomplete translations.
 - `merge` fills missing keys with source text, preserves existing translations and writes flat JSON to standard output.
+- `compile` validates translations at build time and emits Go data containing compiled instructions and interpolation descriptions. See [Ahead-of-time compilation](#ahead-of-time-compilation).
+
+## Ahead-of-time compilation
+
+AOT moves translation file decoding and ICU pattern parsing into the build process. The generated constructor uses `intl.NewCompiled` and the existing renderer. `Source` and `New` remain available for dynamic loading. Both paths preserve `Raw`, `Has`, empty translations, namespaces, language negotiation and fallback behavior.
+
+For files such as `locales/en.json` and `locales/fr.yaml`, generate a Go file in your application's `translations` package:
+
+```sh
+mkdir -p translations
+go-intl compile -default en -package translations -func NewCatalog \
+  -out translations/locales_gen.go ./locales
+```
+
+Inputs can be individual files, quoted globs or directories. The default `-layout files` reads supported files directly inside each directory, deriving the locale from the filename. JSON, YAML, TOML and CSV use the same loading rules as `LoadFS`. Overlapping paths load each file once; duplicate keys across different files are rejected. Directory entries and message keys have deterministic ordering, with locale priority retained for language matching ties. Without `-out`, or with `-out -`, the generated file is written to standard output. With `-out`, validation and generation finish before the destination is replaced.
+
+For `locales/en/auth.json` and `locales/fr/auth.json`, use the namespace layout:
+
+```sh
+go-intl compile -default en -layout namespaces -package translations \
+  -out translations/locales_gen.go ./locales
+```
+
+This reads supported files one directory below the locale root, using the parent directory as the language and the filename stem as the namespace, just like `LoadNamespacesFS`.
+
+After generation, call the constructor once during application startup:
+
+```go
+catalog, err := translations.NewCatalog()
+if err != nil {
+    log.Fatal(err)
+}
+t := catalog.Translations("fr", "auth")
+fmt.Println(t("hello", intl.Values{"name": "Ada"}))
+```
+
+To integrate generation into a package, place this directive in `translations/generate.go`:
+
+```go
+package translations
+
+//go:generate go run github.com/waterkyuu/go-intl/cmd/go-intl compile -default en -layout namespaces -package translations -out locales_gen.go ../locales
+```
+
+Run `go generate ./translations` before `go build ./...`; `go build` does not run generators automatically. This command uses the CLI from your application's selected module version. Keep the generator and runtime versions aligned. Generated data includes a format version; an incompatible runtime returns an error asking you to regenerate it. Treat the exported `Compiled*` types as generator-owned data rather than hand-authoring opcodes. Applications using Go-defined sources can call `catalog.GenerateGo(writer, "translations", "NewCatalog")` after `intl.New` to generate the same representation.
+
+AOT targets startup time and startup allocations. Loading still validates instructions and builds locale formatters, indexes, matchers and fallback chains. It copies program slices so later changes to the supplied data cannot affect the catalog. Generated Go retains original patterns for `Raw` and adds compiled data, so it can increase binary size; it does not promise a lower total memory footprint or faster warmed translations. No separate translation data file is required at runtime.
+
+Compare startup and warmed rendering with the same fixtures:
+
+```sh
+go test -run '^$' -bench '^BenchmarkAOT(Startup|Translate)$' -benchmem -count=2 .
+```
+
+Startup benchmarks cover 1,024 literal, interpolation or complex messages. The `retained-B/catalog` metric estimates incremental live Go heap after garbage collection across 32 catalogs; it excludes the already-retained input fixtures and generated static data, and does not measure total process memory or binary size.
 
 ## Runnable integrations
 
