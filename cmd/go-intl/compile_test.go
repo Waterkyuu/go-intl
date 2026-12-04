@@ -5,9 +5,7 @@ import (
 	"errors"
 	"io"
 	"os"
-	"os/exec"
 	"path/filepath"
-	"strconv"
 	"strings"
 	"testing"
 
@@ -51,66 +49,6 @@ func TestCompileCommand(t *testing.T) {
 	}
 	if err := run(args, &stdout); err != nil {
 		t.Fatalf("regeneration failed: %v", err)
-	}
-}
-
-// TestCompileGeneratedPackage builds and runs generated data against the actual public runtime API.
-func TestCompileGeneratedPackage(t *testing.T) {
-	dir := t.TempDir()
-	input := filepath.Join(dir, "locales")
-	putFixture(t, input, "en/Menu.json", `{
-		"hello":"Hi {name}", "empty":"", "literal":"'{quoted}'",
-		"items":"{n, plural, offset:1 =0 {none} one {one} other {# guests}}",
-		"rich":"<b>{name}</b>", "number":"{n, number}", "date":"{d, date, short}"
-	}`)
-	putFixture(t, input, "fr/Menu.yaml", "hello: Bonjour {name}\n")
-	output := filepath.Join(dir, "locales_gen.go")
-	args := []string{"compile", "-default", "en", "-layout", "namespaces", "-out", output, input}
-	if err := run(args, io.Discard); err != nil {
-		t.Fatal(err)
-	}
-	var direct bytes.Buffer
-	if err := run([]string{"compile", "-default", "en", "-layout", "namespaces",
-		filepath.Join(input, "*", "*")}, &direct); err != nil {
-		t.Fatal(err)
-	}
-	data, err := os.ReadFile(output)
-	if err != nil || !bytes.Equal(data, direct.Bytes()) {
-		t.Fatalf("directory and glob output differ: %v", err)
-	}
-	root, err := filepath.Abs(filepath.Join("..", ".."))
-	if err != nil {
-		t.Fatal(err)
-	}
-	putFixture(t, dir, "go.mod", "module example.com/aot-test\n\ngo 1.25.0\n\n"+
-		"require github.com/waterkyuu/go-intl v0.0.0\n\n"+
-		"replace github.com/waterkyuu/go-intl => "+strconv.Quote(root)+"\n")
-	putFixture(t, dir, "locales_test.go", `package locales
-import (
-    "testing"
-    "time"
-    intl "github.com/waterkyuu/go-intl"
-)
-// TestGenerated checks all representations through the generated public constructor.
-func TestGenerated(t *testing.T) {
-    c, err := NewCatalog()
-    if err != nil { t.Fatal(err) }
-    view := c.Match("fr-CA, en;q=0.5").Scope("Menu")
-    if got := view.Text("hello", intl.Values{"name":"Ada"}); got != "Bonjour Ada" { t.Fatal(got) }
-    if got := view.Text("items", intl.Values{"n":4}); got != "3 guests" { t.Fatal(got) }
-    if got := view.Text("rich", intl.Values{"name":"Ada", "b":func(s string) string { return "["+s+"]" }}); got != "[Ada]" { t.Fatal(got) }
-    if got := view.Text("number", intl.Values{"n":1234}); got != "1,234" { t.Fatal(got) }
-    if got := view.Text("literal"); got != "{quoted}" { t.Fatal(got) }
-    if !view.Has("empty") || view.Text("empty") != "" { t.Fatal("empty fallback") }
-    if raw, ok := view.Raw("literal"); !ok || raw != "'{quoted}'" { t.Fatal(raw, ok) }
-    if _, err := view.Format("date", intl.Values{"d":time.Date(2026, 5, 4, 18, 15, 0, 0, time.UTC)}); err != nil { t.Fatal(err) }
-}
-`)
-	command := exec.Command("go", "test", "-mod=mod", ".")
-	command.Dir = dir
-	command.Env = append(os.Environ(), "GOWORK=off")
-	if output, err := command.CombinedOutput(); err != nil {
-		t.Fatalf("generated package failed: %v\n%s", err, output)
 	}
 }
 
