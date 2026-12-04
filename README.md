@@ -15,13 +15,17 @@ t("Inbox.title") // "Inbox"
 
 A Bubble Tea model, a Fyne or MyGo window, an NSGo view, a Wails app’s local Go backend, and an HTTP handler can each select a language from the same immutable catalog.
 
-Use the [go-intl CLI](#catalog-cli) to extract, check and merge translation catalogs.
+Use the [go-intl CLI](#catalog-cli) to extract, check, merge and precompile translation catalogs.
 
 ## Performance
 
 Apple M3 Pro, Go 1.27.1 (darwin/arm64). The ten interpolation cases use medians from the six-run v0.1.1 comparison. The two static lookups and the English plural retain the original three-run medians. Each cell reports `ns/op · B/op · allocs/op`. Speedup and memory ratio are go-i18n divided by go-intl for `ns/op` and `B/op`, respectively. A dash (`—`) means both libraries allocate zero.
 
-<img src="./assets/benchmark.svg" width="100%" alt="13 translation benchmarks comparing go-intl and go-i18n by time, allocated bytes, allocation count, speedup, and memory ratio"/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/benchmark.dark.svg"/>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/benchmark.svg"/>
+  <img src="./assets/benchmark.svg" width="100%" alt="13 translation benchmarks comparing go-intl and go-i18n by time, allocated bytes, allocation count, speedup, and memory ratio"/>
+</picture>
 
 [v0.1.1 benchmark results](https://github.com/Waterkyuu/go-intl/releases/tag/v0.1.1) · [Original benchmarks and methodology](./PERFORMANCE.md)
 
@@ -91,7 +95,7 @@ Put native definitions in ordinary `.go` files with `intl.Define`. The function 
 Place `locales/en.json` next to this Go file, then add more locales to the directory as needed.
 
 ```go
-package translations
+package locales
 
 import (
 	"embed"
@@ -235,7 +239,7 @@ go install github.com/waterkyuu/go-intl/cmd/go-intl@latest
 go-intl --help
 ```
 
-From the repository root, try all three commands with the English and Spanish messages shared by the client examples.
+From the repository root, try the extraction, validation and merge commands with the English and Spanish messages shared by the client examples.
 
 ```sh
 catalogs=$(mktemp -d)
@@ -248,6 +252,141 @@ go-intl merge -base "$catalogs/en.json" "$catalogs/es.json"
 - `extract` reads `intl.Define` calls, including calls through an import alias, and writes JSON to standard output. The language tag and the keys and values of the `map[string]string` literal must be string literals. Go code can still call `intl.Define` with runtime values.
 - `check` validates message patterns and exits with a nonzero status if a catalog is invalid or missing keys from the base catalog. Run it in CI to catch incomplete translations.
 - `merge` fills missing keys with source text, preserves existing translations and writes flat JSON to standard output.
+- `compile` validates translations at build time and emits compiled instructions and interpolation descriptions as Go source (`-format go`) or a binary data file (`-format binary`). See [Ahead-of-time compilation](#ahead-of-time-compilation).
+
+## Ahead-of-time compilation
+
+AOT moves translation file decoding and ICU pattern parsing into the build process, with two supported approaches below.
+
+Both examples use these translations. Save `locales/en.json` as:
+
+```json
+{"hello": "Hello, {name}!"}
+```
+
+Save `locales/fr.json` as:
+
+```json
+{"hello": "Bonjour, {name}!"}
+```
+
+### Approach one: generate Go data
+
+Run this command from your project root:
+
+```sh
+go-intl compile -default en -package locales \
+  -out locales/locales_gen.go ./locales
+```
+
+The command reads the JSON, parses its templates and writes compiled message instructions to `locales/locales_gen.go`. This file belongs to your application's own `locales` package and is built with the application by the Go compiler.
+
+Using the module name `example.com/intl-demo` from the getting-started example, write the application's `main.go` as:
+
+```go
+package main
+
+import (
+    "fmt"
+    "log"
+
+    "example.com/intl-demo/locales"
+    "github.com/waterkyuu/go-intl"
+)
+
+// main loads generated Go data and renders one message.
+func main() {
+    catalog, err := locales.NewCatalog()
+    if err != nil {
+        log.Fatal(err)
+    }
+    t := catalog.Translations("fr")
+    fmt.Println(t("hello", intl.Values{"name": "Ada"})) // Bonjour, Ada!
+}
+```
+
+Run `go build .` to build the application. At startup, the generated `locales.NewCatalog()` calls `intl.NewCompiled`, without reading JSON or parsing ICU patterns. Deploy the application binary; after editing translations, regenerate the Go file and rebuild the application.
+
+To use `go generate`, add this to `locales/generate.go`:
+
+```go
+package locales
+
+//go:generate go run github.com/waterkyuu/go-intl/cmd/go-intl compile -default en -package locales -out locales_gen.go .
+```
+
+Then run `go generate ./locales` followed by `go build .`. `go build` does not run generators automatically.
+
+For files stored as `locales/en/auth.json` and `locales/fr/auth.json`, add `-layout namespaces` to the generation command and use `catalog.Translations("fr", "auth")`. This is another input directory layout for the same approach.
+
+### Approach two: generate a separate compiled file
+
+Run this command from your project root:
+
+```sh
+go-intl compile -default en -format binary -out locales.intl ./locales
+```
+
+The command compiles the same JSON and ICU templates into `locales.intl`, a versioned go-intl binary data file containing compiled message instructions. Write the application's `main.go` as:
+
+```go
+package main
+
+import (
+    "fmt"
+    "log"
+    "os"
+
+    "github.com/waterkyuu/go-intl"
+)
+
+// main loads a compiled file and renders one message.
+func main() {
+    data, err := os.ReadFile("locales.intl")
+    if err != nil {
+        log.Fatal(err)
+    }
+    catalog, err := intl.LoadCompiled(data)
+    if err != nil {
+        log.Fatal(err)
+    }
+    t := catalog.Translations("fr")
+    fmt.Println(t("hello", intl.Values{"name": "Ada"})) // Bonjour, Ada!
+}
+```
+
+After `go build .`, distribute the application binary and `locales.intl` together. This example resolves the file against the process working directory. After editing translations, regenerate `locales.intl` and reload the Catalog without rebuilding the application. Loading validates the file version, lengths, checksum and instruction structure without parsing JSON or ICU patterns.
+
+To distribute only the application binary, replace the file read with `go:embed`, placing `locales.intl` beside the corresponding Go source file:
+
+```go
+import _ "embed"
+
+// compiledLocales stores the embedded precompiled catalog.
+//go:embed locales.intl
+var compiledLocales []byte
+
+// Inside main:
+catalog, err := intl.LoadCompiled(compiledLocales)
+```
+
+Changes to an embedded file require rebuilding the application. `-format go` (the default) generates Go source, while `-format binary` generates a separate data file; the filename extension does not select the format. Both formats support `-layout namespaces`. Build tools using Go-defined sources can call `catalog.GenerateGo` or `catalog.WriteCompiled` to produce the corresponding artifact.
+
+AOT primarily reduces startup time and startup allocations; rendering uses the existing engine. Keep the generator and runtime versions aligned, and regenerate data when its format version is incompatible. Dynamic loading remains available through `Source` and `New`.
+
+### AOT performance
+
+For a single 19.35 MiB JSON file with 100,000 keys, Go-data AOT made loading through the first translation **6.45–7.33× faster**; binary-file AOT made it **2.66–3.09× faster**. Each value is the mean of two runs, with ten fresh catalogs per case per run.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/aot-benchmark.dark.svg"/>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/aot-benchmark.svg"/>
+  <img src="./assets/aot-benchmark.svg" width="100%" alt="Loading through first translation and startup allocations for JSON, Go-data AOT and binary-file AOT with 100,000 keys"/>
+</picture>
+
+The README automatically selects the light or dark SVG to match your device's theme.
+
+These timings include catalog loading and the first translation, with a warm filesystem cache. They exclude Go compilation and process startup, and do not represent warmed single-key rendering speedups. See [PERFORMANCE.md](./PERFORMANCE.md#large-file-aot-first-translation) for full measurements and reproduction commands.
 
 ## Runnable integrations
 

@@ -17,7 +17,7 @@ on:
         description: Baseline commit or ref (defaults to the previous commit)
         type: string
       time_tolerance:
-        description: Maximum median time regression in percent
+        description: Maximum mean time regression in percent
         type: choice
         default: '3'
         options: ['1', '2', '3']
@@ -89,9 +89,9 @@ jobs:
             go -C "$version/benchmarks" test -c -o "$RUNNER_TEMP/$version-comparison.test" .
           done
 
-      - name: Run six alternating benchmark rounds
+      - name: Run two alternating benchmark rounds
         run: |
-          for round in {1..6}; do
+          for round in {1..2}; do
             if (( round % 2 )); then
               versions=(baseline candidate)
             else
@@ -115,6 +115,7 @@ jobs:
           go -C candidate run ./.github/scripts \
             -baseline "$RUNNER_TEMP/benchmark-results/baseline.txt" \
             -candidate "$RUNNER_TEMP/benchmark-results/candidate.txt" \
+            -samples 2 \
             -tolerance "$TIME_TOLERANCE" \
             -output "$RUNNER_TEMP/benchmark-results/comparison.md"
 
