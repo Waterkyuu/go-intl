@@ -91,7 +91,7 @@ Put native definitions in ordinary `.go` files with `intl.Define`. The function 
 Place `locales/en.json` next to this Go file, then add more locales to the directory as needed.
 
 ```go
-package translations
+package locales
 
 import (
 	"embed"
@@ -254,12 +254,12 @@ go-intl merge -base "$catalogs/en.json" "$catalogs/es.json"
 
 AOT moves translation file decoding and ICU pattern parsing into the build process. The generated constructor uses `intl.NewCompiled` and the existing renderer. `Source` and `New` remain available for dynamic loading. Both paths preserve `Raw`, `Has`, empty translations, namespaces, language negotiation and fallback behavior.
 
-For files such as `locales/en.json` and `locales/fr.yaml`, generate a Go file in your application's `translations` package:
+For files such as `locales/en.json` and `locales/fr.yaml`, generate a Go file in your application's `locales` package:
 
 ```sh
-mkdir -p translations
-go-intl compile -default en -package translations -func NewCatalog \
-  -out translations/locales_gen.go ./locales
+mkdir -p locales
+go-intl compile -default en -package locales -func NewCatalog \
+  -out locales/locales_gen.go ./locales
 ```
 
 Inputs can be individual files, quoted globs or directories. The default `-layout files` reads supported files directly inside each directory, deriving the locale from the filename. JSON, YAML, TOML and CSV use the same loading rules as `LoadFS`. Overlapping paths load each file once; duplicate keys across different files are rejected. Directory entries and message keys have deterministic ordering, with locale priority retained for language matching ties. Without `-out`, or with `-out -`, the generated file is written to standard output. With `-out`, validation and generation finish before the destination is replaced.
@@ -267,8 +267,8 @@ Inputs can be individual files, quoted globs or directories. The default `-layou
 For `locales/en/auth.json` and `locales/fr/auth.json`, use the namespace layout:
 
 ```sh
-go-intl compile -default en -layout namespaces -package translations \
-  -out translations/locales_gen.go ./locales
+go-intl compile -default en -layout namespaces -package locales \
+  -out locales/locales_gen.go ./locales
 ```
 
 This reads supported files one directory below the locale root, using the parent directory as the language and the filename stem as the namespace, just like `LoadNamespacesFS`.
@@ -276,7 +276,7 @@ This reads supported files one directory below the locale root, using the parent
 After generation, call the constructor once during application startup:
 
 ```go
-catalog, err := translations.NewCatalog()
+catalog, err := locales.NewCatalog()
 if err != nil {
     log.Fatal(err)
 }
@@ -284,15 +284,15 @@ t := catalog.Translations("fr", "auth")
 fmt.Println(t("hello", intl.Values{"name": "Ada"}))
 ```
 
-To integrate generation into a package, place this directive in `translations/generate.go`:
+To integrate generation into a package, place this directive in `locales/generate.go`:
 
 ```go
-package translations
+package locales
 
-//go:generate go run github.com/waterkyuu/go-intl/cmd/go-intl compile -default en -layout namespaces -package translations -out locales_gen.go ../locales
+//go:generate go run github.com/waterkyuu/go-intl/cmd/go-intl compile -default en -layout namespaces -package locales -out locales_gen.go .
 ```
 
-Run `go generate ./translations` before `go build ./...`; `go build` does not run generators automatically. This command uses the CLI from your application's selected module version. Keep the generator and runtime versions aligned. Generated data includes a format version; an incompatible runtime returns an error asking you to regenerate it. Treat the exported `Compiled*` types as generator-owned data rather than hand-authoring opcodes. Applications using Go-defined sources can call `catalog.GenerateGo(writer, "translations", "NewCatalog")` after `intl.New` to generate the same representation.
+Run `go generate ./locales` before `go build ./...`; `go build` does not run generators automatically. This command uses the CLI from your application's selected module version. Keep the generator and runtime versions aligned. Generated data includes a format version; an incompatible runtime returns an error asking you to regenerate it. Treat the exported `Compiled*` types as generator-owned data rather than hand-authoring opcodes. Applications using Go-defined sources can call `catalog.GenerateGo(writer, "locales", "NewCatalog")` after `intl.New` to generate the same representation.
 
 AOT targets startup time and startup allocations. Loading still validates instructions and builds locale formatters, indexes, matchers and fallback chains. It copies program slices so later changes to the supplied data cannot affect the catalog. Generated Go retains original patterns for `Raw` and adds compiled data, so it can increase binary size; it does not promise a lower total memory footprint or faster warmed translations. No separate translation data file is required at runtime.
 

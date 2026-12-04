@@ -91,7 +91,7 @@ fmt.Println(fr("Inbox.count", intl.Values{"n": 2})) // 2 unread messages
 下面的示例从 Go 源文件旁边的 `locales/en.json` 加载默认语言。其他语言文件也放在 `locales` 目录中。
 
 ```go
-package translations
+package locales
 
 import (
 	"embed"
@@ -254,12 +254,12 @@ go-intl merge -base "$catalogs/en.json" "$catalogs/es.json"
 
 AOT（Ahead-of-Time Compilation）把翻译文件解码和 ICU 模板解析移到构建阶段。生成的构造函数通过 `intl.NewCompiled` 加载数据，继续使用现有渲染器。动态加载仍可使用 `Source` 和 `New`。两条路径的 `Raw`、`Has`、空译文、命名空间、语言协商和回退行为保持一致。
 
-对于 `locales/en.json`、`locales/fr.yaml` 这样的文件，可以在应用的 `translations` 包中生成 Go 文件：
+对于 `locales/en.json`、`locales/fr.yaml` 这样的文件，可以在应用的 `locales` 包中生成 Go 文件：
 
 ```sh
-mkdir -p translations
-go-intl compile -default en -package translations -func NewCatalog \
-  -out translations/locales_gen.go ./locales
+mkdir -p locales
+go-intl compile -default en -package locales -func NewCatalog \
+  -out locales/locales_gen.go ./locales
 ```
 
 输入可以是单个文件、用引号包裹的 glob 或目录。默认的 `-layout files` 读取目录中直接包含的翻译文件，并从文件名识别语言。JSON、YAML、TOML 和 CSV 的加载规则与 `LoadFS` 相同。重叠路径只加载一次，不同文件中的重复键会报错。目录项和消息键按确定的顺序生成；语言匹配出现同等候选时，保留原有语言优先级。省略 `-out` 或指定 `-out -` 时输出到标准输出；指定输出文件时，先完成校验和生成，再替换目标文件。
@@ -267,8 +267,8 @@ go-intl compile -default en -package translations -func NewCatalog \
 对于 `locales/en/auth.json`、`locales/fr/auth.json` 这样的命名空间目录，使用：
 
 ```sh
-go-intl compile -default en -layout namespaces -package translations \
-  -out translations/locales_gen.go ./locales
+go-intl compile -default en -layout namespaces -package locales \
+  -out locales/locales_gen.go ./locales
 ```
 
 此布局读取翻译根目录下各语言目录中的文件，与 `LoadNamespacesFS` 一样，使用文件的直接父目录作为语言，文件名去掉扩展名后作为命名空间。
@@ -276,7 +276,7 @@ go-intl compile -default en -layout namespaces -package translations \
 生成后，在应用启动时调用一次构造函数：
 
 ```go
-catalog, err := translations.NewCatalog()
+catalog, err := locales.NewCatalog()
 if err != nil {
     log.Fatal(err)
 }
@@ -284,15 +284,15 @@ t := catalog.Translations("fr", "auth")
 fmt.Println(t("hello", intl.Values{"name": "Ada"}))
 ```
 
-也可以在 `translations/generate.go` 中加入生成指令：
+也可以在 `locales/generate.go` 中加入生成指令：
 
 ```go
-package translations
+package locales
 
-//go:generate go run github.com/waterkyuu/go-intl/cmd/go-intl compile -default en -layout namespaces -package translations -out locales_gen.go ../locales
+//go:generate go run github.com/waterkyuu/go-intl/cmd/go-intl compile -default en -layout namespaces -package locales -out locales_gen.go .
 ```
 
-构建前先运行 `go generate ./translations`，再运行 `go build ./...`；`go build` 不会自动执行生成指令。上述指令使用应用当前选定的模块版本，生成器和运行库应保持版本一致。生成数据包含格式版本，运行库遇到不兼容版本时会返回错误，提示重新生成。导出的 `Compiled*` 类型由生成器维护，不建议手写指令。使用 Go 定义翻译源的应用，也可以在调用 `intl.New` 后，通过 `catalog.GenerateGo(writer, "translations", "NewCatalog")` 生成相同的数据表示。
+构建前先运行 `go generate ./locales`，再运行 `go build ./...`；`go build` 不会自动执行生成指令。上述指令使用应用当前选定的模块版本，生成器和运行库应保持版本一致。生成数据包含格式版本，运行库遇到不兼容版本时会返回错误，提示重新生成。导出的 `Compiled*` 类型由生成器维护，不建议手写指令。使用 Go 定义翻译源的应用，也可以在调用 `intl.New` 后，通过 `catalog.GenerateGo(writer, "locales", "NewCatalog")` 生成相同的数据表示。
 
 AOT 主要减少启动耗时和启动分配。加载时仍需校验指令，初始化语言格式器、索引、匹配器和回退链，并复制程序切片，确保调用方后续修改输入数据不会影响 Catalog。生成文件会保留供 `Raw` 使用的原始模板，同时增加已编译数据，因此可能增大二进制体积，不保证降低总内存占用或加快预热后的翻译调用。运行时无需再分发独立的翻译数据文件。
 
