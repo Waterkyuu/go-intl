@@ -1,0 +1,111 @@
+Paired cases: 71; independent medians of 5 alternating rounds
+Baseline runtime: 3b6af7926db418cc3504528952f8311f83588697.
+Candidate runtime and shared benchmark fixtures: 7050f6a55d89fa162b2169ff85d0721c11002a75.
+Environment: Apple M3 Pro, darwin/arm64, Go 1.27.1, -cpu=1, -benchtime=150ms.
+Dependencies: go-i18n v2.7.1-0.20261028194241-93061b1f8a26, x/text v0.43.0, golocales v0.2.0.
+
+Both binaries use identical candidate benchmark fixtures. The baseline was built in
+an isolated checkout after copying the candidate syntax_benchmark_test.go into it.
+Each round executes before then after, or after then before on alternating rounds.
+The two raw files preserve all five observations of each library and case.
+Time changes compare each library against its own baseline; the unchanged go-i18n
+implementation is a control for machine drift. Metrics are independent medians.
+
+Reproduce candidate measurements from the repository root:
+go -C benchmarks test -run '^$' -bench '^BenchmarkSyntaxComparison$' -benchmem -cpu=1 -count=5 -benchtime=150ms .
+For alternating measurements, build both benchmark binaries with go test -c and
+run each with -test.run=^$ -test.bench=^BenchmarkSyntaxComparison$ -test.benchmem
+-test.cpu=1 -test.count=1 -test.benchtime=150ms in the order described above.
+
+Comparison scope:
+- native: supported literals, interpolation and cardinal pluralization.
+- template: equivalent built-in Go template expressions for select, exact matches and rich text.
+- formatter-adapter: go-i18n templates invoke external x/text or golocales callbacks.
+  Formatters execute during timing and templates are warmed before timing.
+- Decimal cardinal inputs use float64 for go-intl and a prepared string for go-i18n.
+- Construction and input preparation are excluded; all three columns report only
+  per-translation cost. Saved execution plans add load-time work and retained memory.
+- The original compiled instruction schema and AOT format version remain unchanged.
+
+Observed results:
+- Single select interpolation: 100.10 -> 77.67 ns/op; 32 -> 24 B/op; 3 -> 2 allocs/op.
+- Repeated select interpolation: 127.30 -> 91.40 ns/op; 64 -> 32 B/op; 4 -> 2 allocs/op.
+- Plural interpolation: 122.60 -> 92.93 ns/op; 32 -> 24 B/op; 3 -> 2 allocs/op.
+- Rich-text interpolation: 141.50 -> 105.70 ns/op; 80 -> 40 B/op; 6 -> 4 allocs/op.
+- Mixed interpolation and pound: 129.20 -> 132.40 ns/op; unchanged at 32 B/op and
+  3 allocs/op. This case has no demonstrated improvement in this measurement.
+- Small time changes should be interpreted with the unchanged go-i18n control;
+  the complete table includes both improvements and increases.
+
+Case | go-intl before ns/op B/op allocs/op | go-intl after ns/op B/op allocs/op | go-i18n after ns/op B/op allocs/op | go-intl time change | go-i18n time change
+formatter-adapter/date/default | 216.60 88 6 | 220.10 88 6 | 1361.00 840 27 | +1.62% | +0.37%
+formatter-adapter/date/full | 264.50 128 7 | 270.80 128 7 | 1405.00 880 28 | +2.38% | -3.50%
+formatter-adapter/date/long | 226.70 88 6 | 225.60 88 6 | 1393.00 840 27 | -0.49% | +0.58%
+formatter-adapter/date/medium | 220.70 88 6 | 227.90 88 6 | 1422.00 840 27 | +3.26% | +3.12%
+formatter-adapter/date/short | 249.40 56 4 | 256.00 56 4 | 1417.00 808 25 | +2.65% | +2.98%
+formatter-adapter/number/decimal/ar | 495.90 416 12 | 499.70 416 12 | 1613.00 1176 33 | +0.77% | -2.18%
+formatter-adapter/number/decimal/en | 466.20 384 11 | 474.20 384 11 | 1646.00 1144 32 | +1.72% | +2.17%
+formatter-adapter/number/decimal/fr | 461.60 384 11 | 467.20 384 11 | 1551.00 1144 32 | +1.21% | -7.90%
+formatter-adapter/number/grouped/ar | 442.60 416 12 | 440.80 416 12 | 1593.00 1176 33 | -0.41% | -0.56%
+formatter-adapter/number/grouped/en | 413.30 384 11 | 414.80 384 11 | 1563.00 1144 32 | +0.36% | +1.17%
+formatter-adapter/number/grouped/fr | 409.10 384 11 | 408.80 384 11 | 1569.00 1144 32 | -0.07% | +2.21%
+formatter-adapter/number/integer | 515.10 480 15 | 532.70 480 15 | 1676.00 1240 36 | +3.42% | +2.38%
+formatter-adapter/number/percent/ar | 442.00 384 11 | 456.90 384 11 | 1597.00 1144 32 | +3.37% | +1.01%
+formatter-adapter/number/percent/en | 453.50 384 11 | 471.70 384 11 | 1613.00 1136 32 | +4.01% | +2.74%
+formatter-adapter/number/percent/fr | 462.80 384 11 | 447.00 384 11 | 1537.00 1144 32 | -3.41% | -4.12%
+formatter-adapter/number/small-int/ar | 375.30 376 10 | 382.10 376 10 | 1521.00 1136 32 | +1.81% | -0.46%
+formatter-adapter/number/small-int/en | 54.58 16 2 | 56.09 16 2 | 1514.00 1128 30 | +2.77% | -0.46%
+formatter-adapter/number/small-int/fr | 361.40 368 9 | 365.80 368 9 | 1487.00 1128 30 | +1.22% | -1.33%
+formatter-adapter/number/uint64 | 556.10 496 13 | 563.30 496 13 | 1743.00 1240 34 | +1.29% | +4.43%
+formatter-adapter/plural/pound-1/ar | 478.60 416 12 | 472.60 416 12 | 1646.00 1240 34 | -1.25% | +0.18%
+formatter-adapter/plural/pound-1/en | 466.40 384 11 | 452.20 384 11 | 1619.00 1208 33 | -3.04% | -1.88%
+formatter-adapter/plural/pound-1/fr | 452.50 384 11 | 451.70 384 11 | 1611.00 1208 33 | -0.18% | -4.45%
+formatter-adapter/plural/pound-3/ar | 1277.00 1280 32 | 1351.00 1280 32 | 4440.00 3112 90 | +5.79% | +4.18%
+formatter-adapter/plural/pound-3/en | 1192.00 1152 29 | 1230.00 1152 29 | 4349.00 3016 87 | +3.19% | +4.04%
+formatter-adapter/plural/pound-3/fr | 1241.00 1152 29 | 1236.00 1152 29 | 4335.00 3024 87 | -0.40% | +0.16%
+formatter-adapter/time/default | 280.10 80 5 | 292.90 80 5 | 1449.00 832 26 | +4.57% | +2.40%
+formatter-adapter/time/full | 369.50 120 6 | 379.80 120 6 | 1540.00 872 27 | +2.79% | +0.13%
+formatter-adapter/time/long | 320.00 120 6 | 312.00 120 6 | 1444.00 872 27 | -2.50% | -4.94%
+formatter-adapter/time/medium | 281.40 80 5 | 280.60 80 5 | 1402.00 832 26 | -0.28% | -2.98%
+formatter-adapter/time/short | 226.20 80 5 | 222.30 80 5 | 1361.00 832 26 | -1.72% | -1.23%
+native/interpolation/integer | 94.08 24 3 | 92.22 24 3 | 379.00 280 7 | -1.98% | -1.97%
+native/interpolation/repeated | 71.92 32 2 | 71.93 32 2 | 501.40 328 9 | +0.01% | -0.30%
+native/interpolation/string | 56.56 24 2 | 54.14 24 2 | 375.70 288 7 | -4.28% | -0.98%
+native/literal/plain | 10.98 0 0 | 11.10 0 0 | 98.35 0 0 | +1.09% | +0.81%
+native/literal/quoted | 11.21 0 0 | 11.01 0 0 | 96.65 0 0 | -1.78% | -1.15%
+native/plural/ar/few | 98.00 16 2 | 74.12 8 1 | 144.00 64 1 | -24.37% | +7.95%
+native/plural/ar/many | 93.79 16 2 | 73.90 8 1 | 138.20 64 1 | -21.21% | -0.29%
+native/plural/ar/one | 92.96 16 2 | 69.68 8 1 | 139.20 64 1 | -25.04% | +5.69%
+native/plural/ar/other | 109.30 24 3 | 83.11 11 2 | 137.00 64 1 | -23.96% | -2.97%
+native/plural/ar/two | 93.94 16 2 | 73.42 8 1 | 138.50 64 1 | -21.84% | +3.98%
+native/plural/ar/zero | 86.37 16 2 | 65.98 8 1 | 136.80 64 1 | -23.61% | +1.11%
+native/plural/en/one | 91.42 16 2 | 70.71 8 1 | 136.70 64 1 | -22.65% | +4.67%
+native/plural/en/other | 83.84 16 2 | 64.27 8 1 | 135.20 64 1 | -23.34% | +0.82%
+native/plural/interpolation | 122.60 32 3 | 92.93 24 2 | 419.70 352 8 | -24.20% | -0.83%
+native/plural/interpolation-pound | 129.20 32 3 | 132.40 32 3 | 543.10 384 10 | +2.48% | -6.54%
+native/plural/interpolation-repeated | 130.20 32 3 | 110.90 24 2 | 553.30 384 10 | -14.82% | +1.62%
+native/plural/pound-1 | 87.81 16 2 | 90.78 16 2 | 429.70 344 8 | +3.38% | +8.05%
+native/plural/pound-7 | 88.40 16 2 | 90.19 16 2 | 410.10 344 8 | +2.02% | +1.41%
+native/plural/ru/fraction | 134.70 24 3 | 115.90 11 2 | 240.00 96 2 | -13.96% | +7.58%
+native/plural/ru/large-integer | 115.10 32 3 | 98.62 24 2 | 147.40 64 1 | -14.32% | -0.47%
+native/plural/ru/negative | 109.80 24 3 | 87.08 11 2 | 158.30 64 1 | -20.69% | +9.25%
+native/plural/zh/other | 84.23 16 2 | 61.02 8 1 | 146.60 64 1 | -27.56% | +1.10%
+template/nested/plural-rich-text | 164.30 80 5 | 162.10 80 5 | 1756.00 1056 33 | -1.34% | +4.28%
+template/nested/select-interpolation | 148.80 40 4 | 118.00 24 3 | 1006.00 624 21 | -20.70% | -3.55%
+template/plural/exact | 74.38 16 2 | 51.45 8 1 | 838.90 600 17 | -30.83% | +1.97%
+template/rich-text/identity | 111.70 72 5 | 84.71 32 3 | 1223.00 776 23 | -24.16% | -0.33%
+template/rich-text/interpolation | 141.50 80 6 | 105.70 40 4 | 1232.00 784 24 | -25.30% | +2.41%
+template/rich-text/literal | 135.70 80 6 | 141.50 80 6 | 1173.00 768 23 | +4.27% | +3.44%
+template/rich-text/nested | 218.50 136 9 | 196.20 96 7 | 2184.00 1288 41 | -10.21% | +4.85%
+template/select/boolean | 88.99 24 3 | 67.05 12 2 | 325.60 274 7 | -24.65% | +0.06%
+template/select/fallback | 58.15 16 2 | 35.73 8 1 | 1343.00 856 29 | -38.56% | +2.99%
+template/select/first | 63.00 16 2 | 42.71 8 1 | 805.60 552 17 | -32.21% | +2.77%
+template/select/interpolation | 100.10 32 3 | 77.67 24 2 | 936.60 592 19 | -22.41% | +1.82%
+template/select/interpolation-long | 1319.00 4880 3 | 1263.00 4872 2 | 3372.00 10305 20 | -4.25% | -0.65%
+template/select/interpolation-repeated | 127.30 64 4 | 91.40 32 2 | 1083.00 633 21 | -28.20% | +0.65%
+template/select/interpolation-surrounded | 134.50 64 4 | 113.60 48 3 | 962.50 601 19 | -15.54% | -0.41%
+template/select/last | 62.58 16 2 | 41.29 8 1 | 1326.00 856 29 | -34.02% | -1.78%
+template/select/many/fallback | 81.23 16 2 | 63.45 8 1 | 9098.00 5125 197 | -21.89% | +2.81%
+template/select/many/first | 101.90 16 2 | 80.77 8 1 | 834.00 552 17 | -20.74% | +9.87%
+template/select/many/last | 92.89 16 2 | 71.07 8 1 | 9395.00 5128 197 | -23.49% | +5.01%
+template/select/unselected-missing-value | 59.96 16 2 | 36.89 8 1 | 785.00 552 17 | -38.48% | -1.75%
