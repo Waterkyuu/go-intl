@@ -37,9 +37,6 @@ Observed results:
 - Small time changes should be interpreted with the unchanged go-i18n control;
   the complete table includes both improvements and increases.
 
-The existing CI comparison requires exact allocation equality, so it will flag
-the intentional allocation reductions as changes. Its policy is unchanged here.
-
 Case | go-intl before ns/op B/op allocs/op | go-intl after ns/op B/op allocs/op | go-i18n after ns/op B/op allocs/op | go-intl time change | go-i18n time change
 formatter-adapter/date/default | 216.60 88 6 | 220.10 88 6 | 1361.00 840 27 | +1.62% | +0.37%
 formatter-adapter/date/full | 264.50 128 7 | 270.80 128 7 | 1405.00 880 28 | +2.38% | -3.50%
