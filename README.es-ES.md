@@ -8,7 +8,7 @@
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-3776ff?style=for-the-badge&amp;labelColor=000000" alt="MIT License"/></a>
     <a href="https://pkg.go.dev/github.com/waterkyuu/go-intl"><img src="https://img.shields.io/badge/Go-Reference-00ADD8?style=for-the-badge&amp;labelColor=000000" alt="Go Reference"/></a>
   </p>
-  <p><a href="./README.md">English</a> · <a href="./README.zh-CN.md">简体中文</a> · <a href="./README.ja-JP.md">日本語</a> · <strong>Español</strong> · <a href="./README.fr-FR.md">Français</a></p>
+  <p><a href="./README.md">English</a> · <a href="./README.zh-CN.md">简体中文</a> · <a href="./README.ja-JP.md">日本語</a> · <a href="./README.ko-KR.md">한국어</a> · <strong>Español</strong> · <a href="./README.fr-FR.md">Français</a></p>
 </div>
 
 Elige el idioma una vez y después traduce por clave.

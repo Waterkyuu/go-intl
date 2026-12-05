@@ -8,7 +8,7 @@
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-3776ff?style=for-the-badge&amp;labelColor=000000" alt="MIT License"/></a>
     <a href="https://pkg.go.dev/github.com/waterkyuu/go-intl"><img src="https://img.shields.io/badge/Go-Reference-00ADD8?style=for-the-badge&amp;labelColor=000000" alt="Go Reference"/></a>
   </p>
-  <p><a href="./README.md">English</a> · <a href="./README.zh-CN.md">简体中文</a> · <strong>日本語</strong> · <a href="./README.es-ES.md">Español</a> · <a href="./README.fr-FR.md">Français</a></p>
+  <p><a href="./README.md">English</a> · <a href="./README.zh-CN.md">简体中文</a> · <strong>日本語</strong> · <a href="./README.ko-KR.md">한국어</a> · <a href="./README.es-ES.md">Español</a> · <a href="./README.fr-FR.md">Français</a></p>
 </div>
 
 言語を一度選択すれば、あとはキーで翻訳を取得できます。
