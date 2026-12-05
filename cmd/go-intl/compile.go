@@ -33,8 +33,8 @@ func runCompile(args []string, out io.Writer) error {
 	if *base == "" {
 		return errors.New("compile requires -default")
 	}
-	if *layout != "files" && *layout != "namespaces" {
-		return fmt.Errorf("unknown compile layout %q; expected files or namespaces", *layout)
+	if err := validateCatalogLayout(*layout); err != nil {
+		return err
 	}
 	if *format != "go" && *format != "binary" {
 		return fmt.Errorf("unknown compile format %q; expected go or binary", *format)
@@ -50,7 +50,7 @@ func runCompile(args []string, out io.Writer) error {
 	}
 	sources := make([]intl.Source, 0, len(filenames))
 	for _, filename := range filenames {
-		source, err := readCompileSource(filename, *layout)
+		source, err := readCatalog(filename, *layout)
 		if err != nil {
 			return err
 		}
@@ -176,20 +176,6 @@ func expandCompilePath(path, layout string) ([]string, error) {
 		return nil, fmt.Errorf("compile directory %q contains no supported catalogs for layout %q", path, layout)
 	}
 	return files, nil
-}
-
-// readCompileSource delegates parsing and namespace rules to the existing source loaders.
-func readCompileSource(filename, layout string) (intl.Source, error) {
-	if layout == "files" {
-		return readCatalog(filename)
-	}
-	dir := filepath.Dir(filename)
-	name := filepath.ToSlash(filepath.Join(filepath.Base(dir), filepath.Base(filename)))
-	sources, err := intl.LoadNamespacesFS(os.DirFS(filepath.Dir(dir)), name)
-	if err != nil {
-		return intl.Source{}, fmt.Errorf("read %q: %w", filename, err)
-	}
-	return sources[0], nil
 }
 
 // writeCompiledFile replaces the destination only after the entire generated file has been written.

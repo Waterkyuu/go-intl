@@ -254,6 +254,28 @@ go-intl merge -base "$catalogs/en.json" "$catalogs/es.json"
 - `merge` fills missing keys with source text, preserves existing translations and writes flat JSON to standard output.
 - `compile` validates translations at build time and emits compiled instructions and interpolation descriptions as Go source (`-format go`) or a binary data file (`-format binary`). See [Ahead-of-time compilation](#ahead-of-time-compilation).
 
+### Namespace layout
+
+The default `-layout files` uses language-tag filenames such as `en.json`. Use `-layout namespaces` for files such as `locales/en/auth.json`: the immediate parent directory supplies the locale, and the filename stem supplies the case-sensitive namespace, matching `LoadNamespacesFS`.
+
+This example extracts the existing client messages into namespace files and checks a merged JSON file before replacing the target:
+
+```sh
+catalogs=$(mktemp -d)
+mkdir -p "$catalogs/en" "$catalogs/es"
+go-intl extract -layout namespaces -namespace Counter -locale en ./examples/clients/internal/counter > "$catalogs/en/Counter.json"
+go-intl extract -layout namespaces -namespace Counter -locale es ./examples/clients/internal/counter > "$catalogs/es/Counter.json"
+go-intl check -layout namespaces -base "$catalogs/en/Counter.json" "$catalogs/es/Counter.json"
+merged=$(mktemp -d)
+mkdir -p "$merged/es"
+go-intl merge -layout namespaces -base "$catalogs/en/Counter.json" "$catalogs/es/Counter.json" > "$merged/es/Counter.json"
+go-intl check -layout namespaces -base "$catalogs/en/Counter.json" "$merged/es/Counter.json"
+```
+
+Namespace extraction requires `-namespace`, selects full native keys beneath that dotted prefix, and removes it once: `Counter.title` becomes `title`. Dotted namespaces such as `auth.errors` work too. A message named exactly `auth` is separate from the descendants selected by `-namespace auth`. Extraction still validates all definitions for the selected locale before filtering; an unmatched namespace is an error.
+
+`check` and `merge` take explicit file paths, not directory roots or quoted globs. Checking uses full keys across files for each locale, so `common.title` cannot satisfy a missing `auth.title`. Merging requires matching namespace stems, preserves extra target keys and empty translations, and writes relative keys as JSON. Keep the original namespace stem, the target locale as the immediate parent directory, and a `.json` extension when checking merged output. Never redirect output over an input file; replace the target only after validation succeeds.
+
 ## Ahead-of-time compilation
 
 AOT moves translation file decoding and ICU pattern parsing into the build process, with two supported approaches below.

@@ -19,9 +19,12 @@ import (
 
 // usage describes each command and the output destination.
 const usage = `Usage:
-  go-intl extract [-locale en] [file.go|directory ...]      Write Go messages as JSON to stdout
-  go-intl merge -base locales/en.json locales/fr.yaml       Fill missing target keys and write JSON to stdout
-  go-intl check -base locales/en.json [locale-file ...]     Compile messages and report missing keys
+  go-intl extract [-locale en] [-layout files|namespaces] [-namespace auth] [file.go|directory ...]
+      Write Go messages as JSON to stdout; namespaces requires -namespace
+  go-intl merge [-layout files|namespaces] -base locale-file target-file
+      Fill missing target keys and write JSON to stdout
+  go-intl check [-layout files|namespaces] -base locale-file [target-file ...]
+      Compile messages and report missing keys
   go-intl compile -default en [-format go|binary] [-package locales] [-func NewCatalog] [-layout files|namespaces] [-out file] path ...
 `
 
@@ -47,10 +50,12 @@ func run(args []string, out io.Writer) error {
 	}
 	flags := flag.NewFlagSet(args[0], flag.ContinueOnError)
 	flags.SetOutput(io.Discard)
-	var base, locale string
+	layout := flags.String("layout", "files", "catalog layout: files or namespaces")
+	var base, locale, namespace string
 	switch args[0] {
 	case "extract":
 		flags.StringVar(&locale, "locale", "en", "locale to extract")
+		flags.StringVar(&namespace, "namespace", "", "namespace to extract as relative keys")
 	case "merge", "check":
 		flags.StringVar(&base, "base", "", "reference catalog file")
 	default:
@@ -62,29 +67,53 @@ func run(args []string, out io.Writer) error {
 		}
 		return err
 	}
+	if err := validateCatalogLayout(*layout); err != nil {
+		return err
+	}
 	if args[0] == "extract" {
+		if *layout == "namespaces" {
+			if err := validateExtractNamespace(namespace); err != nil {
+				return err
+			}
+		} else if namespace != "" {
+			return errors.New("extract -namespace requires -layout namespaces")
+		}
 		messages, err := extract(locale, flags.Args())
 		if err != nil {
 			return err
+		}
+		if *layout == "namespaces" {
+			messages, err = relativeNamespaceMessages(messages, namespace)
+			if err != nil {
+				return err
+			}
 		}
 		return writeJSON(out, messages)
 	}
 	if base == "" {
 		return fmt.Errorf("%s requires -base", args[0])
 	}
-	reference, err := readCatalog(base)
+	reference, err := readCatalog(base, *layout)
 	if err != nil {
 		return err
 	}
 	if args[0] == "check" {
-		return check(reference, base, flags.Args())
+		return check(
+			reference,
+			base,
+			flags.Args(),
+			*layout,
+		)
 	}
 	if flags.NArg() != 1 {
 		return errors.New("merge requires exactly one target locale file")
 	}
-	target, err := readCatalog(flags.Arg(0))
+	target, err := readCatalog(flags.Arg(0), *layout)
 	if err != nil {
 		return err
+	}
+	if *layout == "namespaces" && catalogNamespace(base) != catalogNamespace(flags.Arg(0)) {
+		return errors.New("merge requires matching base and target namespaces")
 	}
 	for _, source := range []intl.Source{reference, target} {
 		if _, err := intl.New(source.Locale(), source); err != nil {
@@ -93,24 +122,18 @@ func run(args []string, out io.Writer) error {
 	}
 	merged := reference.Messages()
 	maps.Copy(merged, target.Messages())
+	if *layout == "namespaces" && len(merged) > 0 {
+		// Both files have the same namespace, so strip it once to keep the output reloadable.
+		merged, err = relativeNamespaceMessages(merged, catalogNamespace(base))
+		if err != nil {
+			return err
+		}
+	}
 	return writeJSON(out, merged)
 }
 
-// readCatalog applies the same format and filename rules as the library.
-func readCatalog(filename string) (intl.Source, error) {
-	name := filepath.Base(filename)
-	if strings.ContainsAny(name, "*?[") {
-		return intl.Source{}, fmt.Errorf("expected a single locale filename, got %q", filename)
-	}
-	sources, err := intl.LoadFS(os.DirFS(filepath.Dir(filename)), name)
-	if err != nil {
-		return intl.Source{}, fmt.Errorf("read %q: %w", filename, err)
-	}
-	return sources[0], nil
-}
-
 // check validates all source patterns and requires every target locale to cover the base keys.
-func check(base intl.Source, basePath string, filenames []string) error {
+func check(base intl.Source, basePath string, filenames []string, layout string) error {
 	path, err := filepath.Abs(basePath)
 	if err != nil {
 		return err
@@ -129,7 +152,7 @@ func check(base intl.Source, basePath string, filenames []string) error {
 			continue
 		}
 		seen[path] = struct{}{}
-		source, err := readCatalog(path)
+		source, err := readCatalog(path, layout)
 		if err != nil {
 			return err
 		}

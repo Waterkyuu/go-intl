@@ -254,6 +254,28 @@ go-intl merge -base "$catalogs/en.json" "$catalogs/es.json"
 - `merge` 用源语言文本补齐缺失的键，保留已有译文，并将扁平 JSON 写到标准输出。
 - `compile` 在构建时校验翻译，将已编译指令和插值描述输出为 Go 源码（`-format go`）或二进制数据文件（`-format binary`），详见 [AOT 预编译](#aot-预编译)。
 
+### 命名空间布局
+
+默认的 `-layout files` 使用 `en.json` 等语言标签文件名。对于 `locales/en/auth.json` 这样的布局，使用 `-layout namespaces`：直接父目录提供语言，文件名主体提供区分大小写的命名空间，与 `LoadNamespacesFS` 一致。
+
+以下示例将现有客户端翻译提取为命名空间文件，并在替换目标文件前检查合并后的 JSON：
+
+```sh
+catalogs=$(mktemp -d)
+mkdir -p "$catalogs/en" "$catalogs/es"
+go-intl extract -layout namespaces -namespace Counter -locale en ./examples/clients/internal/counter > "$catalogs/en/Counter.json"
+go-intl extract -layout namespaces -namespace Counter -locale es ./examples/clients/internal/counter > "$catalogs/es/Counter.json"
+go-intl check -layout namespaces -base "$catalogs/en/Counter.json" "$catalogs/es/Counter.json"
+merged=$(mktemp -d)
+mkdir -p "$merged/es"
+go-intl merge -layout namespaces -base "$catalogs/en/Counter.json" "$catalogs/es/Counter.json" > "$merged/es/Counter.json"
+go-intl check -layout namespaces -base "$catalogs/en/Counter.json" "$merged/es/Counter.json"
+```
+
+命名空间提取必须指定 `-namespace`，从原生完整 key 中选择该点分前缀的后代，并仅移除一次前缀：`Counter.title` 输出为 `title`。也支持 `auth.errors` 等点分命名空间。独立消息 `auth` 不属于 `-namespace auth` 选择的后代。提取仍会先校验所选语言的全部定义，再进行筛选；没有匹配消息时返回错误。
+
+`check` 和 `merge` 接收显式文件路径，不接收目录根路径或带引号的 glob。检查时按语言聚合完整 key，因此 `common.title` 不能补足缺失的 `auth.title`。合并要求两边的命名空间文件名主体相同，保留目标额外 key 和空译文，并输出相对 key 的 JSON。检查合并产物时，保留原命名空间文件名主体、以目标语言作为直接父目录，并使用 `.json` 扩展名。不要将输出直接重定向到输入文件；应在校验通过后再替换目标。
+
 ## AOT 预编译
 
 AOT 把翻译文件和 ICU 模板的解析工作移到构建阶段，支持下面两种方式。
