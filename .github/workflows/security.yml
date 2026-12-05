@@ -3,8 +3,15 @@ name: Security
 on:
   push:
     branches: [main, "release/**"]
+    paths: &go-security-paths
+      - '**/*.go'
+      - '**/go.mod'
+      - '**/go.sum'
+      - 'go.work'
+      - 'go.work.sum'
   pull_request:
     branches: [main, "release/**"]
+    paths: *go-security-paths
   schedule:
     - cron: '0 0 * * 1'
 

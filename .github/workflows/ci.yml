@@ -3,8 +3,17 @@ name: CI
 on:
   push:
     branches: [main, "release/**"]
+    paths: &go-ci-paths
+      - '**/*.go'
+      - '**/go.mod'
+      - '**/go.sum'
+      - 'go.work'
+      - 'go.work.sum'
+      - '.golangci.yml'
+      - '.golangci.yaml'
   pull_request:
     branches: [main, "release/**"]
+    paths: *go-ci-paths
 
 permissions:
   contents: read
