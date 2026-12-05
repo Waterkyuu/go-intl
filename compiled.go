@@ -3,7 +3,6 @@ package intl
 import (
 	"fmt"
 	"strconv"
-	"strings"
 
 	"golang.org/x/text/language"
 )
@@ -75,18 +74,16 @@ func NewCompiled(data CompiledCatalog) (*Catalog, error) {
 		return nil, fmt.Errorf("compiled default locale %q: %w", data.DefaultLocale, err)
 	}
 	locales := make([]dictionary, 0, len(data.Locales))
-	tags := make([]language.Tag, 0, len(data.Locales))
-	indices := make(map[language.Tag]int, len(data.Locales))
+	seen := make(map[language.Tag]struct{}, len(data.Locales))
 	for _, locale := range data.Locales {
 		tag, err := language.Parse(locale.Locale)
 		if err != nil {
 			return nil, fmt.Errorf("compiled locale %q: %w", locale.Locale, err)
 		}
-		if _, exists := indices[tag]; exists {
+		if _, exists := seen[tag]; exists {
 			return nil, fmt.Errorf("duplicate compiled locale %q", tag)
 		}
-		indices[tag] = len(locales)
-		tags = append(tags, tag)
+		seen[tag] = struct{}{}
 		d := newDictionary(tag)
 		d.keys = make(map[string]int, len(locale.Messages))
 		d.programs = make([]compiledMessage, 0, len(locale.Messages))
@@ -101,28 +98,14 @@ func NewCompiled(data CompiledCatalog) (*Catalog, error) {
 			if err != nil {
 				return nil, fmt.Errorf("compiled %s key %q: %w", tag, msg.Key, err)
 			}
-			idx := len(d.programs)
-			d.keys[msg.Key] = idx
-			d.programs = append(d.programs, program)
-			if dot := strings.LastIndexByte(msg.Key, '.'); dot >= 0 {
-				ns := msg.Key[:dot]
-				if d.namespaces[ns] == nil {
-					d.namespaces[ns] = make(map[string]int)
-				}
-				d.namespaces[ns][msg.Key[dot+1:]] = idx
-			}
+			d.addMessage(msg.Key, program)
 		}
 		locales = append(locales, d)
 	}
-	if _, exists := indices[base]; !exists {
+	if _, exists := seen[base]; !exists {
 		return nil, fmt.Errorf("missing compiled default locale %q", base)
 	}
-	return assembleCatalog(
-		base,
-		locales,
-		tags,
-		indices,
-	), nil
+	return assembleCatalog(base, locales), nil
 }
 
 // restoreMessage copies a generated program so its caller cannot mutate the published catalog.

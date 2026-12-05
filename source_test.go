@@ -77,6 +77,17 @@ func TestLoadFSInvalidDocuments(t *testing.T) {
 		{"YAML boolean leaf", "en.yaml", "a: true"},
 		{"YAML second document", "en.yaml", "a: hi\n---\nb: bye"},
 		{"YAML numeric key", "en.yaml", "a:\n  2: hi"},
+		{"YAML numeric key after merge", "en.yaml", "<<: {}\n1: Numeric"},
+		{"YAML numeric key before merge", "en.yaml", "1: Numeric\n<<: {}"},
+		{"YAML boolean key with merge", "en.yaml", "<<: {}\ntrue: Boolean"},
+		{"YAML null key with merge", "en.yaml", "<<: {}\nnull: Null"},
+		{"YAML nested numeric key with merge", "en.yaml", "<<: {}\nmenu:\n  1: Numeric"},
+		{"YAML nested merge numeric key", "en.yaml", "menu:\n  <<: {}\n  1: Numeric"},
+		{"YAML inline merge numeric key", "en.yaml", "<<: {1: Numeric}"},
+		{"YAML merge sequence numeric key", "en.yaml", "<<: [{save: Save}, {1: Numeric}]"},
+		{"YAML invalid merge key tag", "en.yaml", "!!merge 1: Numeric"},
+		{"YAML recursive alias", "en.yaml", "menu: &menu\n  child: *menu"},
+		{"YAML recursive merge", "en.yaml", "menu: &menu\n  <<: *menu"},
 		{"invalid CSV header", "en.csv", "id,text\na,hi"},
 		{"invalid CSV record", "en.csv", "key,message\na,hi,bye"},
 		{"duplicate CSV record", "en.csv", "key,message\na,hi\na,bye"},
@@ -115,6 +126,56 @@ func TestLoadFSYAMLAnchors(t *testing.T) {
 	}
 	if !maps.Equal(got[0].messages, want) {
 		t.Fatalf("got %v, want %v", got[0].messages, want)
+	}
+}
+
+// TestLoadFSYAMLMergeKeys preserves string keys and YAML merge precedence during key validation.
+func TestLoadFSYAMLMergeKeys(t *testing.T) {
+	cases := []struct {
+		// name describes the merge behavior being preserved.
+		name string
+		// content contains a valid YAML catalog with merge keys.
+		content string
+		// want contains the resolved messages after merge precedence is applied.
+		want map[string]string
+	}{
+		{
+			name:    "quoted keys",
+			content: "<<: {}\n'1': Numeric\n'true': Boolean",
+			want:    map[string]string{"1": "Numeric", "true": "Boolean"},
+		},
+		{
+			name:    "quoted merge spelling",
+			content: "'<<': Literal",
+			want:    map[string]string{"<<": "Literal"},
+		},
+		{
+			name:    "explicit override",
+			content: "<<: {save: Default, cancel: Cancel}\nsave: Save",
+			want:    map[string]string{"save": "Save", "cancel": "Cancel"},
+		},
+		{
+			name:    "sequence precedence",
+			content: "<<: [{save: First}, {save: Second, cancel: Cancel}]",
+			want:    map[string]string{"save": "First", "cancel": "Cancel"},
+		},
+		{
+			name:    "nested merge",
+			content: "<<: {menu: {<<: {save: Default}, save: Save}}",
+			want:    map[string]string{"menu.save": "Save"},
+		},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			files := fstest.MapFS{"en.yaml": &fstest.MapFile{Data: []byte(tc.content)}}
+			got, err := LoadFS(files, "en.yaml")
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !maps.Equal(got[0].messages, tc.want) {
+				t.Fatalf("got %v, want %v", got[0].messages, tc.want)
+			}
+		})
 	}
 }
 
