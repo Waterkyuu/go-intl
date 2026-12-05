@@ -1,8 +1,8 @@
 ---
 name: go-intl-best-practice
-description: Implement, migrate, or review internationalization in Go applications with github.com/waterkyuu/go-intl. Covers catalog setup, locale negotiation, namespaces, ICU-style messages, formatting, translation files, and the go-intl CLI. Use when the user specifies go-intl or the project already depends on it.
+description: Implement, migrate, or review internationalization in Go applications with github.com/waterkyuu/go-intl. Covers catalog setup, AOT compilation, locale negotiation, namespaces, ICU-style messages, formatting, translation files, and the go-intl CLI. Use when the user specifies go-intl or the project already depends on it.
 metadata:
-  version: "0.1.0"
+  version: "0.2"
 ---
 
 # go-intl Best Practices
@@ -13,10 +13,11 @@ Read the reference relevant to the task:
 
 - For plurals, branches, rich text, or localized numbers and dates, read [Messages and formatting](references/messages.md).
 - For loading, embedding, splitting native Go messages or translation files, extracting, or checking translations, read [Catalogs and CLI](references/catalogs-and-cli.md).
+- When AOT is needed, read [AOT practices](references/aot.md).
 
 ## Lifecycle: build a catalog, then bind a locale
 
-Call `intl.New` at application startup to compile messages once, then reuse the read-only `*intl.Catalog`.
+For dynamic sources, call `intl.New` at application startup to compile messages once, then reuse the read-only `*intl.Catalog`.
 
 Terminal and desktop applications can keep an `intl.Translator` in a model or window. HTTP applications bind an `intl.Locale` or translator for each request.
 
