@@ -37,7 +37,7 @@ func BenchmarkCatalogBuild(b *testing.B) {
 		b.Run(fmt.Sprint(size), func(b *testing.B) {
 			b.ReportAllocs()
 			for b.Loop() {
-				if _, err := New("en", source); err != nil {
+				if _, err := New("en", []Source{source}); err != nil {
 					b.Fatal(err)
 				}
 			}
@@ -59,7 +59,7 @@ func BenchmarkJSONStartup(b *testing.B) {
 		if err != nil {
 			b.Fatal(err)
 		}
-		if _, err := New("en", sources...); err != nil {
+		if _, err := New("en", sources); err != nil {
 			b.Fatal(err)
 		}
 	}
@@ -68,7 +68,7 @@ func BenchmarkJSONStartup(b *testing.B) {
 // BenchmarkTranslate measures successful public-API calls after catalog construction.
 func BenchmarkTranslate(b *testing.B) {
 	messages, queries := benchmarkMessages(1024)
-	catalog, err := New("en", Define("en", messages))
+	catalog, err := New("en", []Source{Define("en", messages)})
 	if err != nil {
 		b.Fatal(err)
 	}
@@ -161,7 +161,7 @@ func BenchmarkTranslate(b *testing.B) {
 func BenchmarkCatalogInterpolation1024(b *testing.B) {
 	messages, _ := benchmarkMessages(1024)
 	messages["screen.item"] = "Item {id}."
-	catalog, err := New("en", Define("en", messages))
+	catalog, err := New("en", []Source{Define("en", messages)})
 	if err != nil {
 		b.Fatal(err)
 	}
@@ -184,7 +184,7 @@ func BenchmarkLocalizedPlural(b *testing.B) {
 	for locale, want := range map[string]string{"en": "12,345", "fr": "12\u00a0345", "ar": "١٢٬٣٤٥"} {
 		b.Run(locale, func(b *testing.B) {
 			source := Define(locale, map[string]string{"items": "{count, plural, other {#}}"})
-			catalog, err := New(locale, source)
+			catalog, err := New(locale, []Source{source})
 			if err != nil {
 				b.Fatal(err)
 			}
@@ -203,7 +203,7 @@ func BenchmarkLocalizedPlural(b *testing.B) {
 // BenchmarkSingleInterpolation measures public translations with a bound translator and a prepared argument map.
 func BenchmarkSingleInterpolation(b *testing.B) {
 	for _, pattern := range []string{"{id}", "{id} online", "Hello, {id}", "Hello, {id}!", "Item {id}."} {
-		catalog, err := New("en", Define("en", map[string]string{"message": pattern}))
+		catalog, err := New("en", []Source{Define("en", map[string]string{"message": pattern})})
 		if err != nil {
 			b.Fatal(err)
 		}
@@ -244,7 +244,7 @@ func BenchmarkPlainInterpolation(b *testing.B) {
 		{"{long}/{long}", strings.Repeat("x", 4096) + "/" + strings.Repeat("x", 4096)},
 	} {
 		b.Run(tc.pattern, func(b *testing.B) {
-			catalog, err := New("en", Define("en", map[string]string{"message": tc.pattern}))
+			catalog, err := New("en", []Source{Define("en", map[string]string{"message": tc.pattern})})
 			if err != nil {
 				b.Fatal(err)
 			}
@@ -514,7 +514,7 @@ func messageSyntaxCases() []messageSyntaxCase {
 // translator constructs a catalog and validates output before benchmark timing begins.
 func (tc messageSyntaxCase) translator(t testing.TB) Translator {
 	t.Helper()
-	catalog, err := New(tc.locale, Define(tc.locale, map[string]string{"message": tc.pattern}))
+	catalog, err := New(tc.locale, []Source{Define(tc.locale, map[string]string{"message": tc.pattern})})
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -67,7 +67,7 @@ func BenchmarkTranslation(b *testing.B) {
 // benchmark verifies and warms each single-message dictionary before its timed loop.
 func (tc interpolation) benchmark(b *testing.B) {
 	b.Run("go-intl", func(b *testing.B) {
-		catalog, err := intl.New("en", intl.Define("en", map[string]string{"message": tc.pattern}))
+		catalog, err := intl.New("en", []intl.Source{intl.Define("en", map[string]string{"message": tc.pattern})})
 		if err != nil {
 			b.Fatal(err)
 		}
@@ -113,7 +113,7 @@ func benchmarkLookupsAndPlural(b *testing.B) {
 		probes[i] = strings.Clone(keys[(i*541+13)&(len(keys)-1)])
 	}
 
-	catalog, err := intl.New("en", intl.Define("en", messages))
+	catalog, err := intl.New("en", []intl.Source{intl.Define("en", messages)})
 	if err != nil {
 		b.Fatal(err)
 	}

@@ -468,7 +468,7 @@ func TestTranslationMock2000(t *testing.T) {
 	for _, locale := range []string{"en", "fr", "ar", "ru", "zh"} {
 		sources = append(sources, Define(locale, messages[locale]))
 	}
-	catalog, err := New("en", sources...)
+	catalog, err := New("en", sources)
 	if err != nil {
 		t.Fatal(err)
 	}
