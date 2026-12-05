@@ -32,20 +32,21 @@ import (
 // main demonstrates regional fallback, matching, and error-aware rendering.
 func main() {
     catalog, err := intl.New("en",
-        intl.Define("en", map[string]string{
-            "auth.title": "Sign in",
-            "auth.hello": "Hello, {name}!",
-            "auth.help": "Contact support",
-            "auth.optional": "Default text",
-        }),
-        intl.Define("fr", map[string]string{
-            "auth.title": "Connexion",
-        }),
-        intl.Define("fr-CA", map[string]string{
-            "auth.hello": "Allô, {name}!",
-            "auth.optional": "",
-        }),
-    )
+        []intl.Source{
+            intl.Define("en", map[string]string{
+                "auth.title":    "Sign in",
+                "auth.hello":    "Hello, {name}!",
+                "auth.help":     "Contact support",
+                "auth.optional": "Default text",
+            }),
+            intl.Define("fr", map[string]string{
+                "auth.title": "Connexion",
+            }),
+            intl.Define("fr-CA", map[string]string{
+                "auth.hello":    "Allô, {name}!",
+                "auth.optional": "",
+            }),
+        })
     if err != nil {
         log.Fatal(err)
     }
@@ -97,6 +98,39 @@ For the example above, a Canadian French lookup checks `fr-CA`, then its registe
 The greeting is Canadian French, the title comes from French, and help comes from English. An explicitly empty message is a successful lookup and stops fallback. Omit a key if it should inherit another language's translation.
 
 A fallback message uses the formatting and plural rules of the language supplying that message. Standalone helpers such as `locale.Number` use the selected locale instead. The default locale must have a source, even if its map is empty.
+
+## Configure optional fallback languages
+
+In v0.2, `New` accepts a source slice followed by optional fallback settings. Pass the slice directly, without `sources...`. Existing native Go definitions must be wrapped in `[]intl.Source{...}`. You do not need fallback options to continue using the default language as a fallback.
+
+The following examples assume all named languages have loaded sources:
+
+```go
+catalog, err := intl.New("en", sources)
+catalog, err = intl.New("en", sources, intl.WithFallbacks("fr", "de"))
+```
+
+The second call gives Italian the chain `it → fr → de → en`. The default language is automatically deferred to the last fallback, even if explicitly listed earlier. When the default itself is selected, it is checked first and is not repeated.
+
+Override automatic CLDR parents for specific selected languages with `WithLocaleFallbacks`:
+
+```go
+catalog, err := intl.New("en", sources,
+    intl.WithFallbacks("fr"),
+    intl.WithLocaleFallbacks(map[string][]string{
+        "zh-HK": {"zh-TW"},
+        "es-MX": {"es-ES", "es"},
+    }),
+)
+```
+
+This checks `es-MX → es-ES → es → fr → en`. A rule matches the final selected locale, not the raw user preference. If no rule matches, automatic parent lookup remains in place before shared fallbacks. An explicit empty list skips automatic parents, while retaining shared fallbacks and the default. Explicit lists do not expand parents or recursively apply other rules.
+
+All rule keys and targets must be valid, loaded locales; otherwise initialization fails. Repeated list entries are normalized and deduplicated. Canonical duplicate rule keys are rejected. Both options snapshot their inputs, so subsequent changes to the original map or slice do not affect catalogs. Repeating an option replaces its entire corresponding list or rule map.
+
+The default's loaded parents remain reachable before the final default. With regional default `en-GB`, a French lookup now checks `fr → en → en-GB`, rather than `fr → en-GB → en`. Review overlapping messages in the default and its parents when migrating. Selecting `en-GB` directly still checks its own messages first.
+
+`NewCompiled`, `LoadCompiled`, and regenerated Go constructors accept the same options. Binary and instruction formats are unchanged. Fallback options are runtime policy and are not serialized by `WriteCompiled` or `GenerateGo`; pass them when constructing the runtime catalog. Regenerate Go output with the v0.2 compiler to pass options to its constructor.
 
 ## Match request preferences
 
