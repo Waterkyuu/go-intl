@@ -87,11 +87,12 @@ func checkGeneratedPackage(t *testing.T, env aotEnvironment) {
 	dir := t.TempDir()
 	input := filepath.Join(dir, "locales")
 	putFixture(t, input, "en/Menu.json", `{
-		"hello":"Hi {name}", "empty":"", "literal":"'{quoted}'",
+		"hello":"Hi {name}", "empty":"", "literal":"'{quoted}'", "help":"Help",
 		"items":"{n, plural, offset:1 =0 {none} one {one} other {# guests}}",
 		"rich":"<b>{name}</b>", "number":"{n, number}", "date":"{d, date, short}"
 	}`)
 	putFixture(t, input, "fr/Menu.yaml", "hello: Bonjour {name}\n")
+	putFixture(t, input, "de/Menu.json", `{"help":"Hilfe"}`)
 	output := filepath.Join(dir, "locales_gen.go")
 	args := []string{"compile", "-default", "en", "-layout", "namespaces", "-out", output, input}
 	env.runCLI(t, args)
@@ -121,9 +122,9 @@ var compiledLocales []byte
 
 // TestGenerated checks both public AOT entry points without reading runtime translation files.
 func TestGenerated(t *testing.T) {
-    for _, load := range []func() (*intl.Catalog, error){
+    for _, load := range []func(...intl.Option) (*intl.Catalog, error){
         NewCatalog,
-        func() (*intl.Catalog, error) { return intl.LoadCompiled(compiledLocales) },
+        func(options ...intl.Option) (*intl.Catalog, error) { return intl.LoadCompiled(compiledLocales, options...) },
     } {
         c, err := load()
         if err != nil { t.Fatal(err) }
@@ -139,6 +140,12 @@ func TestGenerated(t *testing.T) {
         if raw, ok := view.Raw("literal"); !ok || raw != "'{quoted}'" { t.Fatal(raw, ok) }
         when := time.Date(2026, 5, 4, 18, 15, 0, 0, time.UTC)
         if _, err := view.Format("date", intl.Values{"d":when}); err != nil { t.Fatal(err) }
+        configured, err := load(intl.WithFallbacks("de"))
+        if err != nil { t.Fatal(err) }
+        if got := configured.Translations("fr", "Menu")("help"); got != "Hilfe" { t.Fatal(got) }
+        configured, err = load(intl.WithLocaleFallbacks(map[string][]string{"fr": {"de"}}))
+        if err != nil { t.Fatal(err) }
+        if got := configured.Translations("fr", "Menu")("help"); got != "Hilfe" { t.Fatal(got) }
     }
 }
 `)

@@ -81,7 +81,7 @@ func largeAOTFixture(t testing.TB, size int) (fs.FS, CompiledCatalog, int) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	catalog, err := New("en", sources...)
+	catalog, err := New("en", sources)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -103,7 +103,7 @@ func largeAOTLoaders(files fs.FS, data CompiledCatalog) []largeAOTLoader {
 			if err != nil {
 				return nil, err
 			}
-			return New("en", sources...)
+			return New("en", sources)
 		}},
 		{name: "AOT", load: func() (*Catalog, error) { return NewCompiled(data) }},
 		{name: "AOTFile", load: func() (*Catalog, error) {

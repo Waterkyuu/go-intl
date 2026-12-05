@@ -61,16 +61,17 @@ import (
 
 func main() {
 	catalog, err := intl.New("en",
-		intl.Define("en", map[string]string{
-			"Inbox.title": "Inbox",
-			"Inbox.hello": "Hello, {name}!",
-			"Inbox.count": "{n, plural, =0 {No unread messages} one {# unread message} other {# unread messages}}",
-			"Inbox.state": "{online, select, true {Online} other {Offline}}",
-		}),
-		intl.Define("fr", map[string]string{
-			"Inbox.title": "Boîte de réception",
-		}),
-	)
+		[]intl.Source{
+			intl.Define("en", map[string]string{
+				"Inbox.title": "Inbox",
+				"Inbox.hello": "Hello, {name}!",
+				"Inbox.count": "{n, plural, =0 {No unread messages} one {# unread message} other {# unread messages}}",
+				"Inbox.state": "{online, select, true {Online} other {Offline}}",
+			}),
+			intl.Define("fr", map[string]string{
+				"Inbox.title": "Boîte de réception",
+			}),
+		})
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -91,7 +92,30 @@ fmt.Println(fr("Inbox.title"))                      // Boîte de réception
 fmt.Println(fr("Inbox.count", intl.Values{"n": 2})) // 2 unread messages
 ```
 
-The first argument to `intl.New` sets the fallback language. Here, `"en"` supplies the missing French translation for `Inbox.count`. To change the fallback, pass the desired language tag and include a source for that language.
+The first argument to `intl.New` sets the default language. It is also the final message fallback and must have a source. Without options, lookup checks the selected language, its loaded CLDR parents, the default's loaded parents, and finally the default language. When the default itself is selected, it is checked first.
+
+Pass sources as a `[]intl.Source` slice. Fallback options are optional:
+
+```go
+catalog, err := intl.New("en", sources)
+catalog, err = intl.New("en", sources, intl.WithFallbacks("fr"))
+```
+
+`WithFallbacks("fr", "de")` supplies a shared ordered list. `WithLocaleFallbacks` replaces automatic parent lookup for specific selected languages:
+
+```go
+catalog, err := intl.New("en", sources,
+    intl.WithFallbacks("fr"),
+    intl.WithLocaleFallbacks(map[string][]string{
+        "zh-HK": {"zh-TW"},
+        "es-MX": {"es-ES", "es"},
+    }),
+)
+```
+
+For `es-MX`, this checks `es-MX → es-ES → es → fr → en`. Rule keys and list entries must name loaded languages. Explicit lists do not expand parents or follow other rules. Empty locale lists skip automatic parents. Repeated languages are checked once; the default is always deferred to the end of fallback, even if explicitly listed earlier. Options snapshot their inputs. Formatting errors do not retry another language.
+
+Version 0.2 changes the `New` source argument from variadic sources to a slice. See the [v0.2 migration guide](./MIGRATING-v0.2.md), including AOT configuration and the default-last lookup rule.
 
 ## Translation files
 
@@ -117,7 +141,7 @@ func Load() (*intl.Catalog, error) {
 	if err != nil {
 		return nil, err
 	}
-	return intl.New("en", sources...)
+	return intl.New("en", sources)
 }
 ```
 

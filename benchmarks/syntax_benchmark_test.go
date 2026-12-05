@@ -401,7 +401,7 @@ func formattingComparisons() []syntaxComparison {
 // prepare binds both implementations and warms their rendering paths after checking equal output.
 func (tc syntaxComparison) prepare(t testing.TB) (intl.Translator, *i18n.Localizer, *i18n.LocalizeConfig) {
 	t.Helper()
-	catalog, err := intl.New(tc.locale, intl.Define(tc.locale, map[string]string{"message": tc.pattern}))
+	catalog, err := intl.New(tc.locale, []intl.Source{intl.Define(tc.locale, map[string]string{"message": tc.pattern})})
 	if err != nil {
 		t.Fatal(err)
 	}

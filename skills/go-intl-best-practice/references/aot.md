@@ -2,6 +2,8 @@
 
 AOT compiles translation files and ICU patterns during the build. Runtime loading still validates compiled data and constructs catalog indexes and locale formatters. It uses the existing renderer and preserves language matching, per-key fallback, namespaces, empty translations, `Raw`, and `Has`.
 
+In v0.2, `NewCompiled(data, options...)`, `LoadCompiled(data, options...)`, and regenerated Go constructors accept `WithFallbacks` and `WithLocaleFallbacks`. These options are runtime policy: they are not serialized by `GenerateGo` or `WriteCompiled` and must be supplied when loading. Existing artifact formats remain compatible. Without options, the default language is still added automatically as the final fallback; a selected default is checked first. Regenerate Go output with the v0.2 compiler before passing options to its generated constructor.
+
 ## Choose a deployment model
 
 | Requirement | Approach | Translation updates |

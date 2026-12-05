@@ -24,7 +24,7 @@ func BenchmarkLoadCompiled(b *testing.B) {
 			for i := range 1024 {
 				messages[fmt.Sprintf("screen.item%04d", i)] = pattern
 			}
-			catalog, err := New("en", Define("en", messages))
+			catalog, err := New("en", []Source{Define("en", messages)})
 			if err != nil {
 				b.Fatal(err)
 			}
@@ -102,7 +102,7 @@ func TestCompiledBinaryCatalogValidation(t *testing.T) {
 
 // TestCompiledBinaryEncoding fixes the version-one payload layout independently of the decoder.
 func TestCompiledBinaryEncoding(t *testing.T) {
-	catalog, err := New("en", Define("en", map[string]string{"x": "Hi"}))
+	catalog, err := New("en", []Source{Define("en", map[string]string{"x": "Hi"})})
 	if err != nil {
 		t.Fatal(err)
 	}

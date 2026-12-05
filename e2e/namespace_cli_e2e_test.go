@@ -34,7 +34,7 @@ var _ = intl.Define("en", map[string]string{
 	if err != nil {
 		t.Fatal(err)
 	}
-	catalog, err := intl.New("en", sources...)
+	catalog, err := intl.New("en", sources)
 	if err != nil {
 		t.Fatal(err)
 	}

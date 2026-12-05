@@ -61,16 +61,17 @@ import (
 
 func main() {
 	catalog, err := intl.New("en",
-		intl.Define("en", map[string]string{
-			"Inbox.title": "Inbox",
-			"Inbox.hello": "Hello, {name}!",
-			"Inbox.count": "{n, plural, =0 {No unread messages} one {# unread message} other {# unread messages}}",
-			"Inbox.state": "{online, select, true {Online} other {Offline}}",
-		}),
-		intl.Define("fr", map[string]string{
-			"Inbox.title": "Boîte de réception",
-		}),
-	)
+		[]intl.Source{
+			intl.Define("en", map[string]string{
+				"Inbox.title": "Inbox",
+				"Inbox.hello": "Hello, {name}!",
+				"Inbox.count": "{n, plural, =0 {No unread messages} one {# unread message} other {# unread messages}}",
+				"Inbox.state": "{online, select, true {Online} other {Offline}}",
+			}),
+			intl.Define("fr", map[string]string{
+				"Inbox.title": "Boîte de réception",
+			}),
+		})
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -91,7 +92,7 @@ fmt.Println(fr("Inbox.title"))                      // Boîte de réception
 fmt.Println(fr("Inbox.count", intl.Values{"n": 2})) // 2 unread messages
 ```
 
-`intl.New` の第 1 引数はフォールバック言語を設定します。ここでは `"en"` が、フランス語に存在しない `Inbox.count` の翻訳を提供します。変更するには、目的の言語タグを渡し、その言語の翻訳ソースを含めます。
+`intl.New` の第 1 引数は既定の言語を設定し、メッセージ検索の最後のフォールバックにも使われます。ここでは `"en"` が、フランス語に存在しない `Inbox.count` の翻訳を提供します。追加のフォールバックは `WithFallbacks` または `WithLocaleFallbacks` で設定します。[v0.2 移行ガイド](./MIGRATING-v0.2.md)も参照してください。
 
 ## 翻訳ファイル
 
@@ -117,7 +118,7 @@ func Load() (*intl.Catalog, error) {
 	if err != nil {
 		return nil, err
 	}
-	return intl.New("en", sources...)
+	return intl.New("en", sources)
 }
 ```
 

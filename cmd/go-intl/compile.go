@@ -56,7 +56,7 @@ func runCompile(args []string, out io.Writer) error {
 		}
 		sources = append(sources, source)
 	}
-	catalog, err := intl.New(*base, sources...)
+	catalog, err := intl.New(*base, sources)
 	if err != nil {
 		return err
 	}

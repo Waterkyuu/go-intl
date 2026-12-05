@@ -122,7 +122,7 @@ func main() {
     if err != nil {
         log.Fatal(err)
     }
-    catalog, err := intl.New("en", sources...)
+    catalog, err := intl.New("en", sources)
     if err != nil {
         log.Fatal(err)
     }
@@ -181,6 +181,7 @@ import (
 )
 
 // files holds translations captured at Go build time.
+//
 //go:embed locales
 var files embed.FS
 
@@ -190,7 +191,7 @@ func main() {
     if err != nil {
         log.Fatal(err)
     }
-    catalog, err := intl.New("en", sources...)
+    catalog, err := intl.New("en", sources)
     if err != nil {
         log.Fatal(err)
     }
