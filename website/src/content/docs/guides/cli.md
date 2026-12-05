@@ -1,59 +1,219 @@
 ---
 title: Catalog CLI
-description: Use the go-intl CLI to extract Go messages, check translations in CI, and merge missing catalog keys.
+description: Follow complete extraction, validation, merge, namespace, and AOT compilation workflows with commands and expected output.
 sidebar:
-  order: 5
+  order: 8
 ---
 
-## Install the CLI
+## Install and run the CLI
+
+The CLI supports `extract`, `check`, `merge`, and `compile`. Install the latest version:
 
 ```sh
 go install github.com/waterkyuu/go-intl/cmd/go-intl@latest
+go-intl help
 ```
 
-## Extract messages
-
-From a repository checkout, extract the example client's English and Spanish definitions. Extraction reads literal language tags and string map literals passed to `intl.Define`.
+If your shell cannot find `go-intl`, add your Go binary installation directory to `PATH`. Inside an application module you can also invoke the CLI through Go to use the module's selected version:
 
 ```sh
-go-intl extract -locale en ./examples/clients/internal/counter > en.json
-go-intl extract -locale es ./examples/clients/internal/counter > es.json
+go run github.com/waterkyuu/go-intl/cmd/go-intl help
 ```
 
-## Check and merge
+Use this invocation style for AOT generation to keep the compiler aligned with the runtime dependency.
 
-Use `check` in CI to validate message patterns and catch missing translations. Use `merge` to fill missing keys with source text while keeping existing translations. Write to a separate output file so the shell preserves the input.
+Put flags before positional paths. The default layout is `-layout files`, where filenames such as `en.json` determine locales. `-layout namespaces` uses parent directories as locales and filename stems as namespace prefixes.
+
+## Extract native Go definitions
+
+Extraction reads literal `intl.Define` calls without executing the application. Prepare a project:
 
 ```sh
-go-intl check -base en.json es.json
-go-intl merge -base en.json es.json > es.merged.json
+mkdir intl-cli
+cd intl-cli
+go mod init example.com/intl-cli
+go get github.com/waterkyuu/go-intl
+mkdir -p messages catalogs
 ```
+
+Create this source file:
+
+```go title="messages/messages.go"
+package messages
+
+import "github.com/waterkyuu/go-intl"
+
+// English supplies the reference messages for the auth feature.
+var English = intl.Define("en", map[string]string{
+    "auth.hello": "Hello, {name}!",
+    "auth.title": "Sign in",
+})
+
+// French intentionally omits the title to demonstrate checking and merging.
+var French = intl.Define("fr", map[string]string{
+    "auth.hello": "Bonjour, {name}!",
+})
+```
+
+Extract each locale from the directory:
+
+```sh
+go-intl extract -locale en ./messages > catalogs/en.json
+go-intl extract -locale fr ./messages > catalogs/fr.json
+```
+
+`catalogs/en.json` contains:
+
+```json
+{
+  "auth.hello": "Hello, {name}!",
+  "auth.title": "Sign in"
+}
+```
+
+`catalogs/fr.json` contains:
+
+```json
+{
+  "auth.hello": "Bonjour, {name}!"
+}
+```
+
+The extractor requires literal locale strings and literal `map[string]string` keys and values. It does not evaluate functions or dynamically assembled maps. Directory traversal skips hidden directories, vendor directories, and test files; explicitly supplied Go files can be read directly. Duplicate keys and invalid patterns are errors.
+
+## Check translation coverage
+
+Use English as the reference:
+
+```sh
+go-intl check -base catalogs/en.json catalogs/fr.json
+```
+
+This intentionally exits with a nonzero status and reports:
+
+```text
+fr: missing "auth.title"
+```
+
+`check` also validates message patterns. Runtime fallback does not count as a completed translation, so French can work in the application while this coverage check still fails. Empty strings count as present. A successful check produces no output and exits with status zero.
+
+## Merge missing keys
+
+Create a separate output directory and retain the target locale filename:
+
+```sh
+mkdir -p merged
+go-intl merge -base catalogs/en.json catalogs/fr.json > merged/fr.json
+```
+
+`merged/fr.json` contains:
+
+```json
+{
+  "auth.hello": "Bonjour, {name}!",
+  "auth.title": "Sign in"
+}
+```
+
+Existing translations, extra target keys, and intentionally empty values are preserved. Missing keys receive reference text. This is a translation starting point; it does not translate English into French. Once copied into the French source, a plural pattern is a French-locale pattern, unlike runtime fallback where the English source retains English plural rules.
+
+Validate before replacing the target:
+
+```sh
+go-intl check -base catalogs/en.json merged/fr.json
+```
+
+Expected result: no output and exit status zero. Review and translate the inserted text, then copy the reviewed file into your catalog directory. Never redirect output over an input file: the shell truncates the file before the CLI can read it.
 
 ## Work with namespace files
 
-The default layout is `-layout files`, which derives the locale from filenames such as `en.json`. Select `-layout namespaces` for files such as `locales/en/auth.json`: the immediate parent directory supplies the locale and the filename stem supplies the case-sensitive namespace. This matches `intl.LoadNamespacesFS` and supports every existing catalog input format.
-
-From the repository root, extract the client example's `Counter.*` definitions into relative-key namespace files:
+Continue in the same project. Extract only `auth.*` into relative-key files:
 
 ```sh
-catalogs=$(mktemp -d)
-mkdir -p "$catalogs/en" "$catalogs/es"
-go-intl extract -layout namespaces -namespace Counter -locale en ./examples/clients/internal/counter > "$catalogs/en/Counter.json"
-go-intl extract -layout namespaces -namespace Counter -locale es ./examples/clients/internal/counter > "$catalogs/es/Counter.json"
-go-intl check -layout namespaces -base "$catalogs/en/Counter.json" "$catalogs/es/Counter.json"
+mkdir -p namespaces/en namespaces/fr
+go-intl extract -layout namespaces -namespace auth -locale en ./messages > namespaces/en/auth.json
+go-intl extract -layout namespaces -namespace auth -locale fr ./messages > namespaces/fr/auth.json
 ```
 
-`extract` requires `-namespace` in this layout, and rejects it in the default layout. It selects descendants of that dotted prefix and strips the prefix once. For example, `Counter.title` becomes `title`; `auth.errors.invalid` becomes `invalid` with `-namespace auth.errors`. A key named exactly `auth` is not a descendant of `auth.`. The extractor validates all definitions for the chosen locale before filtering and rejects namespaces without matching messages.
+The English file contains:
 
-`check` accepts multiple explicit files and checks full keys for each locale. A translation in `common.json` cannot hide a missing message in `auth.json`. `merge` accepts one base and one target file with the same case-sensitive namespace stem; formats may differ. Existing target translations, extra keys and empty strings are preserved.
+```json
+{
+  "hello": "Hello, {name}!",
+  "title": "Sign in"
+}
+```
 
-Merged output is always JSON with relative keys. Validate it under the same namespace stem and a target-locale parent directory before replacing the target:
+The French file contains only `hello`. Check it:
 
 ```sh
-merged=$(mktemp -d)
-mkdir -p "$merged/es"
-go-intl merge -layout namespaces -base "$catalogs/en/Counter.json" "$catalogs/es/Counter.json" > "$merged/es/Counter.json"
-go-intl check -layout namespaces -base "$catalogs/en/Counter.json" "$merged/es/Counter.json"
+go-intl check -layout namespaces -base namespaces/en/auth.json namespaces/fr/auth.json
 ```
 
-Do not use `Counter.merged.json`: its namespace would be `Counter.merged`. JSON output must use `.json` even when its input was YAML, TOML or CSV. Never redirect over an input file. `check` and `merge` take explicit file paths, not directory roots or quoted globs. The `compile` command also supports `-layout namespaces` and retains its directory and glob expansion.
+Expected failure:
+
+```text
+fr: missing "auth.title"
+```
+
+Merge into the same namespace stem under a target-locale directory:
+
+```sh
+mkdir -p merged/fr
+go-intl merge -layout namespaces -base namespaces/en/auth.json namespaces/fr/auth.json > merged/fr/auth.json
+go-intl check -layout namespaces -base namespaces/en/auth.json merged/fr/auth.json
+```
+
+The check succeeds silently. `merged/fr/auth.json` contains:
+
+```json
+{
+  "hello": "Bonjour, {name}!",
+  "title": "Sign in"
+}
+```
+
+Namespace rules:
+
+- `extract` requires `-namespace` with this layout and rejects it in the default layout. It selects descendants of the prefix and removes that prefix once. `auth.errors.invalid` becomes `invalid` with `-namespace auth.errors`; a key named exactly `auth` is not a descendant of `auth.`.
+- The extractor validates the selected locale before filtering. A namespace without matching descendants is an error.
+- `check` accepts multiple target files and compares full keys for each locale. A key in `common.json` cannot satisfy a missing `auth` key.
+- `merge` accepts exactly one target, with the same case-sensitive namespace stem as the base. Input formats may differ.
+- Merge output is always flat JSON, even when inputs are YAML, TOML, or CSV. Save it as a JSON catalog with the correct locale and namespace identity.
+
+Do not name the output `auth.merged.json`: that creates the namespace `auth.merged`. Likewise, in the default layout use `merged/fr.json` rather than a filename that no longer identifies French.
+
+## Compile AOT artifacts
+
+Using the complete English and merged French catalogs from the earlier file-layout workflow:
+
+```sh
+mkdir -p generated
+go-intl compile -default en -format go -package generated -out generated/locales_gen.go catalogs/en.json merged/fr.json
+go-intl compile -default en -format binary -out locales.intl catalogs/en.json merged/fr.json
+```
+
+These commands create a Go source file and a binary catalog; successful named-output compilation produces no stdout. Use `-layout namespaces` for language directories. See [AOT](../aot/) for complete applications that load each artifact and show their translation output.
+
+| Compile option | Default         | Meaning                                         |
+| -------------- | --------------- | ----------------------------------------------- |
+| `-default`     | Required        | Application fallback locale; must have a source |
+| `-layout`      | `files`         | `files` or `namespaces`                         |
+| `-format`      | `go`            | `go` or `binary`; not inferred from extension   |
+| `-package`     | `locales`       | Generated Go package                            |
+| `-func`        | `NewCatalog`    | Generated Go constructor                        |
+| `-out`         | Standard output | Named output file; `-` also means stdout        |
+
+Named outputs are written through a temporary file and replaced after successful generation. Create the output directory first. The compiler rejects output paths aliasing an input catalog.
+
+## Path handling and CI
+
+`check` and `merge` take explicit files, not directory roots or quoted glob patterns. `compile` accepts supported files, globs, and directories. Directory compilation scans one level for locale files, or language-directory children in namespace layout. Use quoted globs when you want the compiler to expand them rather than the shell.
+
+For this example, a CI coverage step after reviewing the merged French file can run:
+
+```sh
+go run github.com/waterkyuu/go-intl/cmd/go-intl check -base catalogs/en.json merged/fr.json
+```
+
+Any validation or coverage error fails the command. AOT projects should also regenerate artifacts before tests and builds, as shown in the [generation workflow](../aot/#regenerate-during-builds).
