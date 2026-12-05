@@ -5,7 +5,7 @@
   <p style="color: #2879c9"><strong><em>The ultimate answer to Go internationalization</em></strong></p>
   <p>
     <a href="https://pkg.go.dev/github.com/waterkyuu/go-intl"><img src="https://pkg.go.dev/badge/github.com/waterkyuu/go-intl.svg" alt="Go Reference"/></a>
-    <a href="https://github.com/Waterkyuu/go-intl/blob/main/go.mod"><img src="https://img.shields.io/github/go-mod/go-version/Waterkyuu/go-intl/main?logo=go&amp;label=Go" alt="Minimum Go version"/></a>
+    <a href="https://github.com/Waterkyuu/go-intl/blob/main/go.mod"><img src="https://img.shields.io/github/go-mod/go-version/Waterkyuu/go-intl/main?logo=go&amp;label=Minimum%20Go" alt="Minimum Go version"/></a>
   </p>
   <p><a href="./README.md">English</a> | <strong>简体中文</strong></p>
 </div>
