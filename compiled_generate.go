@@ -10,10 +10,11 @@ import (
 	"slices"
 )
 
-// GenerateGo writes a formatted Go file declaring a zero-argument catalog constructor.
+// GenerateGo writes a formatted Go file declaring a catalog constructor with optional runtime Options.
 // packageName and functionName must be Go identifiers other than the blank identifier;
 // the constructor cannot shadow its return type or use the names init, main or intl.
 // The constructor returns (*intl.Catalog, error) and never parses ICU patterns.
+// Runtime fallback options are not serialized; supply them when calling the constructor.
 // Output is deterministic for the same catalog and preserves locale matching priority.
 func (c *Catalog) GenerateGo(out io.Writer, packageName, functionName string) error {
 	if !token.IsIdentifier(packageName) || packageName == "_" {
@@ -35,7 +36,7 @@ func (c *Catalog) GenerateGo(out io.Writer, packageName, functionName string) er
 	fmt.Fprintf(&source, "\n// %s constructs the precompiled translation catalog.\n", functionName)
 	fmt.Fprintf(
 		&source,
-		"func %s() (*intl.Catalog, error) {\nreturn intl.NewCompiled(%s)\n}\n",
+		"func %s(options ...intl.Option) (*intl.Catalog, error) {\nreturn intl.NewCompiled(%s, options...)\n}\n",
 		functionName,
 		dataName,
 	)
