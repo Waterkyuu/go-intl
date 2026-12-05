@@ -279,7 +279,32 @@ func readYAMLMessages(data []byte, messages map[string]string) error {
 		}
 		return errors.New("unexpected second YAML document")
 	}
+	if err := validateYAMLKeys(doc.Content[0]); err != nil {
+		return err
+	}
 	return flattenYAML(messages, "", doc.Content[0])
+}
+
+// validateYAMLKeys checks nodes before merge decoding can coerce non-string keys or drop null keys.
+// Anchored nodes occur in Content; aliases are not followed so recursive aliases remain decoder errors.
+func validateYAMLKeys(node *yaml.Node) error {
+	if node.Kind == yaml.MappingNode {
+		for i := 0; i < len(node.Content); i += 2 {
+			field := node.Content[i]
+			if field.ShortTag() == "!!merge" && field.Value == "<<" {
+				continue
+			}
+			if field.Kind != yaml.ScalarNode || field.ShortTag() != "!!str" {
+				return fmt.Errorf("YAML key at line %d must be a string", field.Line)
+			}
+		}
+	}
+	for _, child := range node.Content {
+		if err := validateYAMLKeys(child); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // flattenYAML walks parsed nodes directly so duplicate detection stays linear on wide tables.
@@ -297,9 +322,6 @@ func flattenYAML(messages map[string]string, prefix string, node *yaml.Node) err
 	seen := make(map[string]struct{}, len(node.Content)/2)
 	for i := 0; i < len(node.Content); i += 2 {
 		field, value := node.Content[i], node.Content[i+1]
-		if field.Kind != yaml.ScalarNode || field.ShortTag() != "!!str" {
-			return fmt.Errorf("YAML key at line %d must be a string", field.Line)
-		}
 		full, err := childKey(prefix, field.Value)
 		if err != nil {
 			return err
