@@ -33,10 +33,11 @@ import (
 // main formats values without requiring message keys.
 func main() {
     catalog, err := intl.New("en",
-        intl.Define("en", map[string]string{}),
-        intl.Define("de", map[string]string{}),
-        intl.Define("ar", map[string]string{}),
-    )
+        []intl.Source{
+            intl.Define("en", map[string]string{}),
+            intl.Define("de", map[string]string{}),
+            intl.Define("ar", map[string]string{}),
+        })
     if err != nil {
         log.Fatal(err)
     }

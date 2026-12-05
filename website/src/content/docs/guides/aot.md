@@ -245,14 +245,15 @@ import (
 // main compiles native definitions into a binary artifact during the build.
 func main() {
     catalog, err := intl.New("en",
-        intl.Define("en", map[string]string{
-            "auth.hello": "Hello, {name}!",
-            "auth.items": "{n, plural, one {# item} other {# items}}",
-        }),
-        intl.Define("fr", map[string]string{
-            "auth.hello": "Bonjour, {name}!",
-        }),
-    )
+        []intl.Source{
+            intl.Define("en", map[string]string{
+                "auth.hello": "Hello, {name}!",
+                "auth.items": "{n, plural, one {# item} other {# items}}",
+            }),
+            intl.Define("fr", map[string]string{
+                "auth.hello": "Bonjour, {name}!",
+            }),
+        })
     if err != nil {
         log.Fatal(err)
     }
