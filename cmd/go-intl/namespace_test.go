@@ -154,7 +154,7 @@ func TestNamespaceCatalogCommands(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			catalog, err := intl.New("fr", sources...)
+			catalog, err := intl.New("fr", sources)
 			if err != nil {
 				t.Fatal(err)
 			}

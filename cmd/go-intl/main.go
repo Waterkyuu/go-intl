@@ -114,7 +114,7 @@ func run(args []string, out io.Writer) error {
 		return errors.New("merge requires matching base and target namespaces")
 	}
 	for _, source := range []intl.Source{reference, target} {
-		if _, err := intl.New(source.Locale(), source); err != nil {
+		if _, err := intl.New(source.Locale(), []intl.Source{source}); err != nil {
 			return err
 		}
 	}
@@ -154,7 +154,7 @@ func check(base intl.Source, basePath string, filenames []string, layout string)
 		}
 		sources = append(sources, source)
 	}
-	catalog, err := intl.New(base.Locale(), sources...)
+	catalog, err := intl.New(base.Locale(), sources)
 	if err != nil {
 		return err
 	}
