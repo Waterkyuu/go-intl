@@ -12,9 +12,9 @@ export default function Home({ guides }: { guides: GuideLink[] }) {
         <div className="frame flex flex-col items-center">
           <a
             className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
-            href={`${repository}/releases/tag/v0.1.1`}
+            href={`${repository}/releases/latest`}
           >
-            go-intl v0.1.1 <span aria-hidden="true">↗</span>
+            Latest release <span aria-hidden="true">↗</span>
           </a>
           <h1 id="hero-title" className="hero-title">
             Internationalization for Go.
