@@ -255,9 +255,24 @@ go-intl merge -base "$catalogs/en.json" "$catalogs/es.json"
 ```
 
 - `extract` reads `intl.Define` calls, including calls through an import alias, and writes JSON to standard output. The language tag and the keys and values of the `map[string]string` literal must be string literals. Go code can still call `intl.Define` with runtime values.
-- `check` validates message patterns and exits with a nonzero status if a catalog is invalid or missing keys from the base catalog. Run it in CI to catch incomplete translations.
+- `check` validates message patterns, key coverage and argument compatibility against the locale selected by `-base`. It exits with a nonzero status for invalid catalogs, missing keys, renamed/missing/extra arguments, incompatible value types or missing/extra rich-text tags. Run it in CI before shipping translations.
 - `merge` fills missing keys with source text, preserves existing translations and writes flat JSON to standard output.
 - `compile` validates translations at build time and emits compiled instructions and interpolation descriptions as Go source (`-format go`) or a binary data file (`-format binary`). See [Ahead-of-time compilation](#ahead-of-time-compilation).
+
+### Cross-language argument checks
+
+For each base key, targets must preserve argument names and value families: ordinary interpolation/select, numbers/plurals, dates/times, and rich-text callbacks. Number styles share one family; date and time styles share another. Argument order, repetition, tag nesting and branch selectors may differ. All branches contribute to each message's argument set; checks do not compare branches individually. Quoted ICU syntax and self-closing literal tags do not introduce arguments.
+
+For example, if the base contains `"total": "<b>{name}</b>: {n, number}"` and French contains `"total": "{username}: {n, date}"`, checking reports:
+
+```text
+fr: key "total": missing rich-text tag "b"
+fr: key "total": argument "n": expected number, got date/time
+fr: key "total": missing argument "name"
+fr: key "total": unexpected argument "username"
+```
+
+Diagnostics are ordered by locale, full key and argument name. Extra target keys are allowed. Empty translations count as present but still fail if the base requires arguments or tags. Runtime fallback does not satisfy coverage. In Go, call `catalog.ValidateTranslations()` explicitly to apply the same checks against the catalog's default locale; `intl.New` continues to allow partial translations. Actual Go values are checked when rendering.
 
 ### Namespace layout
 
