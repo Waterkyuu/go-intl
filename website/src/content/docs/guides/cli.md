@@ -1,6 +1,6 @@
 ---
 title: Catalog CLI
-description: Follow complete extraction, validation, merge, namespace, and AOT compilation workflows with commands and expected output.
+description: Extract, check key coverage and cross-language arguments, merge, and compile catalogs with complete workflows.
 sidebar:
   order: 8
 ---
@@ -81,7 +81,7 @@ go-intl extract -locale fr ./messages > catalogs/fr.json
 
 The extractor requires literal locale strings and literal `map[string]string` keys and values. It does not evaluate functions or dynamically assembled maps. Directory traversal skips hidden directories, vendor directories, and test files; explicitly supplied Go files can be read directly. Duplicate keys and invalid patterns are errors.
 
-## Check translation coverage
+## Check translation coverage and arguments
 
 Use English as the reference:
 
@@ -95,7 +95,63 @@ This intentionally exits with a nonzero status and reports:
 fr: missing "auth.title"
 ```
 
-`check` also validates message patterns. Runtime fallback does not count as a completed translation, so French can work in the application while this coverage check still fails. Empty strings count as present. A successful check produces no output and exits with status zero.
+The command validates message patterns and compares each target against the language selected by `-base`. Runtime fallback does not count as a completed translation, so French can work in the application while this coverage check still fails. Empty strings count as present but must preserve any arguments and tags required by the base. Extra target keys are allowed. A successful check produces no output and exits with status zero.
+
+### Check the argument contract
+
+For each shared key, argument names and value families must match:
+
+| Value family       | Message constructs                                                         |
+| ------------------ | -------------------------------------------------------------------------- |
+| Ordinary value     | `{name}`, `select`                                                         |
+| Number             | `number` (including integer and percent styles), `plural`, `selectordinal` |
+| Date/time          | `date`, `time`, with any supported width                                   |
+| Rich-text callback | Paired tags such as `<link>...</link>`                                     |
+
+Using a typed argument in ordinary interpolation as well does not add another type requirement. Replacing its only typed use with ordinary interpolation does change the contract and fails the check.
+
+For a separate failing example, create a fixture directory:
+
+```sh
+mkdir -p argument-check
+```
+
+Save `argument-check/en.json` as:
+
+```json
+{
+  "total": "<b>{name}</b>: {n, number}"
+}
+```
+
+Save `argument-check/fr.json` as:
+
+```json
+{
+  "total": "{username}: {n, date}"
+}
+```
+
+Run:
+
+```sh
+go-intl check -base argument-check/en.json argument-check/fr.json
+```
+
+The command exits with a nonzero status and reports all mismatches, ordered by locale, full key and argument name:
+
+```text
+fr: key "total": missing rich-text tag "b"
+fr: key "total": argument "n": expected number, got date/time
+fr: key "total": missing argument "name"
+fr: key "total": unexpected argument "username"
+```
+
+Changing the French pattern to `<b>{name}</b> : {n, number}` passes.
+
+Argument order, repetition, tag nesting, number/date styles and branch selectors can differ. Every nested branch contributes to the message's argument set; the check compares those sets and types rather than individual branches or rendered output. Language-specific plural categories therefore do not need to match. Quoted ICU syntax and self-closing literal tags do not introduce arguments.
+
+Both file and namespace layouts use these rules. The base language's messages are aggregated across its supplied files, and targets are checked using full keys. In Go, `catalog.ValidateTranslations()` applies the same checks against the catalog's default locale. Construction with `intl.New` still supports partial catalogs; actual Go value types and active-branch arguments are checked at render time.
 
 ## Merge missing keys
 
