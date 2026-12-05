@@ -24,12 +24,60 @@ func (m *compiledMessage) render(locale *dictionary, values Values) (string, err
 	if len(m.code) == 1 && m.code[0].kind == opText {
 		return m.code[0].text, nil
 	}
-	var b strings.Builder
 	r := messageRender{code: m.code, locale: locale, values: values}
-	if err := r.body(&b, 0, len(m.code), nil); err != nil {
+	start, end := 0, len(m.code)
+	var pound any
+	// A branch occupying the whole result can return its interpolation without an intermediate builder.
+branches:
+	for start < end && r.code[start].end == end {
+		op := r.code[start]
+		switch op.kind {
+		case opSelect, opPlural, opOrdinal:
+		default:
+			break branches
+		}
+		value := values[op.text]
+		if value == nil {
+			return "", fmt.Errorf("missing value for %q", op.text)
+		}
+		branch, adjusted, err := r.choose(start+1, op, value)
+		if err != nil {
+			return "", fmt.Errorf("argument %q: %w", op.text, err)
+		}
+		if plain := r.code[branch].plain; plain != nil {
+			return plain.render(values)
+		}
+		start, end, pound = branch+1, r.code[branch].end, adjusted
+	}
+	if end-start == 1 && r.code[start].kind == opText {
+		return r.code[start].text, nil
+	}
+	var b strings.Builder
+	if err := r.body(&b, start, end, pound); err != nil {
 		return "", err
 	}
 	return b.String(), nil
+}
+
+// writeTo appends a precompiled interpolation to its parent's buffer without an intermediate string.
+// Values are read and converted in source order so Stringer effects and later map updates remain visible.
+func (p *interpolation) writeTo(b *strings.Builder, values Values) error {
+	for i, arg := range p.args {
+		value := values[arg.key]
+		if value == nil {
+			return fmt.Errorf("missing value for %q", arg.key)
+		}
+		text := messageString(value)
+		size := len(arg.prefix) + len(text)
+		if i+1 == len(p.args) {
+			size += len(p.suffix)
+		}
+		b.Grow(size)
+		b.WriteString(arg.prefix)
+		b.WriteString(text)
+	}
+	b.WriteString(p.suffix)
+	return nil
 }
 
 // render resolves each argument once per occurrence, preserving Stringer evaluation order.
@@ -75,8 +123,23 @@ func (r *messageRender) body(b *strings.Builder, start, end int, pound any) erro
 		op := r.code[i]
 		i++
 		switch op.kind {
-		case opText:
-			b.WriteString(op.text)
+		case opText, opValue:
+			if op.plain != nil {
+				if err := op.plain.writeTo(b, r.values); err != nil {
+					return err
+				}
+				i = op.plain.end
+				continue
+			}
+			if op.kind == opText {
+				b.WriteString(op.text)
+				continue
+			}
+			value := r.values[op.text]
+			if value == nil {
+				return fmt.Errorf("missing value for %q", op.text)
+			}
+			b.WriteString(messageString(value))
 		case opPound:
 			b.WriteString(localizedNumber(r.locale, pound, opNumber))
 		default:
@@ -90,19 +153,35 @@ func (r *messageRender) body(b *strings.Builder, start, end int, pound any) erro
 				if !ok || fn == nil {
 					return fmt.Errorf("tag %q requires func(string) string", op.text)
 				}
-				var child strings.Builder
-				if err := r.body(&child, i, op.end, pound); err != nil {
-					return err
+				var content string
+				if op.plain != nil {
+					var err error
+					content, err = op.plain.render(r.values)
+					if err != nil {
+						return err
+					}
+				} else {
+					var child strings.Builder
+					if err := r.body(&child, i, op.end, pound); err != nil {
+						return err
+					}
+					content = child.String()
 				}
-				b.WriteString(fn(child.String()))
+				b.WriteString(fn(content))
 				i = op.end
 			case opSelect, opPlural, opOrdinal:
 				branch, adjusted, err := r.choose(i, op, value)
 				if err != nil {
 					return fmt.Errorf("argument %q: %w", op.text, err)
 				}
-				if err := r.body(b, branch+1, r.code[branch].end, adjusted); err != nil {
-					return err
+				var bodyErr error
+				if plain := r.code[branch].plain; plain != nil {
+					bodyErr = plain.writeTo(b, r.values)
+				} else {
+					bodyErr = r.body(b, branch+1, r.code[branch].end, adjusted)
+				}
+				if bodyErr != nil {
+					return bodyErr
 				}
 				i = op.end
 			default:
@@ -120,8 +199,6 @@ func (r *messageRender) body(b *strings.Builder, start, end int, pound any) erro
 // format renders a single argument using the formatter chosen at compile time.
 func (r *messageRender) format(op instruction, value any) (string, error) {
 	switch op.kind {
-	case opValue:
-		return messageString(value), nil
 	case opTime, opDate:
 		t, ok := value.(time.Time)
 		if !ok {

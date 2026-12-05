@@ -161,6 +161,7 @@ func restoreMessage(msg CompiledMessage) (compiledMessage, error) {
 	); err != nil {
 		return compiledMessage{}, err
 	}
+	compileBodyInterpolations(program.code, 0, len(program.code))
 	return program, nil
 }
 

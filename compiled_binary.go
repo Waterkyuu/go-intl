@@ -333,6 +333,9 @@ func (d *compiledDecoder) message() compiledMessage {
 				0,
 				false,
 			)
+			if d.err == nil {
+				compileBodyInterpolations(msg.code, 0, len(msg.code))
+			}
 		}
 	default:
 		d.err = fmt.Errorf("unknown compiled message representation %d", representation)
