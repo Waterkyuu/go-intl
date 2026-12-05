@@ -48,7 +48,6 @@ func New(defaultLocale string, sources ...Source) (*Catalog, error) {
 	if err != nil {
 		return nil, fmt.Errorf("default locale %q: %w", defaultLocale, err)
 	}
-	tags := []language.Tag{base}
 	indices := map[language.Tag]int{base: 0}
 	locales := []dictionary{newDictionary(base)}
 	var hasDefault bool
@@ -59,8 +58,7 @@ func New(defaultLocale string, sources ...Source) (*Catalog, error) {
 		}
 		idx, found := indices[tag]
 		if !found {
-			idx = len(tags)
-			tags = append(tags, tag)
+			idx = len(locales)
 			indices[tag] = idx
 			locales = append(locales, newDictionary(tag))
 		}
@@ -74,26 +72,18 @@ func New(defaultLocale string, sources ...Source) (*Catalog, error) {
 	if !hasDefault {
 		return nil, fmt.Errorf("missing source for default locale %q", base)
 	}
-	return assembleCatalog(
-		base,
-		locales,
-		tags,
-		indices,
-	), nil
+	return assembleCatalog(base, locales), nil
 }
 
-// assembleCatalog binds matching order and fallback chains for both construction paths.
-func assembleCatalog(
-	base language.Tag,
-	locales []dictionary,
-	tags []language.Tag,
-	indices map[language.Tag]int,
-) *Catalog {
+// assembleCatalog derives matching order and fallback chains from validated, unique locales containing base.
+func assembleCatalog(base language.Tag, locales []dictionary) *Catalog {
 	// CLDR matching uses input order to break ties. Prefer a general translation
 	// over an equally close sibling dialect, regardless of the source file order.
 	slices.SortStableFunc(locales, func(a, b dictionary) int {
 		return cmp.Compare(strings.Count(a.tag.String(), "-"), strings.Count(b.tag.String(), "-"))
 	})
+	tags := make([]language.Tag, len(locales))
+	indices := make(map[language.Tag]int, len(locales))
 	for i := range locales {
 		tags[i] = locales[i].tag
 		indices[tags[i]] = i
@@ -142,18 +132,23 @@ func (d *dictionary) add(s Source) error {
 		if err != nil {
 			return fmt.Errorf("key %q: %w", key, err)
 		}
-		idx := len(d.programs)
-		d.programs = append(d.programs, program)
-		d.keys[key] = idx
-		if dot := strings.LastIndexByte(key, '.'); dot >= 0 {
-			ns := key[:dot]
-			if d.namespaces[ns] == nil {
-				d.namespaces[ns] = make(map[string]int)
-			}
-			d.namespaces[ns][key[dot+1:]] = idx
-		}
+		d.addMessage(key, program)
 	}
 	return nil
+}
+
+// addMessage stores a validated, unique key in the initialized full-key and namespace indexes.
+func (d *dictionary) addMessage(key string, program compiledMessage) {
+	idx := len(d.programs)
+	d.programs = append(d.programs, program)
+	d.keys[key] = idx
+	if dot := strings.LastIndexByte(key, '.'); dot >= 0 {
+		namespace := key[:dot]
+		if d.namespaces[namespace] == nil {
+			d.namespaces[namespace] = make(map[string]int)
+		}
+		d.namespaces[namespace][key[dot+1:]] = idx
+	}
 }
 
 // Locale binds the closest supported language to a desktop or terminal view.

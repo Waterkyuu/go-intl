@@ -6,7 +6,6 @@ import (
 	"encoding/binary"
 	"fmt"
 	"io"
-	"strings"
 
 	"golang.org/x/text/language"
 )
@@ -223,18 +222,16 @@ func (d *compiledDecoder) catalog() (*Catalog, error) {
 		return nil, fmt.Errorf("compiled default locale %q: %w", defaultLocale, err)
 	}
 	locales := make([]dictionary, 0, count)
-	tags := make([]language.Tag, 0, count)
-	indices := make(map[language.Tag]int, count)
+	seen := make(map[language.Tag]struct{}, count)
 	for range count {
 		locale, err := d.dictionary()
 		if err != nil {
 			return nil, err
 		}
-		if _, exists := indices[locale.tag]; exists {
+		if _, exists := seen[locale.tag]; exists {
 			return nil, fmt.Errorf("duplicate compiled locale %q", locale.tag)
 		}
-		indices[locale.tag] = len(locales)
-		tags = append(tags, locale.tag)
+		seen[locale.tag] = struct{}{}
 		locales = append(locales, locale)
 	}
 	if d.err != nil {
@@ -243,15 +240,10 @@ func (d *compiledDecoder) catalog() (*Catalog, error) {
 	if d.pos != len(d.data) {
 		return nil, fmt.Errorf("trailing bytes in compiled payload")
 	}
-	if _, exists := indices[base]; !exists {
+	if _, exists := seen[base]; !exists {
 		return nil, fmt.Errorf("missing compiled default locale %q", base)
 	}
-	return assembleCatalog(
-		base,
-		locales,
-		tags,
-		indices,
-	), nil
+	return assembleCatalog(base, locales), nil
 }
 
 // dictionary decodes messages into their final storage and indexes full and scoped keys.
@@ -267,8 +259,8 @@ func (d *compiledDecoder) dictionary() (dictionary, error) {
 	}
 	locale := newDictionary(tag)
 	locale.keys = make(map[string]int, count)
-	locale.programs = make([]compiledMessage, count)
-	for i := range locale.programs {
+	locale.programs = make([]compiledMessage, 0, count)
+	for range count {
 		key := d.text()
 		program := d.message()
 		if d.err != nil {
@@ -280,15 +272,7 @@ func (d *compiledDecoder) dictionary() (dictionary, error) {
 		if _, exists := locale.keys[key]; exists {
 			return dictionary{}, fmt.Errorf("compiled %s: duplicate key %q", tag, key)
 		}
-		locale.keys[key] = i
-		locale.programs[i] = program
-		if dot := strings.LastIndexByte(key, '.'); dot >= 0 {
-			namespace := key[:dot]
-			if locale.namespaces[namespace] == nil {
-				locale.namespaces[namespace] = make(map[string]int)
-			}
-			locale.namespaces[namespace][key[dot+1:]] = i
-		}
+		locale.addMessage(key, program)
 	}
 	return locale, nil
 }
