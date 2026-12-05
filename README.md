@@ -3,6 +3,9 @@
   <h1>go-intl</h1>
   <p><em>A high-performance Go internationalization library with a simple API for sharing translations across terminal, desktop, and server applications.</em></p>
   <p style="color: #2879c9"><strong><em>The ultimate answer to Go internationalization</em></strong></p>
+  <p>
+    <a href="https://pkg.go.dev/github.com/waterkyuu/go-intl"><img src="https://pkg.go.dev/badge/github.com/waterkyuu/go-intl.svg" alt="Go Reference"/></a>
+  </p>
   <p><strong>English</strong> | <a href="./README.zh-CN.md">简体中文</a></p>
 </div>
 

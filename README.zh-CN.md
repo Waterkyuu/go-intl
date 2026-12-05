@@ -3,6 +3,9 @@
   <h1>go-intl</h1>
   <p><em>高性能 Go 国际化库，用更简单的 API 让终端、桌面和服务端应用共用一套翻译。</em></p>
   <p style="color: #2879c9"><strong><em>The ultimate answer to Go internationalization</em></strong></p>
+  <p>
+    <a href="https://pkg.go.dev/github.com/waterkyuu/go-intl"><img src="https://pkg.go.dev/badge/github.com/waterkyuu/go-intl.svg" alt="Go Reference"/></a>
+  </p>
   <p><a href="./README.md">English</a> | <strong>简体中文</strong></p>
 </div>
 
