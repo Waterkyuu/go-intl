@@ -4,9 +4,10 @@
   <p><em>高性能 Go 国际化库，用更简单的 API 让终端、桌面和服务端应用共用一套翻译。</em></p>
   <p style="color: #2879c9"><strong><em>The ultimate answer to Go internationalization</em></strong></p>
   <p>
+    <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License"/></a>
     <a href="https://pkg.go.dev/github.com/waterkyuu/go-intl"><img src="https://pkg.go.dev/badge/github.com/waterkyuu/go-intl.svg" alt="Go Reference"/></a>
   </p>
-  <p><a href="./README.md">English</a> | <strong>简体中文</strong> | <a href="./README.ja-JP.md">日本語</a> | <a href="./README.es-ES.md">Español</a> | <a href="./README.fr-FR.md">Français</a></p>
+  <p><a href="./README.md">English</a> · <strong>简体中文</strong> · <a href="./README.ja-JP.md">日本語</a> · <a href="./README.es-ES.md">Español</a> · <a href="./README.fr-FR.md">Français</a></p>
 </div>
 
 选一次语言，之后按键取译文。
