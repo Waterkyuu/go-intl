@@ -74,6 +74,36 @@ type mockTranslation struct {
 	ordinal int
 }
 
+// translationTestCatalog identifies one independently constructed catalog loading path.
+type translationTestCatalog struct {
+	// name identifies the loading path in test failures.
+	name string
+	// catalog owns its immutable message instructions and execution plans.
+	catalog *Catalog
+}
+
+// translationTestCatalogs builds the runtime, Go AOT and binary AOT variants of the same messages.
+func translationTestCatalogs(t testing.TB, catalog *Catalog) []translationTestCatalog {
+	t.Helper()
+	compiled, err := NewCompiled(catalog.compiledData())
+	if err != nil {
+		t.Fatal(err)
+	}
+	var data bytes.Buffer
+	if err := catalog.WriteCompiled(&data); err != nil {
+		t.Fatal(err)
+	}
+	binary, err := LoadCompiled(data.Bytes())
+	if err != nil {
+		t.Fatal(err)
+	}
+	return []translationTestCatalog{
+		{name: "runtime", catalog: catalog},
+		{name: "Go-AOT", catalog: compiled},
+		{name: "binary-AOT", catalog: binary},
+	}
+}
+
 // mockNumbers specifies expected categories explicitly instead of calling the production CLDR machinery.
 func mockNumbers() []mockNumber {
 	return []mockNumber{
@@ -442,18 +472,7 @@ func TestTranslationMock2000(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	compiled, err := NewCompiled(catalog.compiledData())
-	if err != nil {
-		t.Fatal(err)
-	}
-	var data bytes.Buffer
-	if err := catalog.WriteCompiled(&data); err != nil {
-		t.Fatal(err)
-	}
-	binary, err := LoadCompiled(data.Bytes())
-	if err != nil {
-		t.Fatal(err)
-	}
+	loaders := translationTestCatalogs(t, catalog)
 	var encoder *json.Encoder
 	if path := os.Getenv("GO_INTL_MOCK_RESULTS"); path != "" {
 		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
@@ -474,16 +493,7 @@ func TestTranslationMock2000(t *testing.T) {
 	}
 	var mismatches int
 	for _, row := range cases {
-		for _, loader := range []struct {
-			// name identifies the construction path in the review report.
-			name string
-			// catalog supplies the message and its authoring locale's formatting rules.
-			catalog *Catalog
-		}{
-			{name: "runtime", catalog: catalog},
-			{name: "Go-AOT", catalog: compiled},
-			{name: "binary-AOT", catalog: binary},
-		} {
+		for _, loader := range loaders {
 			view := loader.catalog.Locale(row.record.Locale)
 			result := mockObserve(row, loader.name, func(values Values) (string, error) {
 				return view.Format(row.record.ID, values)
