@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 820" width="1100" height="820" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">AOT：加载到首次译文返回</title>
+  <desc id="desc">2026 年 12 月 5 日测量，单个 JSON 文件包含 10 万个 key，大小 19.35 MiB。普通 JSON、Go 数据 AOT、独立文件 AOT 的加载加首次翻译耗时依次为：纯文本 97.00、14.64、36.41 毫秒；插值 98.97、13.51、32.11 毫秒；复数 102.10、15.84、33.00 毫秒。纯文本场景启动分配依次为 79.86 MiB 和 497086 次，16.95 MiB 和 35997 次，62.83 MiB 和 291005 次。数据取两轮均值，每轮每个场景构建 10 个新 Catalog。</desc>
+  <rect width="1100" height="820" rx="12" fill="#202329"/>
+  <g font-family="system-ui, sans-serif" fill="#f4f7fb" style="font-variant-numeric:tabular-nums">
+    <text x="32" y="45" font-size="27" font-weight="650">AOT：加载到首次译文返回</text>
+    <text x="1068" y="43" font-size="14" text-anchor="end" fill="#bbc5d1">Apple M3 Pro · Go 1.27.1</text>
+    <text x="32" y="77" font-size="16" fill="#bbc5d1">10 万个 key · 单个 19.35 MiB JSON 文件 · 三种构建路径</text>
+    <text x="250" y="114" font-size="14" fill="#bbc5d1">加载 + 首次翻译（ms，越低越好）</text>
+    <text x="1068" y="144" font-size="14" text-anchor="end" fill="#bbc5d1">相对 JSON 的加速倍数</text>
+    <g stroke="#46505d" stroke-width="1" opacity="0.55">
+      <path d="M250 153V570 M345 153V570 M440 153V570 M535 153V570 M630 153V570 M725 153V570 M820 153V570"/>
+    </g>
+    <g font-size="13" fill="#bbc5d1" text-anchor="middle">
+      <text x="250" y="144">0</text><text x="345" y="144">20</text><text x="440" y="144">40</text>
+      <text x="535" y="144">60</text><text x="630" y="144">80</text><text x="725" y="144">100</text><text x="820" y="144">120</text>
+    </g>
+
+    <text x="32" y="177" font-size="17" font-weight="650">首次 key：纯文本</text>
+    <g font-size="14">
+      <text x="48" y="205" fill="#c2cbd7">JSON · 无 AOT</text>
+      <rect x="250" y="190" width="460.749" height="20" rx="4" fill="#9aa6b5"/>
+      <text x="722.749" y="205">97.00 ms</text><text x="1068" y="205" text-anchor="end" fill="#bbc5d1">基准</text>
+      <text x="48" y="237" fill="#9ee4ca">Go 数据 AOT</text>
+      <rect x="250" y="222" width="69.559" height="20" rx="4" fill="#50c9b0"/>
+      <text x="331.559" y="237">14.64 ms</text><text x="1068" y="237" text-anchor="end" fill="#9ee4ca" font-weight="650">6.62×</text>
+      <text x="48" y="269" fill="#a5d2ff">独立文件 AOT</text>
+      <rect x="250" y="254" width="172.960" height="20" rx="4" fill="#62b0ff"/>
+      <text x="434.960" y="269">36.41 ms</text><text x="1068" y="269" text-anchor="end" fill="#a5d2ff" font-weight="650">2.66×</text>
+    </g>
+    <path d="M32 294H1068" stroke="#46505d"/>
+
+    <text x="32" y="321" font-size="17" font-weight="650">首次 key：插值</text>
+    <g font-size="14">
+      <text x="48" y="349" fill="#c2cbd7">JSON · 无 AOT</text>
+      <rect x="250" y="334" width="470.100" height="20" rx="4" fill="#9aa6b5"/>
+      <text x="732.100" y="349">98.97 ms</text><text x="1068" y="349" text-anchor="end" fill="#bbc5d1">基准</text>
+      <text x="48" y="381" fill="#9ee4ca">Go 数据 AOT</text>
+      <rect x="250" y="366" width="64.170" height="20" rx="4" fill="#50c9b0"/>
+      <text x="326.170" y="381">13.51 ms</text><text x="1068" y="381" text-anchor="end" fill="#9ee4ca" font-weight="650">7.33×</text>
+      <text x="48" y="413" fill="#a5d2ff">独立文件 AOT</text>
+      <rect x="250" y="398" width="152.525" height="20" rx="4" fill="#62b0ff"/>
+      <text x="414.525" y="413">32.11 ms</text><text x="1068" y="413" text-anchor="end" fill="#a5d2ff" font-weight="650">3.08×</text>
+    </g>
+    <path d="M32 438H1068" stroke="#46505d"/>
+
+    <text x="32" y="465" font-size="17" font-weight="650">首次 key：复数</text>
+    <g font-size="14">
+      <text x="48" y="493" fill="#c2cbd7">JSON · 无 AOT</text>
+      <rect x="250" y="478" width="484.987" height="20" rx="4" fill="#9aa6b5"/>
+      <text x="746.987" y="493">102.10 ms</text><text x="1068" y="493" text-anchor="end" fill="#bbc5d1">基准</text>
+      <text x="48" y="525" fill="#9ee4ca">Go 数据 AOT</text>
+      <rect x="250" y="510" width="75.226" height="20" rx="4" fill="#50c9b0"/>
+      <text x="337.226" y="525">15.84 ms</text><text x="1068" y="525" text-anchor="end" fill="#9ee4ca" font-weight="650">6.45×</text>
+      <text x="48" y="557" fill="#a5d2ff">独立文件 AOT</text>
+      <rect x="250" y="542" width="156.751" height="20" rx="4" fill="#62b0ff"/>
+      <text x="418.751" y="557">33.00 ms</text><text x="1068" y="557" text-anchor="end" fill="#a5d2ff" font-weight="650">3.09×</text>
+    </g>
+
+    <rect x="32" y="602" width="1036" height="120" rx="8" fill="#2b333f"/>
+    <text x="48" y="632" font-size="16" font-weight="650">启动分配 · 纯文本首次 key 场景</text>
+    <g font-size="14">
+      <text x="48" y="660" fill="#c2cbd7">JSON · 无 AOT</text>
+      <text x="396" y="660" fill="#9ee4ca">Go 数据 AOT</text>
+      <text x="744" y="660" fill="#a5d2ff">独立文件 AOT</text>
+    </g>
+    <g font-size="19" font-weight="650">
+      <text x="48" y="692">79.86 MiB · 497,086 次</text>
+      <text x="396" y="692">16.95 MiB · 35,997 次</text>
+      <text x="744" y="692">62.83 MiB · 291,005 次</text>
+    </g>
+    <g font-size="13" fill="#bbc5d1">
+      <text x="32" y="752">2026-12-05 · 单个逻辑 CPU · 两轮均值 · 每轮每个场景构建 10 个新 Catalog</text>
+      <text x="32" y="774">同进程；文件缓存已预热。不含构建耗时及进程启动耗时。</text>
+      <text x="32" y="796">分配字节为累计分配，不是峰值内存；三种路径使用同一渲染器。</text>
+    </g>
+  </g>
+</svg>

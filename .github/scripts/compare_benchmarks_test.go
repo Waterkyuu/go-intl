@@ -96,7 +96,7 @@ func TestCaseCoverage(t *testing.T) {
 	}
 }
 
-// TestParseResults verifies CPU suffixes, custom metrics and exact odd/even medians.
+// TestParseResults verifies CPU suffixes, custom metrics and exact arithmetic means.
 func TestParseResults(t *testing.T) {
 	for _, samples := range []int{3, 6} {
 		t.Run(strconv.Itoa(samples), func(t *testing.T) {
@@ -110,7 +110,7 @@ func TestParseResults(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			want := testMeasurement(t, "102 16 1")
+			want := testMeasurement(t, "1102/3 16 1")
 			got, found := results["BenchmarkText"]
 			if !found || len(results) != 1 {
 				t.Fatalf("unexpected benchmark names: %v", results)
@@ -131,7 +131,7 @@ func TestParseResults(t *testing.T) {
 	want := testMeasurement(t, "0.15 16.5 1.5")
 	for index, got := range results["BenchmarkText"] {
 		if got.Cmp(want[index]) != 0 {
-			t.Fatalf("even median %d = %s, want %s", index, got, want[index])
+			t.Fatalf("two-sample mean %d = %s, want %s", index, got, want[index])
 		}
 	}
 }
@@ -151,12 +151,12 @@ func TestParseResultsInvalid(t *testing.T) {
 		strings.Replace(valid, "100 ns/op", "-1 ns/op", 1),
 		strings.Replace(valid, "B/op", "unknown", 1),
 	} {
-		if _, err := parseResults(strings.NewReader(text), 6); err == nil {
+		if _, err := parseResults(strings.NewReader(text), 2); err == nil {
 			t.Errorf("accepted invalid or incomplete results: %q", text)
 		}
 	}
 	want := errors.New("read failure")
-	if _, err := parseResults(iotest.ErrReader(want), 6); !errors.Is(err, want) {
+	if _, err := parseResults(iotest.ErrReader(want), 2); !errors.Is(err, want) {
 		t.Fatalf("reader error lost its cause: %v", err)
 	}
 }
@@ -168,7 +168,7 @@ func TestRun(t *testing.T) {
 	candidate := filepath.Join(root, "head.txt")
 	output := filepath.Join(root, "report.md")
 	if err := os.WriteFile(baseline, []byte(strings.Repeat(
-		"BenchmarkText 1000 100 ns/op 16 B/op 1 allocs/op\n", 6,
+		"BenchmarkText 1000 100 ns/op 16 B/op 1 allocs/op\n", 2,
 	)), 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -185,7 +185,7 @@ func TestRun(t *testing.T) {
 	}
 	for _, tc := range cases {
 		t.Run(tc.metrics, func(t *testing.T) {
-			text := strings.Repeat("BenchmarkText 1000 "+tc.metrics+"\n", 6)
+			text := strings.Repeat("BenchmarkText 1000 "+tc.metrics+"\n", 2)
 			if err := os.WriteFile(candidate, []byte(text), 0o600); err != nil {
 				t.Fatal(err)
 			}
