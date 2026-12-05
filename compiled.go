@@ -64,7 +64,8 @@ type CompiledArgument struct {
 // NewCompiled validates and snapshots generated data without parsing source files or ICU patterns.
 // The returned catalog has the same lookup, fallback and rendering behavior as New.
 // Callers may reuse or change the input after this function returns.
-func NewCompiled(data CompiledCatalog) (*Catalog, error) {
+// Options configure runtime fallback and are not part of the compiled data format.
+func NewCompiled(data CompiledCatalog, options ...Option) (*Catalog, error) {
 	if data.Version != compiledFormatVersion {
 		return nil, fmt.Errorf("compiled catalog version %d is unsupported (expected %d); regenerate with this runtime",
 			data.Version, compiledFormatVersion)
@@ -105,7 +106,7 @@ func NewCompiled(data CompiledCatalog) (*Catalog, error) {
 	if _, exists := seen[base]; !exists {
 		return nil, fmt.Errorf("missing compiled default locale %q", base)
 	}
-	return assembleCatalog(base, locales), nil
+	return assembleCatalog(base, locales, options...)
 }
 
 // restoreMessage copies a generated program so its caller cannot mutate the published catalog.
