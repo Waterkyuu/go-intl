@@ -6,7 +6,7 @@
   <p>
     <a href="https://pkg.go.dev/github.com/waterkyuu/go-intl"><img src="https://pkg.go.dev/badge/github.com/waterkyuu/go-intl.svg" alt="Go Reference"/></a>
   </p>
-  <p><a href="./README.md">English</a> | <strong>简体中文</strong> | <a href="./README.ja.md">日本語</a> | <a href="./README.es.md">Español</a> | <a href="./README.fr.md">Français</a></p>
+  <p><a href="./README.md">English</a> | <strong>简体中文</strong> | <a href="./README.ja-JP.md">日本語</a> | <a href="./README.es-ES.md">Español</a> | <a href="./README.fr-FR.md">Français</a></p>
 </div>
 
 选一次语言，之后按键取译文。

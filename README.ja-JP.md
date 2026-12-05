@@ -6,7 +6,7 @@
   <p>
     <a href="https://pkg.go.dev/github.com/waterkyuu/go-intl"><img src="https://pkg.go.dev/badge/github.com/waterkyuu/go-intl.svg" alt="Go Reference"/></a>
   </p>
-  <p><a href="./README.md">English</a> | <a href="./README.zh-CN.md">简体中文</a> | <strong>日本語</strong> | <a href="./README.es.md">Español</a> | <a href="./README.fr.md">Français</a></p>
+  <p><a href="./README.md">English</a> | <a href="./README.zh-CN.md">简体中文</a> | <strong>日本語</strong> | <a href="./README.es-ES.md">Español</a> | <a href="./README.fr-FR.md">Français</a></p>
 </div>
 
 言語を一度選択すれば、あとはキーで翻訳を取得できます。
