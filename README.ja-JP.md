@@ -2,7 +2,7 @@
   <img src="./assets/logo-go-intl.png" width="300" alt="go-intl ロゴ"/>
   <h1>go-intl</h1>
   <p><em>シンプルな API でターミナル、デスクトップ、サーバーアプリケーション間の翻訳を共有できる、高性能な Go 国際化ライブラリ。</em></p>
-  <p style="color: #2879c9"><strong><em>Go の国際化への決定版</em></strong></p>
+  <p style="color: #2879c9"><strong><em>Go の国際化の決定版</em></strong></p>
   <p>
     <a href="https://pkg.go.dev/github.com/waterkyuu/go-intl"><img src="https://pkg.go.dev/badge/github.com/waterkyuu/go-intl.svg" alt="Go Reference"/></a>
   </p>
@@ -206,7 +206,7 @@ func Inbox(catalog *intl.Catalog) http.HandlerFunc {
 | --- | --- |
 | `inbox := locale.Scope("Inbox")` | `Text`、`Format`、`Has`、`Raw` を持つ名前空間 |
 | `inbox.Scope("toolbar").Text("save")` | `locale.Text("Inbox.toolbar.save")` と同じメッセージ |
-| `inbox.Format("count", intl.Values{"n": 3})` | 表示文字列と検査可能なエラー。キーの欠落時は `intl.ErrMissingMessage` をラップ |
+| `inbox.Format("count", intl.Values{"n": 3})` | 整形済みのテキストと検査可能なエラー。キーが見つからない場合、エラーは `intl.ErrMissingMessage` をラップ |
 | `inbox.Text("unknown")` | 検索または書式設定に失敗した場合は完全修飾キー |
 | `inbox.Raw("count")` | 元の ICU パターンと存在を示すフラグ |
 | `inbox.Has("count")` | フォールバックチェーン内にキーが存在するかどうか |
@@ -277,7 +277,7 @@ go-intl check -layout namespaces -base "$catalogs/en/Counter.json" "$merged/es/C
 
 名前空間の抽出には `-namespace` が必須です。指定されたドット区切りの接頭辞に属する完全なキーを選び、接頭辞を一度だけ除去します。`Counter.title` は `title` になります。`auth.errors` のような名前空間も使えます。キーがちょうど `auth` のメッセージは、`-namespace auth` が選択する子孫キーとは別です。抽出は、対象ロケールのすべての定義を検証した後に絞り込みます。一致する名前空間がない場合はエラーになります。
 
-`check` と `merge` には明示的なファイルパスを渡します。ディレクトリのルートや引用符で囲んだ glob は受け付けません。検証はロケールごとにファイルをまたいだ完全なキーを使うため、`common.title` で欠けている `auth.title` を補うことはできません。マージには同じ名前空間のファイル名が必要です。翻訳先だけにあるキーと空の翻訳を保持し、相対キーを JSON として出力します。マージ結果の検証時は元の名前空間のファイル名を保ち、直上の親ディレクトリを翻訳先のロケールにし、拡張子を `.json` にします。入力ファイルに出力を直接リダイレクトせず、検証が成功してから置き換えてください。
+`check` と `merge` には明示的なファイルパスを渡します。ディレクトリのルートや引用符で囲んだ glob は受け付けません。検証はロケールごとにファイルをまたいだ完全なキーを使うため、`common.title` で欠けている `auth.title` を補うことはできません。マージするファイルは、名前空間を表す拡張子を除いたファイル名が一致している必要があります。翻訳先だけにあるキーと空の翻訳を保持し、相対キーを JSON として出力します。マージ結果の検証時は元の拡張子を除いたファイル名を保ち、直上の親ディレクトリを翻訳先のロケールにし、拡張子を `.json` にします。入力ファイルに出力を直接リダイレクトせず、検証が成功してから置き換えてください。
 
 <a name="ahead-of-time-compilation"></a>
 
@@ -354,7 +354,7 @@ package locales
 go-intl compile -default en -format binary -out locales.intl ./locales
 ```
 
-同じ JSON と ICU パターンを、コンパイル済みのメッセージ命令を含む `locales.intl` にコンパイルします。これはバージョン管理された go-intl のバイナリデータ形式です。アプリケーションの `main.go` は次のようになります。
+同じ JSON と ICU パターンを、コンパイル済みのメッセージ命令を含む `locales.intl` にコンパイルします。これは形式のバージョン情報を持つ go-intl のバイナリデータファイルです。アプリケーションの `main.go` は次のようになります。
 
 ```go
 package main
@@ -399,7 +399,7 @@ catalog, err := intl.LoadCompiled(compiledLocales)
 
 埋め込みファイルを変更した場合は、アプリケーションの再ビルドが必要です。`-format go`（デフォルト）は Go ソースを、`-format binary` は独立したデータファイルを生成します。拡張子では形式は切り替わりません。どちらも `-layout namespaces` に対応しています。Go で定義した翻訳ソースを扱うビルドツールでは、`catalog.GenerateGo` や `catalog.WriteCompiled` でそれぞれの成果物を生成できます。
 
-AOT の主な効果は起動時間と起動時のメモリ割り当ての削減です。描画には既存のエンジンを使います。生成器とランタイムのバージョンを揃え、データ形式のバージョンに互換性がない場合は再生成してください。`Source` と `New` による動的読み込みも引き続き利用できます。
+AOT の主な効果は起動時間と起動時のメモリ割り当ての削減です。メッセージの生成には既存のエンジンを使います。ジェネレーターとランタイムのバージョンを揃え、データ形式のバージョンに互換性がない場合は再生成してください。`Source` と `New` による動的読み込みも引き続き利用できます。
 
 ### AOT のパフォーマンス
 
@@ -413,7 +413,7 @@ AOT の主な効果は起動時間と起動時のメモリ割り当ての削減�
 
 README はデバイスのテーマに合わせてライトまたはダークの SVG を自動選択します。
 
-測定時間にはカタログの読み込みと最初の翻訳を含み、ファイルシステムのキャッシュは温まった状態です。Go のコンパイルやプロセス起動は含まず、ウォームアップ後の単一キーの描画速度比を示すものではありません。測定結果と再現コマンドは [PERFORMANCE.md](./PERFORMANCE.md#large-file-aot-first-translation) を参照してください。
+測定時間にはカタログの読み込みと最初の翻訳を含み、ファイルシステムのキャッシュは温まった状態です。Go のコンパイルやプロセス起動は含まず、ウォームアップ後に単一キーのメッセージを生成する際の速度比を示すものではありません。測定結果と再現コマンドは [PERFORMANCE.md](./PERFORMANCE.md#large-file-aot-first-translation) を参照してください。
 
 ## 実行可能な連携例
 

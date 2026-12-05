@@ -206,7 +206,7 @@ En una aplicación de terminal o escritorio, guarda `catalog.Translations(prefer
 | --- | --- |
 | `inbox := locale.Scope("Inbox")` | Un espacio de nombres con `Text`, `Format`, `Has` y `Raw` |
 | `inbox.Scope("toolbar").Text("save")` | El mismo mensaje que `locale.Text("Inbox.toolbar.save")` |
-| `inbox.Format("count", intl.Values{"n": 3})` | Texto formateado y un error inspeccionable. Las claves ausentes envuelven `intl.ErrMissingMessage` |
+| `inbox.Format("count", intl.Values{"n": 3})` | Texto formateado y un error inspeccionable. Si falta una clave, el error envuelve `intl.ErrMissingMessage` |
 | `inbox.Text("unknown")` | La clave completa si falla la búsqueda o el formato |
 | `inbox.Raw("count")` | El patrón ICU original y un indicador de presencia |
 | `inbox.Has("count")` | Si la clave existe en algún punto de la cadena de respaldo |
@@ -277,7 +277,7 @@ go-intl check -layout namespaces -base "$catalogs/en/Counter.json" "$merged/es/C
 
 La extracción por espacio de nombres requiere `-namespace`, selecciona las claves nativas completas bajo ese prefijo separado por puntos y lo elimina una sola vez: `Counter.title` pasa a ser `title`. También admite espacios de nombres como `auth.errors`. Un mensaje llamado exactamente `auth` es independiente de las claves descendientes que selecciona `-namespace auth`. La extracción valida todas las definiciones del idioma seleccionado antes de filtrarlas; un espacio de nombres sin coincidencias produce un error.
 
-`check` y `merge` reciben rutas explícitas de archivos, no directorios raíz ni patrones glob entre comillas. La validación usa las claves completas de todos los archivos de cada idioma, por lo que `common.title` no puede suplir un `auth.title` ausente. La combinación requiere nombres de archivo de espacio de nombres coincidentes, conserva las claves adicionales del destino y las traducciones vacías, y escribe las claves relativas en JSON. Al validar el resultado combinado, conserva el nombre original del espacio de nombres, usa el idioma de destino como directorio padre inmediato y la extensión `.json`. Nunca redirijas la salida sobre un archivo de entrada; reemplaza el destino solo después de validarlo.
+`check` y `merge` reciben rutas explícitas de archivos, no directorios raíz ni patrones glob entre comillas. La validación usa las claves completas de todos los archivos de cada idioma, por lo que `common.title` no puede suplir un `auth.title` ausente. La combinación requiere que coincidan los nombres de archivo sin extensión que identifican el espacio de nombres, conserva las claves adicionales del destino y las traducciones vacías, y escribe las claves relativas en JSON. Al validar el resultado combinado, conserva el nombre de archivo original sin extensión, usa el idioma de destino como directorio padre inmediato y la extensión `.json`. Nunca redirijas la salida sobre un archivo de entrada; reemplaza el destino solo después de validarlo.
 
 <a name="ahead-of-time-compilation"></a>
 

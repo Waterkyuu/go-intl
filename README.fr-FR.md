@@ -93,7 +93,7 @@ Le premier argument de `intl.New` définit la langue de repli. Ici, `"en"` fourn
 
 ## Fichiers de traduction
 
-Définissez les traductions dans des fichiers `.go` ordinaires avec `intl.Define`. La fonction prend une copie de la map. Vous pouvez charger les fichiers de données depuis le disque ou les intégrer au binaire de l’application. Avec `intl.LoadFS`, le nom du fichier sans extension correspond à son étiquette de langue BCP 47, comme dans `fr-CA.toml`. Plusieurs fichiers d’une même langue peuvent fournir des clés distinctes.
+Définissez les traductions dans des fichiers `.go` ordinaires avec `intl.Define`. La fonction crée une copie de la map au moment de l’appel. Vous pouvez charger les fichiers de données depuis le disque ou les intégrer au binaire de l’application. Avec `intl.LoadFS`, le nom du fichier sans extension correspond à son étiquette de langue BCP 47, comme dans `fr-CA.toml`. Plusieurs fichiers d’une même langue peuvent fournir des clés distinctes.
 
 Placez `locales/en.json` à côté de ce fichier Go, puis ajoutez d’autres langues au répertoire selon vos besoins.
 
@@ -154,7 +154,7 @@ Par exemple, `locales/en/auth.json` contient :
 }
 ```
 
-Dans l’exemple de chargement intégré ci-dessus, `files` est le `embed.FS` contenant le répertoire `locales`. Remplacez l’appel à `LoadFS` par :
+Dans l’exemple de chargement des fichiers intégrés ci-dessus, `files` est l’instance de `embed.FS` contenant le répertoire `locales`. Remplacez l’appel à `LoadFS` par :
 
 ```go
 sources, err := intl.LoadNamespacesFS(files, "locales/*/*.json")
@@ -206,7 +206,7 @@ Dans une application de terminal ou de bureau, conservez `catalog.Translations(p
 | --- | --- |
 | `inbox := locale.Scope("Inbox")` | Un espace de noms proposant `Text`, `Format`, `Has` et `Raw` |
 | `inbox.Scope("toolbar").Text("save")` | Le même message que `locale.Text("Inbox.toolbar.save")` |
-| `inbox.Format("count", intl.Values{"n": 3})` | Le texte formaté et une erreur inspectable. Une clé absente encapsule `intl.ErrMissingMessage` |
+| `inbox.Format("count", intl.Values{"n": 3})` | Le texte formaté et une erreur inspectable. Si une clé est absente, l’erreur encapsule `intl.ErrMissingMessage` |
 | `inbox.Text("unknown")` | La clé complète en cas d’échec de recherche ou de formatage |
 | `inbox.Raw("count")` | Le motif ICU original et un indicateur de présence |
 | `inbox.Has("count")` | Indique si la clé existe quelque part dans la chaîne de repli |
@@ -227,7 +227,7 @@ Dans une application de terminal ou de bureau, conservez `catalog.Translations(p
 
 Chaque `select`, `plural` ou `selectordinal` nécessite un cas `other`. Chaque cas peut contenir des messages imbriqués. Les sélecteurs de pluriel exacts utilisent la quantité initiale ; la catégorie et `#` utilisent la quantité ajustée. Seule la branche sélectionnée nécessite des valeurs. Les fonctions de rappel du texte enrichi renvoient des chaînes, ce qui permet à l’interface d’appliquer des styles de terminal ou d’autres présentations. Pour une sortie HTML, échappez le texte traduit selon son contexte de sortie.
 
-Les fonctions auxiliaires de la langue comprennent `Number`, `Percent`, `Currency`, `Date`, `Time`, `LanguageName`, `List` et `RelativeTime`. Les dates conservent le fuseau horaire du `time.Time` fourni. `Currency` accepte un code ISO 4217 et renvoie une erreur pour les codes inconnus. `List` utilise les formes longues de conjonction. `RelativeTime` utilise les durées écoulées, avec des journées de 24 heures et des mois d’un douzième d’année de 365 jours.
+Les fonctions auxiliaires de la langue comprennent `Number`, `Percent`, `Currency`, `Date`, `Time`, `LanguageName`, `List` et `RelativeTime`. Les dates conservent le fuseau horaire du `time.Time` fourni. `Currency` accepte un code ISO 4217 et renvoie une erreur pour les codes inconnus. `List` utilise les formes longues de conjonction. `RelativeTime` utilise les durées écoulées, avec des journées de 24 heures et des mois correspondant à un douzième d’une année de 365 jours.
 
 Utilisez `locale.RightToLeft()` pour choisir le sens de mise en page selon la langue et le système d’écriture sélectionnés.
 
@@ -277,7 +277,7 @@ go-intl check -layout namespaces -base "$catalogs/en/Counter.json" "$merged/es/C
 
 L’extraction par espace de noms nécessite `-namespace`, sélectionne les clés natives complètes sous ce préfixe séparé par des points et le retire une seule fois : `Counter.title` devient `title`. Les espaces de noms comme `auth.errors` fonctionnent aussi. Un message nommé exactement `auth` est distinct des clés descendantes sélectionnées par `-namespace auth`. L’extraction valide toutes les définitions de la langue sélectionnée avant le filtrage ; un espace de noms sans correspondance est une erreur.
 
-`check` et `merge` prennent des chemins de fichiers explicites, pas des répertoires racines ni des motifs glob entre guillemets. La vérification utilise les clés complètes de tous les fichiers de chaque langue : `common.title` ne peut donc pas compenser l’absence de `auth.title`. La fusion nécessite des noms de fichiers d’espace de noms identiques, conserve les clés supplémentaires de la cible et les traductions vides, et écrit les clés relatives en JSON. Lors de la vérification du résultat fusionné, conservez le nom de l’espace de noms d’origine, utilisez la langue cible comme répertoire parent immédiat et l’extension `.json`. Ne redirigez jamais la sortie sur un fichier d’entrée ; remplacez la cible uniquement après validation.
+`check` et `merge` prennent des chemins de fichiers explicites, pas des répertoires racines ni des motifs glob entre guillemets. La vérification utilise les clés complètes de tous les fichiers de chaque langue : `common.title` ne peut donc pas compenser l’absence de `auth.title`. La fusion nécessite que les noms de fichiers sans extension qui identifient l’espace de noms soient identiques, conserve les clés supplémentaires de la cible et les traductions vides, et écrit les clés relatives en JSON. Lors de la vérification du résultat fusionné, conservez le nom de fichier d’origine sans extension, utilisez la langue cible comme répertoire parent immédiat et l’extension `.json`. Ne redirigez jamais la sortie sur un fichier d’entrée ; remplacez la cible uniquement après validation.
 
 <a name="ahead-of-time-compilation"></a>
 
