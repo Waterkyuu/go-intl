@@ -1,7 +1,9 @@
 package intl
 
 import (
+	"bytes"
 	"math"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -108,6 +110,126 @@ func TestRepeatedInterpolation(t *testing.T) {
 	})}
 	if got := c.Translations("en")("message", values); got != "Bob says hi to Ada" {
 		t.Errorf("got %q, want Bob says hi to Ada", got)
+	}
+}
+
+// TestComplexInterpolation preserves lazy branches, evaluation order and errors through every loading path.
+func TestComplexInterpolation(t *testing.T) {
+	long := strings.Repeat("x", 4096)
+	for _, tc := range []struct {
+		// name identifies a rendering contract exercised by the interpolation plan.
+		name string
+		// pattern contains a complex message with ordinary substitutions inside a child body.
+		pattern string
+		// want is the expected successful output or empty output on failure.
+		want string
+		// trace records the required order of Stringer and tag evaluations.
+		trace string
+		// wantErr identifies the expected error, if any.
+		wantErr string
+		// mutate makes the tag replace a later argument to detect eager value resolution.
+		mutate bool
+		// invalidTag makes the callback invalid so its children must not execute.
+		invalidTag bool
+	}{
+		{name: "select", pattern: "{s, select, yes {{next}/{next}} other {{missing}}}",
+			want: "1/2", trace: "value,value"},
+		{name: "surrounded", pattern: "before {s, select, yes {'{x}' {next}''s} other {{missing}}} after",
+			want: "before {x} 1's after", trace: "value"},
+		{name: "plural", pattern: "{n, plural, one {{missing}} other {{next}/{next}}}",
+			want: "1/2", trace: "value,value"},
+		{name: "ordinal", pattern: "{n, selectordinal, two {second {next}} other {{missing}}}",
+			want: "second 1", trace: "value"},
+		{name: "offset", pattern: "{n, plural, offset:1 one {{next}} other {{missing}}}",
+			want: "1", trace: "value"},
+		{name: "nested", pattern: "{s, select, yes {{t, select, yes {{next}/{next}} other {{missing}}}} other {{missing}}}",
+			want: "1/2", trace: "value,value"},
+		{name: "rich-text", pattern: "before <b>Hello {next}/{next}!</b> after",
+			want: "before [Hello 1/2!] after", trace: "value,value,tag"},
+		{name: "mutation", pattern: "<b>{next}</b>{next}", want: "[1]changed", trace: "value,tag", mutate: true},
+		{name: "mixed-number", pattern: "before {s, select, yes {{next}/{next}} other {{missing}}} {n, number}",
+			want: "before 1/2 2", trace: "value,value"},
+		{name: "pound", pattern: "{n, plural, other {{next}/#/{next}}}",
+			want: "1/2/2", trace: "value,value"},
+		{
+			name:    "pound-scopes",
+			pattern: "{n, plural, other {{s, select, yes {{next}} other {?}} # {m, plural, other {{next}/#}} #}}",
+			want:    "1 2 2/3 2",
+			trace:   "value,value",
+		},
+		{name: "empty", pattern: "{s, select, yes {{empty}} other {{missing}}}"},
+		{name: "long", pattern: "{s, select, yes {start{long}/{long}end} other {{missing}}}",
+			want: "start" + long + "/" + long + "end"},
+		{name: "unselected", pattern: "{s, select, yes {OK} other {{missing}}}", want: "OK"},
+		{name: "missing", pattern: "{s, select, yes {{missing}} other {OK}}", wantErr: `missing value for "missing"`},
+		{name: "partial-error", pattern: "before {s, select, yes {{next}/{missing}} other {OK}} after",
+			trace: "value", wantErr: `missing value for "missing"`},
+		{name: "invalid-tag", pattern: "before <b>{next}</b>", wantErr: `requires func(string) string`, invalidTag: true},
+	} {
+		catalog, err := New("en", Define("en", map[string]string{"message": tc.pattern}))
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, loader := range []struct {
+			// name identifies a catalog construction path.
+			name string
+			// load returns the source or reconstructs it without parsing Raw.
+			load func(*Catalog) (*Catalog, error)
+		}{
+			{name: "runtime", load: func(c *Catalog) (*Catalog, error) { return c, nil }},
+			{name: "Go", load: func(c *Catalog) (*Catalog, error) { return NewCompiled(c.compiledData()) }},
+			{name: "binary", load: func(c *Catalog) (*Catalog, error) {
+				var out bytes.Buffer
+				if err := c.WriteCompiled(&out); err != nil {
+					return nil, err
+				}
+				return LoadCompiled(out.Bytes())
+			}},
+		} {
+			t.Run(tc.name+"/"+loader.name, func(t *testing.T) {
+				loaded, err := loader.load(catalog)
+				if err != nil {
+					t.Fatal(err)
+				}
+				values := Values{"s": "yes", "t": "yes", "n": 2, "m": 3, "empty": "", "long": long}
+				trace := []string{}
+				var count int
+				// Each occurrence records its evaluation instead of reusing an earlier conversion.
+				values["next"] = stringFunc(func() string {
+					trace = append(trace, "value")
+					count++
+					return strconv.Itoa(count)
+				})
+				// The callback runs after its child and may change an argument used later in the message.
+				values["b"] = func(text string) string {
+					trace = append(trace, "tag")
+					if tc.mutate {
+						values["next"] = "changed"
+					}
+					return "[" + text + "]"
+				}
+				if tc.invalidTag {
+					values["b"] = true
+				}
+				got, err := loaded.Locale("en").Format("message", values)
+				if tc.wantErr == "" {
+					if err != nil {
+						t.Fatal(err)
+					}
+				} else if err == nil || !strings.Contains(err.Error(), tc.wantErr) {
+					t.Fatalf("error = %v; want %q", err, tc.wantErr)
+				}
+				if got != tc.want || strings.Join(trace, ",") != tc.trace {
+					t.Fatalf(
+						"output/trace = %q/%q; want %q/%q",
+						got,
+						strings.Join(trace, ","),
+						tc.want,
+						tc.trace,
+					)
+				}
+			})
+		}
 	}
 }
 

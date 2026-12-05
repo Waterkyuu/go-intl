@@ -39,12 +39,22 @@ type interpolationArg struct {
 	key string
 }
 
+// interpolationRun combines an ordinary interpolation with its exclusive instruction boundary.
+type interpolationRun struct {
+	// interpolation preserves literal prefixes and argument occurrence order within this run.
+	interpolation
+	// end skips the original text and value instructions after the run has been written.
+	end int
+}
+
 // instruction contains a literal, an argument name, or an alternative selector.
 type instruction struct {
 	// text references the source unless escaping required a new string.
 	text string
 	// end points just past the body of a branch, tag, or alternative.
 	end int
+	// plain holds a runtime-only plan for an ordinary run or a complete case/tag body.
+	plain *interpolationRun
 	// kind selects the operation performed by the renderer.
 	kind messageOp
 }
@@ -104,18 +114,14 @@ func compileMessage(source string) (compiledMessage, error) {
 	if err := p.body(0, false, ""); err != nil {
 		return compiledMessage{}, fmt.Errorf("message at byte %d: %w", p.pos, err)
 	}
-	var count int
-	for _, op := range p.code {
-		switch op.kind {
-		case opValue:
-			count++
-		case opText:
-		default:
-			return compiledMessage{raw: source, code: p.code}, nil
-		}
+	count := interpolationCount(p.code)
+	if count < 0 {
+		compileBodyInterpolations(p.code, 0, len(p.code))
+		return compiledMessage{raw: source, code: p.code}, nil
 	}
 	if count > 0 {
-		return compiledMessage{raw: source, plain: compileInterpolation(p.code, count)}, nil
+		plain := compileInterpolation(p.code, count)
+		return compiledMessage{raw: source, plain: &plain}, nil
 	}
 	if text := literalText(p.code); text != source {
 		return compiledMessage{raw: source, code: []instruction{{kind: opText, text: text}}}, nil
@@ -123,8 +129,72 @@ func compileMessage(source string) (compiledMessage, error) {
 	return compiledMessage{raw: source}, nil
 }
 
+// interpolationCount returns the argument count, or -1 when a body contains complex operations.
+func interpolationCount(code []instruction) int {
+	var count int
+	for _, op := range code {
+		switch op.kind {
+		case opValue:
+			count++
+		case opText:
+		default:
+			return -1
+		}
+	}
+	return count
+}
+
+// compileBodyInterpolations prepares contiguous ordinary substitutions inside one validated body.
+// Runs stop at formatters and child boundaries; a plan covering the entire body is returned to its owner.
+// The original instructions remain intact for version-compatible Go and binary serialization.
+func compileBodyInterpolations(code []instruction, start, end int) *interpolationRun {
+	var whole *interpolationRun
+	for i := start; i < end; {
+		op := &code[i]
+		switch op.kind {
+		case opText, opValue:
+			first, count := i, 0
+		ordinary:
+			for i < end {
+				switch code[i].kind {
+				case opValue:
+					count++
+				case opText:
+				default:
+					break ordinary
+				}
+				i++
+			}
+			if count > 0 {
+				plan := &interpolationRun{interpolation: compileInterpolation(code[first:i], count), end: i}
+				op.plain = plan
+				if first == start && i == end {
+					whole = plan
+				}
+			}
+		case opTag:
+			op.plain = compileBodyInterpolations(code, i+1, op.end)
+			i = op.end
+		case opSelect, opPlural, opOrdinal:
+			branch := i + 1
+			if code[branch].kind == opOffset {
+				branch++
+			}
+			for branch < op.end {
+				child := &code[branch]
+				child.plain = compileBodyInterpolations(code, branch+1, child.end)
+				branch = child.end
+			}
+			i = op.end
+		default:
+			i++
+		}
+	}
+	return whole
+}
+
 // compileInterpolation associates decoded literals with their following argument and preserves their order.
-func compileInterpolation(code []instruction, count int) *interpolation {
+func compileInterpolation(code []instruction, count int) interpolation {
 	args := make([]interpolationArg, 0, count)
 	start := 0
 	for i, op := range code {
@@ -134,7 +204,7 @@ func compileInterpolation(code []instruction, count int) *interpolation {
 		args = append(args, interpolationArg{prefix: literalText(code[start:i]), key: op.text})
 		start = i + 1
 	}
-	return &interpolation{args: args, suffix: literalText(code[start:])}
+	return interpolation{args: args, suffix: literalText(code[start:])}
 }
 
 // literalText joins adjacent decoded literals once, including fragments from ICU quoting.
