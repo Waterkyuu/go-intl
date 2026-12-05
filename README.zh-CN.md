@@ -255,9 +255,24 @@ go-intl merge -base "$catalogs/en.json" "$catalogs/es.json"
 ```
 
 - `extract` 从 `intl.Define` 调用中提取翻译，支持导入别名，并将 JSON 写到标准输出。语言标签和 `map[string]string` 字面量中的键和值都必须是字符串字面量。在 Go 程序中调用 `intl.Define` 时仍可传入运行时的值。
-- `check` 校验消息模板。目录无效或缺少基准目录中的键时返回非零退出码，可在 CI 中检查翻译是否完整。
+- `check` 以 `-base` 指定的语言为基准，校验消息模板、翻译键覆盖情况和参数兼容性。目录无效、缺少键、参数改名或增删、值类型冲突、富文本标签增删时返回非零退出码，可在 CI 中提前发现翻译问题。
 - `merge` 用源语言文本补齐缺失的键，保留已有译文，并将扁平 JSON 写到标准输出。
 - `compile` 在构建时校验翻译，将已编译指令和插值描述输出为 Go 源码（`-format go`）或二进制数据文件（`-format binary`），详见 [AOT 预编译](#aot-预编译)。
+
+### 跨语言参数校验
+
+对于基准语言中的每个 key，目标语言必须保留相同的参数名和值类型：普通插值/select、数字/复数、日期/时间、富文本回调。数字格式样式属于同一类型，日期和时间样式也属于同一类型。允许调整参数顺序、重复次数、标签嵌套和分支选择器。校验汇总消息所有分支中的参数，不逐个比较分支。ICU 转义文本和作为字面量的自闭合标签不引入参数。
+
+例如，基准文案为 `"total": "<b>{name}</b>: {n, number}"`，法语译文为 `"total": "{username}: {n, date}"`，检查会报告：
+
+```text
+fr: key "total": missing rich-text tag "b"
+fr: key "total": argument "n": expected number, got date/time
+fr: key "total": missing argument "name"
+fr: key "total": unexpected argument "username"
+```
+
+诊断按语言、完整 key 和参数名排序。允许目标语言拥有额外 key。空译文视为 key 已存在，但基准文案包含参数或标签时仍会校验失败。运行时回退不计入翻译覆盖。在 Go 中可显式调用 `catalog.ValidateTranslations()`，以目录默认语言为基准执行相同检查；`intl.New` 继续允许不完整的翻译。实际传入的 Go 值仍在渲染时检查。
 
 ### 命名空间布局
 

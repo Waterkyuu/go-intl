@@ -11,10 +11,8 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
-	"strings"
 
 	intl "github.com/waterkyuu/go-intl"
-	"golang.org/x/text/language"
 )
 
 // usage describes each command and the output destination.
@@ -24,7 +22,7 @@ const usage = `Usage:
   go-intl merge [-layout files|namespaces] -base locale-file target-file
       Fill missing target keys and write JSON to stdout
   go-intl check [-layout files|namespaces] -base locale-file [target-file ...]
-      Compile messages and report missing keys
+      Compile messages and report missing keys or incompatible arguments against -base
   go-intl compile -default en [-format go|binary] [-package locales] [-func NewCatalog] [-layout files|namespaces] [-out file] path ...
 `
 
@@ -132,7 +130,7 @@ func run(args []string, out io.Writer) error {
 	return writeJSON(out, merged)
 }
 
-// check validates all source patterns and requires every target locale to cover the base keys.
+// check validates patterns, key coverage and argument compatibility against the base locale.
 func check(base intl.Source, basePath string, filenames []string, layout string) error {
 	path, err := filepath.Abs(basePath)
 	if err != nil {
@@ -141,8 +139,6 @@ func check(base intl.Source, basePath string, filenames []string, layout string)
 	seen := map[string]struct{}{path: {}}
 	sources := make([]intl.Source, 1, len(filenames)+1)
 	sources[0] = base
-	defaultTag := language.Make(base.Locale()).String()
-	available := map[string]map[string]string{defaultTag: base.Messages()}
 	for _, name := range filenames {
 		path, err := filepath.Abs(name)
 		if err != nil {
@@ -157,29 +153,12 @@ func check(base intl.Source, basePath string, filenames []string, layout string)
 			return err
 		}
 		sources = append(sources, source)
-		tag := language.Make(source.Locale()).String()
-		if available[tag] == nil {
-			available[tag] = source.Messages()
-		} else {
-			maps.Copy(available[tag], source.Messages())
-		}
 	}
-	if _, err := intl.New(base.Locale(), sources...); err != nil {
+	catalog, err := intl.New(base.Locale(), sources...)
+	if err != nil {
 		return err
 	}
-	keys := slices.Sorted(maps.Keys(available[defaultTag]))
-	missing := []string{}
-	for _, tag := range slices.Sorted(maps.Keys(available)) {
-		for _, key := range keys {
-			if _, ok := available[tag][key]; !ok {
-				missing = append(missing, fmt.Sprintf("%s: missing %q", tag, key))
-			}
-		}
-	}
-	if len(missing) > 0 {
-		return errors.New(strings.Join(missing, "\n"))
-	}
-	return nil
+	return catalog.ValidateTranslations()
 }
 
 // writeJSON emits flat keys in the lexical order guaranteed by encoding/json.

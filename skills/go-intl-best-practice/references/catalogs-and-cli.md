@@ -221,11 +221,30 @@ The extraction example assumes `./internal/translations` contains `intl.Define` 
 - `extract` reads message definitions in `intl.Define` calls through the AST. It supports import aliases and does not execute the Go package.
 - The locale, map keys, and map values must be string literals, and the map must be a direct `map[string]string` literal. Dynamic definitions work at runtime; CLI extraction requires direct literals.
 - Directory scanning recursively reads Go files, skipping hidden subdirectories, vendor, and test files. Arguments are directory or file paths.
-- `check` compiles message patterns and requires each target language to contain every base key. Runtime fallback does not count toward target-language key coverage.
+- `check` compiles patterns and uses the language selected by `-base` as the explicit reference. Each target must contain every base key with the same argument names and value families, including rich-text callbacks. Missing/extra arguments, type conflicts and missing/extra tags fail the command. Runtime fallback does not count toward coverage; extra target keys are allowed.
 - `merge` accepts exactly one target file, preserves its keys and translations, including extra keys, and fills missing keys with base text.
 - `extract` and `merge` write flat JSON to stdout. Write merged output to a separate file, then replace the target. When loading the result as a resource, use a language-tag filename such as `locales/fr.json`.
 
 Base text added by `merge` becomes a **target-language** pattern. Runtime fallback uses the source pattern's own language rules, so plural behavior can differ between the two.
+
+### Cross-language argument compatibility
+
+Run the check in CI before shipping translations. Preserve parameter identifiers in translations: `{name}` becoming `{username}` reports both a missing and an unexpected argument. A numeric parameter becoming a date parameter reports a type mismatch. Removing an entire paired rich-text tag reports the missing callback even though the resulting message can still render.
+
+Value families are ordinary interpolation/select, number/plural/selectordinal, date/time, and rich-text callbacks. Number styles are compatible with one another, as are date/time widths. Reusing a typed name in ordinary interpolation does not add another requirement; dropping all of its typed uses changes its family and fails. Preserve names even when changing argument order or repetition.
+
+Checks collect arguments from all nested branches. Plural categories, selectors and tag nesting may differ; individual branch paths are not compared. Quoted ICU syntax and self-closing literal tags are text, not callback requirements. Empty translations count as present but still fail if the base requires arguments or tags. Do not silently remove such base requirements to make a check pass.
+
+For example, base `"total": "<b>{name}</b>: {n, number}"` and target `"total": "{username}: {n, date}"` produce:
+
+```text
+fr: key "total": missing rich-text tag "b"
+fr: key "total": argument "n": expected number, got date/time
+fr: key "total": missing argument "name"
+fr: key "total": unexpected argument "username"
+```
+
+Diagnostics are ordered by locale, full key and argument name, and failures exit nonzero. A successful check is silent. The same validation is available through an explicit `catalog.ValidateTranslations()` call against the catalog's default locale. `intl.New` continues to allow partial catalogs; runtime rendering still checks actual supplied values and only the selected branch's arguments.
 
 ### Namespace CLI layout
 
