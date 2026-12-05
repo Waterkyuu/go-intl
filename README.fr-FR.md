@@ -4,8 +4,9 @@
   <p><em>Une bibliothèque d’internationalisation Go performante, avec une API simple pour partager les traductions entre applications de terminal, de bureau et serveur.</em></p>
   <p style="color: #2879c9"><strong><em>La réponse définitive à l’internationalisation en Go</em></strong></p>
   <p>
-    <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License"/></a>
-    <a href="https://pkg.go.dev/github.com/waterkyuu/go-intl"><img src="https://pkg.go.dev/badge/github.com/waterkyuu/go-intl.svg" alt="Go Reference"/></a>
+    <a href="https://waterkyuu.github.io/go-intl/"><img src="https://img.shields.io/badge/Docs-go--intl-ff8c1a?style=for-the-badge&amp;labelColor=000000" alt="Docs"/></a>
+    <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-3776ff?style=for-the-badge&amp;labelColor=000000" alt="MIT License"/></a>
+    <a href="https://pkg.go.dev/github.com/waterkyuu/go-intl"><img src="https://img.shields.io/badge/Go-Reference-00ADD8?style=for-the-badge&amp;labelColor=000000" alt="Go Reference"/></a>
   </p>
   <p><a href="./README.md">English</a> · <a href="./README.zh-CN.md">简体中文</a> · <a href="./README.ja-JP.md">日本語</a> · <a href="./README.es-ES.md">Español</a> · <strong>Français</strong></p>
 </div>
