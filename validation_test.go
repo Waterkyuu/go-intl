@@ -60,9 +60,10 @@ func TestValidateTranslations(t *testing.T) {
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 			catalog, err := New("en",
-				Define("en", map[string]string{"message": tc.base}),
-				Define("fr", map[string]string{"message": tc.target}),
-			)
+				[]Source{
+					Define("en", map[string]string{"message": tc.base}),
+					Define("fr", map[string]string{"message": tc.target}),
+				})
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -81,12 +82,13 @@ func TestValidateTranslations(t *testing.T) {
 // TestValidateTranslationsCoverage checks explicit coverage, actual default selection and stable aggregation.
 func TestValidateTranslationsCoverage(t *testing.T) {
 	catalog, err := New("en-GB",
-		Define("fr-CA", map[string]string{"a": "{renamed}"}),
-		Define("fr", map[string]string{"a": "{name}", "b": "{n, date}", "extra": "{anything}"}),
-		Define("en-GB", map[string]string{"a": "{name}"}),
-		Define("en-GB", map[string]string{"b": "{n, number}"}),
-		Define("en", map[string]string{"a": "{name}", "b": "{n, number}"}),
-	)
+		[]Source{
+			Define("fr-CA", map[string]string{"a": "{renamed}"}),
+			Define("fr", map[string]string{"a": "{name}", "b": "{n, date}", "extra": "{anything}"}),
+			Define("en-GB", map[string]string{"a": "{name}"}),
+			Define("en-GB", map[string]string{"b": "{n, number}"}),
+			Define("en", map[string]string{"a": "{name}", "b": "{n, number}"}),
+		})
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -37,13 +37,14 @@ type dictionary struct {
 	namespaces map[string]map[string]int
 	// programs contains only messages actually defined in this language.
 	programs []compiledMessage
-	// chain lists this language, its registered parents and the application default.
+	// chain lists this language and its deduplicated fallbacks, ending with the default unless selected.
 	chain []int
 }
 
 // New validates and compiles all sources before returning a usable catalog.
 // Sources for one language may be split across files if their keys are disjoint.
-func New(defaultLocale string, sources ...Source) (*Catalog, error) {
+// Options configure message fallback without changing language negotiation.
+func New(defaultLocale string, sources []Source, options ...Option) (*Catalog, error) {
 	base, err := language.Parse(defaultLocale)
 	if err != nil {
 		return nil, fmt.Errorf("default locale %q: %w", defaultLocale, err)
@@ -72,11 +73,11 @@ func New(defaultLocale string, sources ...Source) (*Catalog, error) {
 	if !hasDefault {
 		return nil, fmt.Errorf("missing source for default locale %q", base)
 	}
-	return assembleCatalog(base, locales), nil
+	return assembleCatalog(base, locales, options...)
 }
 
 // assembleCatalog derives matching order and fallback chains from validated, unique locales containing base.
-func assembleCatalog(base language.Tag, locales []dictionary) *Catalog {
+func assembleCatalog(base language.Tag, locales []dictionary, options ...Option) (*Catalog, error) {
 	// CLDR matching uses input order to break ties. Prefer a general translation
 	// over an equally close sibling dialect, regardless of the source file order.
 	slices.SortStableFunc(locales, func(a, b dictionary) int {
@@ -88,21 +89,11 @@ func assembleCatalog(base language.Tag, locales []dictionary) *Catalog {
 		tags[i] = locales[i].tag
 		indices[tags[i]] = i
 	}
-	for i, tag := range tags {
-		chain := []int{i}
-		for _, ancestor := range []language.Tag{tag.Parent(), base} {
-			for ; ancestor != language.Und; ancestor = ancestor.Parent() {
-				if idx, exists := indices[ancestor]; exists && !slices.Contains(chain, idx) {
-					chain = append(chain, idx)
-				}
-			}
-		}
-		if !slices.Contains(chain, indices[base]) {
-			chain = append(chain, indices[base])
-		}
-		locales[i].chain = chain
+	catalog := &Catalog{locales: locales, matcher: language.NewMatcher(tags), defaultIndex: indices[base]}
+	if err := catalog.configureFallbacks(indices, options); err != nil {
+		return nil, err
 	}
-	return &Catalog{locales: locales, matcher: language.NewMatcher(tags), defaultIndex: indices[base]}
+	return catalog, nil
 }
 
 // newDictionary initializes the indexes populated while compiling one locale.

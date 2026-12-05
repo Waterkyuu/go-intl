@@ -93,7 +93,7 @@ func main() {
     if err != nil {
         log.Fatal(err)
     }
-    catalog, err := intl.New("en", sources...)
+    catalog, err := intl.New("en", sources)
     if err != nil {
         log.Fatal(err)
     }

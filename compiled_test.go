@@ -35,12 +35,13 @@ func aotCatalog(t testing.TB) *Catalog {
 		}
 	}
 	c, err := New("en-GB",
-		Define("fr-CA", map[string]string{"Menu.title": "Courrier"}),
-		Define("fr", map[string]string{"Menu.title": "Messages", "Menu.empty": ""}),
-		Define("en", map[string]string{"Menu.parent": "Help"}),
-		Define("en-GB", patterns),
-		Define("ar", map[string]string{"Menu.number": patterns["Menu.number"]}),
-	)
+		[]Source{
+			Define("fr-CA", map[string]string{"Menu.title": "Courrier"}),
+			Define("fr", map[string]string{"Menu.title": "Messages", "Menu.empty": ""}),
+			Define("en", map[string]string{"Menu.parent": "Help"}),
+			Define("en-GB", patterns),
+			Define("ar", map[string]string{"Menu.number": patterns["Menu.number"]}),
+		})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -272,7 +273,7 @@ func FuzzCompiledRoundTrip(f *testing.F) {
 		f.Add(seed)
 	}
 	f.Fuzz(func(t *testing.T, source string) {
-		c, err := New("en", Define("en", map[string]string{"x": source}))
+		c, err := New("en", []Source{Define("en", map[string]string{"x": source})})
 		if err != nil {
 			return
 		}
@@ -300,13 +301,13 @@ func BenchmarkAOTStartup(b *testing.B) {
 				messages[fmt.Sprintf("screen.item%04d", i)] = pattern
 			}
 			source := Define("en", messages)
-			c, err := New("en", source)
+			c, err := New("en", []Source{source})
 			if err != nil {
 				b.Fatal(err)
 			}
 			data := c.compiledData()
 			for name, build := range map[string]func() (*Catalog, error){
-				"New":         func() (*Catalog, error) { return New("en", source) },
+				"New":         func() (*Catalog, error) { return New("en", []Source{source}) },
 				"NewCompiled": func() (*Catalog, error) { return NewCompiled(data) },
 			} {
 				b.Run(name, func(b *testing.B) {

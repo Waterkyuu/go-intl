@@ -61,16 +61,17 @@ import (
 
 func main() {
 	catalog, err := intl.New("en",
-		intl.Define("en", map[string]string{
-			"Inbox.title": "Inbox",
-			"Inbox.hello": "Hello, {name}!",
-			"Inbox.count": "{n, plural, =0 {No unread messages} one {# unread message} other {# unread messages}}",
-			"Inbox.state": "{online, select, true {Online} other {Offline}}",
-		}),
-		intl.Define("fr", map[string]string{
-			"Inbox.title": "Boîte de réception",
-		}),
-	)
+		[]intl.Source{
+			intl.Define("en", map[string]string{
+				"Inbox.title": "Inbox",
+				"Inbox.hello": "Hello, {name}!",
+				"Inbox.count": "{n, plural, =0 {No unread messages} one {# unread message} other {# unread messages}}",
+				"Inbox.state": "{online, select, true {Online} other {Offline}}",
+			}),
+			intl.Define("fr", map[string]string{
+				"Inbox.title": "Boîte de réception",
+			}),
+		})
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -91,7 +92,7 @@ fmt.Println(fr("Inbox.title"))                      // Boîte de réception
 fmt.Println(fr("Inbox.count", intl.Values{"n": 2})) // 2 unread messages
 ```
 
-Le premier argument de `intl.New` définit la langue de repli. Ici, `"en"` fournit la traduction de `Inbox.count` absente du français. Pour la modifier, passez l’étiquette de langue souhaitée et ajoutez une source de traductions pour cette langue.
+Le premier argument de `intl.New` définit la langue par défaut, également consultée en dernier dans la chaîne de repli. Ici, `"en"` fournit la traduction de `Inbox.count` absente du français. Configurez les langues de repli supplémentaires avec `WithFallbacks` ou `WithLocaleFallbacks`. Consultez le [guide de migration vers v0.2](./MIGRATING-v0.2.md).
 
 ## Fichiers de traduction
 
@@ -117,7 +118,7 @@ func Load() (*intl.Catalog, error) {
 	if err != nil {
 		return nil, err
 	}
-	return intl.New("en", sources...)
+	return intl.New("en", sources)
 }
 ```
 

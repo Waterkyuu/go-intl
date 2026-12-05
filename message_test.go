@@ -100,7 +100,7 @@ func (f stringFunc) String() string { return f() }
 
 // TestRepeatedInterpolation evaluates a Stringer separately at each position, in source order.
 func TestRepeatedInterpolation(t *testing.T) {
-	c, err := New("en", Define("en", map[string]string{"message": "{name} says hi to {name}"}))
+	c, err := New("en", []Source{Define("en", map[string]string{"message": "{name} says hi to {name}"})})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -168,7 +168,7 @@ func TestComplexInterpolation(t *testing.T) {
 			trace: "value", wantErr: `missing value for "missing"`},
 		{name: "invalid-tag", pattern: "before <b>{next}</b>", wantErr: `requires func(string) string`, invalidTag: true},
 	} {
-		catalog, err := New("en", Define("en", map[string]string{"message": tc.pattern}))
+		catalog, err := New("en", []Source{Define("en", map[string]string{"message": tc.pattern})})
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -359,7 +359,7 @@ func TestComplexInterpolationBoundaries(t *testing.T) {
 			trace:   "x" + strings.Repeat(",b", supportedDepth)},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			catalog, err := New("en", Define("en", map[string]string{"message": tc.pattern}))
+			catalog, err := New("en", []Source{Define("en", map[string]string{"message": tc.pattern})})
 			if err != nil {
 				t.Fatal(err)
 			}

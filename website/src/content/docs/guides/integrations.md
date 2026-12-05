@@ -32,9 +32,10 @@ import (
 // main initializes translations before serving requests.
 func main() {
     catalog, err := intl.New("en",
-        intl.Define("en", map[string]string{"Inbox.title": "Inbox"}),
-        intl.Define("fr", map[string]string{"Inbox.title": "Boîte de réception"}),
-    )
+        []intl.Source{
+            intl.Define("en", map[string]string{"Inbox.title": "Inbox"}),
+            intl.Define("fr", map[string]string{"Inbox.title": "Boîte de réception"}),
+        })
     if err != nil {
         log.Fatal(err)
     }
@@ -124,9 +125,10 @@ func (m *Model) Title() string {
 // main demonstrates a language change in a single-owner model.
 func main() {
     catalog, err := intl.New("en",
-        intl.Define("en", map[string]string{"Inbox.title": "Inbox"}),
-        intl.Define("fr", map[string]string{"Inbox.title": "Boîte de réception"}),
-    )
+        []intl.Source{
+            intl.Define("en", map[string]string{"Inbox.title": "Inbox"}),
+            intl.Define("fr", map[string]string{"Inbox.title": "Boîte de réception"}),
+        })
     if err != nil {
         log.Fatal(err)
     }

@@ -9,7 +9,7 @@ import (
 // linguisticLocale constructs an empty localized catalog for formatting-only tests.
 func linguisticLocale(t *testing.T, tag string) Locale {
 	t.Helper()
-	catalog, err := New(tag, Define(tag, nil))
+	catalog, err := New(tag, []Source{Define(tag, nil)})
 	if err != nil {
 		t.Fatal(err)
 	}

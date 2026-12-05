@@ -69,7 +69,7 @@ func extract(locale string, paths []string) (map[string]string, error) {
 	if !found {
 		return nil, fmt.Errorf("no literal intl.Define calls for locale %q", locale)
 	}
-	if _, err := intl.New(locale, intl.Define(locale, messages)); err != nil {
+	if _, err := intl.New(locale, []intl.Source{intl.Define(locale, messages)}); err != nil {
 		return nil, err
 	}
 	return messages, nil

@@ -31,15 +31,16 @@ import (
 // main builds a catalog once and renders an inbox in French.
 func main() {
     catalog, err := intl.New("en",
-        intl.Define("en", map[string]string{
-            "Inbox.hello": "Hello, {name}!",
-            "Inbox.title": "Inbox",
-            "Inbox.unread": "{n, plural, one {# unread message} other {# unread messages}}",
-        }),
-        intl.Define("fr", map[string]string{
-            "Inbox.hello": "Bonjour, {name}!",
-        }),
-    )
+        []intl.Source{
+            intl.Define("en", map[string]string{
+                "Inbox.hello":  "Hello, {name}!",
+                "Inbox.title":  "Inbox",
+                "Inbox.unread": "{n, plural, one {# unread message} other {# unread messages}}",
+            }),
+            intl.Define("fr", map[string]string{
+                "Inbox.hello": "Bonjour, {name}!",
+            }),
+        })
     if err != nil {
         log.Fatal(err)
     }

@@ -61,16 +61,17 @@ import (
 
 func main() {
 	catalog, err := intl.New("en",
-		intl.Define("en", map[string]string{
-			"Inbox.title": "Inbox",
-			"Inbox.hello": "Hello, {name}!",
-			"Inbox.count": "{n, plural, =0 {No unread messages} one {# unread message} other {# unread messages}}",
-			"Inbox.state": "{online, select, true {Online} other {Offline}}",
-		}),
-		intl.Define("fr", map[string]string{
-			"Inbox.title": "Boîte de réception",
-		}),
-	)
+		[]intl.Source{
+			intl.Define("en", map[string]string{
+				"Inbox.title": "Inbox",
+				"Inbox.hello": "Hello, {name}!",
+				"Inbox.count": "{n, plural, =0 {No unread messages} one {# unread message} other {# unread messages}}",
+				"Inbox.state": "{online, select, true {Online} other {Offline}}",
+			}),
+			intl.Define("fr", map[string]string{
+				"Inbox.title": "Boîte de réception",
+			}),
+		})
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -91,7 +92,7 @@ fmt.Println(fr("Inbox.title"))                      // Boîte de réception
 fmt.Println(fr("Inbox.count", intl.Values{"n": 2})) // 2 unread messages
 ```
 
-`intl.New`의 첫 번째 인수는 대체 언어를 설정합니다. 여기서는 `"en"`이 프랑스어에 없는 `Inbox.count`의 번역을 제공합니다. 대체 언어를 바꾸려면 원하는 언어 태그를 전달하고 해당 언어의 번역 소스를 포함하세요.
+`intl.New`의 첫 번째 인수는 기본 언어를 설정하며, 메시지 검색의 마지막 대체 언어로도 사용됩니다. 여기서는 `"en"`이 프랑스어에 없는 `Inbox.count`의 번역을 제공합니다. 추가 대체 언어는 `WithFallbacks` 또는 `WithLocaleFallbacks`로 설정합니다. [v0.2 마이그레이션 가이드](./MIGRATING-v0.2.md)를 참고하세요.
 
 ## 번역 파일
 
@@ -117,7 +118,7 @@ func Load() (*intl.Catalog, error) {
 	if err != nil {
 		return nil, err
 	}
-	return intl.New("en", sources...)
+	return intl.New("en", sources)
 }
 ```
 

@@ -34,6 +34,7 @@ const (
 // WriteCompiled writes a deterministic, versioned binary catalog containing compiled messages.
 // The result can be loaded with LoadCompiled, read from disk or embedded with go:embed.
 // Source templates are retained for Raw, but are not parsed by LoadCompiled.
+// Runtime fallback options are not serialized; supply them again when loading.
 func (c *Catalog) WriteCompiled(out io.Writer) error {
 	data := encodeCompiledCatalog(c.compiledData())
 	n, err := out.Write(data)
@@ -49,7 +50,8 @@ func (c *Catalog) WriteCompiled(out io.Writer) error {
 // LoadCompiled validates a binary catalog and constructs a read-only Catalog without parsing ICU.
 // It checks container and instruction versions, checksum, lengths and instruction structure.
 // The catalog owns its decoded strings and programs; callers may change data after this returns.
-func LoadCompiled(data []byte) (*Catalog, error) {
+// Options configure runtime fallback without changing the binary format.
+func LoadCompiled(data []byte, options ...Option) (*Catalog, error) {
 	if len(data) < compiledHeaderSize {
 		return nil, fmt.Errorf("compiled catalog header: %w", io.ErrUnexpectedEOF)
 	}
@@ -70,7 +72,7 @@ func LoadCompiled(data []byte) (*Catalog, error) {
 		return nil, fmt.Errorf("compiled catalog checksum mismatch")
 	}
 	decoder := compiledDecoder{data: payload}
-	catalog, err := decoder.catalog()
+	catalog, err := decoder.catalog(options...)
 	if err != nil {
 		return nil, fmt.Errorf("decode compiled catalog: %w", err)
 	}
@@ -203,7 +205,7 @@ func (d *compiledDecoder) octet() byte {
 }
 
 // catalog builds owned runtime dictionaries directly, avoiding a second copy through NewCompiled.
-func (d *compiledDecoder) catalog() (*Catalog, error) {
+func (d *compiledDecoder) catalog(options ...Option) (*Catalog, error) {
 	version := d.integer()
 	if d.err != nil {
 		return nil, d.err
@@ -243,7 +245,7 @@ func (d *compiledDecoder) catalog() (*Catalog, error) {
 	if _, exists := seen[base]; !exists {
 		return nil, fmt.Errorf("missing compiled default locale %q", base)
 	}
-	return assembleCatalog(base, locales), nil
+	return assembleCatalog(base, locales, options...)
 }
 
 // dictionary decodes messages into their final storage and indexes full and scoped keys.

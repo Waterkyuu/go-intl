@@ -61,16 +61,17 @@ import (
 
 func main() {
 	catalog, err := intl.New("en",
-		intl.Define("en", map[string]string{
-			"Inbox.title": "Inbox",
-			"Inbox.hello": "Hello, {name}!",
-			"Inbox.count": "{n, plural, =0 {No unread messages} one {# unread message} other {# unread messages}}",
-			"Inbox.state": "{online, select, true {Online} other {Offline}}",
-		}),
-		intl.Define("fr", map[string]string{
-			"Inbox.title": "Boîte de réception",
-		}),
-	)
+		[]intl.Source{
+			intl.Define("en", map[string]string{
+				"Inbox.title": "Inbox",
+				"Inbox.hello": "Hello, {name}!",
+				"Inbox.count": "{n, plural, =0 {No unread messages} one {# unread message} other {# unread messages}}",
+				"Inbox.state": "{online, select, true {Online} other {Offline}}",
+			}),
+			intl.Define("fr", map[string]string{
+				"Inbox.title": "Boîte de réception",
+			}),
+		})
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -91,7 +92,7 @@ fmt.Println(fr("Inbox.title"))                      // Boîte de réception
 fmt.Println(fr("Inbox.count", intl.Values{"n": 2})) // 2 unread messages
 ```
 
-El primer argumento de `intl.New` establece el idioma de respaldo. Aquí, `"en"` proporciona la traducción de `Inbox.count` que falta en francés. Para cambiarlo, pasa la etiqueta del idioma deseado e incluye una fuente de traducciones para ese idioma.
+El primer argumento de `intl.New` establece el idioma predeterminado, que también se consulta al final de la cadena de respaldo. Aquí, `"en"` proporciona la traducción de `Inbox.count` que falta en francés. Los idiomas de respaldo adicionales se configuran con `WithFallbacks` o `WithLocaleFallbacks`. Consulta la [guía de migración a v0.2](./MIGRATING-v0.2.md).
 
 ## Archivos de traducción
 
@@ -117,7 +118,7 @@ func Load() (*intl.Catalog, error) {
 	if err != nil {
 		return nil, err
 	}
-	return intl.New("en", sources...)
+	return intl.New("en", sources)
 }
 ```
 

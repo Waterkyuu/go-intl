@@ -27,7 +27,7 @@ func TestCompileCommand(t *testing.T) {
 		t.Fatal(err)
 	}
 	if !strings.Contains(expected.String(), "package translations") ||
-		!strings.Contains(expected.String(), "func Load() (*intl.Catalog, error)") {
+		!strings.Contains(expected.String(), "func Load(options ...intl.Option) (*intl.Catalog, error)") {
 		t.Fatalf("unexpected generated declarations: %s", expected.String())
 	}
 	var duplicate bytes.Buffer

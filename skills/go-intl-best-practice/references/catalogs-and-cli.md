@@ -69,11 +69,11 @@ var en = []intl.Source{
 
 // Load compiles the assembled sources once at application startup.
 func Load() (*intl.Catalog, error) {
-	return intl.New("en", en...)
+	return intl.New("en", en)
 }
 ```
 
-The `en...` expression expands the slice into the variadic source arguments. Add each new source to this assembly list. For multiple languages, combine their source slices into one `[]intl.Source` before calling `intl.New`; each `intl.Define` already specifies its source language. Keep the assembly inside the translations package so callers only need to call `translations.Load()` and handle its error.
+Pass the `en` slice directly as the source argument. Add each new source to this assembly list. For multiple languages, combine their source slices into one `[]intl.Source` before calling `intl.New`; each `intl.Define` already specifies its source language. Keep the assembly inside the translations package so callers only need to call `translations.Load()` and handle its error.
 
 After loading the catalog, bind namespaces for rendering:
 
@@ -111,7 +111,7 @@ func Load() (*intl.Catalog, error) {
 	if err != nil {
 		return nil, err
 	}
-	return intl.New("en", sources...)
+	return intl.New("en", sources)
 }
 ```
 
@@ -183,7 +183,7 @@ func Load() (*intl.Catalog, error) {
 	if err != nil {
 		return nil, err
 	}
-	return intl.New("en", sources...)
+	return intl.New("en", sources)
 }
 ```
 

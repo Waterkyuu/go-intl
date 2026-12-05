@@ -29,19 +29,20 @@ import (
 
 // main renders each supported message construct with explicit arguments.
 func main() {
-    catalog, err := intl.New("en", intl.Define("en", map[string]string{
-        "hello": "Hello, {name}!",
-        "role": "{role, select, admin {Manage users} other {View users}}",
-        "enabled": "{enabled, select, true {Enabled} other {Disabled}}",
-        "items": "{n, plural, =0 {No items} one {# item} other {# items}}",
-        "guests": "{n, plural, offset:1 =0 {Nobody came} =1 {Only you came} one {You and # guest} other {You and # guests}}",
-        "place": "{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}",
-        "amount": "Total: {n, number}",
-        "share": "Progress: {n, number, percent}",
-        "day": "Published: {when, date, long}",
-        "literal": "Write '{name}' and ''quoted''.",
-        "rich": "Read <strong>{title}</strong>",
-    }))
+    catalog, err := intl.New("en", []intl.Source{
+        intl.Define("en", map[string]string{
+            "hello":   "Hello, {name}!",
+            "role":    "{role, select, admin {Manage users} other {View users}}",
+            "enabled": "{enabled, select, true {Enabled} other {Disabled}}",
+            "items":   "{n, plural, =0 {No items} one {# item} other {# items}}",
+            "guests":  "{n, plural, offset:1 =0 {Nobody came} =1 {Only you came} one {You and # guest} other {You and # guests}}",
+            "place":   "{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}",
+            "amount":  "Total: {n, number}",
+            "share":   "Progress: {n, number, percent}",
+            "day":     "Published: {when, date, long}",
+            "literal": "Write '{name}' and ''quoted''.",
+            "rich":    "Read <strong>{title}</strong>",
+        })})
     if err != nil {
         log.Fatal(err)
     }
@@ -60,7 +61,7 @@ func main() {
     fmt.Println(t("day", intl.Values{"when": when}))
     fmt.Println(t("literal"))
     fmt.Println(t("rich", intl.Values{
-        "title": "the guide",
+        "title":  "the guide",
         "strong": func(s string) string { return "**" + s + "**" },
     }))
 }
