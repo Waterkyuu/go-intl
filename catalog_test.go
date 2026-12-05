@@ -18,13 +18,14 @@ import (
 func testCatalog(t *testing.T) *intl.Catalog {
 	t.Helper()
 	c, err := intl.New("en",
-		intl.Define("fr-CA", map[string]string{"Menu.save": "Sauvegarder"}),
-		intl.Define("fr", map[string]string{"Menu.save": "Enregistrer", "Menu.empty": ""}),
-		intl.Define("en", map[string]string{
-			"Menu.save": "Save", "Menu.empty": "nonempty", "Menu.file.open": "Open",
-			"Menu.items": "{n, plural, one {# item} other {# items}}",
-		}),
-	)
+		[]intl.Source{
+			intl.Define("fr-CA", map[string]string{"Menu.save": "Sauvegarder"}),
+			intl.Define("fr", map[string]string{"Menu.save": "Enregistrer", "Menu.empty": ""}),
+			intl.Define("en", map[string]string{
+				"Menu.save": "Save", "Menu.empty": "nonempty", "Menu.file.open": "Open",
+				"Menu.items": "{n, plural, one {# item} other {# items}}",
+			}),
+		})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -79,10 +80,11 @@ func TestLookup(t *testing.T) {
 // TestRegionalDefault checks fallback after the matcher orders general tags before regional ones.
 func TestRegionalDefault(t *testing.T) {
 	c, err := intl.New("en-GB",
-		intl.Define("en-GB", map[string]string{"spelling": "colour"}),
-		intl.Define("fr", map[string]string{"title": "Accueil"}),
-		intl.Define("en", map[string]string{"common": "Help"}),
-	)
+		[]intl.Source{
+			intl.Define("en-GB", map[string]string{"spelling": "colour"}),
+			intl.Define("fr", map[string]string{"title": "Accueil"}),
+			intl.Define("en", map[string]string{"common": "Help"}),
+		})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -94,6 +96,31 @@ func TestRegionalDefault(t *testing.T) {
 	if got := c.Translations("fr")("common"); got != "Help" {
 		t.Errorf("expected the regional default's parent, got %q", got)
 	}
+}
+
+// ExampleNew configures literal locale rules, shared fallback and automatic final defaults.
+func ExampleNew() {
+	sources := []intl.Source{
+		intl.Define("en", map[string]string{"title": "Home", "help": "Help", "save": "Save"}),
+		intl.Define("fr-CA", nil),
+		intl.Define("de", map[string]string{"title": "Startseite"}),
+		intl.Define("it", map[string]string{"help": "Aiuto"}),
+	}
+	catalog, err := intl.New("en", sources,
+		intl.WithFallbacks("it"),
+		intl.WithLocaleFallbacks(map[string][]string{"fr-CA": {"de"}}),
+	)
+	if err != nil {
+		panic(err)
+	}
+	t := catalog.Translations("fr-CA")
+	fmt.Println(t("title"))
+	fmt.Println(t("help"))
+	fmt.Println(t("save"))
+	// Output:
+	// Startseite
+	// Aiuto
+	// Save
 }
 
 // TestSourceComposition builds a single catalog from embedded-style data and Go definitions.
@@ -108,7 +135,7 @@ func TestSourceComposition(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	c, err := intl.New("en", append(sources, intl.Define("it", map[string]string{"Page.title": "Posta"}))...)
+	c, err := intl.New("en", append(sources, intl.Define("it", map[string]string{"Page.title": "Posta"})))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -131,11 +158,11 @@ func TestConstructionErrors(t *testing.T) {
 		{intl.Define("en", map[string]string{"a": "{"})},
 		{intl.Define("en", map[string]string{"a": ""}), intl.Define("EN", map[string]string{"a": ""})},
 	} {
-		if c, err := intl.New("en", sources...); c != nil || err == nil {
+		if c, err := intl.New("en", sources); c != nil || err == nil {
 			t.Fatalf("invalid catalog returned %v, %v", c, err)
 		}
 	}
-	if _, err := intl.New("@"); err == nil {
+	if _, err := intl.New("@", nil); err == nil {
 		t.Fatal("accepted invalid default language")
 	}
 }
@@ -162,9 +189,10 @@ func TestConcurrentTranslations(t *testing.T) {
 // ExampleCatalog_Match serves two requests from one catalog with isolated language preferences.
 func ExampleCatalog_Match() {
 	catalog, err := intl.New("en",
-		intl.Define("en", map[string]string{"Home.title": "Inbox"}),
-		intl.Define("fr", map[string]string{"Home.title": "Boîte de réception"}),
-	)
+		[]intl.Source{
+			intl.Define("en", map[string]string{"Home.title": "Inbox"}),
+			intl.Define("fr", map[string]string{"Home.title": "Boîte de réception"}),
+		})
 	if err != nil {
 		panic(err)
 	}

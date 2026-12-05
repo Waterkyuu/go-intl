@@ -42,7 +42,7 @@ func TestScriptDirection(t *testing.T) {
 	for tag, want := range map[string]bool{
 		"ar": true, "he": true, "fa": true, "az-Arab": true, "az-Latn": false, "ff-Adlm": true, "zh": false,
 	} {
-		catalog, err := intl.New(tag, intl.Define(tag, nil))
+		catalog, err := intl.New(tag, []intl.Source{intl.Define(tag, nil)})
 		if err != nil {
 			t.Fatal(err)
 		}

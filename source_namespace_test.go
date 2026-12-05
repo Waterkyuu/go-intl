@@ -39,7 +39,7 @@ func TestLoadNamespacesFSFormats(t *testing.T) {
 			if !matchesOrigin || !maps.Equal(source.Messages(), want) {
 				t.Fatalf("got %+v, want %s, zh-Hant-TW, %v", source, name, want)
 			}
-			catalog, err := New("zh-Hant-TW", sources...)
+			catalog, err := New("zh-Hant-TW", sources)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -67,7 +67,7 @@ func TestLoadNamespacesFSFallback(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	catalog, err := New("en", sources...)
+	catalog, err := New("en", sources)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -121,7 +121,7 @@ func TestLoadNamespacesFSLayouts(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	catalog, err := New("en", sources...)
+	catalog, err := New("en", sources)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -243,7 +243,7 @@ func TestLoadNamespacesFSConstruction(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			catalog, err := New("en", sources...)
+			catalog, err := New("en", sources)
 			if catalog != nil || err == nil {
 				t.Fatalf("got %v, %v; want no catalog and an error", catalog, err)
 			}
@@ -262,14 +262,14 @@ func TestLoadNamespacesFSConstruction(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	catalog, err := New("en", append(sources, legacy...)...)
+	catalog, err := New("en", append(sources, legacy...))
 	if err != nil {
 		t.Fatal(err)
 	}
 	if got := catalog.Translations("en", "common")("title"); got != "Common" {
 		t.Fatalf("mixed layout rendered %q", got)
 	}
-	_, err = New("en", append(sources, Define("en", map[string]string{"auth.title": "Sign in"}))...)
+	_, err = New("en", append(sources, Define("en", map[string]string{"auth.title": "Sign in"})))
 	if err == nil || !strings.Contains(err.Error(), "duplicate key") {
 		t.Fatalf("expected duplicate key across source types, got %v", err)
 	}
