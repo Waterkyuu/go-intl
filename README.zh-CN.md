@@ -61,16 +61,17 @@ import (
 
 func main() {
 	catalog, err := intl.New("en",
-		intl.Define("en", map[string]string{
-			"Inbox.title": "Inbox",
-			"Inbox.hello": "Hello, {name}!",
-			"Inbox.count": "{n, plural, =0 {No unread messages} one {# unread message} other {# unread messages}}",
-			"Inbox.state": "{online, select, true {Online} other {Offline}}",
-		}),
-		intl.Define("fr", map[string]string{
-			"Inbox.title": "Boîte de réception",
-		}),
-	)
+		[]intl.Source{
+			intl.Define("en", map[string]string{
+				"Inbox.title": "Inbox",
+				"Inbox.hello": "Hello, {name}!",
+				"Inbox.count": "{n, plural, =0 {No unread messages} one {# unread message} other {# unread messages}}",
+				"Inbox.state": "{online, select, true {Online} other {Offline}}",
+			}),
+			intl.Define("fr", map[string]string{
+				"Inbox.title": "Boîte de réception",
+			}),
+		})
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -91,7 +92,7 @@ fmt.Println(fr("Inbox.title"))                      // Boîte de réception
 fmt.Println(fr("Inbox.count", intl.Values{"n": 2})) // 2 unread messages
 ```
 
-`intl.New` 的第一个参数设置回退语言。这里传入 `"en"`，所以法语目录缺少的 `Inbox.count` 会使用英语译文。要更换回退语言，传入目标语言标签，并为该语言提供翻译源。
+`intl.New` 的第一个参数设置默认语言，同时用于消息查找的最终兜底。这里传入 `"en"`，所以法语目录缺少的 `Inbox.count` 会使用英语译文。额外回退语言通过可选的 `WithFallbacks` 或 `WithLocaleFallbacks` 配置。v0.2 将翻译源参数改为切片，详见 [v0.2 migration guide](./MIGRATING-v0.2.md)。
 
 ## 翻译文件
 
@@ -117,7 +118,7 @@ func Load() (*intl.Catalog, error) {
 	if err != nil {
 		return nil, err
 	}
-	return intl.New("en", sources...)
+	return intl.New("en", sources)
 }
 ```
 

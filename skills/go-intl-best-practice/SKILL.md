@@ -36,15 +36,16 @@ import (
 // main compiles the catalog once and binds a translator for one view.
 func main() {
 	catalog, err := intl.New("en",
-		intl.Define("en", map[string]string{
-			"Inbox.title": "Inbox",
-			"Inbox.hello": "Hello, {name}!",
-			"Inbox.count": "{n, plural, =0 {No messages} one {# message} other {# messages}}",
-		}),
-		intl.Define("fr", map[string]string{
-			"Inbox.title": "Boîte de réception",
-		}),
-	)
+		[]intl.Source{
+			intl.Define("en", map[string]string{
+				"Inbox.title": "Inbox",
+				"Inbox.hello": "Hello, {name}!",
+				"Inbox.count": "{n, plural, =0 {No messages} one {# message} other {# messages}}",
+			}),
+			intl.Define("fr", map[string]string{
+				"Inbox.title": "Boîte de réception",
+			}),
+		})
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -73,7 +74,10 @@ Catalogs can be shared concurrently. During rendering, `intl.Values` remains own
 
 - The first argument to `intl.New` is the application default language. Provide a source for that language.
 - Invalid or unsupported language preferences select the default language, as do empty or malformed request headers.
-- First match a registered language, then resolve each key through the selected language, its registered CLDR parents, and the default language and its registered parents.
+- Pass sources as a `[]intl.Source` slice to `intl.New(defaultLocale, sources, options...)`.
+- Without fallback options, resolve each key through the selected language, its loaded CLDR parents, the default's loaded parents, and finally the default language. A selected default stays first.
+- Use `intl.WithFallbacks("fr", "de")` for shared fallback languages before the default. Use `intl.WithLocaleFallbacks(map[string][]string{"es-MX": {"es-ES", "es"}})` to replace automatic parents for a selected locale; these rules precede shared fallbacks. Explicit lists are literal and do not recurse or expand parents. All rule keys and targets must be loaded; empty locale lists skip automatic parents. The default is deferred to the end and duplicates are removed.
+- `NewCompiled`, `LoadCompiled`, and regenerated Go constructors accept the same options. Options are runtime policy and are not stored by `WriteCompiled` or `GenerateGo`; supply them again after loading. Regenerate Go output with the v0.2 compiler to pass options to generated constructors.
 - Plurals and number/date placeholders use **the language that supplies the message**. Standalone helpers such as `locale.Number` use the selected locale.
 - An empty string is a valid translation: `Has` returns true, and fallback stops for that key. Omit the key when a translation is missing.
 - `locale.Tag()` returns the matched supported tag. It can differ from the original preference and from the language supplying an individual message.
@@ -112,6 +116,6 @@ After binding `Inbox`, `"title"` resolves to `Inbox.title`, and `"toolbar.save"`
 
 When a translation file grows large, use `intl.LoadNamespacesFS` to load business files such as `locales/en/auth.json` and `locales/en/common.json` into one catalog. The immediate parent directory determines the locale, and the filename stem determines the namespace. Keep keys relative inside each file without an outer namespace object. `intl.LoadFS` still reads the locale from the filename without adding a namespace; `Scope` only binds a lookup prefix. See [Split a large translation file by namespace](references/catalogs-and-cli.md#split-a-large-translation-file-by-namespace) for the layout and loading example.
 
-For native Go messages, split `intl.Define` declarations across files in one package, keeping full dotted keys. Assemble the returned sources into a `[]intl.Source`, then pass the slice to `intl.New(defaultLocale, sources...)`. Go filenames do not add namespaces. See [Split native Go messages and assemble sources](references/catalogs-and-cli.md#split-native-go-messages-and-assemble-sources) for a complete example.
+For native Go messages, split `intl.Define` declarations across files in one package, keeping full dotted keys. Assemble the returned sources into a `[]intl.Source`, then pass the slice to `intl.New(defaultLocale, sources)`. Go filenames do not add namespaces. See [Split native Go messages and assemble sources](references/catalogs-and-cli.md#split-native-go-messages-and-assemble-sources) for a complete example.
 
 `Translator` and `Locale.Text` return the fully qualified key for missing messages, missing arguments, or invalid argument types. Use `Format` when the caller needs an error for logging, diagnostics, or strict validation. Detect missing keys with `errors.Is(err, intl.ErrMissingMessage)`. A formatting failure neither tries another language nor returns partial output.
