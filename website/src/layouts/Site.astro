@@ -1,4 +1,5 @@
 ---
+import SocialIcons from "@astrojs/starlight/components/SocialIcons.astro";
 import { Header, Footer } from "../components/Chrome";
 import "../styles/global.css";
 import ShareImage from "../components/ShareImage.astro";
@@ -33,7 +34,7 @@ const project = {
     {canonical && <link rel="canonical" href={canonical} />}
     {canonical && <link rel="sitemap" href={sitePath("sitemap-index.xml")} />}
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="go-intl Docs" />
+    <meta property="og:site_name" content="go-intl" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical.href} />}
@@ -48,7 +49,11 @@ const project = {
     <a class="skip" href="#content">
       Skip to content
     </a>
-    <Header />
+    <Header>
+      <div class="flex text-lg hover:text-primary sm:text-xl">
+        <SocialIcons />
+      </div>
+    </Header>
     <main id="content">
       <slot />
     </main>
