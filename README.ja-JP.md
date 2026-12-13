@@ -22,15 +22,51 @@ Bubble Tea のモデル、Fyne や MyGo のウィンドウ、NSGo のビュー�
 
 [go-intl CLI](#catalog-cli) で翻訳カタログの抽出、検証、マージ、事前コンパイルを行えます。
 
-## パフォーマンス
+## go-intl を選ぶ理由
 
-Apple M3 Pro、Go 1.27.1（darwin/arm64）で測定。10 種類の補間ケースは v0.1.1 の比較を 6 回実行した中央値です。2 種類の静的検索と英語の複数形は、元の 3 回実行の中央値を使用しています。各セルは `ns/op · B/op · allocs/op` を示します。速度比とメモリ比は、それぞれ go-i18n の `ns/op` と `B/op` を go-intl の値で割ったものです。ダッシュ（`—`）は両ライブラリとも割り当てがゼロであることを示します。
+### シンプルな API
+
+どちらの例でも、読み込み済みのカタログから受信トレイ用の同じ 3 件のメッセージを取得します。
+
+**go-intl** では、言語と名前空間を一度指定すれば、あとは `t` にキーを渡すだけです。値はメッセージに応じて必要なときだけ渡します。
+
+```go
+t := catalog.Translations("en", "Inbox")
+
+t("title")                             // Inbox
+t("hello", intl.Values{"name": "Ada"}) // Hello, Ada!
+t("count", intl.Values{"n": 2})        // 2 unread messages
+```
+
+**go-i18n** では、メッセージごとに `LocalizeConfig` を指定します。
+
+```go
+loc := i18n.NewLocalizer(bundle, "en")
+
+loc.MustLocalize(&i18n.LocalizeConfig{
+	MessageID: "Inbox.title",
+})
+loc.MustLocalize(&i18n.LocalizeConfig{
+	MessageID:    "Inbox.hello",
+	TemplateData: map[string]any{"name": "Ada"},
+})
+loc.MustLocalize(&i18n.LocalizeConfig{
+	MessageID:   "Inbox.count",
+	PluralCount: 2,
+})
+```
+
+### パフォーマンス
+
+以下のベンチマークでは、同じキーを繰り返し検索したときの go-intl の処理速度は go-i18n の **9.05 倍**（12.9 ns 対 116.8 ns）でした。この検索では、どちらのライブラリもメモリを割り当てませんでした。英語の複数形の処理では、go-intl は go-i18n の **4.14 倍**（81.2 ns 対 336.5 ns）の速度でした。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/benchmark.dark.svg"/>
   <source media="(prefers-color-scheme: light)" srcset="./assets/benchmark.svg"/>
   <img src="./assets/benchmark.svg" width="100%" alt="go-intl と go-i18n の 13 種類の翻訳ベンチマーク：実行時間、割り当てバイト数、割り当て回数、速度比、メモリ比"/>
 </picture>
+
+Apple M3 Pro、Go 1.27.1（darwin/arm64）で測定。10 種類の補間ケースは v0.1.1 の比較を 6 回実行した中央値です。2 種類の静的検索と英語の複数形は、元の 3 回実行の中央値を使用しています。各セルは `ns/op · B/op · allocs/op` を示します。速度比とメモリ比は、それぞれ go-i18n の `ns/op` と `B/op` を go-intl の値で割ったものです。ダッシュ（`—`）は両ライブラリとも割り当てがゼロであることを示します。
 
 [v0.1.1 のベンチマーク結果](https://github.com/Waterkyuu/go-intl/releases/tag/v0.1.1) · [元のベンチマークと測定方法](./PERFORMANCE.md)
 
