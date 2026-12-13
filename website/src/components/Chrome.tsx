@@ -10,10 +10,10 @@ export function Header({ children }: { children: ReactNode }) {
   return (
     <header>
       <nav aria-label="Main" className="border-b border-hairline bg-pearl">
-        <div className="flex min-h-11 flex-wrap items-center justify-between gap-x-2 gap-y-1 px-3 py-1 min-[375px]:px-4 sm:px-8">
+        <div className="flex min-h-11 flex-wrap items-center justify-between gap-x-5 px-5 text-sm sm:px-8">
           <a
             href={sitePath()}
-            className="inline-flex items-center gap-1 font-semibold tracking-tight min-[390px]:text-lg sm:gap-1.5 sm:text-[21px]"
+            className="inline-flex items-center gap-1 text-lg font-semibold tracking-tight sm:gap-1.5 sm:text-[21px]"
           >
             <svg
               aria-hidden="true"
@@ -29,21 +29,19 @@ export function Header({ children }: { children: ReactNode }) {
             </svg>
             go-intl
           </a>
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs min-[390px]:gap-x-3 sm:gap-x-5 sm:text-sm">
+          <div className="order-last flex w-full flex-wrap items-center justify-between gap-x-2 sm:order-none sm:ml-auto sm:w-auto sm:gap-x-5">
             {tabs.map(([title, href, group]) => (
               <a
                 key={href}
                 href={sitePath(href)}
                 aria-current={group === "overview" ? "page" : undefined}
-                className={
-                  group === "overview" ? "text-primary" : "hover:text-primary"
-                }
+                className="py-2 hover:text-primary aria-[current=page]:text-primary"
               >
                 {title}
               </a>
             ))}
-            {children}
           </div>
+          <div className="flex items-center gap-5">{children}</div>
         </div>
       </nav>
     </header>

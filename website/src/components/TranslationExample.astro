@@ -2,6 +2,8 @@
 import { Code } from "astro:components";
 import { sitePath } from "./navigation";
 
+const themes = { light: "github-light", dark: "github-dark" } as const;
+
 const examples = [
   {
     locale: "en",
@@ -87,7 +89,7 @@ const calls = [
           />
           <label
             for={`example-${locale}`}
-            class="cursor-pointer rounded-full px-4 py-2 text-sm font-medium peer-not-checked:hover:bg-white peer-checked:bg-primary peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus"
+            class="cursor-pointer rounded-full px-4 py-2 text-sm font-medium peer-not-checked:hover:bg-surface peer-checked:bg-primary peer-checked:text-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus"
           >
             {language}
           </label>
@@ -103,7 +105,7 @@ const calls = [
                     <Code
                       code={`t := catalog.Translations("${locale}", "Inbox")`}
                       lang="go"
-                      theme="github-light"
+                      themes={themes}
                       wrap
                     />
                   </th>
@@ -112,7 +114,7 @@ const calls = [
                     <Code
                       code={`loc := i18n.NewLocalizer(bundle, "${locale}")`}
                       lang="go"
-                      theme="github-light"
+                      themes={themes}
                       wrap
                     />
                   </th>
@@ -134,7 +136,7 @@ const calls = [
                       >
                         go-intl
                       </span>
-                      <Code code={goIntl} lang="go" theme="github-light" wrap />
+                      <Code code={goIntl} lang="go" themes={themes} wrap />
                     </td>
                     <td>
                       <span
@@ -143,7 +145,7 @@ const calls = [
                       >
                         go-i18n
                       </span>
-                      <Code code={goI18n} lang="go" theme="github-light" wrap />
+                      <Code code={goI18n} lang="go" themes={themes} wrap />
                     </td>
                     <td class="font-medium">
                       <span class="mr-3 text-sm text-secondary lg:hidden">
@@ -172,7 +174,7 @@ const calls = [
   th,
   td {
     padding: 1.25rem clamp(1rem, 1.8vw, 1.5rem);
-    background: white;
+    background: var(--color-surface);
   }
   th {
     font-size: 1.25rem;
@@ -185,9 +187,13 @@ const calls = [
     margin-top: 0.75rem;
   }
   table :global(pre) {
+    background-color: transparent !important;
     font-size: clamp(12px, 1.25vw, 16px);
     font-weight: 400;
     line-height: 1.55;
+  }
+  :global([data-theme="dark"]) table :global(pre, pre span) {
+    color: var(--shiki-dark) !important;
   }
   @media (width >= 64rem) {
     td {
