@@ -1,8 +1,15 @@
+import type { ReactNode } from "react";
 import BenchmarkResults from "./BenchmarkResults";
 import Globe from "./Globe";
 import { repository, sitePath, type GuideLink } from "./navigation";
 
-export default function Home({ guides }: { guides: GuideLink[] }) {
+export default function Home({
+  guides,
+  children,
+}: {
+  guides: GuideLink[];
+  children: ReactNode;
+}) {
   return (
     <>
       <section
@@ -38,6 +45,7 @@ export default function Home({ guides }: { guides: GuideLink[] }) {
         </div>
         <Globe />
       </section>
+      {children}
       <section className="bg-tile text-white" aria-labelledby="bench-title">
         <div className="frame py-16 md:py-20">
           <h2

@@ -1,0 +1,127 @@
+---
+import { Code } from "astro:components";
+import { sitePath } from "./navigation";
+
+const examples = [
+  {
+    locale: "en",
+    language: "English",
+    results: ["Inbox", "Hello, Ada!", "2 unread messages"],
+  },
+  {
+    locale: "fr",
+    language: "French",
+    results: ["Boîte de réception", "Bonjour, Ada !", "2 messages non lus"],
+  },
+  {
+    locale: "es",
+    language: "Spanish",
+    results: ["Bandeja de entrada", "¡Hola, Ada!", "2 mensajes sin leer"],
+  },
+];
+
+const goIntl = (
+  locale: string,
+) => `t := catalog.Translations("${locale}", "Inbox")
+
+t("title")
+
+t("hello", intl.Values{"name": "Ada"})
+
+t("unread", intl.Values{"n": 2})`;
+
+const goI18n = (
+  locale: string,
+) => `loc := i18n.NewLocalizer(bundle, "${locale}")
+
+loc.MustLocalize(&i18n.LocalizeConfig{
+    MessageID: "Inbox.title",
+})
+
+loc.MustLocalize(&i18n.LocalizeConfig{
+    MessageID:    "Inbox.hello",
+    TemplateData: map[string]any{"name": "Ada"},
+})
+
+loc.MustLocalize(&i18n.LocalizeConfig{
+    MessageID:   "Inbox.unread",
+    PluralCount: 2,
+})`;
+---
+
+<section class="bg-parchment" aria-labelledby="example-title">
+  <div class="frame py-14 md:py-20">
+    <fieldset class="flex min-w-0 flex-wrap items-end gap-y-6">
+      <legend class="sr-only">Translation language</legend>
+      <div class="mr-auto w-full lg:w-auto">
+        <h2
+          id="example-title"
+          class="text-[32px] leading-[1.1] font-semibold tracking-tight text-balance md:text-[40px]"
+        >
+          One translator. <span class="text-primary">Three messages.</span>
+        </h2>
+        <p class="mt-4 text-[17px] leading-relaxed text-secondary">
+          Set the language and namespace once. Then call <code>t</code> for each
+          message.
+        </p>
+      </div>
+      {examples.map(({ locale, language, results }) => (
+        <div class="contents">
+          <input
+            type="radio"
+            id={`example-${locale}`}
+            name="example-locale"
+            value={locale}
+            checked={locale === "en"}
+            class="peer sr-only"
+          />
+          <label
+            for={`example-${locale}`}
+            class="cursor-pointer rounded-full px-4 py-2 text-sm font-medium peer-not-checked:hover:bg-white peer-checked:bg-primary peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus"
+          >
+            {language}
+          </label>
+          <div class="order-last hidden w-full gap-5 peer-checked:grid lg:grid-cols-2">
+            <div class="@container flex min-w-0 flex-col rounded-[18px] border border-primary/30 bg-white">
+              <h3 class="border-b border-hairline px-5 py-4 text-xl font-semibold text-primary sm:px-7">
+                go-intl
+              </h3>
+              <Code code={goIntl(locale)} lang="go" theme="github-light" wrap />
+              <div class="mt-auto rounded-b-[18px] bg-primary/5 px-5 py-5 sm:px-7">
+                <h4 class="mb-2 text-sm font-semibold text-primary">
+                  Both return
+                </h4>
+                <ul lang={locale} class="font-mono leading-relaxed">
+                  {results.map((message) => (
+                    <li>{message}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <div class="@container min-w-0 rounded-[18px] border border-hairline bg-white">
+              <h3 class="border-b border-hairline px-5 py-4 text-xl font-semibold sm:px-7">
+                go-i18n
+              </h3>
+              <Code code={goI18n(locale)} lang="go" theme="github-light" wrap />
+            </div>
+          </div>
+        </div>
+      ))}
+    </fieldset>
+    <a
+      class="mt-6 inline-block text-primary hover:underline"
+      href={sitePath("guides/get-started/#define-and-render-messages")}
+    >
+      Set up your catalog <span aria-hidden="true">›</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  section :global(pre) {
+    padding: 1.5rem clamp(12px, 5cqw, 28px);
+    font-size: clamp(12px, 3cqw, 17px);
+    line-height: 1.55;
+    border-radius: 0 0 18px 18px;
+  }
+</style>
