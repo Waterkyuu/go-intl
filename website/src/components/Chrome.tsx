@@ -30,7 +30,6 @@ export function Header({ children }: { children: ReactNode }) {
             go-intl
           </a>
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs min-[390px]:gap-x-3 sm:gap-x-5 sm:text-sm">
-            {children}
             {tabs.map(([title, href, group]) => (
               <a
                 key={href}
@@ -43,6 +42,7 @@ export function Header({ children }: { children: ReactNode }) {
                 {title}
               </a>
             ))}
+            {children}
           </div>
         </div>
       </nav>
