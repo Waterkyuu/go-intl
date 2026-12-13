@@ -6,47 +6,57 @@ const examples = [
   {
     locale: "en",
     language: "English",
-    results: ["Inbox", "Hello, Ada!", "2 unread messages"],
+    results: {
+      title: "Inbox",
+      hello: "Hello, Ada!",
+      unread: "2 unread messages",
+    },
   },
   {
     locale: "fr",
     language: "French",
-    results: ["Boîte de réception", "Bonjour, Ada !", "2 messages non lus"],
+    results: {
+      title: "Boîte de réception",
+      hello: "Bonjour, Ada !",
+      unread: "2 messages non lus",
+    },
   },
   {
     locale: "es",
     language: "Spanish",
-    results: ["Bandeja de entrada", "¡Hola, Ada!", "2 mensajes sin leer"],
+    results: {
+      title: "Bandeja de entrada",
+      hello: "¡Hola, Ada!",
+      unread: "2 mensajes sin leer",
+    },
   },
 ];
 
-const goIntl = (
-  locale: string,
-) => `t := catalog.Translations("${locale}", "Inbox")
-
-t("title")
-
-t("hello", intl.Values{"name": "Ada"})
-
-t("unread", intl.Values{"n": 2})`;
-
-const goI18n = (
-  locale: string,
-) => `loc := i18n.NewLocalizer(bundle, "${locale}")
-
-loc.MustLocalize(&i18n.LocalizeConfig{
+const calls = [
+  {
+    key: "title",
+    goIntl: 't("title")',
+    goI18n: `loc.MustLocalize(&i18n.LocalizeConfig{
     MessageID: "Inbox.title",
-})
-
-loc.MustLocalize(&i18n.LocalizeConfig{
+})`,
+  },
+  {
+    key: "hello",
+    goIntl: 't("hello", intl.Values{"name": "Ada"})',
+    goI18n: `loc.MustLocalize(&i18n.LocalizeConfig{
     MessageID:    "Inbox.hello",
     TemplateData: map[string]any{"name": "Ada"},
-})
-
-loc.MustLocalize(&i18n.LocalizeConfig{
+})`,
+  },
+  {
+    key: "unread",
+    goIntl: 't("unread", intl.Values{"n": 2})',
+    goI18n: `loc.MustLocalize(&i18n.LocalizeConfig{
     MessageID:   "Inbox.unread",
     PluralCount: 2,
-})`;
+})`,
+  },
+] as const;
 ---
 
 <section class="bg-parchment" aria-labelledby="example-title">
@@ -81,29 +91,70 @@ loc.MustLocalize(&i18n.LocalizeConfig{
           >
             {language}
           </label>
-          <div class="order-last hidden w-full gap-5 peer-checked:grid lg:grid-cols-2">
-            <div class="@container flex min-w-0 flex-col rounded-[18px] border border-primary/30 bg-white">
-              <h3 class="border-b border-hairline px-5 py-4 text-xl font-semibold text-primary sm:px-7">
-                go-intl
-              </h3>
-              <Code code={goIntl(locale)} lang="go" theme="github-light" wrap />
-              <div class="mt-auto rounded-b-[18px] bg-primary/5 px-5 py-5 sm:px-7">
-                <h4 class="mb-2 text-sm font-semibold text-primary">
-                  Both return
-                </h4>
-                <ul lang={locale} class="font-mono leading-relaxed">
-                  {results.map((message) => (
-                    <li>{message}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-            <div class="@container min-w-0 rounded-[18px] border border-hairline bg-white">
-              <h3 class="border-b border-hairline px-5 py-4 text-xl font-semibold sm:px-7">
-                go-i18n
-              </h3>
-              <Code code={goI18n(locale)} lang="go" theme="github-light" wrap />
-            </div>
+          <div class="order-last hidden w-full peer-checked:block lg:overflow-hidden lg:rounded-[18px] lg:border lg:border-hairline">
+            <table
+              class="w-full table-fixed text-left"
+              aria-label={`Translation calls in ${language}`}
+            >
+              <thead>
+                <tr>
+                  <th scope="col" class="lg:w-[37%]">
+                    <span class="text-primary">go-intl</span>
+                    <Code
+                      code={`t := catalog.Translations("${locale}", "Inbox")`}
+                      lang="go"
+                      theme="github-light"
+                      wrap
+                    />
+                  </th>
+                  <th scope="col" class="lg:w-[43%]">
+                    go-i18n
+                    <Code
+                      code={`loc := i18n.NewLocalizer(bundle, "${locale}")`}
+                      lang="go"
+                      theme="github-light"
+                      wrap
+                    />
+                  </th>
+                  <th scope="col" class="max-lg:hidden">
+                    Result
+                    <span class="mt-3 block text-base font-normal text-secondary">
+                      {language}
+                    </span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {calls.map(({ key, goIntl, goI18n }) => (
+                  <tr>
+                    <td>
+                      <span
+                        aria-hidden="true"
+                        class="text-sm font-semibold text-primary lg:hidden"
+                      >
+                        go-intl
+                      </span>
+                      <Code code={goIntl} lang="go" theme="github-light" wrap />
+                    </td>
+                    <td>
+                      <span
+                        aria-hidden="true"
+                        class="text-sm font-semibold lg:hidden"
+                      >
+                        go-i18n
+                      </span>
+                      <Code code={goI18n} lang="go" theme="github-light" wrap />
+                    </td>
+                    <td class="font-medium">
+                      <span class="mr-3 text-sm text-secondary lg:hidden">
+                        Result
+                      </span>
+                      <span lang={locale}>{results[key]}</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       ))}
@@ -118,10 +169,80 @@ loc.MustLocalize(&i18n.LocalizeConfig{
 </section>
 
 <style>
-  section :global(pre) {
-    padding: 1.5rem clamp(12px, 5cqw, 28px);
-    font-size: clamp(12px, 3cqw, 17px);
+  th,
+  td {
+    padding: 1.25rem clamp(1rem, 1.8vw, 1.5rem);
+    background: white;
+  }
+  th {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+  td:last-child {
+    background: var(--color-pearl);
+  }
+  th :global(pre) {
+    margin-top: 0.75rem;
+  }
+  table :global(pre) {
+    font-size: clamp(12px, 1.25vw, 16px);
+    font-weight: 400;
     line-height: 1.55;
-    border-radius: 0 0 18px 18px;
+  }
+  @media (width >= 64rem) {
+    td {
+      border-top: 1px solid var(--color-hairline);
+    }
+    th + th,
+    td + td {
+      border-left: 1px solid var(--color-hairline);
+    }
+  }
+  @media (width < 64rem) {
+    table,
+    thead,
+    tbody {
+      display: block;
+    }
+    tbody tr {
+      margin-top: 1rem;
+    }
+    tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      border: 1px solid var(--color-hairline);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    th,
+    td {
+      padding-block: 1rem;
+    }
+    th {
+      font-size: 0.875rem;
+    }
+    td:last-child {
+      grid-column: 1 / -1;
+      padding-block: 0.75rem;
+      border-top: 1px solid var(--color-hairline);
+    }
+    table :global(pre) {
+      margin-top: 0.375rem;
+      font-size: clamp(12px, 3.3vw, 16px);
+    }
+  }
+  @media (width < 48rem) {
+    th:nth-child(2),
+    td:nth-child(2) {
+      padding-top: 0;
+    }
+  }
+  @media (48rem <= width < 64rem) {
+    tr {
+      grid-template-columns: 46% 54%;
+    }
+    table :global(pre) {
+      font-size: 1.55vw;
+    }
   }
 </style>
