@@ -34,11 +34,11 @@ body {
   clip: auto;
 }
 .hero {
-  padding-top: clamp(40px, 6vw, 80px);
+  padding-top: clamp(40px, 5vw, 64px);
 }
 .hero-title {
-  font-size: clamp(32px, 4.5vw, 56px);
-  line-height: 1.07;
+  font-size: clamp(24px, 7.8vw, 60px);
+  line-height: 1.12;
   letter-spacing: -0.028em;
   font-weight: 600;
 }

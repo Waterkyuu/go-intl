@@ -6,7 +6,7 @@ import { defineConfig } from "astro/config";
 export default defineConfig({
   integrations: [
     starlight({
-      title: "go-intl Docs",
+      title: "go-intl",
       favicon: "/favicon.png",
       components: { Head: "./src/components/DocsHead.astro" },
       head: [

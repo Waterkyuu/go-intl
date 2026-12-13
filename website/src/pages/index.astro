@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import { sitePath } from "../components/navigation";
 import Site from "../layouts/Site.astro";
 import Home from "../components/Home";
+import TranslationExample from "../components/TranslationExample.astro";
 
 const entries = await getCollection("docs");
 const guides = entries
@@ -18,5 +19,7 @@ const guides = entries
   title="go-intl · High-performance Go internationalization (i18n)"
   description="Localize Go terminal, desktop, and server apps with a shared catalog. Explore message formatting, fallback languages, and go-intl benchmarks against go-i18n."
 >
-  <Home guides={guides} />
+  <Home guides={guides}>
+    <TranslationExample />
+  </Home>
 </Site>

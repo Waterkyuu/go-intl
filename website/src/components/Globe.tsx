@@ -54,7 +54,7 @@ export default function Globe() {
       aria-hidden="true"
       focusable="false"
       viewBox="-475 -2 950 272"
-      className="mt-8 block h-auto w-[clamp(460px,94vw,1120px)] max-w-none shrink-0 md:mt-12"
+      className="block h-auto w-[clamp(460px,94vw,1120px)] max-w-none shrink-0"
       fill="none"
       strokeLinecap="round"
     >
