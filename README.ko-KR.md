@@ -22,15 +22,51 @@ Bubble Tea 모델, Fyne 또는 MyGo 창, NSGo 뷰, Wails 앱의 로컬 Go 백엔
 
 [go-intl CLI](#catalog-cli)로 번역 카탈로그를 추출, 검증, 병합하고 사전 컴파일할 수 있습니다.
 
-## 성능
+## go-intl을 선택하는 이유
 
-Apple M3 Pro, Go 1.27.1(darwin/arm64)에서 측정했습니다. 보간 사례 10개는 v0.1.1 비교를 6회 실행한 중앙값을 사용합니다. 정적 조회 2개와 영어 복수형 사례는 기존 3회 실행의 중앙값을 유지합니다. 각 셀은 `ns/op · B/op · allocs/op`를 표시합니다. 속도 비율과 메모리 비율은 각각 go-i18n의 `ns/op`와 `B/op`를 go-intl의 값으로 나눈 것입니다. 대시(`—`)는 두 라이브러리 모두 메모리 할당이 없음을 뜻합니다.
+### 간결한 API
+
+두 예제 모두 미리 불러온 카탈로그에서 받은편지함에 쓰이는 동일한 메시지 세 개를 가져옵니다.
+
+**go-intl**에서는 언어와 네임스페이스를 한 번만 지정합니다. 이후에는 `t`에 키를 전달하고 메시지에 필요한 경우에만 값을 함께 넘깁니다.
+
+```go
+t := catalog.Translations("en", "Inbox")
+
+t("title")                             // Inbox
+t("hello", intl.Values{"name": "Ada"}) // Hello, Ada!
+t("count", intl.Values{"n": 2})        // 2 unread messages
+```
+
+**go-i18n**에서는 메시지마다 `LocalizeConfig`를 지정합니다.
+
+```go
+loc := i18n.NewLocalizer(bundle, "en")
+
+loc.MustLocalize(&i18n.LocalizeConfig{
+	MessageID: "Inbox.title",
+})
+loc.MustLocalize(&i18n.LocalizeConfig{
+	MessageID:    "Inbox.hello",
+	TemplateData: map[string]any{"name": "Ada"},
+})
+loc.MustLocalize(&i18n.LocalizeConfig{
+	MessageID:   "Inbox.count",
+	PluralCount: 2,
+})
+```
+
+### 성능
+
+아래 벤치마크에서 같은 키를 반복해서 조회할 때 go-intl은 go-i18n보다 **9.05배** 빨랐습니다(12.9 ns 대 116.8 ns). 이때 두 라이브러리 모두 메모리를 할당하지 않았습니다. 영어 복수형을 처리할 때는 go-intl이 **4.14배** 빨랐습니다(81.2 ns 대 336.5 ns).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/benchmark.dark.svg"/>
   <source media="(prefers-color-scheme: light)" srcset="./assets/benchmark.svg"/>
   <img src="./assets/benchmark.svg" width="100%" alt="번역 벤치마크 13개에서 go-intl과 go-i18n의 실행 시간, 할당 바이트 수, 할당 횟수, 속도 비율, 메모리 비율 비교"/>
 </picture>
+
+Apple M3 Pro, Go 1.27.1(darwin/arm64)에서 측정했습니다. 보간 사례 10개는 v0.1.1 비교를 6회 실행한 중앙값을 사용합니다. 정적 조회 2개와 영어 복수형 사례는 기존 3회 실행의 중앙값을 유지합니다. 각 셀은 `ns/op · B/op · allocs/op`를 표시합니다. 속도 비율과 메모리 비율은 각각 go-i18n의 `ns/op`와 `B/op`를 go-intl의 값으로 나눈 것입니다. 대시(`—`)는 두 라이브러리 모두 메모리 할당이 없음을 뜻합니다.
 
 [v0.1.1 벤치마크 결과](https://github.com/Waterkyuu/go-intl/releases/tag/v0.1.1) · [기존 벤치마크와 측정 방법](./PERFORMANCE.md)
 

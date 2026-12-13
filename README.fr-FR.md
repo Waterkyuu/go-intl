@@ -22,15 +22,51 @@ Un modèle Bubble Tea, une fenêtre Fyne ou MyGo, une vue NSGo, le backend Go lo
 
 Utilisez la [CLI go-intl](#catalog-cli) pour extraire, vérifier, fusionner et précompiler les catalogues de traduction.
 
-## Performances
+## Pourquoi utiliser go-intl ?
 
-Apple M3 Pro, Go 1.27.1 (darwin/arm64). Les dix cas d’interpolation utilisent les médianes de six exécutions de la comparaison v0.1.1. Les deux recherches statiques et le pluriel anglais conservent les médianes initiales de trois exécutions. Chaque cellule indique `ns/op · B/op · allocs/op`. Les rapports de vitesse et de mémoire correspondent aux valeurs de go-i18n divisées par celles de go-intl pour `ns/op` et `B/op`, respectivement. Un tiret (`—`) signifie que les deux bibliothèques n’effectuent aucune allocation.
+### Simplicité
+
+Les deux exemples utilisent les trois mêmes messages de la boîte de réception. Le catalogue est déjà chargé.
+
+Avec **go-intl**, vous choisissez la langue et l’espace de noms une seule fois. Passez ensuite la clé à `t` et ajoutez des valeurs uniquement si le message en a besoin.
+
+```go
+t := catalog.Translations("en", "Inbox")
+
+t("title")                             // Inbox
+t("hello", intl.Values{"name": "Ada"}) // Hello, Ada!
+t("count", intl.Values{"n": 2})        // 2 unread messages
+```
+
+Avec **go-i18n**, vous utilisez un `LocalizeConfig` pour chaque message.
+
+```go
+loc := i18n.NewLocalizer(bundle, "en")
+
+loc.MustLocalize(&i18n.LocalizeConfig{
+	MessageID: "Inbox.title",
+})
+loc.MustLocalize(&i18n.LocalizeConfig{
+	MessageID:    "Inbox.hello",
+	TemplateData: map[string]any{"name": "Ada"},
+})
+loc.MustLocalize(&i18n.LocalizeConfig{
+	MessageID:   "Inbox.count",
+	PluralCount: 2,
+})
+```
+
+### Performances
+
+Dans les tests ci-dessous, go-intl a été **9,05 fois** plus rapide que go-i18n pour les recherches répétées d’une même clé (12,9 ns contre 116,8 ns). Aucune des deux bibliothèques n’a alloué de mémoire lors de ce test. Pour le traitement d’un pluriel en anglais, go-intl a été **4,14 fois** plus rapide (81,2 ns contre 336,5 ns).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/benchmark.dark.svg"/>
   <source media="(prefers-color-scheme: light)" srcset="./assets/benchmark.svg"/>
   <img src="./assets/benchmark.svg" width="100%" alt="13 tests de traduction comparant go-intl et go-i18n : durée, octets alloués, nombre d’allocations, rapports de vitesse et de mémoire"/>
 </picture>
+
+Apple M3 Pro, Go 1.27.1 (darwin/arm64). Les dix cas d’interpolation utilisent les médianes de six exécutions de la comparaison v0.1.1. Les deux recherches statiques et le pluriel anglais conservent les médianes initiales de trois exécutions. Chaque cellule indique `ns/op · B/op · allocs/op`. Les rapports de vitesse et de mémoire correspondent aux valeurs de go-i18n divisées par celles de go-intl pour `ns/op` et `B/op`, respectivement. Un tiret (`—`) signifie que les deux bibliothèques n’effectuent aucune allocation.
 
 [Résultats des tests v0.1.1](https://github.com/Waterkyuu/go-intl/releases/tag/v0.1.1) · [Tests initiaux et méthodologie](./PERFORMANCE.md)
 

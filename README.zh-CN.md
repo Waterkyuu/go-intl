@@ -22,15 +22,51 @@ Bubble Tea 模型、Fyne 或 MyGo 窗口、NSGo 视图、Wails 应用的本地 G
 
 使用 [go-intl CLI](#翻译目录-cli) 提取、校验、合并和预编译翻译目录。
 
-## 性能
+## 为什么选择 go-intl？
 
-测试平台为 Apple M3 Pro，Go 1.27.1（darwin/arm64）。10 组插值取 v0.1.1 六轮对照测试的中位数。两组静态查找和一组英文复数沿用原图的三轮中位数。每个单元格依次显示单次耗时、分配字节数和分配次数（`ns/op · B/op · allocs/op`）。加速倍数和分配字节倍数分别为 go-i18n 的 `ns/op` 和 `B/op` 除以 go-intl 对应值。破折号（`—`）表示两个库均为零分配。
+### 简洁
+
+下面两个示例都已加载翻译目录，分别用两个库翻译收件箱标题、问候语和未读消息数。
+
+使用 **go-intl** 时，只需指定一次语言和命名空间。之后把消息键传给 `t`，需要插值或处理复数时再传入相应的值。
+
+```go
+t := catalog.Translations("en", "Inbox")
+
+t("title")                             // Inbox
+t("hello", intl.Values{"name": "Ada"}) // Hello, Ada!
+t("count", intl.Values{"n": 2})        // 2 unread messages
+```
+
+使用 **go-i18n** 时，每条消息都用一个 `LocalizeConfig` 指定翻译参数。
+
+```go
+loc := i18n.NewLocalizer(bundle, "en")
+
+loc.MustLocalize(&i18n.LocalizeConfig{
+	MessageID: "Inbox.title",
+})
+loc.MustLocalize(&i18n.LocalizeConfig{
+	MessageID:    "Inbox.hello",
+	TemplateData: map[string]any{"name": "Ada"},
+})
+loc.MustLocalize(&i18n.LocalizeConfig{
+	MessageID:   "Inbox.count",
+	PluralCount: 2,
+})
+```
+
+### 性能
+
+在下方的基准测试中，go-intl 重复查询同一个键的速度是 go-i18n 的 **9.05 倍**（12.9 ns 对 116.8 ns）。这项测试中，两个库都没有分配内存。处理英文复数时，go-intl 的速度是 go-i18n 的 **4.14 倍**（81.2 ns 对 336.5 ns）。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/benchmark.zh-CN.dark.svg"/>
   <source media="(prefers-color-scheme: light)" srcset="./assets/benchmark.zh-CN.svg"/>
   <img src="./assets/benchmark.zh-CN.svg" width="100%" alt="go-intl 与 go-i18n 在 13 个翻译场景中的耗时、分配字节数、分配次数、加速倍数及分配字节倍数"/>
 </picture>
+
+测试平台为 Apple M3 Pro，Go 1.27.1（darwin/arm64）。10 组插值取 v0.1.1 六轮对照测试的中位数。两组静态查找和一组英文复数沿用原图的三轮中位数。每个单元格依次显示单次耗时、分配字节数和分配次数（`ns/op · B/op · allocs/op`）。加速倍数和分配字节倍数分别为 go-i18n 的 `ns/op` 和 `B/op` 除以 go-intl 对应值。破折号（`—`）表示两个库均为零分配。
 
 [v0.1.1 基准结果](https://github.com/Waterkyuu/go-intl/releases/tag/v0.1.1) · [原始基准数据与测试方法](./PERFORMANCE.md)
 
