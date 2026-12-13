@@ -22,15 +22,51 @@ A Bubble Tea model, a Fyne or MyGo window, an NSGo view, a Wails app’s local G
 
 Use the [go-intl CLI](#catalog-cli) to extract, check, merge and precompile translation catalogs.
 
-## Performance
+## Why use go-intl?
 
-Apple M3 Pro, Go 1.27.1 (darwin/arm64). The ten interpolation cases use medians from the six-run v0.1.1 comparison. The two static lookups and the English plural retain the original three-run medians. Each cell reports `ns/op · B/op · allocs/op`. Speedup and memory ratio are go-i18n divided by go-intl for `ns/op` and `B/op`, respectively. A dash (`—`) means both libraries allocate zero.
+### Simplicity
+
+Both examples use the same three messages from a preloaded inbox catalog.
+
+**go-intl** binds the language and namespace once. Pass a key to `t` and supply values only when the message needs them.
+
+```go
+t := catalog.Translations("en", "Inbox")
+
+t("title")                             // Inbox
+t("hello", intl.Values{"name": "Ada"}) // Hello, Ada!
+t("count", intl.Values{"n": 2})        // 2 unread messages
+```
+
+**go-i18n** uses a `LocalizeConfig` for each message.
+
+```go
+loc := i18n.NewLocalizer(bundle, "en")
+
+loc.MustLocalize(&i18n.LocalizeConfig{
+	MessageID: "Inbox.title",
+})
+loc.MustLocalize(&i18n.LocalizeConfig{
+	MessageID:    "Inbox.hello",
+	TemplateData: map[string]any{"name": "Ada"},
+})
+loc.MustLocalize(&i18n.LocalizeConfig{
+	MessageID:   "Inbox.count",
+	PluralCount: 2,
+})
+```
+
+### Performance
+
+In the benchmarks below, go-intl achieved a **9.05× speedup** over go-i18n for repeated lookups of the same key (12.9 vs. 116.8 ns) and a **4.14× speedup** for an English plural (81.2 vs. 336.5 ns). Both libraries made zero allocations for the repeated lookup.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/benchmark.dark.svg"/>
   <source media="(prefers-color-scheme: light)" srcset="./assets/benchmark.svg"/>
   <img src="./assets/benchmark.svg" width="100%" alt="13 translation benchmarks comparing go-intl and go-i18n by time, allocated bytes, allocation count, speedup, and memory ratio"/>
 </picture>
+
+Measured on an Apple M3 Pro with Go 1.27.1 (darwin/arm64). The ten interpolation cases use medians from the six-run v0.1.1 comparison. The two static lookups and the English plural use the original three-run medians. Each cell reports `ns/op · B/op · allocs/op`. Speedup and memory ratio are go-i18n divided by go-intl for `ns/op` and `B/op`, respectively. A dash (`—`) means both libraries allocate zero.
 
 [v0.1.1 benchmark results](https://github.com/Waterkyuu/go-intl/releases/tag/v0.1.1) · [Original benchmarks and methodology](./PERFORMANCE.md)
 
