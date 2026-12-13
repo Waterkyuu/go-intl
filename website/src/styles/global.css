@@ -6,6 +6,7 @@
   --color-primary: #0066cc;
   --color-focus: #0071e3;
   --color-action-light: #2997ff;
+  --color-surface: #ffffff;
   --color-ink: #1d1d1f;
   --color-secondary: #333333;
   --color-muted: #cccccc;
@@ -15,8 +16,20 @@
   --color-tile: #272729;
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-primary: #55adff;
+  --color-focus: #82c4ff;
+  --color-surface: #17181c;
+  --color-ink: #f5f5f7;
+  --color-secondary: #c5c7ce;
+  --color-hairline: #393b42;
+  --color-parchment: #101114;
+  --color-pearl: #202126;
+}
+
 body {
-  @apply bg-white font-sans text-ink antialiased;
+  @apply bg-surface font-sans text-ink antialiased;
 }
 .frame {
   width: min(1200px, calc(100% - 64px));
@@ -30,7 +43,7 @@ body {
   @apply sr-only;
 }
 .skip:focus {
-  @apply fixed top-2 left-2 z-50 h-auto w-auto overflow-visible rounded-md bg-white p-3;
+  @apply fixed top-2 left-2 z-50 h-auto w-auto overflow-visible rounded-md bg-surface p-3;
   clip: auto;
 }
 .hero {
@@ -43,7 +56,7 @@ body {
   font-weight: 600;
 }
 .button {
-  @apply inline-flex items-center justify-center rounded-full bg-primary px-[22px] py-[11px] text-[17px] text-white hover:bg-focus;
+  @apply inline-flex items-center justify-center rounded-full bg-primary px-[22px] py-[11px] text-[17px] text-surface hover:bg-focus;
 }
 @media (max-width: 767px) {
   .frame {
