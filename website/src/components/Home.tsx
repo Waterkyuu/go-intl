@@ -16,8 +16,9 @@ export default function Home({ guides }: { guides: GuideLink[] }) {
           >
             Latest release <span aria-hidden="true">↗</span>
           </a>
-          <h1 id="hero-title" className="hero-title">
-            Internationalization for Go.
+          <h1 id="hero-title" className="hero-title text-balance">
+            The ultimate answer to{" "}
+            <span className="block text-primary">Go internationalization.</span>
           </h1>
           <p className="mt-5 max-w-[580px] text-[21px] leading-[1.35] text-balance text-secondary">
             One translation catalog for your terminal, desktop, and server
