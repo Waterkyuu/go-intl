@@ -13,12 +13,12 @@ export default function Home({
   return (
     <>
       <section
-        className="hero flex flex-col items-center overflow-hidden text-center"
+        className="hero flex flex-col items-center gap-10 overflow-hidden text-center md:gap-12"
         aria-labelledby="hero-title"
       >
-        <div className="frame flex flex-col items-center">
+        <div className="frame flex flex-col items-center gap-5 md:gap-6">
           <a
-            className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
             href={`${repository}/releases/latest`}
           >
             Latest release <span aria-hidden="true">↗</span>
@@ -27,11 +27,11 @@ export default function Home({
             The ultimate answer to{" "}
             <span className="block text-primary">Go internationalization.</span>
           </h1>
-          <p className="mt-5 max-w-[580px] text-[21px] leading-[1.35] text-balance text-secondary">
+          <p className="max-w-[580px] text-lg leading-[1.4] text-balance text-secondary sm:text-[21px]">
             One translation catalog for your terminal, desktop, and server
             applications.
           </p>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 pt-2">
             <a href={sitePath("guides/get-started/")} className="button">
               Get started
             </a>
