@@ -11,13 +11,19 @@ export const guideSeo: Record<
       "Golang i18n tutorial",
       "Go localization",
       "translation catalog",
+      "Simple Go i18n library",
     ],
   },
   "guides/catalogs": {
     title: "Go translation files in JSON, YAML, TOML and CSV | go-intl",
     description:
       "Compare four translation file formats, load messages from disk or embed them in a Go binary with go:embed. See how to define the same messages in Go maps.",
-    keywords: ["Go translation files", "i18n catalogs", "go:embed"],
+    keywords: [
+      "Go translation files",
+      "i18n catalogs",
+      "go:embed",
+      "Go translation library",
+    ],
   },
   "guides/namespaces": {
     title: "Organize Go translations with namespaces | go-intl",
@@ -59,7 +65,12 @@ export const guideSeo: Record<
     title: "Go i18n for HTTP servers and desktop apps | go-intl",
     description:
       "Localize Go HTTP responses with Accept-Language, switch languages in a running client and serve translated text from a Wails backend.",
-    keywords: ["Go HTTP localization", "Wails i18n", "language switching"],
+    keywords: [
+      "Go HTTP localization",
+      "Wails i18n",
+      "language switching",
+      "Go i18n framework",
+    ],
   },
   "guides/performance": {
     title: "go-intl vs go-i18n benchmarks for Go localization",
@@ -69,6 +80,7 @@ export const guideSeo: Record<
       "go-intl vs go-i18n",
       "Go i18n benchmarks",
       "go-i18n alternative",
+      "Fast Go i18n library",
     ],
   },
 };
