@@ -50,6 +50,8 @@ let dots: ReturnType<typeof globeDots> | undefined;
 export function globePaths(rotation = 0, tilt = initialTilt) {
   dots ??= globeDots();
   const paths = { sea: "", land: "" };
+  // Each SVG path has its own cursor. Nearby dots need fewer digits as offsets.
+  const cursor = { sea: { x: 0, y: 0 }, land: { x: 0, y: 0 } };
   const sin = Math.sin(rotation * radians);
   const cos = Math.cos(rotation * radians);
   const sinTilt = Math.sin(tilt * radians);
@@ -60,7 +62,11 @@ export function globePaths(rotation = 0, tilt = initialTilt) {
     const y = Math.round(radius - dot.y * cosTilt + forward * sinTilt);
     if (y > radius / 2 + 2) continue;
     const x = Math.round(dot.x * cos + dot.z * sin);
-    paths[dot.land ? "land" : "sea"] += `M${x} ${y}h0`;
+    const layer = dot.land ? "land" : "sea";
+    const previous = cursor[layer];
+    paths[layer] += `m${x - previous.x} ${y - previous.y}h0`;
+    previous.x = x;
+    previous.y = y;
   }
   return paths;
 }

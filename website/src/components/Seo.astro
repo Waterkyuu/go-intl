@@ -1,0 +1,64 @@
+---
+import { repository, sitePath } from "./navigation";
+
+interface Props {
+  title: string;
+  description: string;
+  keywords: string[];
+  guide?: string;
+}
+
+const { title, description, keywords, guide } = Astro.props;
+const home = Astro.site && new URL(sitePath(), Astro.site);
+const canonical = home && (guide ? new URL(guide + "/", home) : home);
+const image = home && new URL("go-intl.png", home);
+const project = {
+  "@type": "SoftwareSourceCode",
+  name: "go-intl",
+  url: home?.href,
+  codeRepository: repository,
+  programmingLanguage: "Go",
+  license: "https://opensource.org/license/mit",
+};
+const structuredData = {
+  "@context": "https://schema.org",
+  ...(guide
+    ? { "@type": "TechArticle", headline: title, about: project }
+    : project),
+  url: canonical?.href,
+  description,
+  keywords,
+  image: image?.href,
+  inLanguage: "en",
+};
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+{canonical && <link rel="canonical" href={canonical} />}
+{home && (
+  <link
+    rel="sitemap"
+    type="application/xml"
+    href={new URL("sitemap-index.xml", home)}
+  />
+)}
+<meta property="og:type" content={guide ? "article" : "website"} />
+<meta property="og:site_name" content="go-intl" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+{canonical && <meta property="og:url" content={canonical.href} />}
+{image && (
+  <>
+    <meta property="og:image" content={image.href} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="go-intl logo" />
+  </>
+)}
+<script
+  type="application/ld+json"
+  set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")}
+/>
