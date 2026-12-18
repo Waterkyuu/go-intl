@@ -1,9 +1,32 @@
 ---
 import DefaultHead from "@astrojs/starlight/components/Head.astro";
-import ShareImage from "./ShareImage.astro";
+import Seo from "./Seo.astro";
+import { guideSeo } from "./guide_seo";
 
-const is404 = Astro.locals.starlightRoute.entry.id === "404";
+const route = Astro.locals.starlightRoute;
+const { id, data } = route.entry;
+const is404 = id === "404";
+const seo = guideSeo[id] ?? {
+  title: `${data.title} | ${route.siteTitle}`,
+  description: data.description ?? data.title,
+  keywords: ["Go i18n", data.title],
+};
+
+// Replace only the head tags managed by Seo. Leave the content entry untouched.
+route.head = route.head.filter(({ tag, attrs }) => {
+  if (is404) return attrs?.rel !== "canonical" && attrs?.property !== "og:url";
+  if (tag === "title") return false;
+  if (tag === "link")
+    return attrs?.rel !== "canonical" && attrs?.rel !== "sitemap";
+  if (tag === "meta") {
+    return (
+      attrs?.name !== "description" &&
+      !String(attrs?.property).startsWith("og:")
+    );
+  }
+  return true;
+});
 ---
 
 <DefaultHead />
-{is404 ? <meta name="robots" content="noindex" /> : <ShareImage />}
+{is404 ? <meta name="robots" content="noindex" /> : <Seo {...seo} guide={id} />}
