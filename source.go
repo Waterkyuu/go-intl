@@ -12,8 +12,8 @@ import (
 	"path"
 	"strings"
 
-	"github.com/pelletier/go-toml/v2"
-	"go.yaml.in/yaml/v3"
+	"github.com/waterkyuu/go-intl/internal/toml"
+	"github.com/waterkyuu/go-intl/internal/yaml"
 	"golang.org/x/text/language"
 )
 
@@ -122,17 +122,14 @@ func readSource(fsys fs.FS, name, locale string) (Source, error) {
 	}
 	data = bytes.TrimPrefix(data, []byte("\xef\xbb\xbf"))
 	messages := make(map[string]string)
+	var object map[string]any
 	switch strings.ToLower(ext) {
 	case ".json":
 		err = readJSONMessages(data, messages)
 	case ".toml":
-		var object map[string]any
-		err = toml.Unmarshal(data, &object)
-		if err == nil {
-			err = flattenMessages(messages, "", object)
-		}
+		object, err = toml.Parse(data)
 	case ".yaml", ".yml":
-		err = readYAMLMessages(data, messages)
+		object, err = yaml.Catalog(data)
 	case ".csv":
 		err = readCSVMessages(data, messages)
 	default:
@@ -140,6 +137,12 @@ func readSource(fsys fs.FS, name, locale string) (Source, error) {
 	}
 	if err != nil {
 		return Source{}, err
+	}
+	if object != nil {
+		messages = make(map[string]string, messageCount(object))
+		if err := flattenMessages(messages, "", object); err != nil {
+			return Source{}, err
+		}
 	}
 	return Source{locale: locale, messages: messages, origin: name}, nil
 }
@@ -174,6 +177,17 @@ func putMessage(messages map[string]string, key, value string) error {
 	return nil
 }
 
+// messageCount sizes the output once even when most messages share a namespace.
+func messageCount(object map[string]any) int {
+	count := len(object)
+	for _, child := range object {
+		if nested, ok := child.(map[string]any); ok {
+			count += messageCount(nested) - 1
+		}
+	}
+	return count
+}
+
 // flattenMessages walks decoded TOML or YAML tables and requires string leaves.
 func flattenMessages(messages map[string]string, prefix string, object map[string]any) error {
 	for key, child := range object {
@@ -181,23 +195,19 @@ func flattenMessages(messages map[string]string, prefix string, object map[strin
 		if err != nil {
 			return err
 		}
-		if err := flattenValue(messages, full, child); err != nil {
+		switch value := child.(type) {
+		case string:
+			err = putMessage(messages, full, value)
+		case map[string]any:
+			err = flattenMessages(messages, full, value)
+		default:
+			return fmt.Errorf("message %q must be a string or mapping", full)
+		}
+		if err != nil {
 			return err
 		}
 	}
 	return nil
-}
-
-// flattenValue inserts a decoded message or descends into its namespace.
-func flattenValue(messages map[string]string, key string, value any) error {
-	switch child := value.(type) {
-	case string:
-		return putMessage(messages, key, child)
-	case map[string]any:
-		return flattenMessages(messages, key, child)
-	default:
-		return fmt.Errorf("message %q must be a string or mapping", key)
-	}
 }
 
 // readJSONMessages tokenizes an object so duplicate fields remain observable.
@@ -260,95 +270,6 @@ func readJSONObject(dec *json.Decoder, prefix string, messages map[string]string
 	}
 	_, err := dec.Token()
 	return err
-}
-
-// readYAMLMessages accepts one mapping document, including block scalar strings.
-func readYAMLMessages(data []byte, messages map[string]string) error {
-	dec := yaml.NewDecoder(bytes.NewReader(data))
-	var doc yaml.Node
-	if err := dec.Decode(&doc); err != nil {
-		return err
-	}
-	if len(doc.Content) != 1 || doc.Content[0].Kind != yaml.MappingNode {
-		return errors.New("expected a YAML mapping with string keys")
-	}
-	var next yaml.Node
-	if err := dec.Decode(&next); !errors.Is(err, io.EOF) {
-		if err != nil {
-			return err
-		}
-		return errors.New("unexpected second YAML document")
-	}
-	if err := validateYAMLKeys(doc.Content[0]); err != nil {
-		return err
-	}
-	return flattenYAML(messages, "", doc.Content[0])
-}
-
-// validateYAMLKeys checks nodes before merge decoding can coerce non-string keys or drop null keys.
-// Anchored nodes occur in Content; aliases are not followed so recursive aliases remain decoder errors.
-func validateYAMLKeys(node *yaml.Node) error {
-	if node.Kind == yaml.MappingNode {
-		for i := 0; i < len(node.Content); i += 2 {
-			field := node.Content[i]
-			if field.ShortTag() == "!!merge" && field.Value == "<<" {
-				continue
-			}
-			if field.Kind != yaml.ScalarNode || field.ShortTag() != "!!str" {
-				return fmt.Errorf("YAML key at line %d must be a string", field.Line)
-			}
-		}
-	}
-	for _, child := range node.Content {
-		if err := validateYAMLKeys(child); err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// flattenYAML walks parsed nodes directly so duplicate detection stays linear on wide tables.
-func flattenYAML(messages map[string]string, prefix string, node *yaml.Node) error {
-	for i := 0; i < len(node.Content); i += 2 {
-		if node.Content[i].ShortTag() == "!!merge" {
-			// Delegate merge precedence and recursive-alias checks to the YAML decoder.
-			var merged map[string]any
-			if err := node.Decode(&merged); err != nil {
-				return err
-			}
-			return flattenMessages(messages, prefix, merged)
-		}
-	}
-	seen := make(map[string]struct{}, len(node.Content)/2)
-	for i := 0; i < len(node.Content); i += 2 {
-		field, value := node.Content[i], node.Content[i+1]
-		full, err := childKey(prefix, field.Value)
-		if err != nil {
-			return err
-		}
-		if _, exists := seen[field.Value]; exists {
-			return fmt.Errorf("duplicate YAML key %q at line %d", full, field.Line)
-		}
-		seen[field.Value] = struct{}{}
-		switch value.Kind {
-		case yaml.MappingNode:
-			err = flattenYAML(messages, full, value)
-		case yaml.AliasNode:
-			var decoded any
-			if err = value.Decode(&decoded); err == nil {
-				err = flattenValue(messages, full, decoded)
-			}
-		default:
-			if value.Kind != yaml.ScalarNode || value.ShortTag() != "!!str" {
-				return fmt.Errorf("message %q must be a string or mapping", full)
-			}
-			err = putMessage(messages, full, value.Value)
-		}
-		if err != nil {
-			return err
-		}
-	}
-	return nil
 }
 
 // readCSVMessages accepts RFC 4180 quoting and preserves whitespace in translations.

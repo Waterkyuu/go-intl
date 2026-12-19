@@ -14,6 +14,8 @@ const maxDepth = 256
 type parser struct {
 	// rest starts at the next unconsumed byte.
 	rest string
+	// keys is scratch space for the current dotted path, consumed before parsing its value.
+	keys []string
 }
 
 // syntaxError unwinds recursive parsing only as far as Parse.
@@ -32,7 +34,7 @@ func Parse(data []byte) (result map[string]any, err error) {
 			return nil, fmt.Errorf("invalid TOML character at byte %d", i)
 		}
 	}
-	p := parser{rest: input}
+	p := parser{rest: input, keys: []string{}}
 	// Convert only our own syntax failures. Programming errors must propagate.
 	defer func() {
 		if v := recover(); v != nil {
@@ -109,9 +111,9 @@ func (p *parser) layout() {
 	}
 }
 
-// path parses bare and quoted components without splitting dots inside strings.
+// path parses bare and quoted components. The returned slice lasts until the next call.
 func (p *parser) path() []string {
-	keys := []string{}
+	keys := p.keys[:0]
 	for {
 		if len(keys) >= maxDepth {
 			panic(syntaxError("key too deep"))
@@ -131,6 +133,7 @@ func (p *parser) path() []string {
 		}
 		p.space()
 		if !p.take('.') {
+			p.keys = keys
 			return keys
 		}
 	}
