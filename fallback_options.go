@@ -5,6 +5,7 @@ import (
 	"maps"
 	"slices"
 
+	"github.com/waterkyuu/go-intl/internal/cldrtext"
 	"golang.org/x/text/language"
 )
 
@@ -13,8 +14,8 @@ type Option func(*catalogOptions)
 
 // catalogOptions holds the runtime settings for one catalog.
 type catalogOptions struct {
-	// dates resolves the date and time patterns for a message's language.
-	dates func(language.Tag) dateFormatter
+	// zones optionally resolves localized zone names.
+	zones cldrtext.ZoneLookup
 	// shared lists fallback languages consulted after locale-specific candidates.
 	shared []string
 	// locales replaces automatic parent lookup for each explicitly configured locale.
@@ -77,15 +78,7 @@ func (c *Catalog) configure(indices map[language.Tag]int, options []Option) erro
 	}
 	for i := range c.locales {
 		d := &c.locales[i]
-		if config.dates != nil {
-			d.dates = config.dates(d.tag)
-		} else if d.dateKey != "" {
-			return fmt.Errorf(
-				"locale %s key %q: date and time placeholders require intl.WithDateTime()",
-				d.tag,
-				d.dateKey,
-			)
-		}
+		d.zones = config.zones
 		chain := []int{i}
 		if fallbacks, exists := rules[i]; exists {
 			for _, idx := range fallbacks {

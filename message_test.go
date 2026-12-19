@@ -438,7 +438,6 @@ func TestComplexInterpolationBoundaries(t *testing.T) {
 // TestDateTimeArguments checks that the message format and width reach the calendar formatter.
 func TestDateTimeArguments(t *testing.T) {
 	d := newDictionary(language.French)
-	d.dates = dateLocale(d.tag)
 	when := time.Date(2026, time.May, 4, 18, 15, 0, 0, time.UTC)
 	for kind, expected := range map[string][5]string{
 		// The French short pattern uses dd/MM/y, so the year retains all digits.
