@@ -1,5 +1,10 @@
 # Translation benchmarks
 
+The [calendar rewrite report](benchmarks/results/calendar-2026-12-19.md) includes
+five-run comparisons for all 13 translation workloads, date and time rendering,
+parallel clock translations and stripped executable sizes. The measurements
+below describe the earlier lookup and calling-pattern experiments.
+
 Measurements use Go 1.27.1 on an Apple M3 Pro (darwin/arm64, 11 logical CPUs). The head-to-head rendering comparison uses 1,024 distinct static keys in one English namespace plus a greeting and a cardinal plural. The spread trace visits each key once per cycle. Static probes use separate string storage from the dictionary key. Both sides reuse argument maps in the head-to-head comparison. Measurements report medians of three runs. Parallel ns/op measures aggregate throughput across workers.
 
 See the [executable size comparison](benchmarks/README.md#executable-size) for stripped binaries on macOS and Linux.
