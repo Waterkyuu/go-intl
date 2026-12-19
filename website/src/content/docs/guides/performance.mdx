@@ -16,9 +16,9 @@ For each library, the columns show median translation time (ns/op), allocated by
 
 ## How the cases were measured
 
-The ten interpolation cases use the [v0.1.1 comparison](https://github.com/Waterkyuu/go-intl/releases/tag/v0.1.1). Each case used a single English message, a bound go-intl translator or warmed go-i18n localizer, and prepared arguments. The benchmark checked each translation before timing. Each implementation ran six times on one logical CPU, with 250 ms per case.
+All 13 cases report the median of seven runs per library on one logical CPU, with 250 ms per case. Each interpolation case uses a single English message, a bound go-intl translator or warmed go-i18n localizer, and prepared arguments. The benchmark checks each translation before timing.
 
-The static lookups and English plural use the original three-run medians. Their shared English dictionary had 1,024 static keys, a greeting, and a plural. The repeated lookup reads one key every time. The rotating lookup visits all 1,024 keys once per cycle.
+The static lookups and English plural use equivalent English dictionaries with 1,024 static keys, a greeting, and a plural. The repeated lookup reads one key every time. The rotating lookup visits all 1,024 keys once per cycle.
 
 ## Bind once per view
 
@@ -29,7 +29,7 @@ Reuse the locale and translator across renders. In the original greeting benchma
 From the repository root, run all 13 cases against both libraries with Go 1.26 or later.
 
 ```sh
-go test -C benchmarks -run '^$' -bench '^BenchmarkTranslation$' -benchmem -cpu=1 -benchtime=250ms -count=6
+go -C benchmarks test -run '^$' -bench '^BenchmarkTranslation$' -benchmem -cpu=1 -count=7 -benchtime=250ms .
 ```
 
 The [benchmark source](https://github.com/Waterkyuu/go-intl/blob/main/benchmarks/translation_benchmark_test.go) defines each case. The [performance report](https://github.com/Waterkyuu/go-intl/blob/main/PERFORMANCE.md) includes the original measurements, startup costs, parallel throughput, and profiling commands.

@@ -58,9 +58,9 @@ export default function Home({
           </h2>
           <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-muted">
             Repeated lookups of one static key took{" "}
-            <strong className="text-white">12.9 ns</strong> with go-intl and
-            116.8 ns with go-i18n, a{" "}
-            <strong className="text-white">9.05× speedup</strong>. Both made
+            <strong className="text-white">13.87 ns</strong> with go-intl and
+            112.10 ns with go-i18n, an{" "}
+            <strong className="text-white">8.08× speedup</strong>. Both made
             zero allocations. Compare all 13 cases below.
           </p>
           <BenchmarkResults />
