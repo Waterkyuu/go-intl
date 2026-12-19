@@ -1,4 +1,4 @@
-# CLDR calendar and currency tests
+# CLDR formatting and plural tests
 
 The reference is [Unicode CLDR 48.2](https://cldr.unicode.org/downloads/cldr-48)
 with the [LDML date rules](https://unicode.org/reports/tr35/tr35-dates.html)
@@ -8,6 +8,38 @@ America/New_York at 03:04:05 on January 2 and 20:25:38 on July 18, 2026.
 These are project test cases. The expected strings were derived from the
 published JSON independently of the runtime and the production table generator.
 The data is covered by the [Unicode license](../LICENSE).
+
+## Numeric and relative-time coverage
+
+[plurals.csv](plurals.csv) contains Unicode's own sample categories from
+`plurals.json` and `ordinals.json`. Expanding ranges at their original scale
+gives 12,180 cardinal and 2,645 ordinal examples. The parser keeps trailing
+zeros such as `1.00` in these tests. Public Go float arguments use their
+shortest decimal representation. Compact exponents such as `1c6` are outside
+the plain-number API. Plural inheritance uses the separate
+[plural component](https://unicode.org/reports/tr35/tr35.html#Parent_Locales).
+
+[numbers.csv](numbers.csv) covers 766 default systems and 144 alternate
+systems selected by the Unicode `nu` extension. The first four numeric
+columns identify their own inputs. Signed decimals use ±1234567.875 and
+percentages use ±12345.67. The last columns contain NaN and positive infinity.
+The verifier substitutes independently specified digit splits into the
+published patterns. The offline tests also run 24 regional aliases and
+check four ICU messages per configuration, for 13,076 outputs.
+
+[relative.csv](relative.csv) freezes the selected past and future phrases for
+every combination of locales and counts on each row. The verifier interprets
+integer cardinal rules and reads `dateFields.json` directly. The offline test
+only substitutes digits from the number fixtures. For 100 and 101 it uses the
+full localized strings to preserve two-digit grouping in Toki Pona.
+
+Each locale has one current instant plus positive and negative exact multiples
+of seconds (1–59), minutes (1–59), hours (1–23), days (1–6), weeks (1–4),
+months (1–11) and years (1–101). This gives 403,682 answers for the published
+locales and 12,648 for their regional aliases. Separate tests exercise elapsed
+time rounding to the nanosecond, signed zero and large operands. Another
+960 checks derive rounded decimal, integer and percent answers from signed
+integer arithmetic across ties and carry boundaries.
 
 ## Currency coverage
 
@@ -95,7 +127,7 @@ The regular Go test suite reads the committed fixtures offline. Run the
 currency, calendar and translation checks from the repository root.
 
 ```sh
-go test -count=1 -v -run 'TestCurrency|TestCalendar|TestRegionalCalendarTags|TestGeneratedCalendars|TestTranslationMock2000' . ./internal/cldrtext/...
+go test -count=1 -v -run 'TestNumeric|TestPlural|TestRelative|TestCurrency|TestCalendar|TestRegionalCalendarTags|TestGeneratedCalendars|TestTranslationMock2000' . ./internal/cldrtext/...
 ```
 
 ## Verify the answers against Unicode data
@@ -111,6 +143,15 @@ same temporary directory so their shared `package/` contains both
 
 ```sh
 go run ./internal/cldrtext/testdata /path/to/package
+```
+
+The command also verifies all three numeric CSV files byte for byte.
+To review a candidate separately, replace the filename below with
+`numbers.csv`, `plurals.csv` or `relative.csv`.
+
+```sh
+go run ./internal/cldrtext/testdata /path/to/package --print-numeric relative.csv > /tmp/relative-candidate.csv
+diff -u internal/cldrtext/testdata/relative.csv /tmp/relative-candidate.csv
 ```
 
 The verifier reads the published locale list, resolved Gregorian patterns

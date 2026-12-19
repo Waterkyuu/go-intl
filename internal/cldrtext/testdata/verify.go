@@ -1,4 +1,4 @@
-// Command verify cross-checks calendar and currency fixtures against unpacked
+// Command verify cross-checks CLDR fixtures against unpacked
 // CLDR JSON. It deliberately imports neither go-intl nor its XML generator.
 package main
 
@@ -300,14 +300,22 @@ func verifyMatrices(systems any) {
 // main verifies the frozen expectations and recounts agreement before the fixes.
 func main() {
 	printCurrency := len(os.Args) == 3 && os.Args[2] == "--print-currency"
-	if len(os.Args) != 2 && !printCurrency {
-		log.Fatal("usage: go run ./internal/cldrtext/testdata PATH_TO_MERGED_CLDR_PACKAGE [--print-currency]")
+	printNumeric := len(os.Args) == 4 && os.Args[2] == "--print-numeric"
+	if len(os.Args) != 2 && !printCurrency && !printNumeric {
+		log.Fatal(
+			"usage: go run ./internal/cldrtext/testdata PATH_TO_MERGED_CLDR_PACKAGE [--print-currency | --print-numeric FILE]",
+		)
 	}
 	systems := field(document("supplemental/numberingSystems"), "supplemental", "numberingSystems")
 	if printCurrency {
 		printMoney(systems)
 		return
 	}
+	if printNumeric {
+		verifyNumeric(systems, os.Args[3])
+		return
+	}
+	verifyNumeric(systems, "")
 	verifyMoney(systems)
 	checkNewYork()
 	verifyMatrices(systems)
