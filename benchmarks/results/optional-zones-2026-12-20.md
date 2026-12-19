@@ -6,10 +6,11 @@ Apple M3 Pro. Linux sizes come from cross-compilation.
 
 ## What changed
 
-Remove `intl.WithDateTime()` for default date and time support. Use
-`intl.WithTimeZoneNames()` to keep the previous named output, including
-for standalone `Locale.Time` calls. Apply the option at load time for
-compiled catalogs. The message format on disk is unchanged.
+The baseline is a development snapshot. Its `intl.WithDateTime()` option
+never shipped in a release. Dates and times work by default. Use
+`intl.WithTimeZoneNames()` for localized zone names in messages and
+standalone `Locale.Time` calls. Apply the option at load time for compiled
+catalogs. The message format on disk is unchanged.
 
 The shared message renderer can always execute calendar instructions.
 This adds about 205 KiB to the single-key macOS program and 200 KiB to

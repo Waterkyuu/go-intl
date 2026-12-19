@@ -304,7 +304,7 @@ Each `select`, `plural` or `selectordinal` requires an `other` case. Each case c
 
 ### Optional formatting data
 
-Date and time placeholders work in every catalog. Remove `intl.WithDateTime()` when upgrading. To preserve localized time zone names, replace it with `intl.WithTimeZoneNames()`.
+Date and time placeholders work in every catalog. To display localized time zone names, add `intl.WithTimeZoneNames()` when creating the catalog.
 
 ```go
 catalog, err := intl.New("en", sources, intl.WithTimeZoneNames())
