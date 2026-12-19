@@ -35,10 +35,11 @@ uses a localized GMT offset.
 [dates.csv](dates.csv) covers all 766 locales at both instants for short,
 medium, long and full dates. The 6,128 entries include the 502 dates above.
 This wider check also exercises the root locale, Latin-script Chinese and
-the Hawaiian lowercase Roman month override. The audit covers only the
-25 selected time cases. Outside those cases English messages retain the
-existing lowercase `am` and `pm` convention. Unmapped custom locations
-retain the caller's abbreviation.
+the Hawaiian lowercase Roman month override. The CSV fixtures cover the
+25 selected time cases. Additional Go tests check regional tags, English
+day periods, IANA aliases and time zone fallbacks. A blocked zone name
+or unnamed offset uses localized GMT. Unmapped custom locations with
+a nonempty abbreviation retain that abbreviation.
 
 ## Run offline
 

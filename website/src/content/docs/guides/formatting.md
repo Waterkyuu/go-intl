@@ -77,7 +77,7 @@ Output:
 25%
 $1,234.50
 January 2, 2026
-3:04 pm
+3:04 PM
 Ada, Grace, and Linus
 2 hours ago
 French
@@ -85,7 +85,7 @@ English RTL: false
 Arabic RTL: true
 ```
 
-English clock output contains a narrow no-break space (`U+202F`) before `pm`, as defined by its locale data.
+The `en` clock output contains a narrow no-break space (`U+202F`) before `PM`. Day period labels follow the locale. For example, `en-AU` uses lowercase `pm`.
 
 Empty sources register supported locales even when no messages are needed. Requesting a locale absent from the catalog can select another supported locale, so register the locales your UI offers.
 
@@ -107,7 +107,7 @@ For example, add this after `when` is defined in the complete program:
 
 ```go
 zone := time.FixedZone("UTC+02", 2*60*60)
-fmt.Println(en.Time(when.In(zone), intl.Short)) // 5:04 pm
+fmt.Println(en.Time(when.In(zone), intl.Short)) // 5:04 PM
 ```
 
 Use `time.LoadLocation` for a real IANA timezone and handle its error. Parse timestamps into `time.Time` before formatting; the helpers do not parse arbitrary date strings.
