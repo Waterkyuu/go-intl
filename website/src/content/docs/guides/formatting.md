@@ -27,6 +27,7 @@ import (
     "time"
 
     "github.com/waterkyuu/go-intl"
+    "github.com/waterkyuu/go-intl/display"
     "golang.org/x/text/language"
 )
 
@@ -56,7 +57,7 @@ func main() {
     fmt.Println(en.Time(when, intl.Short))
     fmt.Println(en.List([]string{"Ada", "Grace", "Linus"}))
     fmt.Println(en.RelativeTime(when.Add(-2*time.Hour), when))
-    fmt.Println(en.LanguageName(language.French))
+    fmt.Println(display.LanguageName(en, language.French))
     fmt.Println("English RTL:", en.RightToLeft())
     fmt.Println("Arabic RTL:", catalog.Locale("ar").RightToLeft())
 }
@@ -121,4 +122,6 @@ Use `time.LoadLocation` for a real IANA timezone and handle its error. Parse tim
 
 ## Language names and writing direction
 
-`LanguageName(language.Tag)` gives a display name in the selected UI language. `RightToLeft()` reports the selected writing system's direction, including explicit script subtags. Apply the result to the UI's layout direction; go-intl returns text and does not rearrange application widgets or HTML elements.
+`display.LanguageName(en, language.French)` gives a display name in the selected UI language. The optional `display` package lives in the same Go module. Import it only when you need the name tables.
+
+`RightToLeft()` reports the selected writing system's direction, including explicit script subtags. Apply the result to the UI's layout direction. The application controls the layout of widgets and HTML elements.

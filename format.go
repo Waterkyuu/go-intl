@@ -5,7 +5,6 @@ import (
 
 	"github.com/bep/golocales"
 	"golang.org/x/text/language"
-	"golang.org/x/text/language/display"
 	"golang.org/x/text/number"
 )
 
@@ -78,9 +77,4 @@ func (l Locale) Number(value float64) string {
 // Percent displays a ratio as a percentage, so 0.25 denotes 25 percent.
 func (l Locale) Percent(ratio float64) string {
 	return l.catalog.locales[l.chain[0]].printer.Sprint(number.Percent(ratio))
-}
-
-// LanguageName gives the name of a language in the selected UI language.
-func (l Locale) LanguageName(tag language.Tag) string {
-	return display.Tags(l.Tag()).Name(tag)
 }
