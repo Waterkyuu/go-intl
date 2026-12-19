@@ -85,7 +85,7 @@ type translationTestCatalog struct {
 // translationTestCatalogs builds the runtime, Go AOT and binary AOT variants of the same messages.
 func translationTestCatalogs(t testing.TB, catalog *Catalog) []translationTestCatalog {
 	t.Helper()
-	compiled, err := NewCompiled(catalog.compiledData())
+	compiled, err := NewCompiled(catalog.compiledData(), WithDateTime())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -93,7 +93,7 @@ func translationTestCatalogs(t testing.TB, catalog *Catalog) []translationTestCa
 	if err := catalog.WriteCompiled(&data); err != nil {
 		t.Fatal(err)
 	}
-	binary, err := LoadCompiled(data.Bytes())
+	binary, err := LoadCompiled(data.Bytes(), WithDateTime())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -468,7 +468,7 @@ func TestTranslationMock2000(t *testing.T) {
 	for _, locale := range []string{"en", "fr", "ar", "ru", "zh"} {
 		sources = append(sources, Define(locale, messages[locale]))
 	}
-	catalog, err := New("en", sources)
+	catalog, err := New("en", sources, WithDateTime())
 	if err != nil {
 		t.Fatal(err)
 	}

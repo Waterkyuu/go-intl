@@ -41,7 +41,7 @@ func aotCatalog(t testing.TB) *Catalog {
 			Define("en", map[string]string{"Menu.parent": "Help"}),
 			Define("en-GB", patterns),
 			Define("ar", map[string]string{"Menu.number": patterns["Menu.number"]}),
-		})
+		}, WithDateTime())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -51,7 +51,7 @@ func aotCatalog(t testing.TB) *Catalog {
 // TestCompiledParity compares output, errors, raw patterns and negotiation through both entry points.
 func TestCompiledParity(t *testing.T) {
 	want := aotCatalog(t)
-	got, err := NewCompiled(want.compiledData())
+	got, err := NewCompiled(want.compiledData(), WithDateTime())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -174,7 +174,7 @@ func TestCompiledValidation(t *testing.T) {
 	}
 	data := aotCatalog(t).compiledData()
 	data.Locales[0].Messages = append(data.Locales[0].Messages, data.Locales[0].Messages[0])
-	if _, err := NewCompiled(data); err == nil {
+	if _, err := NewCompiled(data, WithDateTime()); err == nil {
 		t.Fatal("duplicate keys accepted")
 	}
 }
@@ -273,12 +273,12 @@ func FuzzCompiledRoundTrip(f *testing.F) {
 		f.Add(seed)
 	}
 	f.Fuzz(func(t *testing.T, source string) {
-		c, err := New("en", []Source{Define("en", map[string]string{"x": source})})
+		c, err := New("en", []Source{Define("en", map[string]string{"x": source})}, WithDateTime())
 		if err != nil {
 			return
 		}
 		data := c.compiledData()
-		restored, err := NewCompiled(data)
+		restored, err := NewCompiled(data, WithDateTime())
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -348,7 +348,7 @@ func retainedCatalogHeap(b *testing.B, build func() (*Catalog, error)) float64 {
 // BenchmarkAOTTranslate compares warmed calls with the same renderer, locale and reusable values.
 func BenchmarkAOTTranslate(b *testing.B) {
 	c := aotCatalog(b)
-	compiled, err := NewCompiled(c.compiledData())
+	compiled, err := NewCompiled(c.compiledData(), WithDateTime())
 	if err != nil {
 		b.Fatal(err)
 	}

@@ -514,7 +514,8 @@ func messageSyntaxCases() []messageSyntaxCase {
 // translator constructs a catalog and validates output before benchmark timing begins.
 func (tc messageSyntaxCase) translator(t testing.TB) Translator {
 	t.Helper()
-	catalog, err := New(tc.locale, []Source{Define(tc.locale, map[string]string{"message": tc.pattern})})
+	source := Define(tc.locale, map[string]string{"message": tc.pattern})
+	catalog, err := New(tc.locale, []Source{source}, WithDateTime())
 	if err != nil {
 		t.Fatal(err)
 	}

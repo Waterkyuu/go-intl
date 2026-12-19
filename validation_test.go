@@ -63,7 +63,7 @@ func TestValidateTranslations(t *testing.T) {
 				[]Source{
 					Define("en", map[string]string{"message": tc.base}),
 					Define("fr", map[string]string{"message": tc.target}),
-				})
+				}, WithDateTime())
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -88,7 +88,7 @@ func TestValidateTranslationsCoverage(t *testing.T) {
 			Define("en-GB", map[string]string{"a": "{name}"}),
 			Define("en-GB", map[string]string{"b": "{n, number}"}),
 			Define("en", map[string]string{"a": "{name}", "b": "{n, number}"}),
-		})
+		}, WithDateTime())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -99,7 +99,7 @@ func TestValidateTranslationsCoverage(t *testing.T) {
 		`fr-CA: missing "b"`,
 	}, "\n")
 	// Compiled entry points must retain the same checks without reparsing source patterns.
-	compiled, err := NewCompiled(catalog.compiledData())
+	compiled, err := NewCompiled(catalog.compiledData(), WithDateTime())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -107,7 +107,7 @@ func TestValidateTranslationsCoverage(t *testing.T) {
 	if err := catalog.WriteCompiled(&data); err != nil {
 		t.Fatal(err)
 	}
-	binary, err := LoadCompiled(data.Bytes())
+	binary, err := LoadCompiled(data.Bytes(), WithDateTime())
 	if err != nil {
 		t.Fatal(err)
 	}
