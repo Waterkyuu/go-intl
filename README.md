@@ -72,6 +72,19 @@ Measured on an Apple M3 Pro with Go 1.27.1 (darwin/arm64). The ten interpolation
 
 [The design behind go-intl](https://waterkyuu.hashnode.dev/the-definitive-answer-to-internationalization-in-go-behind-go-intl-s-high-performance-design)
 
+### Smaller binaries with optional formatting data
+
+For a program that translates one key, the go-intl executable was **about 21% smaller** than the go-i18n executable on both targets. The plain Go baseline prints the same `Ready` string directly.
+
+| Target | Plain Go | go-intl | go-i18n | go-intl increase over plain Go |
+| --- | ---: | ---: | ---: | ---: |
+| macOS arm64 | 1.50 MiB | **2.71 MiB** | 3.43 MiB | +1.21 MiB |
+| Linux amd64 | 1.44 MiB | **2.79 MiB** | 3.55 MiB | +1.35 MiB |
+
+The Go linker leaves out unused date and time tables. Pass `intl.WithDateTime()` for `date` and `time` placeholders. Standalone calls to `Locale.Date` and `Locale.Time` need no option. Import `github.com/waterkyuu/go-intl/display` only when you need localized language names.
+
+[Reproduce the size comparison](./benchmarks/README.md#executable-size) with Go 1.27.1 and `-trimpath -ldflags='-s -w'`. The figures measure complete executables. The incremental cost depends on what your application already links.
+
 ## Get started
 
 The core package requires Go 1.25 or later. To try the example in a new module, run the commands below. In an existing Go module, run just the `go get` command.

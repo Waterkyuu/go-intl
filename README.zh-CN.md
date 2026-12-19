@@ -72,6 +72,19 @@ loc.MustLocalize(&i18n.LocalizeConfig{
 
 [go-intl 背后的设计思路](https://waterkyuu.hashnode.dev/the-definitive-answer-to-internationalization-in-go-behind-go-intl-s-high-performance-design)
 
+### 按需链接，减小可执行文件体积
+
+在只翻译一个键的示例中，使用 go-intl 构建的可执行文件在两个平台上都比使用 go-i18n 时**小约 21%**。三个程序都输出 `Ready`，其中原生 Go 程序直接打印字符串。
+
+| 目标平台 | 原生 Go | go-intl | go-i18n | go-intl 相对原生 Go 的增量 |
+| --- | ---: | ---: | ---: | ---: |
+| macOS arm64 | 1.50 MiB | **2.71 MiB** | 3.43 MiB | +1.21 MiB |
+| Linux amd64 | 1.44 MiB | **2.79 MiB** | 3.55 MiB | +1.35 MiB |
+
+只做普通翻译时，Go 链接器会裁掉日期和时间格式数据。消息中有日期或时间占位符时，传入 `intl.WithDateTime()` 即可。单独格式化日期和时间仍可直接调用 `Locale.Date` 和 `Locale.Time`。需要显示本地化语言名称时，再导入 `github.com/waterkyuu/go-intl/display`。
+
+以上为 Go 1.27.1 使用 `-trimpath -ldflags='-s -w'` 构建的完整可执行文件大小。实际增量取决于应用已链接的依赖。[查看测试代码与复现步骤](./benchmarks/README.md#executable-size)
+
 ## 快速开始
 
 核心库需要 Go 1.25 或更高版本。运行以下命令创建示例模块。如果项目已有 `go.mod`，在项目目录执行最后一行 `go get` 即可。
