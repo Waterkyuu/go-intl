@@ -10,7 +10,6 @@ import (
 
 	"github.com/waterkyuu/go-intl/internal/cldrtext"
 	"golang.org/x/text/language"
-	"golang.org/x/text/message"
 )
 
 // Catalog owns compiled messages and can be shared by goroutines after New returns.
@@ -31,8 +30,6 @@ type dictionary struct {
 	numbers *cldrtext.NumberFormat
 	// rules holds the locale cardinal and ordinal programs.
 	rules cldrtext.Rules
-	// printer holds immutable numeric formatting rules shared by renders in this locale.
-	printer *message.Printer
 	// dates holds the resolved CLDR patterns for date and time placeholders.
 	dates dateFormatter
 	// dateKey identifies a message that requires date or time formatting, if any.
@@ -108,7 +105,6 @@ func newDictionary(tag language.Tag) dictionary {
 		tag:        tag,
 		numbers:    cldrtext.NumbersFor(tag),
 		rules:      cldrtext.RulesFor(tag),
-		printer:    message.NewPrinter(tag),
 		namespaces: make(map[string]map[string]int),
 	}
 }

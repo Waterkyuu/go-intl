@@ -404,7 +404,7 @@ func TestComplexInterpolationBoundaries(t *testing.T) {
 			reference := observe(func(values Values) (string, error) {
 				var out strings.Builder
 				renderer := messageRender{code: parser.code, locale: dictionary, values: values}
-				if err := renderer.body(&out, 0, len(parser.code), nil); err != nil {
+				if err := renderer.body(&out, 0, len(parser.code), ""); err != nil {
 					return "", fmt.Errorf("format en %q: %w", "message", err)
 				}
 				return out.String(), nil

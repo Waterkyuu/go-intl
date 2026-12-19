@@ -287,8 +287,9 @@ func formattingComparisons(t testing.TB) []syntaxComparison {
 		percent string
 	}{
 		{locale: "en", grouped: "12,345", small: "7", decimal: "1,234.5", percent: "25%"},
-		{locale: "fr", grouped: "12\u00a0345", small: "7", decimal: "1\u00a0234,5", percent: "25\u00a0%"},
-		{locale: "ar", grouped: "١٢٬٣٤٥", small: "٧", decimal: "١٬٢٣٤٫٥", percent: "٢٥٪\u061c"},
+		// Use locales with identical grouping and digits in both CLDR releases.
+		{locale: "fr-CA", grouped: "12\u00a0345", small: "7", decimal: "1\u00a0234,5", percent: "25\u00a0%"},
+		{locale: "ar-u-nu-arab", grouped: "١٢٬٣٤٥", small: "٧", decimal: "١٬٢٣٤٫٥", percent: "٢٥٪\u061c"},
 	} {
 		printer := message.NewPrinter(language.MustParse(localized.locale))
 		// These callbacks execute for each placeholder during the timed translation.
