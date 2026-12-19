@@ -6,7 +6,6 @@ import (
 
 	"github.com/waterkyuu/go-intl/internal/cldrtext"
 	"golang.org/x/text/language"
-	"golang.org/x/text/number"
 )
 
 // DateStyle selects a locale's CLDR date or time pattern.
@@ -69,12 +68,12 @@ func (l Locale) Time(value time.Time, style DateStyle) string {
 	return cldrtext.CalendarFor(d.tag).Time(value, style.width())
 }
 
-// Number formats a decimal using local digits, grouping and decimal separators.
+// Number uses local digits and grouping, rounding to at most three decimals with ties to even.
 func (l Locale) Number(value float64) string {
-	return l.catalog.locales[l.chain[0]].printer.Sprint(number.Decimal(value))
+	return l.catalog.locales[l.chain[0]].numbers.Float(value, cldrtext.Decimal)
 }
 
-// Percent displays a ratio as a percentage, so 0.25 denotes 25 percent.
+// Percent rounds a ratio to a whole percentage with ties to even, so 0.25 denotes 25 percent.
 func (l Locale) Percent(ratio float64) string {
-	return l.catalog.locales[l.chain[0]].printer.Sprint(number.Percent(ratio))
+	return l.catalog.locales[l.chain[0]].numbers.Float(ratio, cldrtext.Percent)
 }

@@ -8,6 +8,7 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/waterkyuu/go-intl/internal/cldrtext"
 	"golang.org/x/text/language"
 	"golang.org/x/text/message"
 )
@@ -26,6 +27,10 @@ type Catalog struct {
 type dictionary struct {
 	// tag applies the message author's language rules when a fallback is rendered.
 	tag language.Tag
+	// numbers binds the decimal and percentage masks for this locale.
+	numbers *cldrtext.NumberFormat
+	// rules holds the locale cardinal and ordinal programs.
+	rules cldrtext.Rules
 	// printer holds immutable numeric formatting rules shared by renders in this locale.
 	printer *message.Printer
 	// dates holds the resolved CLDR patterns for date and time placeholders.
@@ -101,6 +106,8 @@ func assembleCatalog(base language.Tag, locales []dictionary, options ...Option)
 func newDictionary(tag language.Tag) dictionary {
 	return dictionary{
 		tag:        tag,
+		numbers:    cldrtext.NumbersFor(tag),
+		rules:      cldrtext.RulesFor(tag),
 		printer:    message.NewPrinter(tag),
 		namespaces: make(map[string]map[string]int),
 	}

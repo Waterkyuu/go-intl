@@ -5,7 +5,6 @@ import (
 	"slices"
 	"strings"
 
-	"golang.org/x/text/feature/plural"
 	"golang.org/x/text/language"
 )
 
@@ -37,7 +36,7 @@ func (t Table) Now() string {
 }
 
 // Relative returns the long numeric pattern for a unit in ascending duration order.
-func (t Table) Relative(unit int, past bool, form plural.Form) string {
+func (t Table) Relative(unit int, past bool, form Form) string {
 	direction := 0
 	if past {
 		direction = 1
