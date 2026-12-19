@@ -1,0 +1,286 @@
+package main
+
+import (
+	"bytes"
+	"fmt"
+	"maps"
+	"slices"
+	"strconv"
+	"strings"
+
+	"golang.org/x/text/unicode/cldr"
+)
+
+// dateFields limits date programs to operations supported by Calendar.Date.
+var dateFields = map[string]string{
+	"y":    "year",
+	"yy":   "shortYear",
+	"M":    "month",
+	"MM":   "paddedMonth",
+	"MMM":  "shortMonth",
+	"MMMM": "longMonth",
+	"d":    "day",
+	"dd":   "paddedDay",
+	"EEE":  "shortWeekday",
+	"EEEE": "longWeekday",
+	"cccc": "standaloneWeekday",
+	"G":    "era",
+}
+
+// clockFields limits clock programs to operations supported by Calendar.Time.
+var clockFields = map[string]string{
+	"H":    "hour24",
+	"HH":   "paddedHour24",
+	"h":    "hour12",
+	"hh":   "paddedHour12",
+	"m":    "minute",
+	"mm":   "paddedMinute",
+	"s":    "second",
+	"ss":   "paddedSecond",
+	"a":    "amPM",
+	"B":    "flexPeriod",
+	"z":    "shortZone",
+	"zzz":  "shortZone",
+	"zzzz": "fullZone",
+}
+
+// compilePattern decodes quoting once and folds adjacent literal bytes into a single operation.
+func compilePattern(pattern string, fields map[string]string, short bool, literals *pool) (string, error) {
+	if pattern == "" {
+		return "", fmt.Errorf("empty calendar pattern")
+	}
+	ops := []string{}
+	var text strings.Builder
+	flush := func() {
+		if text.Len() > 0 {
+			ops = append(ops, "literal+"+strconv.Itoa(literals.add(quote(text.String()))))
+			text.Reset()
+		}
+	}
+	quoted := false
+	for i := 0; i < len(pattern); {
+		c := pattern[i]
+		i++
+		if c == '\'' {
+			if i < len(pattern) && pattern[i] == '\'' {
+				text.WriteByte(c)
+				i++
+			} else {
+				quoted = !quoted
+			}
+			continue
+		}
+		letter := c >= 'A' && c <= 'Z' || c >= 'a' && c <= 'z'
+		if quoted || !letter {
+			text.WriteByte(c)
+			continue
+		}
+		flush()
+		start := i - 1
+		for i < len(pattern) && pattern[i] == c {
+			i++
+		}
+		op, ok := fields[pattern[start:i]]
+		if !ok {
+			return "", fmt.Errorf("unsupported field %q in %q", pattern[start:i], pattern)
+		}
+		// Preserve two-digit years for every short date, including single-y patterns.
+		if short && op == "year" {
+			op = "shortYear"
+		}
+		ops = append(ops, op)
+	}
+	if quoted {
+		return "", fmt.Errorf("unclosed quote in %q", pattern)
+	}
+	flush()
+	return "{" + strings.Join(ops, ",") + "}", nil
+}
+
+// dayPeriodNames maps each hour of a flexible time pattern to a localized name.
+func dayPeriodNames(db *cldr.CLDR, lang string, source calendarSource) ([]string, error) {
+	hours := make([]string, 24)
+	for _, set := range db.Supplemental().DayPeriodRuleSet {
+		if set.Type != "" {
+			continue
+		}
+		for _, group := range set.DayPeriodRules {
+			if !slices.Contains(strings.Fields(group.Locales), lang) {
+				continue
+			}
+			for _, r := range group.DayPeriodRule {
+				if r.From == "" {
+					continue
+				}
+				from, e1 := strconv.Atoi(strings.TrimSuffix(r.From, ":00"))
+				end, e2 := strconv.Atoi(strings.TrimSuffix(r.Before, ":00"))
+				if e1 != nil || e2 != nil || from < 0 || from >= end || end > 24 {
+					return nil, fmt.Errorf("unsupported %s interval for %s", r.Type, lang)
+				}
+				for h := from; h < end; h++ {
+					hours[h] = source["period/"+r.Type]
+				}
+			}
+		}
+	}
+	if slices.Contains(hours, "") {
+		return nil, fmt.Errorf("missing flexible periods for %s", lang)
+	}
+	return hours, nil
+}
+
+// dateRecord resolves CLDR name aliases before interning the labels.
+func dateRecord(s calendarSource, indexes []string, labels *pool) (string, error) {
+	months := []string{}
+	for _, width := range []string{"abbreviated", "wide"} {
+		values := make([]string, 12)
+		for n := 1; n <= 12; n++ {
+			key := strconv.Itoa(n)
+			name := firstLabel(s["month/"+width+"/"+key], s["month/wide/"+key])
+			// A neutral root label such as M01 has no translated month name.
+			if name == fmt.Sprintf("M%02d", n) {
+				name = name[1:]
+			}
+			values[n-1] = name
+		}
+		if slices.Contains(values, "") {
+			return "", fmt.Errorf("missing %s month", width)
+		}
+		months = append(months, "{"+labels.indices(values)+"}")
+	}
+	days := []string{}
+	for _, path := range []string{"format/abbreviated", "format/wide", "stand-alone/wide"} {
+		values := make([]string, 0, 7)
+		for _, key := range []string{"sun", "mon", "tue", "wed", "thu", "fri", "sat"} {
+			values = append(values, firstLabel(s["day/"+path+"/"+key], s["day/format/wide/"+key]))
+		}
+		if slices.Contains(values, "") {
+			return "", fmt.Errorf("missing %s weekday", path)
+		}
+		days = append(days, "{"+labels.indices(values)+"}")
+	}
+	return fmt.Sprintf("{patterns:[4]uint16{%s},months:[2][12]uint16{%s},days:[3][7]uint16{%s},eras:[2]uint16{%s}}",
+		strings.Join(indexes, ","), strings.Join(months, ","), strings.Join(days, ","),
+		labels.indices([]string{s["era/0"], s["era/1"]})), nil
+}
+
+// firstLabel resolves the CLDR root aliases for abbreviated and stand-alone names.
+func firstLabel(value, fallback string) string {
+	if value != "" {
+		return value
+	}
+	return fallback
+}
+
+// writeCalendars creates immutable programs and separate date, clock and time zone indexes.
+func writeCalendars(out *bytes.Buffer) error {
+	db, parents, err := readCalendars()
+	if err != nil {
+		return err
+	}
+	locales := make(map[string]string)
+	for _, name := range db.Locales() {
+		parts := strings.Split(name, "_")
+		// BCP 47 variants are lowercase in language.Tag, uppercase in CLDR XML.
+		for i, part := range parts {
+			if len(part) >= 5 {
+				parts[i] = strings.ToLower(part)
+			}
+		}
+		locales[strings.Join(parts, "-")] = name
+	}
+	tags := slices.Sorted(maps.Keys(locales))
+	var labels, dates, clocks, periods, programs, literals pool
+	dateIDs, clockIDs := make([]string, len(tags)), make([]string, len(tags))
+	zones := newZoneTable(db)
+	for i, tag := range tags {
+		source := resolveCalendar(db, parents, locales[tag])
+		indexes := make([]string, 0, 8)
+		flexible := false
+		for _, kind := range []string{"date/", "time/"} {
+			fields := dateFields
+			if kind == "time/" {
+				fields = clockFields
+			}
+			// Keep the same order as the AOT message width field.
+			for _, width := range []string{"medium", "short", "long", "full"} {
+				program, err := compilePattern(source[kind+width], fields, width == "short", &literals)
+				if err != nil {
+					return fmt.Errorf("%s %s%s: %w", tag, kind, width, err)
+				}
+				flexible = flexible || strings.Contains(program, "flexPeriod")
+				indexes = append(indexes, strconv.Itoa(programs.add(program)))
+			}
+		}
+		date, err := dateRecord(source, indexes[:4], &labels)
+		if err != nil {
+			return fmt.Errorf("calendar %s: %w", tag, err)
+		}
+		dateIDs[i] = strconv.Itoa(dates.add(date))
+		period := -1
+		if flexible {
+			lang, _, _ := strings.Cut(tag, "-")
+			hours, err := dayPeriodNames(db, lang, source)
+			if err != nil {
+				return err
+			}
+			for h, name := range hours {
+				hours[h] = quote(name)
+			}
+			period = periods.add("{" + strings.Join(hours, ",") + "}")
+		}
+		clockIDs[i] = strconv.Itoa(
+			clocks.add(
+				"{patterns:[4]uint16{" + strings.Join(indexes[4:], ",") + "},period:" + strconv.Itoa(period) + "}",
+			),
+		)
+		zones.add(source)
+		tags[i] = quote(tag)
+	}
+	if max(len(tags), len(programs.literals), len(labels.literals), len(dates.literals), len(clocks.literals)) > 1<<16 {
+		return fmt.Errorf("calendar data exceeds uint16 index width")
+	}
+	out.WriteString(
+		"\n// Calendar data © 2019-2025 Unicode, Inc. Licensed under the Unicode License v3. See LICENSE.\n",
+	)
+	writeArray(out, "calendarTags", "string", tags)
+	writeArray(out, "calendarPrograms", "[]field", programs.literals)
+	writeArray(out, "calendarLiterals", "string", literals.literals)
+	labels.writeText(out, "calendar")
+	writePacked(out, "dateRows", "uint16", dateIDs)
+	writeArray(out, "dateFormats", "dateFormat", dates.literals)
+	writePacked(out, "clockRows", "uint16", clockIDs)
+	writeArray(out, "clockFormats", "clockFormat", clocks.literals)
+	writeArray(out, "dayPeriods", "[24]string", periods.literals)
+	return zones.write(out)
+}
+
+// indices interns text and returns the IDs as a generated initializer.
+func (p *pool) indices(values []string) string {
+	ids := make([]string, len(values))
+	for i, value := range values {
+		ids[i] = strconv.Itoa(p.add(value))
+	}
+	return strings.Join(ids, ",")
+}
+
+// writeText replaces string headers with offsets into one shared UTF-8 string.
+func (p *pool) writeText(out *bytes.Buffer, name string) {
+	offsets := []string{"0"}
+	var text strings.Builder
+	for _, s := range p.literals {
+		text.WriteString(s)
+		offsets = append(offsets, strconv.Itoa(text.Len()))
+	}
+	fmt.Fprintf(out, "\nconst %sText = %s\n", name, quote(text.String()))
+	writePacked(out, name+"Offsets", "uint32", offsets)
+}
+
+// writePacked groups small integer entries to keep the generated source compact.
+func writePacked(out *bytes.Buffer, name, kind string, items []string) {
+	lines := []string{}
+	for group := range slices.Chunk(items, 12) {
+		lines = append(lines, strings.Join(group, ","))
+	}
+	writeArray(out, name, kind, lines)
+}

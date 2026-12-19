@@ -166,6 +166,9 @@ func generate() error {
 	if err := writeCurrencies(&out, license); err != nil {
 		return err
 	}
+	if err := writeCalendars(&out); err != nil {
+		return fmt.Errorf("generate calendars: %w", err)
+	}
 	source, err := format.Source(out.Bytes())
 	if err != nil {
 		return fmt.Errorf("format generated Go code: %w", err)
