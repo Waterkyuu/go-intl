@@ -5,7 +5,7 @@ import (
 	"time"
 )
 
-// gmtFormat holds the CLDR localized GMT fallback for a known location.
+// gmtFormat holds the CLDR localized GMT fallback for a numeric offset.
 type gmtFormat struct {
 	// zero is the text used at offset zero.
 	zero string
@@ -18,7 +18,10 @@ type gmtFormat struct {
 func (c Calendar) appendZone(dst []byte, value time.Time, full bool) []byte {
 	i, ok := slices.BinarySearch(locations[:], value.Location().String())
 	if !ok {
-		name, _ := value.Zone()
+		name, seconds := value.Zone()
+		if name == "" {
+			return c.appendGMT(dst, seconds, full)
+		}
 		return append(dst, name...)
 	}
 	idx := zoneIndexes[i]

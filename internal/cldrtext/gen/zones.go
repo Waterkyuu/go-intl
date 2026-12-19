@@ -36,12 +36,30 @@ type zoneTable struct {
 }
 
 // newZoneTable retains the current CLDR mapping for each IANA location.
-func newZoneTable(db *cldr.CLDR) *zoneTable {
+func newZoneTable(db *cldr.CLDR, aliases *cldr.LDMLBCP47) *zoneTable {
 	zones := make(map[string]string)
 	for _, zone := range db.Supplemental().MetaZones.MetazoneInfo.Timezone {
 		for _, rule := range zone.UsesMetazone {
 			if rule.To == "" {
 				zones[zone.Type] = rule.Mzone
+			}
+		}
+	}
+	// The first ID in each CLDR tz alias list is the canonical CLDR ID.
+	// Share its metazone index so an alias needs no second lookup at runtime.
+	for _, keyword := range aliases.Keyword {
+		for _, key := range keyword.Key {
+			if key.Name != "tz" {
+				continue
+			}
+			for _, entry := range key.Type {
+				ids := strings.Fields(entry.Alias)
+				if len(ids) < 2 || zones[ids[0]] == "" {
+					continue
+				}
+				for _, alias := range ids[1:] {
+					zones[alias] = zones[ids[0]]
+				}
 			}
 		}
 	}

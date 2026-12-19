@@ -20,6 +20,11 @@ func (s calendarSource) set(key string, field *cldr.Common) bool {
 		return false
 	}
 	if text := field.Data(); field.Alt == "" && text != "" && text != "↑↑↑" {
+		// An empty override blocks the parent value, unlike an inheritance marker.
+		if text == "∅∅∅" {
+			delete(s, key)
+			return false
+		}
 		s[key] = text
 		return true
 	}
@@ -146,32 +151,32 @@ func (s calendarSource) calendar(cal *cldr.Calendar) {
 }
 
 // readCalendars decodes the pinned Unicode XML release with CLDR parent overrides.
-func readCalendars() (*cldr.CLDR, map[string]string, error) {
+func readCalendars() (*cldr.CLDR, map[string]string, *zoneTable, error) {
 	data, err := download("cldr-common")
 	if err != nil {
-		return nil, nil, fmt.Errorf("download calendars: %w", err)
+		return nil, nil, nil, fmt.Errorf("download calendars: %w", err)
 	}
 	var decoder cldr.Decoder
 	decoder.SetDirFilter("main", "supplemental")
 	decoder.SetSectionFilter("dates", "numbers")
 	db, err := decoder.DecodeZip(bytes.NewReader(data))
 	if err != nil {
-		return nil, nil, fmt.Errorf("decode calendars: %w", err)
+		return nil, nil, nil, fmt.Errorf("decode calendars: %w", err)
 	}
 	// x/text flattens multiple parentLocales elements, which would apply
 	// collation-only parents to dates (for example yue-Hant to zh-Hant).
 	archive, err := zip.NewReader(bytes.NewReader(data), int64(len(data)))
 	if err != nil {
-		return nil, nil, fmt.Errorf("open CLDR archive: %w", err)
+		return nil, nil, nil, fmt.Errorf("open CLDR archive: %w", err)
 	}
 	file, err := archive.Open("common/supplemental/supplementalData.xml")
 	if err != nil {
-		return nil, nil, fmt.Errorf("open CLDR parents: %w", err)
+		return nil, nil, nil, fmt.Errorf("open CLDR parents: %w", err)
 	}
 	defer func() { _ = file.Close() }()
 	parents, err := calendarParents(xml.NewDecoder(file))
 	if err != nil {
-		return nil, nil, fmt.Errorf("decode CLDR parents: %w", err)
+		return nil, nil, nil, fmt.Errorf("decode CLDR parents: %w", err)
 	}
 	// The nonlikelyScript rule also applies to scripts omitted from the
 	// explicit list, such as Latin-script Chinese.
@@ -190,7 +195,17 @@ func readCalendars() (*cldr.CLDR, map[string]string, error) {
 			parents[name] = "root"
 		}
 	}
-	return db, parents, nil
+	// x/text's BCP47 accessor returns nil. Decode the timezone file directly.
+	zones, err := archive.Open("common/bcp47/timezone.xml")
+	if err != nil {
+		return nil, nil, nil, fmt.Errorf("open CLDR zone aliases: %w", err)
+	}
+	defer func() { _ = zones.Close() }()
+	var aliases cldr.LDMLBCP47
+	if err := xml.NewDecoder(zones).Decode(&aliases); err != nil {
+		return nil, nil, nil, fmt.Errorf("decode CLDR zone aliases: %w", err)
+	}
+	return db, parents, newZoneTable(db, &aliases), nil
 }
 
 // calendarParents keeps only inheritance rules that apply to all components.

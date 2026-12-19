@@ -167,7 +167,7 @@ func firstLabel(value, fallback string) string {
 
 // writeCalendars creates immutable programs and separate date, clock and time zone indexes.
 func writeCalendars(out *bytes.Buffer) error {
-	db, parents, err := readCalendars()
+	db, parents, zones, err := readCalendars()
 	if err != nil {
 		return err
 	}
@@ -190,7 +190,6 @@ func writeCalendars(out *bytes.Buffer) error {
 	zeros := make([]string, len(tags))
 	var labels, dates, clocks, periods, programs, literals pool
 	dateIDs, clockIDs := make([]string, len(tags)), make([]string, len(tags))
-	zones := newZoneTable(db)
 	for i, tag := range tags {
 		source := resolveCalendar(db, parents, locales[tag])
 		zero, err := decimalZero(digits[source["digits"]])

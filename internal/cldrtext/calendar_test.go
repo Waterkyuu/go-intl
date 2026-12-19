@@ -87,7 +87,7 @@ func TestGeneratedCalendars(t *testing.T) {
 		c := Calendar(i)
 		for width := range 4 {
 			for _, got := range []string{c.Date(v, width), c.Time(v, width)} {
-				if got == "" || !utf8.ValidString(got) || strings.Contains(got, "↑↑↑") {
+				if got == "" || !utf8.ValidString(got) || strings.Contains(got, "↑↑↑") || strings.Contains(got, "∅∅∅") {
 					t.Errorf("invalid %s width %d = %q", name, width, got)
 				}
 			}
@@ -159,5 +159,54 @@ func TestCalendarGMTFallback(t *testing.T) {
 		if got := string(c.appendGMT(nil, tc.seconds, true)); got != tc.long {
 			t.Errorf("long %d = %q", tc.seconds, got)
 		}
+	}
+}
+
+// TestCalendarZoneNames checks that a blocked parent name falls back to GMT
+// and that alternate IANA identifiers select the same localized name.
+func TestCalendarZoneNames(t *testing.T) {
+	c := CalendarFor(language.BritishEnglish)
+	for _, tc := range []struct {
+		// zone is the caller's IANA identifier.
+		zone string
+		// month selects standard or daylight time in New York.
+		month time.Month
+		// short is the expected zone label in the long clock style.
+		short string
+		// full is the specific localized zone name.
+		full string
+	}{
+		{"America/New_York", time.January, "GMT-5", "Eastern Standard Time"},
+		{"US/Eastern", time.July, "GMT-4", "Eastern Daylight Time"},
+		{"Asia/Kolkata", time.January, "GMT+5:30", "India Standard Time"},
+		{"Asia/Calcutta", time.January, "GMT+5:30", "India Standard Time"},
+		{"Europe/Kyiv", time.January, "EET", "Eastern European Standard Time"},
+		{"Europe/Kiev", time.January, "EET", "Eastern European Standard Time"},
+	} {
+		loc, err := time.LoadLocation(tc.zone)
+		if err != nil {
+			t.Fatal(err)
+		}
+		v := time.Date(2026, tc.month, 2, 3, 4, 5, 0, loc)
+		for width, want := range map[int]string{2: tc.short, 3: tc.full} {
+			if got := c.Time(v, width); got != "03:04:05 "+want {
+				t.Errorf("%s width %d = %q, want zone %q", tc.zone, width, got, want)
+			}
+		}
+	}
+}
+
+// TestCalendarUnnamedZone preserves numeric offsets from timestamps without
+// an IANA identifier, including localized signs and surrounding literals.
+func TestCalendarUnnamedZone(t *testing.T) {
+	v := time.Date(2026, 1, 2, 3, 4, 5, 0, time.FixedZone("", 5*3600+30*60))
+	zh := CalendarFor(language.TraditionalChinese)
+	if got := zh.Time(v, 3); got != "凌晨3:04:05 [GMT+05:30]" {
+		t.Errorf("full clock = %q", got)
+	}
+	fr := CalendarFor(language.French)
+	v = time.Date(2026, 1, 2, 3, 4, 5, 0, time.FixedZone("", -5*3600))
+	if got := fr.Time(v, 2); got != "03:04:05 UTC−5" {
+		t.Errorf("long clock = %q", got)
 	}
 }
