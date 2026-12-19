@@ -1,5 +1,9 @@
 # Translation benchmarks
 
+The [currency formatting report](benchmarks/results/currency-2026-12-20.md)
+compares seven monetary workloads and two stripped executable probes before
+and after the switch to CLDR 48.2 currency data.
+
 The [calendar rewrite report](benchmarks/results/calendar-2026-12-19.md) includes
 five-run comparisons for all 13 translation workloads, date and time rendering,
 parallel clock translations and stripped executable sizes. The measurements
