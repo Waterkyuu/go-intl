@@ -1,6 +1,9 @@
 package cldrtext
 
 import (
+	"crypto/sha256"
+	"encoding/binary"
+	"fmt"
 	"slices"
 	"strings"
 	"testing"
@@ -81,9 +84,12 @@ func TestCalendarDST(t *testing.T) {
 	}
 }
 
+// locations restores the sorted list only in tests and benchmarks.
+var locations = strings.Split(locationText, "\x00")
+
 // TestGeneratedCalendars exercises every emitted row, width and time zone name reference.
 func TestGeneratedCalendars(t *testing.T) {
-	if !slices.IsSorted(calendarTags[:]) || !slices.IsSorted(locations[:]) {
+	if !slices.IsSorted(calendarTags[:]) || !slices.IsSorted(locations) {
 		t.Fatal("calendar indexes must be sorted")
 	}
 	v := time.Date(2024, 2, 29, 23, 59, 59, 0, time.FixedZone("America/New_York", -5*3600))
@@ -97,14 +103,40 @@ func TestGeneratedCalendars(t *testing.T) {
 			}
 		}
 	}
-	for _, row := range zoneNames {
-		for _, id := range row {
-			for _, part := range zoneParts[id] {
-				if !utf8.ValidString(zoneText[zoneOffsets[part]:zoneOffsets[int(part)+1]]) {
-					t.Fatalf("invalid zone name part %d", part)
+	for _, span := range zoneSpans {
+		start := span >> 8
+		if !utf8.ValidString(zoneText[start : start+(span&255)]) {
+			t.Fatalf("invalid zone name span %d", span)
+		}
+	}
+}
+
+// TestZoneNameMatrix freezes all 2,626,812 lookups from the dense CLDR 48.2 tables
+// at 993d7a1, including empty names. Review changes against Unicode on upgrades.
+func TestZoneNameMatrix(t *testing.T) {
+	// want covers sorted tags and locations, then short/full and standard/daylight.
+	const want = "5618416f78456cb7aef6160e13219799786833db58b530a18f2f5a878b7a052e"
+	h := sha256.New()
+	var scratch [256]byte
+	for i, tag := range calendarTags {
+		_, _ = fmt.Fprintln(h, tag)
+		for _, loc := range locations {
+			_, _ = fmt.Fprintln(h, loc)
+			idx, ok := zoneIndex(loc)
+			if !ok {
+				t.Fatalf("missing location %s", loc)
+			}
+			for _, full := range []bool{false, true} {
+				for dst := range uint16(2) {
+					name := Calendar(i).appendName(scratch[:2], idx+dst, full)
+					binary.LittleEndian.PutUint16(name, uint16(len(name)-2))
+					h.Write(name)
 				}
 			}
 		}
+	}
+	if got := fmt.Sprintf("%x", h.Sum(nil)); got != want {
+		t.Fatalf("localized zone names differ from dense reference: %s", got)
 	}
 }
 
@@ -212,5 +244,21 @@ func TestCalendarUnnamedZone(t *testing.T) {
 	v = time.Date(2026, 1, 2, 3, 4, 5, 0, time.FixedZone("", -5*3600))
 	if got := fr.Time(v, 2); got != "03:04:05 UTC−5" {
 		t.Errorf("long clock = %q", got)
+	}
+}
+
+// TestZoneMisses checks fallback even when a custom key and a known ID collide.
+func TestZoneMisses(t *testing.T) {
+	if _, ok := zoneIndex(time.UTC.String()); ok {
+		t.Fatal("review the built-in UTC shortcut for the new mapping")
+	}
+	for _, key := range []string{"Custom/Zone00445", "america/New_York", "America/New_York\x00", strings.Repeat("x", 256)} {
+		if _, ok := zoneIndex(key); ok {
+			t.Fatalf("unexpected match for %q", key)
+		}
+		v := time.Unix(0, 0).In(time.FixedZone(key, -18000))
+		if got := string(CalendarFor(language.English).appendZone(nil, v, true)); got != key {
+			t.Fatalf("got %q, want %q", got, key)
+		}
 	}
 }
