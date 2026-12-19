@@ -11,8 +11,8 @@ import (
 	_ "time/tzdata"
 )
 
-// calendarFixtures reads frozen CLDR answers without invoking the production generator.
-func calendarFixtures(t *testing.T, filename string, count int, header string) [][]string {
+// cldrFixtures reads frozen CLDR answers without invoking the production generator.
+func cldrFixtures(t *testing.T, filename string, count int, header string) [][]string {
 	t.Helper()
 	file, err := os.Open("internal/cldrtext/testdata/" + filename)
 	if err != nil {
@@ -45,7 +45,7 @@ var calendarWidths = []DateStyle{Short, Medium, Long, Full}
 // calendarAnswers loads eight expected strings per published locale.
 func calendarAnswers(t *testing.T, filename string) map[string][]string {
 	t.Helper()
-	rows := calendarFixtures(
+	rows := cldrFixtures(
 		t,
 		filename,
 		766,
@@ -170,7 +170,7 @@ func TestCalendarTimes(t *testing.T) {
 // TestCalendarRegions checks scriptless tags against the expanded locales' frozen
 // answers, so two equally incorrect runtime lookups cannot mask a regression.
 func TestCalendarRegions(t *testing.T) {
-	pairs := calendarFixtures(t, "regions.csv", 24, "region,expanded")
+	pairs := cldrFixtures(t, "regions.csv", 24, "region,expanded")
 	for _, kind := range []string{"date", "time"} {
 		published := calendarAnswers(t, kind+"s.csv")
 		regional := make(map[string][]string, len(pairs))
@@ -221,7 +221,7 @@ func TestCalendarTransitions(t *testing.T) {
 
 // TestCalendarCLDR527 replays every original difference through five entry points.
 func TestCalendarCLDR527(t *testing.T) {
-	rows := calendarFixtures(
+	rows := cldrFixtures(
 		t,
 		"calendar.csv",
 		527,

@@ -1,14 +1,41 @@
-# Gregorian calendar audit
+# CLDR calendar and currency tests
 
 The reference is [Unicode CLDR 48.2](https://cldr.unicode.org/downloads/cldr-48)
-with the [LDML date field rules](https://unicode.org/reports/tr35/tr35-dates.html).
-The CSV inputs use the Gregorian calendar, local default decimal digits and
+with the [LDML date rules](https://unicode.org/reports/tr35/tr35-dates.html)
+and [currency rules](https://unicode.org/reports/tr35/tr35-numbers.html).
+The date and time inputs use the Gregorian calendar, local default decimal digits and
 America/New_York at 03:04:05 on January 2 and 20:25:38 on July 18, 2026.
 These are project test cases. The expected strings were derived from the
-published JSON independently of the runtime and the XML table generator.
+published JSON independently of the runtime and the production table generator.
 The data is covered by the [Unicode license](../LICENSE).
 
-## Coverage
+## Currency coverage
+
+[currency.csv](currency.csv) freezes the standard display of the exactly
+representable amounts 1234567.875 and −1234567.875 in 766 locales for all
+308 codes in CLDR region history. These include 153 open-ended tender codes
+as well as historical and special units. Code recognition alone does not
+indicate current legal tender status.
+
+Each row applies to every combination of the space-separated locales and
+codes in the first two columns. The last two columns contain the complete
+positive and negative strings. The literal `{code}` stands for the uppercase
+identifier when CLDR displays the identifier itself. This grouping preserves
+all 471,856 answers without repeating identical strings.
+
+[The currency tests](../../../currency_correctness_test.go) also run the 24
+regional tags against their expanded labels for 14,784 more answers. Another
+432 checks derive rounding expectations using integer arithmetic at zero,
+two, three and four decimal places. Small amounts, grouping thresholds,
+explicit numbering systems and invalid codes have separate regression cases.
+
+The independent [currency verifier](currency.go) reads `currencies.json`,
+`numbers.json`, `currencyData.json` and `numberingSystems.json`. It uses
+fixed decimal answers and explicit digit splits for each supported mask.
+It applies the standard scale and selects the alphabetic-symbol pattern
+before grouping. Cash increments and accounting patterns are outside this API.
+
+## Calendar coverage
 
 | Fixture | Inputs | Expectations |
 | --- | --- | ---: |
@@ -65,10 +92,10 @@ check calendar names, English day periods, IANA aliases and unnamed offsets.
 ## Run offline
 
 The regular Go test suite reads the committed fixtures offline. Run the
-calendar and translation checks from the repository root with the following command.
+currency, calendar and translation checks from the repository root.
 
 ```sh
-go test -count=1 -v -run 'TestCalendar|TestRegionalCalendarTags|TestGeneratedCalendars|TestTranslationMock2000' . ./internal/cldrtext/...
+go test -count=1 -v -run 'TestCurrency|TestCalendar|TestRegionalCalendarTags|TestGeneratedCalendars|TestTranslationMock2000' . ./internal/cldrtext/...
 ```
 
 ## Verify the answers against Unicode data
@@ -92,4 +119,10 @@ zone names and likely subtags. It independently recomputes the date and
 clock strings, reconstructs the regional mappings and recounts historical
 matches. It uses only the Go standard library and supports the specific
 patterns and instants in these fixtures. It never rewrites the CSV files.
-Review changes against the source release before updating the answers.
+To inspect the generated currency answers before any fixture update, write
+a candidate outside the repository and review the diff against the release.
+
+```sh
+go run ./internal/cldrtext/testdata /path/to/package --print-currency > /tmp/currency-candidate.csv
+diff -u internal/cldrtext/testdata/currency.csv /tmp/currency-candidate.csv
+```

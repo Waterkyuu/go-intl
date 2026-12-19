@@ -1,4 +1,4 @@
-// Command verify cross-checks the two fixed New York samples against unpacked
+// Command verify cross-checks calendar and currency fixtures against unpacked
 // CLDR JSON. It deliberately imports neither go-intl nor its XML generator.
 package main
 
@@ -43,7 +43,7 @@ func document(name string) object {
 	return data
 }
 
-// samples fixes the independent civil date, clock and zone facts used by all fixtures.
+// samples fixes the civil date, clock and zone facts used by the calendar fixtures.
 var samples = []string{"2026-01-02T03:04:05-05:00", "2026-07-18T20:25:38-04:00"}
 
 // fields recognizes only the tokens in the fixtures. Quoted words are literals.
@@ -88,7 +88,7 @@ func checkNewYork() {
 	}
 }
 
-// optionalName returns an empty string for a missing specific time zone name.
+// optionalName returns an empty string for an absent localized string.
 func optionalName(value any, keys ...string) string {
 	for _, key := range keys {
 		node, _ := value.(object)
@@ -299,10 +299,16 @@ func verifyMatrices(systems any) {
 
 // main verifies the frozen expectations and recounts agreement before the fixes.
 func main() {
-	if len(os.Args) != 2 {
-		log.Fatal("usage: go run ./internal/cldrtext/testdata PATH_TO_MERGED_CLDR_PACKAGE")
+	printCurrency := len(os.Args) == 3 && os.Args[2] == "--print-currency"
+	if len(os.Args) != 2 && !printCurrency {
+		log.Fatal("usage: go run ./internal/cldrtext/testdata PATH_TO_MERGED_CLDR_PACKAGE [--print-currency]")
 	}
 	systems := field(document("supplemental/numberingSystems"), "supplemental", "numberingSystems")
+	if printCurrency {
+		printMoney(systems)
+		return
+	}
+	verifyMoney(systems)
 	checkNewYork()
 	verifyMatrices(systems)
 	counts := map[string]int{}
