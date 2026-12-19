@@ -42,7 +42,7 @@ func main() {
             "day":     "Published: {when, date, long}",
             "literal": "Write '{name}' and ''quoted''.",
             "rich":    "Read <strong>{title}</strong>",
-        })}, intl.WithDateTime())
+        })})
     if err != nil {
         log.Fatal(err)
     }
@@ -113,7 +113,7 @@ Branches can contain interpolation or nested selections. Only the selected branc
 
 ## Format numbers, dates, and times inside messages
 
-Pass `intl.WithDateTime()` to `intl.New` if any translation uses a date or time placeholder. A missing option produces an error with the locale and key at construction, even if the placeholder occurs inside a nested branch. Number and percent patterns work without this option.
+Date and time placeholders work by default, including inside nested branches. Time patterns with zone fields use localized GMT offsets. Pass `intl.WithTimeZoneNames()` to the catalog constructor for names such as `Eastern Standard Time`.
 
 | Pattern                | Value       | Behavior                                  |
 | ---------------------- | ----------- | ----------------------------------------- |

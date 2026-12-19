@@ -36,7 +36,7 @@ The [benchmark source](https://github.com/Waterkyuu/go-intl/blob/main/benchmarks
 
 ## Executable size
 
-Each program prints `Ready`. Plain Go prints the string directly. The other two programs register one English message in Go and translate it by key. In this example, the go-intl executable was **about 21% smaller** than the go-i18n executable on both platforms.
+Each program prints `Ready`. Plain Go prints the string directly. The other two programs register one English message in Go and translate it by key. In this example, the go-intl executable was **19% smaller on macOS and 20% smaller on Linux** than the go-i18n executable.
 
 <BinarySize />
 
@@ -44,8 +44,8 @@ The bars show complete executables built with Go 1.27.1 and `golang.org/x/text` 
 
 ### Include only the formatting data you use
 
-- Ordinary translations, interpolation, and plurals leave date and language name tables out of the executable.
-- For [date and time placeholders](../messages/#format-numbers-dates-and-times-inside-messages), pass `intl.WithDateTime()` to the catalog constructor, including when loading a precompiled catalog. Calling `Locale.Date` or `Locale.Time` directly also links the date tables and needs no option.
+- Catalogs include [date and time formatting](../messages/#format-numbers-dates-and-times-inside-messages) by default. Zone fields use localized GMT offsets.
+- Add `intl.WithTimeZoneNames()` for localized names. In the [date and time message example](https://github.com/Waterkyuu/go-intl/tree/main/benchmarks/calendar_size), linking the names added about 500 KiB on macOS arm64 and 488 KiB on Linux amd64.
 - Import `github.com/waterkyuu/go-intl/display` for [localized language names](../formatting/). It belongs to the same Go module.
 
 ### Reproduce the size comparison
