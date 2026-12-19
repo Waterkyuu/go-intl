@@ -49,8 +49,19 @@ branches:
 		}
 		start, end, pound = branch+1, r.code[branch].end, adjusted
 	}
-	if end-start == 1 && r.code[start].kind == opText {
-		return r.code[start].text, nil
+	if end-start == 1 {
+		op := r.code[start]
+		switch op.kind {
+		case opText:
+			return op.text, nil
+		case opTime, opDate:
+			// A single formatted value is already the entire result.
+			value := values[op.text]
+			if value == nil {
+				return "", fmt.Errorf("missing value for %q", op.text)
+			}
+			return r.format(op, value)
+		}
 	}
 	var b strings.Builder
 	if err := r.body(&b, start, end, pound); err != nil {
@@ -204,11 +215,10 @@ func (r *messageRender) format(op instruction, value any) (string, error) {
 		if !ok {
 			return "", fmt.Errorf("argument %q requires time.Time", op.text)
 		}
-		kind := "date"
 		if op.kind == opTime {
-			kind = "time"
+			return r.locale.dates.Time(t, op.end), nil
 		}
-		return formatDateTime(r.locale.dates, t, kind, dateStyles[op.end]), nil
+		return r.locale.dates.Date(t, op.end), nil
 	default:
 		if _, err := numberText(value); err != nil {
 			return "", fmt.Errorf("argument %q: %w", op.text, err)

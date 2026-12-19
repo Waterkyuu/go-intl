@@ -54,3 +54,26 @@ func TestQuotedDateTime(t *testing.T) {
 		t.Fatalf("standalone date = %q", got)
 	}
 }
+
+// TestCalendarFallback checks that a selected date branch uses the language
+// supplying the message, even when the requested locale has its own formatter.
+func TestCalendarFallback(t *testing.T) {
+	sources := []Source{
+		Define("fr", map[string]string{"event": "{n, plural, one {{v, date, long}} other {{v, time, short}}}"}),
+		Define("en", nil),
+	}
+	catalog, err := New("fr", sources, WithDateTime())
+	if err != nil {
+		t.Fatal(err)
+	}
+	locale := catalog.Locale("en")
+	when := time.Date(2026, time.January, 5, 17, 42, 0, 0, time.UTC)
+	for n, want := range map[int]string{1: "5 janvier 2026", 2: "17:42"} {
+		if got := locale.Text("event", Values{"v": when, "n": n}); got != want {
+			t.Errorf("n=%d: got %q, want %q", n, got, want)
+		}
+	}
+	if got := locale.Date(when, DateStyle("unknown")); got != "Jan 5, 2026" {
+		t.Errorf("unknown date style = %q", got)
+	}
+}

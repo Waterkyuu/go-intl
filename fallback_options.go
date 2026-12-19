@@ -5,7 +5,6 @@ import (
 	"maps"
 	"slices"
 
-	"github.com/bep/golocales"
 	"golang.org/x/text/language"
 )
 
@@ -15,7 +14,7 @@ type Option func(*catalogOptions)
 // catalogOptions holds the runtime settings for one catalog.
 type catalogOptions struct {
 	// dates resolves the date and time patterns for a message's language.
-	dates func(language.Tag) golocales.Translator
+	dates func(language.Tag) dateFormatter
 	// shared lists fallback languages consulted after locale-specific candidates.
 	shared []string
 	// locales replaces automatic parent lookup for each explicitly configured locale.

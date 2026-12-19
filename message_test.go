@@ -439,8 +439,11 @@ func TestDateTimeArguments(t *testing.T) {
 	d := newDictionary(language.French)
 	d.dates = dateLocale(d.tag)
 	when := time.Date(2026, time.May, 4, 18, 15, 0, 0, time.UTC)
-	for _, kind := range []string{"date", "time"} {
-		for _, style := range []string{"", "short", "medium", "long", "full"} {
+	for kind, expected := range map[string][5]string{
+		"date": {"4 mai 2026", "04/05/26", "4 mai 2026", "4 mai 2026", "lundi 4 mai 2026"},
+		"time": {"18:15:00", "18:15", "18:15:00", "18:15:00 UTC", "18:15:00 UTC"},
+	} {
+		for i, style := range []string{"", "short", "medium", "long", "full"} {
 			pattern := "{v, " + kind
 			if style != "" {
 				pattern += ", " + style
@@ -449,7 +452,7 @@ func TestDateTimeArguments(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			want := formatDateTime(d.dates, when, kind, style)
+			want := expected[i]
 			got, err := m.render(&d, Values{"v": when})
 			if err != nil || got != want {
 				t.Errorf("%s/%s = %q, %v; want %q", kind, style, got, err, want)

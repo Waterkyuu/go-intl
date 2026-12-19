@@ -8,7 +8,6 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/bep/golocales"
 	"golang.org/x/text/language"
 	"golang.org/x/text/message"
 )
@@ -30,7 +29,7 @@ type dictionary struct {
 	// printer holds immutable numeric formatting rules shared by renders in this locale.
 	printer *message.Printer
 	// dates holds the resolved CLDR patterns for date and time placeholders.
-	dates golocales.Translator
+	dates dateFormatter
 	// dateKey identifies a message that requires date or time formatting, if any.
 	dateKey string
 	// keys maps full paths to positions in the packed program slice.

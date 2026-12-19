@@ -1,9 +1,10 @@
 package intl
 
 import (
+	"slices"
 	"time"
 
-	"github.com/bep/golocales"
+	"github.com/waterkyuu/go-intl/internal/cldrtext"
 	"golang.org/x/text/language"
 	"golang.org/x/text/number"
 )
@@ -31,61 +32,41 @@ func WithDateTime() Option {
 	}
 }
 
-// dateLocale resolves the formatting tables, including CLDR parent fallback.
-func dateLocale(tag language.Tag) golocales.Translator {
-	for tag != language.Und {
-		if tr := golocales.New(tag.String()); tr != nil {
-			return tr
-		}
-		tag = tag.Parent()
-	}
-	return golocales.New("en")
+// dateFormatter keeps both calendar entry points behind the catalog option
+// so a translation-only executable can discard the formatting tables.
+type dateFormatter interface {
+	// Date formats a calendar date at the requested width.
+	Date(time.Time, int) string
+	// Time formats the local clock at the requested width.
+	Time(time.Time, int) string
 }
 
-// datePatterns reuses the message formatter when available. Keeping the direct
-// lookup here lets the linker drop the tables when no date API is used.
-func (l Locale) datePatterns() golocales.Translator {
-	d := &l.catalog.locales[l.chain[0]]
-	if d.dates != nil {
-		return d.dates
-	}
-	return dateLocale(d.tag)
+// dateLocale binds both message formatters to the language supplying the translation.
+func dateLocale(tag language.Tag) dateFormatter {
+	return cldrtext.CalendarFor(tag)
+}
+
+// width uses the compiled message order, with Medium at index zero for unknown styles.
+func (s DateStyle) width() int {
+	return max(0, slices.Index(dateStyles[:], string(s)))
 }
 
 // Date formats a date in the supplied time's location. The default style is Medium.
 func (l Locale) Date(value time.Time, style DateStyle) string {
-	return formatDateTime(l.datePatterns(), value, "date", string(style))
+	d := &l.catalog.locales[l.chain[0]]
+	if d.dates != nil {
+		return d.dates.Date(value, style.width())
+	}
+	return cldrtext.CalendarFor(d.tag).Date(value, style.width())
 }
 
 // Time formats a clock time in the supplied time's location.
 func (l Locale) Time(value time.Time, style DateStyle) string {
-	return formatDateTime(l.datePatterns(), value, "time", string(style))
-}
-
-// formatDateTime shares CLDR formatting between message placeholders and public methods.
-func formatDateTime(tr golocales.Translator, value time.Time, kind, style string) string {
-	if kind == "time" {
-		switch DateStyle(style) {
-		case Short:
-			return tr.FormatTimeShort(value)
-		case Long:
-			return tr.FormatTimeLong(value)
-		case Full:
-			return tr.FormatTimeFull(value)
-		default:
-			return tr.FormatTimeMedium(value)
-		}
+	d := &l.catalog.locales[l.chain[0]]
+	if d.dates != nil {
+		return d.dates.Time(value, style.width())
 	}
-	switch DateStyle(style) {
-	case Short:
-		return tr.FormatDateShort(value)
-	case Long:
-		return tr.FormatDateLong(value)
-	case Full:
-		return tr.FormatDateFull(value)
-	default:
-		return tr.FormatDateMedium(value)
-	}
+	return cldrtext.CalendarFor(d.tag).Time(value, style.width())
 }
 
 // Number formats a decimal using local digits, grouping and decimal separators.
