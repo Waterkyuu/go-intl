@@ -36,7 +36,7 @@ The [benchmark source](https://github.com/Waterkyuu/go-intl/blob/main/benchmarks
 
 ## Executable size
 
-Each program prints `Ready`. Plain Go prints the string directly. The other two programs register one English message in Go and translate it by key. In this example, the go-intl executable was **19% smaller on macOS and 20% smaller on Linux** than the go-i18n executable.
+Each program prints `Ready`. Plain Go prints the string directly. The other two programs register one English message in Go and translate it by key. In this example, the go-intl executable was **26.3% smaller on macOS and 27.2% smaller on Linux** than the go-i18n executable.
 
 <BinarySize />
 
@@ -54,7 +54,7 @@ Build the [three example programs](https://github.com/Waterkyuu/go-intl/tree/mai
 
 ```sh
 out=$(mktemp -d)
-go -C benchmarks build -trimpath -ldflags='-s -w' -o "$out/" ./size/...
+go -C benchmarks build -trimpath -ldflags='-s -w' -o "$out/" ./size/plain ./size/go_intl ./size/go_i18n
 "$out/plain"
 "$out/go_intl"
 "$out/go_i18n"
@@ -64,6 +64,6 @@ wc -c "$out/"*
 To cross-compile the same examples for Linux amd64, run the following in the same shell.
 
 ```sh
-GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go -C benchmarks build -trimpath -ldflags='-s -w' -o "$out/" ./size/...
+GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go -C benchmarks build -trimpath -ldflags='-s -w' -o "$out/" ./size/plain ./size/go_intl ./size/go_i18n
 wc -c "$out/"*
 ```

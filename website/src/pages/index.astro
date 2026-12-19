@@ -32,25 +32,16 @@ const guides = entries
             <span class="text-primary">Smaller</span> binaries.
           </h2>
           <p class="mt-4 max-w-xl text-[17px] leading-relaxed text-secondary">
-            In our single-key translation example, the executable was{" "}
-            <strong class="text-ink">
-              19% smaller on macOS and 20% smaller on Linux
-            </strong>{" "}
-            with go-intl than with go-i18n.
+            All three programs print <code>Ready</code>. Plain Go prints the
+            string directly. The other two define one English message in Go and
+            look it up by key.
           </p>
           <p class="mt-3 max-w-xl text-[17px] leading-relaxed text-secondary">
-            Dates and times work by default. Add{" "}
-            <code>intl.WithTimeZoneNames()</code> for localized time zone names.
-            Import the{" "}
-            <a
-              class="text-primary hover:underline"
-              href={sitePath(
-                "guides/formatting/#language-names-and-writing-direction",
-              )}
-            >
-              <code>display</code> package
-            </a>{" "}
-            only when you need localized language names.
+            In this example, the go-intl executable was{" "}
+            <strong class="text-ink">
+              26.3% smaller on macOS and 27.2% smaller on Linux
+            </strong>{" "}
+            than the go-i18n executable.
           </p>
           <a
             class="mt-6 inline-block text-primary hover:underline"
