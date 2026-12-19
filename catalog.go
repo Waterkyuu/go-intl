@@ -29,7 +29,7 @@ type dictionary struct {
 	tag language.Tag
 	// printer holds immutable numeric formatting rules shared by renders in this locale.
 	printer *message.Printer
-	// dates holds the locale’s resolved CLDR date and currency patterns.
+	// dates holds the resolved CLDR patterns for date and time placeholders.
 	dates golocales.Translator
 	// keys maps full paths to positions in the packed program slice.
 	keys map[string]int
@@ -43,7 +43,7 @@ type dictionary struct {
 
 // New validates and compiles all sources before returning a usable catalog.
 // Sources for one language may be split across files if their keys are disjoint.
-// Options configure message fallback without changing language negotiation.
+// Options configure fallback and date/time formatting without changing language negotiation.
 func New(defaultLocale string, sources []Source, options ...Option) (*Catalog, error) {
 	base, err := language.Parse(defaultLocale)
 	if err != nil {
@@ -90,7 +90,7 @@ func assembleCatalog(base language.Tag, locales []dictionary, options ...Option)
 		indices[tags[i]] = i
 	}
 	catalog := &Catalog{locales: locales, matcher: language.NewMatcher(tags), defaultIndex: indices[base]}
-	if err := catalog.configureFallbacks(indices, options); err != nil {
+	if err := catalog.configure(indices, options); err != nil {
 		return nil, err
 	}
 	return catalog, nil
@@ -101,7 +101,6 @@ func newDictionary(tag language.Tag) dictionary {
 	return dictionary{
 		tag:        tag,
 		printer:    message.NewPrinter(tag),
-		dates:      dateLocale(tag),
 		namespaces: make(map[string]map[string]int),
 	}
 }

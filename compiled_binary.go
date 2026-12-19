@@ -50,7 +50,7 @@ func (c *Catalog) WriteCompiled(out io.Writer) error {
 // LoadCompiled validates a binary catalog and constructs a read-only Catalog without parsing ICU.
 // It checks container and instruction versions, checksum, lengths and instruction structure.
 // The catalog owns its decoded strings and programs; callers may change data after this returns.
-// Options configure runtime fallback without changing the binary format.
+// Pass WithDateTime for date or time placeholders. Runtime options are not serialized.
 func LoadCompiled(data []byte, options ...Option) (*Catalog, error) {
 	if len(data) < compiledHeaderSize {
 		return nil, fmt.Errorf("compiled catalog header: %w", io.ErrUnexpectedEOF)

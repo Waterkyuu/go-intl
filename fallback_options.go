@@ -5,14 +5,17 @@ import (
 	"maps"
 	"slices"
 
+	"github.com/bep/golocales"
 	"golang.org/x/text/language"
 )
 
-// Option configures message fallback when constructing a catalog.
-type Option func(*fallbackOptions)
+// Option configures a catalog during construction.
+type Option func(*catalogOptions)
 
-// fallbackOptions owns snapshots of caller-provided fallback configuration.
-type fallbackOptions struct {
+// catalogOptions holds the runtime settings for one catalog.
+type catalogOptions struct {
+	// dates resolves the date and time patterns for a message's language.
+	dates func(language.Tag) golocales.Translator
 	// shared lists fallback languages consulted after locale-specific candidates.
 	shared []string
 	// locales replaces automatic parent lookup for each explicitly configured locale.
@@ -25,7 +28,7 @@ type fallbackOptions struct {
 // The option snapshots its arguments and can be reused across catalog constructions.
 func WithFallbacks(locales ...string) Option {
 	shared := slices.Clone(locales)
-	return func(options *fallbackOptions) {
+	return func(options *catalogOptions) {
 		options.shared = shared
 	}
 }
@@ -40,14 +43,14 @@ func WithLocaleFallbacks(rules map[string][]string) Option {
 	for locale, fallbacks := range rules {
 		locales[locale] = slices.Clone(fallbacks)
 	}
-	return func(options *fallbackOptions) {
+	return func(options *catalogOptions) {
 		options.locales = locales
 	}
 }
 
-// configureFallbacks validates options before publishing precomputed lookup chains.
-func (c *Catalog) configureFallbacks(indices map[language.Tag]int, options []Option) error {
-	var config fallbackOptions
+// configure binds runtime formatters and precomputes lookup chains before publication.
+func (c *Catalog) configure(indices map[language.Tag]int, options []Option) error {
+	config := catalogOptions{dates: dateLocale}
 	for i, option := range options {
 		if option == nil {
 			return fmt.Errorf("catalog option %d is nil", i)
@@ -74,6 +77,7 @@ func (c *Catalog) configureFallbacks(indices map[language.Tag]int, options []Opt
 		rules[idx] = fallbacks
 	}
 	for i := range c.locales {
+		c.locales[i].dates = config.dates(c.locales[i].tag)
 		chain := []int{i}
 		if fallbacks, exists := rules[i]; exists {
 			for _, idx := range fallbacks {

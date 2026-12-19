@@ -22,6 +22,14 @@ const (
 	Full DateStyle = "full"
 )
 
+// WithDateTime enables ICU date and time placeholders in source and compiled catalogs.
+// Standalone Locale.Date and Locale.Time calls work independently of this option.
+func WithDateTime() Option {
+	return func(options *catalogOptions) {
+		options.dates = dateLocale
+	}
+}
+
 // dateLocale resolves the formatting tables, including CLDR parent fallback.
 func dateLocale(tag language.Tag) golocales.Translator {
 	for tag != language.Und {
@@ -33,14 +41,24 @@ func dateLocale(tag language.Tag) golocales.Translator {
 	return golocales.New("en")
 }
 
+// datePatterns reuses the message formatter when available. Keeping the direct
+// lookup here lets the linker drop the tables when no date API is used.
+func (l Locale) datePatterns() golocales.Translator {
+	d := &l.catalog.locales[l.chain[0]]
+	if d.dates != nil {
+		return d.dates
+	}
+	return dateLocale(d.tag)
+}
+
 // Date formats a date in the supplied time's location. The default style is Medium.
 func (l Locale) Date(value time.Time, style DateStyle) string {
-	return formatDateTime(l.catalog.locales[l.chain[0]].dates, value, "date", string(style))
+	return formatDateTime(l.datePatterns(), value, "date", string(style))
 }
 
 // Time formats a clock time in the supplied time's location.
 func (l Locale) Time(value time.Time, style DateStyle) string {
-	return formatDateTime(l.catalog.locales[l.chain[0]].dates, value, "time", string(style))
+	return formatDateTime(l.datePatterns(), value, "time", string(style))
 }
 
 // formatDateTime shares CLDR formatting between message placeholders and public methods.
