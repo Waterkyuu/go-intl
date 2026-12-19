@@ -260,13 +260,13 @@ func Inbox(catalog *intl.Catalog) http.HandlerFunc {
 | 序数 | `{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}` |
 | 复数偏移量 | `{n, plural, offset:1 =1 {Just you} one {You and one guest} other {You and # guests}}` |
 | 数字 | `{price, number}`、`{n, number, integer}`、`{share, number, percent}` |
-| 日期和时间 | 向 `{when, date, long}` 或 `{when, time, short}` 传入 Go 的 `time.Time` 值 |
+| 日期和时间 | 向 `{when, date, long}` 或 `{when, time, short}` 传入 Go 的 `time.Time` 值 ([`intl.WithDateTime()`](README.md#optional-formatting-data)) |
 | 富文本 | `Read <strong>{title}</strong>` 配合 `intl.Values{"title": "Inbox", "strong": func(s string) string { return "**" + s + "**" }}` |
 | 转义 | `'{name}'` 输出带花括号的字面文本，`''` 输出一个单引号 |
 
 `select`、`plural` 和 `selectordinal` 都需要提供 `other` 分支，分支内可以继续嵌套消息。精确匹配（如 `=1`）使用原始数量，复数类别和 `#` 使用扣除偏移量后的数量。只需提供实际选中分支所用的参数。富文本回调返回字符串，适合添加终端样式。输出 HTML 时，应按插入位置对文本做相应的转义。
 
-选定语言后，也可以直接调用 `Number`、`Percent`、`Currency`、`Date`、`Time`、`LanguageName`、`List` 和 `RelativeTime`。日期保留传入 `time.Time` 的时区。`Currency` 接受 ISO 4217 货币代码，遇到未知代码会返回错误。`List` 使用完整形式的连词连接各项。`RelativeTime` 按经过的时间计算，一天取 24 小时，一个月取 365 天的十二分之一。
+选定语言后，也可以直接调用 `Number`、`Percent`、`Currency`、`Date`、`Time`、[`display.LanguageName(locale, tag)`](README.md#optional-formatting-data)、`List` 和 `RelativeTime`。日期保留传入 `time.Time` 的时区。`Currency` 接受 ISO 4217 货币代码，遇到未知代码会返回错误。`List` 使用完整形式的连词连接各项。`RelativeTime` 按经过的时间计算，一天取 24 小时，一个月取 365 天的十二分之一。
 
 用 `locale.RightToLeft()` 判断当前语言和书写系统是否需要从右向左布局。
 

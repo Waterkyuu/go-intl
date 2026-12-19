@@ -260,13 +260,13 @@ Dans une application de terminal ou de bureau, conservez `catalog.Translations(p
 | Ordinal | `{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}` |
 | Décalage | `{n, plural, offset:1 =1 {Just you} one {You and one guest} other {You and # guests}}` |
 | Nombre | `{price, number}`, `{n, number, integer}`, `{share, number, percent}` |
-| Date et heure | `{when, date, long}`, `{when, time, short}` avec un `time.Time` Go |
+| Date et heure | `{when, date, long}`, `{when, time, short}` avec un `time.Time` Go ([`intl.WithDateTime()`](README.md#optional-formatting-data)) |
 | Texte enrichi | `Read <strong>{title}</strong>` avec `intl.Values{"title": "Inbox", "strong": func(s string) string { return "**" + s + "**" }}` |
 | Syntaxe littérale | `'{name}'` affiche les accolades littéralement. `''` affiche une apostrophe |
 
 Chaque `select`, `plural` ou `selectordinal` nécessite un cas `other`. Chaque cas peut contenir des messages imbriqués. Les sélecteurs de pluriel exacts utilisent la quantité initiale ; la catégorie et `#` utilisent la quantité ajustée. Seule la branche sélectionnée nécessite des valeurs. Les fonctions de rappel du texte enrichi renvoient des chaînes, ce qui permet à l’interface d’appliquer des styles de terminal ou d’autres présentations. Pour une sortie HTML, échappez le texte traduit selon son contexte de sortie.
 
-Les fonctions auxiliaires de la langue comprennent `Number`, `Percent`, `Currency`, `Date`, `Time`, `LanguageName`, `List` et `RelativeTime`. Les dates conservent le fuseau horaire du `time.Time` fourni. `Currency` accepte un code ISO 4217 et renvoie une erreur pour les codes inconnus. `List` utilise les formes longues de conjonction. `RelativeTime` utilise les durées écoulées, avec des journées de 24 heures et des mois correspondant à un douzième d’une année de 365 jours.
+Les fonctions auxiliaires de la langue comprennent `Number`, `Percent`, `Currency`, `Date`, `Time`, [`display.LanguageName(locale, tag)`](README.md#optional-formatting-data), `List` et `RelativeTime`. Les dates conservent le fuseau horaire du `time.Time` fourni. `Currency` accepte un code ISO 4217 et renvoie une erreur pour les codes inconnus. `List` utilise les formes longues de conjonction. `RelativeTime` utilise les durées écoulées, avec des journées de 24 heures et des mois correspondant à un douzième d’une année de 365 jours.
 
 Utilisez `locale.RightToLeft()` pour choisir le sens de mise en page selon la langue et le système d’écriture sélectionnés.
 

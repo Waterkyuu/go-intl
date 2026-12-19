@@ -260,13 +260,13 @@ func Inbox(catalog *intl.Catalog) http.HandlerFunc {
 | 序数 | `{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}` |
 | オフセット | `{n, plural, offset:1 =1 {Just you} one {You and one guest} other {You and # guests}}` |
 | 数値 | `{price, number}`、`{n, number, integer}`、`{share, number, percent}` |
-| 日付と時刻 | `{when, date, long}`、`{when, time, short}` に Go の `time.Time` を渡す |
+| 日付と時刻 | `{when, date, long}`、`{when, time, short}` に Go の `time.Time` を渡す ([`intl.WithDateTime()`](README.md#optional-formatting-data)) |
 | リッチテキスト | `Read <strong>{title}</strong>` と `intl.Values{"title": "Inbox", "strong": func(s string) string { return "**" + s + "**" }}` |
 | リテラル構文 | `'{name}'` は波括弧をそのまま表示。`''` はアポストロフィを 1 つ表示 |
 
 `select`、`plural`、`selectordinal` にはそれぞれ `other` 分岐が必要です。各分岐にはメッセージをネストできます。完全一致の複数形セレクターは元の数値を使い、カテゴリと `#` はオフセットを引いた数値を使います。値の指定は選択された分岐に必要なものだけで構いません。リッチテキストのコールバックは文字列を返すため、ターミナルのスタイルなどを適用できます。HTML に出力する場合は、出力先のコンテキストに応じたエスケープ処理を行ってください。
 
-ロケールには `Number`、`Percent`、`Currency`、`Date`、`Time`、`LanguageName`、`List`、`RelativeTime` も用意されています。日付は渡された `time.Time` のタイムゾーンを維持します。`Currency` は ISO 4217 コードを受け取り、未知のコードにはエラーを返します。`List` は長い形式の接続表現を使います。`RelativeTime` は経過時間に基づき、1 日を 24 時間、1 か月を 365 日の 12 分の 1 として計算します。
+ロケールには `Number`、`Percent`、`Currency`、`Date`、`Time`、[`display.LanguageName(locale, tag)`](README.md#optional-formatting-data)、`List`、`RelativeTime` も用意されています。日付は渡された `time.Time` のタイムゾーンを維持します。`Currency` は ISO 4217 コードを受け取り、未知のコードにはエラーを返します。`List` は長い形式の接続表現を使います。`RelativeTime` は経過時間に基づき、1 日を 24 時間、1 か月を 365 日の 12 分の 1 として計算します。
 
 `locale.RightToLeft()` で、選択した言語と文字体系に応じたレイアウト方向を判断できます。
 

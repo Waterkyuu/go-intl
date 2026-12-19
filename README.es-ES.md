@@ -260,13 +260,13 @@ En una aplicación de terminal o escritorio, guarda `catalog.Translations(prefer
 | Ordinal | `{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}` |
 | Desplazamiento | `{n, plural, offset:1 =1 {Just you} one {You and one guest} other {You and # guests}}` |
 | Número | `{price, number}`, `{n, number, integer}`, `{share, number, percent}` |
-| Fecha y hora | `{when, date, long}`, `{when, time, short}` con un `time.Time` de Go |
+| Fecha y hora | `{when, date, long}`, `{when, time, short}` con un `time.Time` de Go ([`intl.WithDateTime()`](README.md#optional-formatting-data)) |
 | Texto enriquecido | `Read <strong>{title}</strong>` con `intl.Values{"title": "Inbox", "strong": func(s string) string { return "**" + s + "**" }}` |
 | Sintaxis literal | `'{name}'` muestra las llaves literalmente. `''` muestra un apóstrofo |
 
 Cada `select`, `plural` o `selectordinal` requiere un caso `other`. Los casos pueden contener mensajes anidados. Los selectores de plural exactos usan la cantidad original; la categoría y `#` usan la cantidad ajustada. Solo la rama seleccionada necesita valores. Las funciones de texto enriquecido devuelven cadenas, por lo que la interfaz puede aplicar estilos de terminal u otra presentación. Al generar HTML, escapa el texto traducido según el contexto de salida.
 
-Las funciones auxiliares del idioma incluyen `Number`, `Percent`, `Currency`, `Date`, `Time`, `LanguageName`, `List` y `RelativeTime`. Las fechas conservan la zona horaria del `time.Time` proporcionado. `Currency` acepta un código ISO 4217 y devuelve un error para códigos desconocidos. `List` usa patrones largos de conjunción. `RelativeTime` usa duraciones transcurridas con días de 24 horas y meses de una doceava parte de un año de 365 días.
+Las funciones auxiliares del idioma incluyen `Number`, `Percent`, `Currency`, `Date`, `Time`, [`display.LanguageName(locale, tag)`](README.md#optional-formatting-data), `List` y `RelativeTime`. Las fechas conservan la zona horaria del `time.Time` proporcionado. `Currency` acepta un código ISO 4217 y devuelve un error para códigos desconocidos. `List` usa patrones largos de conjunción. `RelativeTime` usa duraciones transcurridas con días de 24 horas y meses de una doceava parte de un año de 365 días.
 
 Usa `locale.RightToLeft()` para elegir la dirección del diseño según el idioma y el sistema de escritura seleccionados.
 

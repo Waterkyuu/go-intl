@@ -260,13 +260,13 @@ func Inbox(catalog *intl.Catalog) http.HandlerFunc {
 | 서수 | `{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}` |
 | 오프셋 | `{n, plural, offset:1 =1 {Just you} one {You and one guest} other {You and # guests}}` |
 | 숫자 | `{price, number}`, `{n, number, integer}`, `{share, number, percent}` |
-| 날짜와 시간 | `{when, date, long}`, `{when, time, short}`에 Go의 `time.Time` 전달 |
+| 날짜와 시간 | `{when, date, long}`, `{when, time, short}`에 Go의 `time.Time` 전달 ([`intl.WithDateTime()`](README.md#optional-formatting-data)) |
 | 서식 있는 텍스트 | `Read <strong>{title}</strong>`와 `intl.Values{"title": "Inbox", "strong": func(s string) string { return "**" + s + "**" }}` 사용 |
 | 리터럴 문법 | `'{name}'`은 중괄호를 그대로 출력하고, `''`는 작은따옴표 하나를 출력 |
 
 `select`, `plural`, `selectordinal`에는 각각 `other` 분기가 필요합니다. 각 분기에는 메시지를 중첩할 수 있습니다. 정확한 수를 지정하는 복수형 선택자는 원래 수량을 사용하고, 범주와 `#`는 오프셋을 뺀 수량을 사용합니다. 값은 선택된 분기에서 필요한 것만 제공하면 됩니다. 서식 있는 텍스트의 콜백은 문자열을 반환하므로 UI에서 터미널 스타일이나 다른 표시 방식을 적용할 수 있습니다. HTML로 출력할 때는 출력 위치의 문맥에 맞게 번역문을 이스케이프하세요.
 
-로캘의 보조 함수로는 `Number`, `Percent`, `Currency`, `Date`, `Time`, `LanguageName`, `List`, `RelativeTime`이 있습니다. 날짜는 전달된 `time.Time`의 시간대를 유지합니다. `Currency`는 ISO 4217 코드를 받고 알 수 없는 코드에는 오류를 반환합니다. `List`는 긴 형식의 접속 패턴을 사용합니다. `RelativeTime`은 경과 시간을 기준으로 하며 하루는 24시간, 한 달은 365일의 12분의 1로 계산합니다.
+로캘의 보조 함수로는 `Number`, `Percent`, `Currency`, `Date`, `Time`, [`display.LanguageName(locale, tag)`](README.md#optional-formatting-data), `List`, `RelativeTime`이 있습니다. 날짜는 전달된 `time.Time`의 시간대를 유지합니다. `Currency`는 ISO 4217 코드를 받고 알 수 없는 코드에는 오류를 반환합니다. `List`는 긴 형식의 접속 패턴을 사용합니다. `RelativeTime`은 경과 시간을 기준으로 하며 하루는 24시간, 한 달은 365일의 12분의 1로 계산합니다.
 
 `locale.RightToLeft()`로 선택된 언어와 문자 체계에 맞는 레이아웃 방향을 결정하세요.
 
