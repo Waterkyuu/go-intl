@@ -72,18 +72,16 @@ Mesures sur Apple M3 Pro avec Go 1.27.1 (darwin/arm64). Les 13 cas présentent l
 
 [La conception de go-intl](https://waterkyuu.hashnode.dev/the-definitive-answer-to-internationalization-in-go-behind-go-intl-s-high-performance-design)
 
-### Des exécutables plus légers grâce aux données de formatage facultatives
+### Taille de l’exécutable
 
-Dans l’exemple qui traduit une seule clé, l’exécutable compilé avec go-intl occupe **26,3 % d’espace en moins sur macOS et 27,2 % de moins sur Linux** que celui compilé avec go-i18n. Le programme Go de référence affiche directement le même texte, `Ready`.
+Les trois programmes affichent `Ready`. Le programme Go de référence affiche directement le texte. Les deux autres définissent un message en anglais dans le code Go et le recherchent par clé.
 
 | Plateforme | Go de référence | go-intl | go-i18n | Taille ajoutée par go-intl |
 | --- | ---: | ---: | ---: | ---: |
 | macOS arm64 | 1,50 MiB | **2,53 MiB** | 3,43 MiB | +1,03 MiB |
 | Linux amd64 | 1,44 MiB | **2,58 MiB** | 3,55 MiB | +1,14 MiB |
 
-Dans un autre [exemple avec `LoadFS`](./benchmarks/results/loaders-2026-12-20.md#executable-sizes), le passage aux analyseurs TOML et YAML intégrés a réduit la taille de l’exécutable de 706,4 KiB sur macOS et de 772 KiB sur Linux.
-
-Les dates et les heures fonctionnent sans configuration. Par défaut, le décalage par rapport à GMT suit le format local. Pour afficher les noms de fuseaux horaires, passez `intl.WithTimeZoneNames()`. Pour les noms de langues, importez `github.com/waterkyuu/go-intl/display`.
+Dans cet exemple, l’exécutable compilé avec go-intl occupe **26,3 % d’espace en moins sur macOS et 27,2 % de moins sur Linux** que celui compilé avec go-i18n.
 
 Vous pouvez [reproduire la comparaison](./benchmarks/README.md#executable-size) avec Go 1.27.1 et `-trimpath -ldflags='-s -w'`. Les tailles indiquées sont celles des exécutables complets. L’augmentation de taille dépend des bibliothèques déjà liées à votre application.
 

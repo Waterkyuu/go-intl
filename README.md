@@ -72,18 +72,16 @@ Measured on an Apple M3 Pro with Go 1.27.1 (darwin/arm64). All 13 cases use the 
 
 [The design behind go-intl](https://waterkyuu.hashnode.dev/the-definitive-answer-to-internationalization-in-go-behind-go-intl-s-high-performance-design)
 
-### Smaller binaries with optional formatting data
+### Executable size
 
-For a program that translates one key, the go-intl executable was **26.3% smaller on macOS and 27.2% smaller on Linux** than the go-i18n executable. The plain Go baseline prints the same `Ready` string directly.
+All three programs print `Ready`. The plain Go program prints it directly. The other two define one English message in Go and look it up by key.
 
 | Target | Plain Go | go-intl | go-i18n | go-intl increase over plain Go |
 | --- | ---: | ---: | ---: | ---: |
 | macOS arm64 | 1.50 MiB | **2.53 MiB** | 3.43 MiB | +1.03 MiB |
 | Linux amd64 | 1.44 MiB | **2.58 MiB** | 3.55 MiB | +1.14 MiB |
 
-In a separate [`LoadFS` example](./benchmarks/results/loaders-2026-12-20.md#executable-sizes), switching to the built-in TOML and YAML decoders reduced the executable size by 706.4 KiB on macOS and 772 KiB on Linux.
-
-Date and time formatting works by default. Zone fields use localized GMT offsets. Pass `intl.WithTimeZoneNames()` for localized time zone names. Import `github.com/waterkyuu/go-intl/display` for localized language names.
+In this example, the go-intl executable was **26.3% smaller on macOS and 27.2% smaller on Linux** than the go-i18n executable.
 
 [Reproduce the size comparison](./benchmarks/README.md#executable-size) with Go 1.27.1 and `-trimpath -ldflags='-s -w'`. The figures measure complete executables. The incremental cost depends on what your application already links.
 

@@ -72,18 +72,16 @@ Apple M3 Pro, Go 1.27.1(darwin/arm64) 환경에서 논리 프로세서 하나로
 
 [go-intl 설계의 배경](https://waterkyuu.hashnode.dev/the-definitive-answer-to-internationalization-in-go-behind-go-intl-s-high-performance-design)
 
-### 필요한 서식 데이터만 링크해 실행 파일 크기 줄이기
+### 실행 파일 크기
 
-키 하나를 번역하는 예제에서 go-intl로 빌드한 실행 파일은 go-i18n으로 빌드한 실행 파일보다 **macOS에서 26.3%, Linux에서 27.2% 작았습니다**. 비교 기준으로 사용한 Go 프로그램은 같은 문자열 `Ready`를 직접 출력합니다.
+세 프로그램 모두 `Ready`를 출력합니다. 기본 Go 프로그램은 문자열을 직접 출력하고, 나머지 두 프로그램은 Go 코드에 영어 메시지 하나를 정의한 뒤 키로 조회합니다.
 
 | 대상 플랫폼 | 번역 라이브러리 없이 빌드 | go-intl | go-i18n | go-intl 사용 시 증가량 |
 | --- | ---: | ---: | ---: | ---: |
 | macOS arm64 | 1.50 MiB | **2.53 MiB** | 3.43 MiB | +1.03 MiB |
 | Linux amd64 | 1.44 MiB | **2.58 MiB** | 3.55 MiB | +1.14 MiB |
 
-별도의 [`LoadFS` 예제](./benchmarks/results/loaders-2026-12-20.md#executable-sizes)에서 내장 TOML 및 YAML 파서로 전환한 후 실행 파일 크기가 macOS에서 706.4 KiB, Linux에서 772 KiB 줄었습니다.
-
-날짜와 시간은 별도 설정 없이 사용할 수 있습니다. 시간대는 기본적으로 각 언어에 맞는 GMT 오프셋으로 표시됩니다. 현지화된 시간대 이름을 표시하려면 `intl.WithTimeZoneNames()`을 전달하세요. 언어 이름이 필요할 때는 `github.com/waterkyuu/go-intl/display`를 가져오세요.
+이 예제에서 go-intl로 빌드한 실행 파일은 go-i18n으로 빌드한 실행 파일보다 **macOS에서 26.3%, Linux에서 27.2% 작았습니다**.
 
 표의 수치는 Go 1.27.1에서 `-trimpath -ldflags='-s -w'`로 빌드한 실행 파일 전체의 크기입니다. 실제 증가량은 애플리케이션에 이미 링크된 라이브러리에 따라 달라집니다. [측정 코드와 재현 방법](./benchmarks/README.md#executable-size)
 

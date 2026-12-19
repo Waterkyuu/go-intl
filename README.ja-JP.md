@@ -72,18 +72,16 @@ Apple M3 Pro、Go 1.27.1（darwin/arm64）で論理プロセッサを 1 つに�
 
 [go-intl の設計の背景](https://waterkyuu.hashnode.dev/the-definitive-answer-to-internationalization-in-go-behind-go-intl-s-high-performance-design)
 
-### 必要な書式データだけをリンクして実行ファイルを小さく
+### 実行ファイルのサイズ
 
-1 つのキーを翻訳するサンプルでは、go-intl を使った実行ファイルは go-i18n を使った場合よりも **macOS で 26.3%、Linux で 27.2%** 小さくなりました。比較用の Go プログラムは、同じ文字列 `Ready` を直接出力します。
+3 つのプログラムはすべて `Ready` を出力します。比較用の Go プログラムは文字列を直接出力し、残りの 2 つは Go コード内で英語のメッセージを 1 件定義し、キーで取得します。
 
 | 対象環境 | 翻訳ライブラリなし | go-intl | go-i18n | go-intl 導入による増加分 |
 | --- | ---: | ---: | ---: | ---: |
 | macOS arm64 | 1.50 MiB | **2.53 MiB** | 3.43 MiB | +1.03 MiB |
 | Linux amd64 | 1.44 MiB | **2.58 MiB** | 3.55 MiB | +1.14 MiB |
 
-別の [`LoadFS` の測定例](./benchmarks/results/loaders-2026-12-20.md#executable-sizes)では、内蔵の TOML・YAML パーサーへの切り替えにより、実行ファイルが macOS で 706.4 KiB、Linux で 772 KiB 小さくなりました。
-
-日付と時刻は追加設定なしで書式化できます。タイムゾーンは既定でローカライズされた GMT オフセットで表示されます。タイムゾーン名を表示するには `intl.WithTimeZoneNames()` を指定します。言語名を表示する場合は `github.com/waterkyuu/go-intl/display` をインポートします。
+この例では、go-intl を使った実行ファイルは go-i18n を使った場合よりも **macOS で 26.3%、Linux で 27.2%** 小さくなりました。
 
 表の値は Go 1.27.1 と `-trimpath -ldflags='-s -w'` でビルドした実行ファイル全体のサイズです。実際の増加分は、アプリケーションがすでにリンクしているライブラリによって異なります。[測定コードと再現手順](./benchmarks/README.md#executable-size)
 
