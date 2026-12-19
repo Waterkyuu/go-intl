@@ -130,12 +130,12 @@ func writePlurals(out *bytes.Buffer, license []byte) error {
 		return err
 	}
 	var doc struct {
-		// Supplemental provides inheritance overrides such as pt-AO to pt-PT.
+		// Supplemental separates plural inheritance from localized text inheritance.
 		Supplemental struct {
 			// ParentLocales separates general parents from component overrides.
 			ParentLocales struct {
-				// ParentLocale maps each child to its direct parent.
-				ParentLocale map[string]string
+				// Plurals is independent of main script and regional overrides.
+				Plurals map[string]string
 			}
 		}
 	}
@@ -150,8 +150,8 @@ func writePlurals(out *bytes.Buffer, license []byte) error {
 	}
 	tags := map[string]bool{}
 	for _, ids := range []map[string]int{cardinal, ordinal} {
-		for child, parent := range doc.Supplemental.ParentLocales.ParentLocale {
-			if id, ok := ids[parent]; ok && strings.Contains(parent, "-") {
+		for child, parent := range doc.Supplemental.ParentLocales.Plurals {
+			if id, ok := ids[parent]; ok {
 				if _, explicit := ids[child]; !explicit {
 					ids[child] = id
 				}

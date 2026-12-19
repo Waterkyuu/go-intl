@@ -49,7 +49,7 @@ func TestPluralEdges(t *testing.T) {
 		// want is the expected ICU category.
 		want Form
 	}{
-		{"pt-AO", "0", other}, {"pt-BR", "0", one}, {"pt-PT", "0.5", other},
+		{"pt-AO", "0", one}, {"bal-Latn", "1", one}, {"pt-PT", "0", other}, {"pt-BR", "0", one}, {"pt-PT", "0.5", other},
 		{"en", "1.0", other}, {"en", "-1", one}, {"fr", "1000000", many},
 		{"mt", "2", two}, {"mk", "11", other}, {"ar", "2.00001", other},
 		{"ru", "18446744073709551621", one}, {"ru", "10000000000000000011", many},
