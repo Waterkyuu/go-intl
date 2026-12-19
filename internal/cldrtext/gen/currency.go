@@ -75,16 +75,21 @@ func currencyRecord(numbers map[string]json.RawMessage, system, digits string, m
 			if len(currencyPattern.FindAllStringIndex(signed, 2)) != 1 || strings.Count(signed, "¤") != 1 {
 				return "", fmt.Errorf("unsupported currency pattern %q", signed)
 			}
+			// An alphabetic symbol can change grouping as well as spacing.
+			integer := strings.TrimSuffix(currencyPattern.FindString(signed), ".00")
+			groups := strings.Split(integer, ",")
+			primary := len(groups[len(groups)-1])
+			secondary := primary
+			if len(groups) >= 3 {
+				secondary = len(groups[len(groups)-2])
+			}
+			if len(groups) < 2 || primary == 0 || secondary == 0 {
+				return "", fmt.Errorf("unsupported currency grouping %q", signed)
+			}
 			normalized := currencyPattern.ReplaceAllString(signed, "#")
-			affixes = append(affixes, quote(strings.ReplaceAll(normalized, "-", symbols["minusSign"])))
+			text := strings.ReplaceAll(normalized, "-", symbols["minusSign"])
+			affixes = append(affixes, fmt.Sprintf("{%s,%d,%d}", quote(text), primary, secondary))
 		}
-	}
-	integer := strings.TrimSuffix(currencyPattern.FindString(formats.Standard), ".00")
-	groups := strings.Split(integer, ",")
-	primary := len(groups[len(groups)-1])
-	secondary := primary
-	if len(groups) >= 3 {
-		secondary = len(groups[len(groups)-2])
 	}
 	runes := make([]string, 0, 10)
 	for _, r := range digits {
@@ -101,9 +106,9 @@ func currencyRecord(numbers map[string]json.RawMessage, system, digits string, m
 	if !ok {
 		decimal = symbols["decimal"]
 	}
-	return fmt.Sprintf("{[10]rune{%s},[4]string{%s},%s,%s,%s,%s,%d,%d,%d}",
+	return fmt.Sprintf("{[10]rune{%s},[4]CurrencyPattern{%s},%s,%s,%s,%s,%d}",
 		strings.Join(runes, ","), strings.Join(affixes, ","), quote(group), quote(decimal),
-		quote(symbols["infinity"]), quote(symbols["nan"]), primary, secondary, minimum), nil
+		quote(symbols["infinity"]), quote(symbols["nan"]), minimum), nil
 }
 
 // writeCurrencies indexes both explicit numbering systems and each locale's default.
@@ -116,9 +121,18 @@ func writeCurrencies(out *bytes.Buffer, license []byte) error {
 	if err != nil {
 		return err
 	}
+	names := slices.Sorted(maps.Keys(docs))
+	symbols, err := writeSymbols(out, license, names)
+	if err != nil {
+		return err
+	}
+	aliases, err := currencyAliases(license, names)
+	if err != nil {
+		return err
+	}
 	var rows pool
-	locales := make(map[string]int)
-	for _, tag := range slices.Sorted(maps.Keys(docs)) {
+	locales := make(map[string]string)
+	for _, tag := range names {
 		numbers := docs[tag].Numbers
 		var defaultSystem, minDigits string
 		if err := json.Unmarshal(numbers["defaultNumberingSystem"], &defaultSystem); err != nil {
@@ -140,11 +154,18 @@ func writeCurrencies(out *bytes.Buffer, license []byte) error {
 			if err != nil {
 				return fmt.Errorf("%s/%s: %w", tag, system, err)
 			}
-			idx := rows.add(record)
-			locales[tag+"-u-nu-"+system] = idx
+			idx := fmt.Sprintf("{%d,%d}", rows.add(record), symbols[tag])
+			suffix := "-u-nu-" + system
 			if system == defaultSystem {
-				locales[tag] = idx
+				suffix = ""
 			}
+			locales[tag+suffix] = idx
+			if alias := aliases[tag]; alias != "" {
+				locales[alias+suffix] = idx
+			}
+		}
+		if locales[tag] == "" {
+			return fmt.Errorf("missing default currency format for %s", tag)
 		}
 	}
 	if len(rows.literals) > 1<<16 {
@@ -153,11 +174,11 @@ func writeCurrencies(out *bytes.Buffer, license []byte) error {
 	tags := slices.Sorted(maps.Keys(locales))
 	indexes := make([]string, len(tags))
 	for i, tag := range tags {
-		indexes[i] = strconv.Itoa(locales[tag])
+		indexes[i] = locales[tag]
 		tags[i] = quote(tag)
 	}
 	writeArray(out, "currencyLocales", "string", tags)
-	writeArray(out, "currencyRows", "uint16", indexes)
+	writePacked(out, "currencyRows", "[2]uint16", indexes)
 	writeArray(out, "currencies", "CurrencyFormat", rows.literals)
 	return nil
 }
