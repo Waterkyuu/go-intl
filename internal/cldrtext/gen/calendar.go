@@ -274,10 +274,6 @@ func writeCalendars(out *bytes.Buffer) error {
 			period = periods.add("{" + strings.Join(hours, ",") + "}")
 		}
 		am, pm := source["period/am"], source["period/pm"]
-		// Preserve the public English spelling used in existing messages.
-		if tag == "en" || strings.HasPrefix(tag, "en-") {
-			am, pm = "am", "pm"
-		}
 		clockIDs[i] = strconv.Itoa(clocks.add(fmt.Sprintf(
 			"{patterns:[4]uint16{%s},period:%d,halfDay:[2]string{%s,%s}}",
 			strings.Join(indexes[4:], ","), period, quote(am), quote(pm),

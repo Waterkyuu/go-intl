@@ -361,7 +361,7 @@ func mockTranslations() []mockTranslation {
 					r.Pattern, r.Expected, r.ExpectedTrace = "When {when, date, long}: {name}", "When May 4, 2026: "+name, oneName
 				case "time-fallback":
 					r.SourceLocale = "en"
-					r.Pattern, r.Expected, r.ExpectedTrace = "At {when, time, short}: {name}", "At 6:15\u202fpm: "+name, oneName
+					r.Pattern, r.Expected, r.ExpectedTrace = "At {when, time, short}: {name}", "At 6:15\u202fPM: "+name, oneName
 				case "empty-argument":
 					r.Pattern, r.Expected = "{s, select, yes {{empty}{name}{empty}} other {{missing}}}", name
 					r.ExpectedTrace = oneName

@@ -49,7 +49,7 @@ func TestCalendarTimes(t *testing.T) {
 			t.Errorf("hour %d = %q, want %q", h, got, want)
 		}
 	}
-	for h, want := range map[int]string{0: "12:04\u202fam", 12: "12:04\u202fpm", 23: "11:04\u202fpm"} {
+	for h, want := range map[int]string{0: "12:04\u202fAM", 12: "12:04\u202fPM", 23: "11:04\u202fPM"} {
 		v := time.Date(2026, 1, 2, h, 4, 5, 0, time.UTC)
 		if got := en.Time(v, 1); got != want {
 			t.Errorf("hour %d = %q, want %q", h, got, want)
@@ -57,8 +57,12 @@ func TestCalendarTimes(t *testing.T) {
 	}
 	zone := strings.Repeat("custom", 30)
 	v := time.Date(2026, 1, 2, 23, 4, 5, 0, time.FixedZone(zone, -9*3600))
-	if got := en.Time(v, 3); got != "11:04:05\u202fpm "+zone {
+	if got := en.Time(v, 3); got != "11:04:05\u202fPM "+zone {
 		t.Fatalf("long custom zone = %q", got)
+	}
+	// Australian English retains the lowercase markers from its CLDR parent.
+	if got := CalendarFor(language.MustParse("en-AU")).Time(v, 1); got != "11:04\u202fpm" {
+		t.Errorf("Australian English short clock = %q", got)
 	}
 }
 
@@ -69,7 +73,7 @@ func TestCalendarDST(t *testing.T) {
 		t.Fatal(err)
 	}
 	c := CalendarFor(language.English)
-	for h, want := range map[int]string{6: "1:30:00\u202fam Eastern Standard Time", 7: "3:30:00\u202fam Eastern Daylight Time"} {
+	for h, want := range map[int]string{6: "1:30:00\u202fAM Eastern Standard Time", 7: "3:30:00\u202fAM Eastern Daylight Time"} {
 		v := time.Date(2026, 3, 8, h, 30, 0, 0, time.UTC).In(location)
 		if got := c.Time(v, 3); got != want {
 			t.Errorf("UTC hour %d = %q, want %q", h, got, want)

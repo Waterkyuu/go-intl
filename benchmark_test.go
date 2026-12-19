@@ -491,11 +491,11 @@ func messageSyntaxCases() []messageSyntaxCase {
 		{kind: "date", style: "medium", want: "May 4, 2026"},
 		{kind: "date", style: "long", want: "May 4, 2026"},
 		{kind: "date", style: "full", want: "Monday, May 4, 2026"},
-		{kind: "time", want: "6:15:09\u202fpm"},
-		{kind: "time", style: "short", want: "6:15\u202fpm"},
-		{kind: "time", style: "medium", want: "6:15:09\u202fpm"},
-		{kind: "time", style: "long", want: "6:15:09\u202fpm BENCH"},
-		{kind: "time", style: "full", want: "6:15:09\u202fpm BENCH"},
+		{kind: "time", want: "6:15:09\u202fPM"},
+		{kind: "time", style: "short", want: "6:15\u202fPM"},
+		{kind: "time", style: "medium", want: "6:15:09\u202fPM"},
+		{kind: "time", style: "long", want: "6:15:09\u202fPM BENCH"},
+		{kind: "time", style: "full", want: "6:15:09\u202fPM BENCH"},
 	} {
 		style, suffix := calendar.style, ""
 		if style == "" {
