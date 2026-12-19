@@ -64,7 +64,7 @@ type CompiledArgument struct {
 // NewCompiled validates and snapshots generated data without parsing source files or ICU patterns.
 // The returned catalog has the same lookup, fallback and rendering behavior as New.
 // Callers may reuse or change the input after this function returns.
-// Pass WithDateTime for date or time placeholders. Runtime options are not serialized.
+// Runtime options are not serialized. Pass WithTimeZoneNames to localize zone names.
 func NewCompiled(data CompiledCatalog, options ...Option) (*Catalog, error) {
 	if data.Version != compiledFormatVersion {
 		return nil, fmt.Errorf("compiled catalog version %d is unsupported (expected %d); regenerate with this runtime",

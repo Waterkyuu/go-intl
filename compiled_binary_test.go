@@ -62,7 +62,7 @@ func TestCompiledBinaryRoundTrip(t *testing.T) {
 			t.Fatal("rebuilding identical sources changed the binary output")
 		}
 	}
-	got, err := LoadCompiled(data, WithDateTime())
+	got, err := LoadCompiled(data)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -154,7 +154,7 @@ func TestCompiledBinaryEnvelope(t *testing.T) {
 		},
 	} {
 		t.Run(name, func(t *testing.T) {
-			if c, err := LoadCompiled(mutate(bytes.Clone(valid)), WithDateTime()); c != nil || err == nil {
+			if c, err := LoadCompiled(mutate(bytes.Clone(valid))); c != nil || err == nil {
 				t.Fatalf("damaged data returned %v, %v", c, err)
 			}
 		})
@@ -165,7 +165,7 @@ func TestCompiledBinaryEnvelope(t *testing.T) {
 	for end := compiledHeaderSize; end < len(valid); end++ {
 		// Repair the envelope to exercise every internal truncation boundary.
 		data := binaryPayloadFixture(valid[compiledHeaderSize:end])
-		if c, err := LoadCompiled(data, WithDateTime()); c != nil || err == nil {
+		if c, err := LoadCompiled(data); c != nil || err == nil {
 			t.Fatalf("accepted payload truncated at %d", end)
 		}
 	}
@@ -296,7 +296,7 @@ func FuzzLoadCompiled(f *testing.F) {
 			return
 		}
 		for _, data := range [][]byte{input, binaryPayloadFixture(input)} {
-			catalog, err := LoadCompiled(data, WithDateTime())
+			catalog, err := LoadCompiled(data)
 			if err != nil {
 				continue
 			}
@@ -304,7 +304,7 @@ func FuzzLoadCompiled(f *testing.F) {
 			if err := catalog.WriteCompiled(&encoded); err != nil {
 				t.Fatal(err)
 			}
-			if _, err := LoadCompiled(encoded.Bytes(), WithDateTime()); err != nil {
+			if _, err := LoadCompiled(encoded.Bytes()); err != nil {
 				t.Fatalf("valid data could not be reloaded: %v", err)
 			}
 			values := Values{"n": 7, "name": "Ada", "s": "other", "b": func(text string) string { return text }}
