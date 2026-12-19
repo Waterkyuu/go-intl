@@ -128,7 +128,9 @@ func TestZoneNameMatrix(t *testing.T) {
 			}
 			for _, full := range []bool{false, true} {
 				for dst := range uint16(2) {
-					name := Calendar(i).appendName(scratch[:2], idx+dst, full)
+					prefix, suffix := Calendar(i).nameParts(idx+dst, full)
+					name := append(scratch[:2], prefix...)
+					name = append(name, suffix...)
 					binary.LittleEndian.PutUint16(name, uint16(len(name)-2))
 					h.Write(name)
 				}
@@ -257,7 +259,7 @@ func TestZoneMisses(t *testing.T) {
 			t.Fatalf("unexpected match for %q", key)
 		}
 		v := time.Unix(0, 0).In(time.FixedZone(key, -18000))
-		if got := string(CalendarFor(language.English).appendZone(nil, v, true)); got != key {
+		if got := string(CalendarFor(language.English).appendZone(nil, v, true, ZoneName)); got != key {
 			t.Fatalf("got %q, want %q", got, key)
 		}
 	}

@@ -175,6 +175,11 @@ func (c Calendar) Date(value time.Time, width int) string {
 
 // Time executes a clock pattern without changing the input location.
 func (c Calendar) Time(value time.Time, width int) string {
+	return c.FormatTime(value, width, ZoneName)
+}
+
+// FormatTime renders a clock with numeric offsets unless a name resolver is supplied.
+func (c Calendar) FormatTime(value time.Time, width int, lookup ZoneLookup) string {
 	row := &clockFormats[clockRows[c]]
 	h, m, s := value.Clock()
 	var buf [128]byte
@@ -194,7 +199,7 @@ func (c Calendar) Time(value time.Time, width int) string {
 		case flexPeriod:
 			dst = append(dst, dayPeriods[row.period][h]...)
 		case shortZone, fullZone:
-			dst = c.appendZone(dst, value, op == fullZone)
+			dst = c.appendZone(dst, value, op == fullZone, lookup)
 		default:
 			dst = append(dst, calendarLiterals[op-literal]...)
 		}

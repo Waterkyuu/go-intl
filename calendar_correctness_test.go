@@ -64,7 +64,7 @@ func calendarAnswers(t *testing.T, filename string) map[string][]string {
 
 // calendarViews shares one standalone catalog and three message loaders across related cases.
 type calendarViews struct {
-	// plain formats without installing WithDateTime.
+	// plain exercises standalone helpers without message programs.
 	plain *Catalog
 	// loaders starts with the runtime catalog, followed by both compiled formats.
 	loaders []translationTestCatalog
@@ -85,7 +85,7 @@ func calendarCatalogs(t *testing.T, tags []string) calendarViews {
 		sources = append(sources, Define(tag, patterns))
 		empty = append(empty, Define(tag, nil))
 	}
-	plain, err := New(tags[0], empty)
+	plain, err := New(tags[0], empty, WithDateTime())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -93,7 +93,7 @@ func calendarCatalogs(t *testing.T, tags []string) calendarViews {
 	if err != nil {
 		t.Fatal(err)
 	}
-	return calendarViews{plain: plain, loaders: translationTestCatalogs(t, catalog)}
+	return calendarViews{plain: plain, loaders: translationTestCatalogs(t, catalog, WithDateTime())}
 }
 
 // calendarCase describes a single CLDR expectation shared by all five entry points.
@@ -121,7 +121,7 @@ func (views calendarViews) check(t *testing.T, tc calendarCase) {
 			format = locale.Time
 		}
 		if got := format(tc.when, tc.width); got != tc.want {
-			t.Errorf("%s %s %s %s helper (prebound=%t) = %q, want %q",
+			t.Errorf("%s %s %s %s helper (messages=%t) = %q, want %q",
 				tc.tag, tc.when, tc.kind, tc.width, view == bound, got, tc.want)
 		}
 	}

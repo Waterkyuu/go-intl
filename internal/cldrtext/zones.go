@@ -48,62 +48,12 @@ type zoneBlock struct {
 	start uint16
 }
 
-// appendName copies two immutable UTF-8 fragments or leaves dst unchanged for GMT fallback.
-func (c Calendar) appendName(dst []byte, idx uint16, full bool) []byte {
-	width := 0
-	if full {
-		width = 1
-	}
-	block := zoneBlocks[zoneRows[c][width]][idx/32]
-	bit := uint32(1) << (idx % 32)
-	if block.mask&bit == 0 {
-		return dst
-	}
-	// Only earlier occupied slots contribute to the packed index.
-	index := int(block.start) + bits.OnesCount32(block.mask&(bit-1))
-	for _, part := range zoneParts[index] {
-		span := zoneSpans[part]
-		start := span >> 8
-		dst = append(dst, zoneText[start:start+(span&255)]...)
-	}
-	return dst
-}
-
 // gmtFormat holds the CLDR localized GMT fallback for a numeric offset.
 type gmtFormat struct {
 	// zero is the text used at offset zero.
 	zero string
 	// signed contains prefix, minute separator and suffix for positive and negative offsets.
 	signed [2][3]string
-}
-
-// appendZone resolves standard and daylight names. Custom locations without
-// a CLDR mapping keep the abbreviation supplied by the caller.
-func (c Calendar) appendZone(dst []byte, value time.Time, full bool) []byte {
-	// The built-in UTC location has no metazone in the pinned CLDR release.
-	// Its location name is the same abbreviation returned by value.Zone.
-	loc := value.Location()
-	if loc == time.UTC {
-		return append(dst, loc.String()...)
-	}
-	idx, ok := zoneIndex(loc.String())
-	if !ok {
-		name, seconds := value.Zone()
-		if name == "" {
-			return c.appendGMT(dst, seconds, full)
-		}
-		return append(dst, name...)
-	}
-	if value.IsDST() {
-		idx++
-	}
-	start := len(dst)
-	dst = c.appendName(dst, idx, full)
-	if len(dst) > start {
-		return dst
-	}
-	_, seconds := value.Zone()
-	return c.appendGMT(dst, seconds, full)
 }
 
 // appendGMT writes long offsets with padded hours and minutes. The short
@@ -126,4 +76,62 @@ func (c Calendar) appendGMT(dst []byte, seconds int, full bool) []byte {
 		dst = c.decimal(dst, minutes, true)
 	}
 	return append(dst, parts[2]...)
+}
+
+// ZoneLookup returns two immutable fragments, both empty for a localized GMT fallback.
+// Keeping the buffer out of the callback lets the clock render on the stack.
+type ZoneLookup func(Calendar, time.Time, bool) (string, string)
+
+// ZoneName resolves a CLDR name for the input location and its daylight status.
+// Custom locations retain their own abbreviation when available.
+func ZoneName(c Calendar, value time.Time, full bool) (string, string) {
+	loc := value.Location()
+	if loc == time.UTC {
+		return loc.String(), ""
+	}
+	idx, ok := zoneIndex(loc.String())
+	if !ok {
+		name, _ := value.Zone()
+		return name, ""
+	}
+	if value.IsDST() {
+		idx++
+	}
+	return c.nameParts(idx, full)
+}
+
+// nameParts returns two slices of the packed name pool, or an empty pair for an unoccupied slot.
+func (c Calendar) nameParts(idx uint16, full bool) (string, string) {
+	width := 0
+	if full {
+		width = 1
+	}
+	block := zoneBlocks[zoneRows[c][width]][idx/32]
+	bit := uint32(1) << (idx % 32)
+	if block.mask&bit == 0 {
+		return "", ""
+	}
+	index := int(block.start) + bits.OnesCount32(block.mask&(bit-1))
+	pair := zoneParts[index]
+	return zoneFragment(pair[0]), zoneFragment(pair[1])
+}
+
+// zoneFragment decodes one 24-bit byte offset and 8-bit length.
+func zoneFragment(id uint16) string {
+	span := zoneSpans[id]
+	start := span >> 8
+	return zoneText[start : start+(span&255)]
+}
+
+// appendZone uses a numeric offset when names are disabled or the requested label is absent.
+func (c Calendar) appendZone(dst []byte, value time.Time, full bool, lookup ZoneLookup) []byte {
+	if lookup != nil {
+		first, last := lookup(c, value, full)
+		if first != "" || last != "" {
+			dst = append(dst, first...)
+			return append(dst, last...)
+		}
+	}
+	_, seconds := value.Zone()
+	return c.appendGMT(dst, seconds, full)
 }
