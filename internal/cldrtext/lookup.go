@@ -72,18 +72,21 @@ type CurrencyFormat struct {
 	Minimum int
 }
 
-// numericIndex selects a shared locale key while keeping currency symbols independently linkable.
-func numericIndex(tag language.Tag) int {
+// Numbers indexes the shared CLDR locale and numbering system for one dictionary.
+type Numbers int
+
+// NumbersFor binds one locale index without linking the optional currency tables.
+func NumbersFor(tag language.Tag) Numbers {
 	nu := tag.TypeForKey("nu")
 	for {
 		name, _, _ := strings.Cut(tag.String(), "-u-")
 		if nu != "" {
 			if i, ok := slices.BinarySearch(numericLocales[:], name+"-u-nu-"+nu); ok {
-				return i
+				return Numbers(i)
 			}
 		}
 		if i, ok := slices.BinarySearch(numericLocales[:], name); ok {
-			return i
+			return Numbers(i)
 		}
 		tag = tag.Parent()
 	}
@@ -91,7 +94,7 @@ func numericIndex(tag language.Tag) int {
 
 // Currency looks up an ASCII code case-insensitively. A nil format means
 // the code is absent from the pinned CLDR region history.
-func Currency(tag language.Tag, code string) (*CurrencyFormat, string, int) {
+func (n Numbers) Currency(code string) (*CurrencyFormat, string, int) {
 	var upper [3]byte
 	if len(code) != len(upper) {
 		return nil, "", 0
@@ -106,7 +109,7 @@ func Currency(tag language.Tag, code string) (*CurrencyFormat, string, int) {
 	if !ok {
 		return nil, "", 0
 	}
-	row := currencyRows[numericIndex(tag)]
+	row := currencyRows[n]
 	start := int(row[1])
 	entries := currencyExceptions[currencyStarts[start]:currencyStarts[start+1]]
 	id := currencyDefaults[unit]
@@ -150,9 +153,4 @@ type NumberFormat struct {
 	nan string
 	// minimum is the smallest leading digit count that enables grouping.
 	minimum int
-}
-
-// NumbersFor binds decimal and percent formatting once per dictionary.
-func NumbersFor(tag language.Tag) *NumberFormat {
-	return &numbers[numberRows[numericIndex(tag)]]
 }

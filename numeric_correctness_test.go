@@ -215,3 +215,56 @@ func TestNumericDecimalTies(t *testing.T) {
 		}
 	}
 }
+
+// TestNumericStyleIsolation uses one dictionary for all styles. Rounding, scale
+// and monetary separators must remain independent of the shared digit writer.
+func TestNumericStyleIsolation(t *testing.T) {
+	for _, tc := range []struct {
+		// tag selects the locale and any explicit numbering system.
+		tag string
+		// value is supplied unchanged to all three helpers.
+		value float64
+		// code selects the currency precision.
+		code string
+		// number is the trimmed decimal result.
+		number string
+		// percent is the rounded percentage.
+		percent string
+		// price includes the currency-specific affixes and decimal separator.
+		price string
+	}{
+		{
+			tag: "en", value: 1.2345, code: "KWD",
+			number: "1.234", percent: "123%", price: "KWD\u00a01.235",
+		},
+		{
+			tag: "en", value: -0.005, code: "USD",
+			number: "-0.005", percent: "-0%", price: "-$0.01",
+		},
+		{
+			tag: "fr-CH", value: 1234.5, code: "USD",
+			number: "1'234,5", percent: "123'450%", price: "1'234.50\u00a0$US",
+		},
+		{
+			tag: "zh-u-nu-hanidec", value: 999.9995, code: "USD",
+			number: "一,〇〇〇", percent: "一〇〇,〇〇〇%", price: "US$一,〇〇〇.〇〇",
+		},
+		{
+			tag: "hi-u-nu-deva", value: 1234567.875, code: "USD",
+			number: "१२,३४,५६७.८७५", percent: "१२,३४,५६,७८८%", price: "$१२,३४,५६७.८८",
+		},
+	} {
+		t.Run(tc.tag, func(t *testing.T) {
+			l := linguisticLocale(t, tc.tag)
+			if got := l.Number(tc.value); got != tc.number {
+				t.Errorf("Number = %q, want %q", got, tc.number)
+			}
+			if got, err := l.Currency(tc.value, tc.code); err != nil || got != tc.price {
+				t.Errorf("Currency = %q, %v, want %q", got, err, tc.price)
+			}
+			if got := l.Percent(tc.value); got != tc.percent {
+				t.Errorf("Percent = %q, want %q", got, tc.percent)
+			}
+		})
+	}
+}

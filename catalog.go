@@ -26,8 +26,8 @@ type Catalog struct {
 type dictionary struct {
 	// tag applies the message author's language rules when a fallback is rendered.
 	tag language.Tag
-	// numbers binds the decimal and percentage masks for this locale.
-	numbers *cldrtext.NumberFormat
+	// numbers selects decimal, percent and currency rules for this locale.
+	numbers cldrtext.Numbers
 	// rules holds the locale cardinal and ordinal programs.
 	rules cldrtext.Rules
 	// dates holds the resolved CLDR patterns for date and time placeholders.
