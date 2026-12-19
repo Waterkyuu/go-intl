@@ -1,0 +1,767 @@
+locale,jan_short,jan_medium,jan_long,jan_full,jul_short,jul_medium,jul_long,jul_full
+aa,3:04 AM,3:04:05 AM,3:04:05 AM GMT-5,3:04:05 AM GMT-05:00,8:25 PM,8:25:38 PM,8:25:38 PM GMT-4,8:25:38 PM GMT-04:00
+aa-DJ,3:04 AM,3:04:05 AM,3:04:05 AM GMT-5,3:04:05 AM GMT-05:00,8:25 PM,8:25:38 PM,8:25:38 PM GMT-4,8:25:38 PM GMT-04:00
+aa-ER,3:04 AM,3:04:05 AM,3:04:05 AM GMT-5,3:04:05 AM GMT-05:00,8:25 PM,8:25:38 PM,8:25:38 PM GMT-4,8:25:38 PM GMT-04:00
+ab,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+af,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Noord-Amerikaanse oostelike standaardtyd,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Noord-Amerikaanse oostelike dagligtyd
+af-NA,3:04 vm.,3:04:05 vm.,3:04:05 vm. GMT-5,3:04:05 vm. Noord-Amerikaanse oostelike standaardtyd,8:25 nm.,8:25:38 nm.,8:25:38 nm. GMT-4,8:25:38 nm. Noord-Amerikaanse oostelike dagligtyd
+agq,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ak,3:04 AN,3:04:05 AN,3:04:05 AN GMT-5,3:04:05 AN Apueeɛ Susudua Berɛ,8:25 ANW,8:25:38 ANW,8:25:38 ANW GMT-4,8:25:38 ANW Apueeɛ Awia Berɛ
+am,3:04 ጥዋት,3:04:05 ጥዋት,3:04:05 ጥዋት ጂ ኤም ቲ-5,3:04:05 ጥዋት ምስራቃዊ መደበኛ ሰዓት አቆጣጠር,8:25 ከሰዓት,8:25:38 ከሰዓት,8:25:38 ከሰዓት ጂ ኤም ቲ-4,8:25:38 ከሰዓት ምስራቃዊ የቀን ሰዓት አቆጣጠር
+an,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ann,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+apc,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ar,3:04 ص,3:04:05 ص,3:04:05 ص غرينتش-5,3:04:05 ص التوقيت الرسمي الشرقي لأمريكا الشمالية,8:25 م,8:25:38 م,8:25:38 م غرينتش-4,8:25:38 م التوقيت الصيفي الشرقي لأمريكا الشمالية
+ar-AE,3:04 ص,3:04:05 ص,3:04:05 ص غرينتش-5,3:04:05 ص التوقيت الرسمي الشرقي لأمريكا الشمالية,8:25 م,8:25:38 م,8:25:38 م غرينتش-4,8:25:38 م التوقيت الصيفي الشرقي لأمريكا الشمالية
+ar-BH,٣:٠٤ ص,٣:٠٤:٠٥ ص,٣:٠٤:٠٥ ص غرينتش-٥,٣:٠٤:٠٥ ص التوقيت الرسمي الشرقي لأمريكا الشمالية,٨:٢٥ م,٨:٢٥:٣٨ م,٨:٢٥:٣٨ م غرينتش-٤,٨:٢٥:٣٨ م التوقيت الصيفي الشرقي لأمريكا الشمالية
+ar-DJ,٣:٠٤ ص,٣:٠٤:٠٥ ص,٣:٠٤:٠٥ ص غرينتش-٥,٣:٠٤:٠٥ ص التوقيت الرسمي الشرقي لأمريكا الشمالية,٨:٢٥ م,٨:٢٥:٣٨ م,٨:٢٥:٣٨ م غرينتش-٤,٨:٢٥:٣٨ م التوقيت الصيفي الشرقي لأمريكا الشمالية
+ar-DZ,3:04 ص,3:04:05 ص,3:04:05 ص غرينتش-5,3:04:05 ص التوقيت الرسمي الشرقي لأمريكا الشمالية,8:25 م,8:25:38 م,8:25:38 م غرينتش-4,8:25:38 م التوقيت الصيفي الشرقي لأمريكا الشمالية
+ar-EG,٣:٠٤ ص,٣:٠٤:٠٥ ص,٣:٠٤:٠٥ ص غرينتش-٥,٣:٠٤:٠٥ ص التوقيت الرسمي الشرقي لأمريكا الشمالية,٨:٢٥ م,٨:٢٥:٣٨ م,٨:٢٥:٣٨ م غرينتش-٤,٨:٢٥:٣٨ م التوقيت الصيفي الشرقي لأمريكا الشمالية
+ar-EH,3:04 ص,3:04:05 ص,3:04:05 ص غرينتش-5,3:04:05 ص التوقيت الرسمي الشرقي لأمريكا الشمالية,8:25 م,8:25:38 م,8:25:38 م غرينتش-4,8:25:38 م التوقيت الصيفي الشرقي لأمريكا الشمالية
+ar-ER,٣:٠٤ ص,٣:٠٤:٠٥ ص,٣:٠٤:٠٥ ص غرينتش-٥,٣:٠٤:٠٥ ص التوقيت الرسمي الشرقي لأمريكا الشمالية,٨:٢٥ م,٨:٢٥:٣٨ م,٨:٢٥:٣٨ م غرينتش-٤,٨:٢٥:٣٨ م التوقيت الصيفي الشرقي لأمريكا الشمالية
+ar-IL,٣:٠٤,٣:٠٤:٠٥,٣:٠٤:٠٥ غرينتش-٥,٣:٠٤:٠٥ التوقيت الرسمي الشرقي لأمريكا الشمالية,٢٠:٢٥,٢٠:٢٥:٣٨,٢٠:٢٥:٣٨ غرينتش-٤,٢٠:٢٥:٣٨ التوقيت الصيفي الشرقي لأمريكا الشمالية
+ar-IQ,٣:٠٤ ص,٣:٠٤:٠٥ ص,٣:٠٤:٠٥ ص غرينتش-٥,٣:٠٤:٠٥ ص التوقيت الرسمي الشرقي لأمريكا الشمالية,٨:٢٥ م,٨:٢٥:٣٨ م,٨:٢٥:٣٨ م غرينتش-٤,٨:٢٥:٣٨ م التوقيت الصيفي الشرقي لأمريكا الشمالية
+ar-JO,٣:٠٤ ص,٣:٠٤:٠٥ ص,٣:٠٤:٠٥ ص غرينتش-٥,٣:٠٤:٠٥ ص التوقيت الرسمي الشرقي لأمريكا الشمالية,٨:٢٥ م,٨:٢٥:٣٨ م,٨:٢٥:٣٨ م غرينتش-٤,٨:٢٥:٣٨ م التوقيت الصيفي الشرقي لأمريكا الشمالية
+ar-KM,٠٣:٠٤,٠٣:٠٤:٠٥,٠٣:٠٤:٠٥ غرينتش-٥,٠٣:٠٤:٠٥ التوقيت الرسمي الشرقي لأمريكا الشمالية,٢٠:٢٥,٢٠:٢٥:٣٨,٢٠:٢٥:٣٨ غرينتش-٤,٢٠:٢٥:٣٨ التوقيت الصيفي الشرقي لأمريكا الشمالية
+ar-KW,٣:٠٤ ص,٣:٠٤:٠٥ ص,٣:٠٤:٠٥ ص غرينتش-٥,٣:٠٤:٠٥ ص التوقيت الرسمي الشرقي لأمريكا الشمالية,٨:٢٥ م,٨:٢٥:٣٨ م,٨:٢٥:٣٨ م غرينتش-٤,٨:٢٥:٣٨ م التوقيت الصيفي الشرقي لأمريكا الشمالية
+ar-LB,٣:٠٤ ص,٣:٠٤:٠٥ ص,٣:٠٤:٠٥ ص غرينتش-٥,٣:٠٤:٠٥ ص التوقيت الرسمي الشرقي لأمريكا الشمالية,٨:٢٥ م,٨:٢٥:٣٨ م,٨:٢٥:٣٨ م غرينتش-٤,٨:٢٥:٣٨ م التوقيت الصيفي الشرقي لأمريكا الشمالية
+ar-LY,3:04 ص,3:04:05 ص,3:04:05 ص غرينتش-5,3:04:05 ص التوقيت الرسمي الشرقي لأمريكا الشمالية,8:25 م,8:25:38 م,8:25:38 م غرينتش-4,8:25:38 م التوقيت الصيفي الشرقي لأمريكا الشمالية
+ar-MA,03:04,03:04:05,03:04:05 غرينتش-5,03:04:05 التوقيت الرسمي الشرقي لأمريكا الشمالية,20:25,20:25:38,20:25:38 غرينتش-4,20:25:38 التوقيت الصيفي الشرقي لأمريكا الشمالية
+ar-MR,٣:٠٤ ص,٣:٠٤:٠٥ ص,٣:٠٤:٠٥ ص غرينتش-٥,٣:٠٤:٠٥ ص التوقيت الرسمي الشرقي لأمريكا الشمالية,٨:٢٥ م,٨:٢٥:٣٨ م,٨:٢٥:٣٨ م غرينتش-٤,٨:٢٥:٣٨ م التوقيت الصيفي الشرقي لأمريكا الشمالية
+ar-OM,٣:٠٤ ص,٣:٠٤:٠٥ ص,٣:٠٤:٠٥ ص غرينتش-٥,٣:٠٤:٠٥ ص التوقيت الرسمي الشرقي لأمريكا الشمالية,٨:٢٥ م,٨:٢٥:٣٨ م,٨:٢٥:٣٨ م غرينتش-٤,٨:٢٥:٣٨ م التوقيت الصيفي الشرقي لأمريكا الشمالية
+ar-PS,٣:٠٤ ص,٣:٠٤:٠٥ ص,٣:٠٤:٠٥ ص غرينتش-٥,٣:٠٤:٠٥ ص التوقيت الرسمي الشرقي لأمريكا الشمالية,٨:٢٥ م,٨:٢٥:٣٨ م,٨:٢٥:٣٨ م غرينتش-٤,٨:٢٥:٣٨ م التوقيت الصيفي الشرقي لأمريكا الشمالية
+ar-QA,٣:٠٤ ص,٣:٠٤:٠٥ ص,٣:٠٤:٠٥ ص غرينتش-٥,٣:٠٤:٠٥ ص التوقيت الرسمي الشرقي لأمريكا الشمالية,٨:٢٥ م,٨:٢٥:٣٨ م,٨:٢٥:٣٨ م غرينتش-٤,٨:٢٥:٣٨ م التوقيت الصيفي الشرقي لأمريكا الشمالية
+ar-SA,٣:٠٤ ص,٣:٠٤:٠٥ ص,٣:٠٤:٠٥ ص غرينتش-٥,٣:٠٤:٠٥ ص التوقيت الرسمي الشرقي لأمريكا الشمالية,٨:٢٥ م,٨:٢٥:٣٨ م,٨:٢٥:٣٨ م غرينتش-٤,٨:٢٥:٣٨ م التوقيت الصيفي الشرقي لأمريكا الشمالية
+ar-SD,٣:٠٤ ص,٣:٠٤:٠٥ ص,٣:٠٤:٠٥ ص غرينتش-٥,٣:٠٤:٠٥ ص التوقيت الرسمي الشرقي لأمريكا الشمالية,٨:٢٥ م,٨:٢٥:٣٨ م,٨:٢٥:٣٨ م غرينتش-٤,٨:٢٥:٣٨ م التوقيت الصيفي الشرقي لأمريكا الشمالية
+ar-SO,٣:٠٤ ص,٣:٠٤:٠٥ ص,٣:٠٤:٠٥ ص غرينتش-٥,٣:٠٤:٠٥ ص التوقيت الرسمي الشرقي لأمريكا الشمالية,٨:٢٥ م,٨:٢٥:٣٨ م,٨:٢٥:٣٨ م غرينتش-٤,٨:٢٥:٣٨ م التوقيت الصيفي الشرقي لأمريكا الشمالية
+ar-SS,٣:٠٤ ص,٣:٠٤:٠٥ ص,٣:٠٤:٠٥ ص غرينتش-٥,٣:٠٤:٠٥ ص التوقيت الرسمي الشرقي لأمريكا الشمالية,٨:٢٥ م,٨:٢٥:٣٨ م,٨:٢٥:٣٨ م غرينتش-٤,٨:٢٥:٣٨ م التوقيت الصيفي الشرقي لأمريكا الشمالية
+ar-SY,٣:٠٤ ص,٣:٠٤:٠٥ ص,٣:٠٤:٠٥ ص غرينتش-٥,٣:٠٤:٠٥ ص التوقيت الرسمي الشرقي لأمريكا الشمالية,٨:٢٥ م,٨:٢٥:٣٨ م,٨:٢٥:٣٨ م غرينتش-٤,٨:٢٥:٣٨ م التوقيت الصيفي الشرقي لأمريكا الشمالية
+ar-TD,٣:٠٤ ص,٣:٠٤:٠٥ ص,٣:٠٤:٠٥ ص غرينتش-٥,٣:٠٤:٠٥ ص التوقيت الرسمي الشرقي لأمريكا الشمالية,٨:٢٥ م,٨:٢٥:٣٨ م,٨:٢٥:٣٨ م غرينتش-٤,٨:٢٥:٣٨ م التوقيت الصيفي الشرقي لأمريكا الشمالية
+ar-TN,3:04 ص,3:04:05 ص,3:04:05 ص غرينتش-5,3:04:05 ص التوقيت الرسمي الشرقي لأمريكا الشمالية,8:25 م,8:25:38 م,8:25:38 م غرينتش-4,8:25:38 م التوقيت الصيفي الشرقي لأمريكا الشمالية
+ar-YE,٣:٠٤ ص,٣:٠٤:٠٥ ص,٣:٠٤:٠٥ ص غرينتش-٥,٣:٠٤:٠٥ ص التوقيت الرسمي الشرقي لأمريكا الشمالية,٨:٢٥ م,٨:٢٥:٣٨ م,٨:٢٥:٣٨ م غرينتش-٤,٨:٢٥:٣٨ م التوقيت الصيفي الشرقي لأمريكا الشمالية
+arn,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+as,পূৰ্বাহ্ন ৩.০৪,পূৰ্বাহ্ন ৩.০৪.০৫,পূৰ্বাহ্ন ৩.০৪.০৫ GMT-৫,পূৰ্বাহ্ন ৩.০৪.০৫ উত্তৰ আমেৰিকাৰ প্ৰাচ্য মান সময়,অপৰাহ্ন ৮.২৫,অপৰাহ্ন ৮.২৫.৩৮,অপৰাহ্ন ৮.২৫.৩৮ GMT-৪,অপৰাহ্ন ৮.২৫.৩৮ উত্তৰ আমেৰিকাৰ প্ৰাচ্য ডেলাইট সময়
+asa,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ast,03:04,03:04:05,03:04:05 EST,03:04:05 Hora estándar del este norteamericanu,20:25,20:25:38,20:25:38 EDT,20:25:38 Hora braniega del este norteamericanu
+az,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Şimali Şərqi Amerika Standart Vaxtı,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Şimali Şərqi Amerika Yay Vaxtı
+az-Arab,۰۳:۰۴,۰۳:۰۴:۰۵,۰۳:۰۴:۰۵ GMT-۵,۰۳:۰۴:۰۵ GMT-۰۵:۰۰,۲۰:۲۵,۲۰:۲۵:۳۸,۲۰:۲۵:۳۸ GMT-۴,۲۰:۲۵:۳۸ GMT-۰۴:۰۰
+az-Arab-IQ,۰۳:۰۴,۰۳:۰۴:۰۵,۰۳:۰۴:۰۵ GMT-۵,۰۳:۰۴:۰۵ GMT-۰۵:۰۰,۲۰:۲۵,۲۰:۲۵:۳۸,۲۰:۲۵:۳۸ GMT-۴,۲۰:۲۵:۳۸ GMT-۰۴:۰۰
+az-Arab-TR,۰۳:۰۴,۰۳:۰۴:۰۵,۰۳:۰۴:۰۵ GMT-۵,۰۳:۰۴:۰۵ GMT-۰۵:۰۰,۲۰:۲۵,۲۰:۲۵:۳۸,۲۰:۲۵:۳۸ GMT-۴,۲۰:۲۵:۳۸ GMT-۰۴:۰۰
+az-Cyrl,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+az-Latn,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Şimali Şərqi Amerika Standart Vaxtı,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Şimali Şərqi Amerika Yay Vaxtı
+ba,03:04,03:04:05,03:04:05 EST,03:04:05 Көнсығыш Америка стандарт ваҡыты,20:25,20:25:38,20:25:38 EDT,20:25:38 Көнсығыш Америка йәйге ваҡыты
+bal,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+bal-Arab,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+bal-Latn,03:04 am,03:04:05 am,03:04:05 am GMT-5,03:04:05 am Ródarátki Amrikáay anjári wahd,08:25 pm,08:25:38 pm,08:25:38 pm GMT-4,08:25:38 pm Ródarátki Amrikáay garmági wahd
+bas,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+be,03:04,03:04:05,03:04:05 GMT-5,"03:04:05, Паўночнаамерыканскі ўсходні стандартны час",20:25,20:25:38,20:25:38 GMT-4,"20:25:38, Паўночнаамерыканскі ўсходні летні час"
+be-tarask,03:04,03:04:05,03:04:05 GMT-5,"03:04:05, Паўночнаамерыканскі ўсходні стандартны час",20:25,20:25:38,20:25:38 GMT-4,"20:25:38, Паўночнаамерыканскі ўсходні летні час"
+bem,3:04 uluchelo,3:04:05 uluchelo,3:04:05 uluchelo GMT-5,3:04:05 uluchelo GMT-05:00,8:25 akasuba,8:25:38 akasuba,8:25:38 akasuba GMT-4,8:25:38 akasuba GMT-04:00
+bew,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+bez,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+bg,3:04,3:04:05,3:04:05 ч. Гринуич-5,3:04:05 ч. Северноамериканско източно стандартно време,20:25,20:25:38,20:25:38 ч. Гринуич-4,20:25:38 ч. Северноамериканско източно лятно часово време
+bgc,३:०४ AM,३:०४:०५ AM,३:०४:०५ AM GMT-५,३:०४:०५ AM GMT-०५:००,८:२५ PM,८:२५:३८ PM,८:२५:३८ PM GMT-४,८:२५:३८ PM GMT-०४:००
+bgn,۰۳:۰۴,۰۳:۰۴:۰۵,۰۳:۰۴:۰۵ GMT-۵,۰۳:۰۴:۰۵ GMT-۰۵:۰۰,۲۰:۲۵,۲۰:۲۵:۳۸,۲۰:۲۵:۳۸ GMT-۴,۲۰:۲۵:۳۸ GMT-۰۴:۰۰
+bgn-AE,۰۳:۰۴,۰۳:۰۴:۰۵,۰۳:۰۴:۰۵ GMT-۵,۰۳:۰۴:۰۵ GMT-۰۵:۰۰,۲۰:۲۵,۲۰:۲۵:۳۸,۲۰:۲۵:۳۸ GMT-۴,۲۰:۲۵:۳۸ GMT-۰۴:۰۰
+bgn-AF,۰۳:۰۴,۰۳:۰۴:۰۵,۰۳:۰۴:۰۵ GMT-۵,۰۳:۰۴:۰۵ GMT-۰۵:۰۰,۲۰:۲۵,۲۰:۲۵:۳۸,۲۰:۲۵:۳۸ GMT-۴,۲۰:۲۵:۳۸ GMT-۰۴:۰۰
+bgn-IR,۰۳:۰۴,۰۳:۰۴:۰۵,۰۳:۰۴:۰۵ GMT-۵,۰۳:۰۴:۰۵ GMT-۰۵:۰۰,۲۰:۲۵,۲۰:۲۵:۳۸,۲۰:۲۵:۳۸ GMT-۴,۲۰:۲۵:۳۸ GMT-۰۴:۰۰
+bgn-OM,۰۳:۰۴,۰۳:۰۴:۰۵,۰۳:۰۴:۰۵ GMT-۵,۰۳:۰۴:۰۵ GMT-۰۵:۰۰,۲۰:۲۵,۲۰:۲۵:۳۸,۲۰:۲۵:۳۸ GMT-۴,۲۰:۲۵:۳۸ GMT-۰۴:۰۰
+bho,३:०४ AM,३:०४:०५ AM,३:०४:०५ AM GMT-५,३:०४:०५ AM GMT-०५:००,८:२५ PM,८:२५:३८ PM,८:२५:३८ PM GMT-४,८:२५:३८ PM GMT-०४:००
+blo,03:04,03:04:05,03:04:05 -5 Gk,03:04:05 Amalɩka gʊnyɩpɛnɛlaŋ kaajakalaŋ kaakɔŋkɔŋɔ̀ ɖeiɖei,20:25,20:25:38,20:25:38 -4 Gk,20:25:38 Amalɩka gʊnyɩpɛnɛlaŋ kaajakalaŋ kaakɔŋkɔŋɔ̀ gafʊbaka
+blt,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+bm,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+bm-Nkoo,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+bn,৩:০৪ AM,৩:০৪:০৫ AM,৩:০৪:০৫ AM GMT -৫,৩:০৪:০৫ AM পূর্বাঞ্চলের মানক সময়,৮:২৫ PM,৮:২৫:৩৮ PM,৮:২৫:৩৮ PM GMT -৪,৮:২৫:৩৮ PM পূর্বাঞ্চলের দিবালোক সময়
+bn-IN,৩:০৪ AM,৩:০৪:০৫ AM,৩:০৪:০৫ AM GMT -৫,৩:০৪:০৫ AM পূর্বাঞ্চলের মানক সময়,৮:২৫ PM,৮:২৫:৩৮ PM,৮:২৫:৩৮ PM GMT -৪,৮:২৫:৩৮ PM পূর্বাঞ্চলের দিবালোক সময়
+bo,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+bo-IN,3:04 སྔ་དྲོ་,3:04:05 སྔ་དྲོ་,3:04:05 སྔ་དྲོ་ GMT-5,3:04:05 སྔ་དྲོ་ GMT-05:00,8:25 ཕྱི་དྲོ་,8:25:38 ཕྱི་དྲོ་,8:25:38 ཕྱི་དྲོ་ GMT-4,8:25:38 ཕྱི་དྲོ་ GMT-04:00
+bqi,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+br,03:04,03:04:05,03:04:05 UTC-5,03:04:05 eur cʼhoañv ar Reter,20:25,20:25:38,20:25:38 UTC-4,20:25:38 eur hañv ar Reter
+brx,फुं नि 3:04,फुं 3:04:05,फुं 3:04:05 जि.एम.ति -5,फुं 3:04:05 साहा आमेरिकानि सानजायारि थाखोआरि सम,बेलासे नि 8:25,बेलासे 8:25:38,बेलासे 8:25:38 जि.एम.ति -4,बेलासे 8:25:38 साहा आमेरिकानि सानजायारि सानारि सम
+bs,03:04,03:04:05,03:04:05 GMT  -5,03:04:05 Sjevernoameričko istočno standardno vrijeme,20:25,20:25:38,20:25:38 GMT  -4,20:25:38 Sjevernoameričko istočno ljetno vrijeme
+bs-Cyrl,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Источно стандардно вријеме,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Источно љетње рачунање времена
+bs-Latn,03:04,03:04:05,03:04:05 GMT  -5,03:04:05 Sjevernoameričko istočno standardno vrijeme,20:25,20:25:38,20:25:38 GMT  -4,20:25:38 Sjevernoameričko istočno ljetno vrijeme
+bss,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+bua,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+byn,03:04,03:04:05,03:04:05 GMT-5,3:04:05 AM GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,8:25:38 PM GMT-04:00
+ca,3:04,3:04:05,3:04:05 GMT-5,3:04:05 (Hora estàndard oriental d’Amèrica del Nord),20:25,20:25:38,20:25:38 GMT-4,20:25:38 (Hora d’estiu oriental d’Amèrica del Nord)
+ca-AD,3:04,3:04:05,3:04:05 GMT-5,3:04:05 (Hora estàndard oriental d’Amèrica del Nord),20:25,20:25:38,20:25:38 GMT-4,20:25:38 (Hora d’estiu oriental d’Amèrica del Nord)
+ca-ES-valencia,3:04,3:04:05,3:04:05 GMT-5,3:04:05 (Hora estàndard oriental d’Amèrica del Nord),20:25,20:25:38,20:25:38 GMT-4,20:25:38 (Hora d’estiu oriental d’Amèrica del Nord)
+ca-FR,3:04,3:04:05,3:04:05 GMT-5,3:04:05 (Hora estàndard oriental d’Amèrica del Nord),20:25,20:25:38,20:25:38 GMT-4,20:25:38 (Hora d’estiu oriental d’Amèrica del Nord)
+ca-IT,3:04,3:04:05,3:04:05 GMT-5,3:04:05 (Hora estàndard oriental d’Amèrica del Nord),20:25,20:25:38,20:25:38 GMT-4,20:25:38 (Hora d’estiu oriental d’Amèrica del Nord)
+cad,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+cch,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ccp,𑄹:𑄶𑄺 AM,𑄹:𑄶𑄺:𑄶𑄻 AM,𑄹:𑄶𑄺:𑄶𑄻 AM GMT -𑄻,𑄹:𑄶𑄺:𑄶𑄻 AM 𑄛𑄪𑄉𑄮 𑄞𑄨𑄘𑄬𑄢𑄴 𑄛𑄳𑄢𑄧𑄟𑄚𑄴 𑄃𑄧𑄇𑄴𑄖𑄧,𑄾:𑄸𑄻 PM,𑄾:𑄸𑄻:𑄹𑄾 PM,𑄾:𑄸𑄻:𑄹𑄾 PM GMT -𑄺,𑄾:𑄸𑄻:𑄹𑄾 PM 𑄛𑄪𑄉𑄮 𑄞𑄨𑄘𑄬𑄢𑄴 𑄘𑄨𑄚𑄮𑄃𑄣𑄮𑄢𑄴 𑄃𑄧𑄇𑄴𑄖𑄧
+ccp-IN,𑄹:𑄶𑄺 AM,𑄹:𑄶𑄺:𑄶𑄻 AM,𑄹:𑄶𑄺:𑄶𑄻 AM GMT -𑄻,𑄹:𑄶𑄺:𑄶𑄻 AM 𑄛𑄪𑄉𑄮 𑄞𑄨𑄘𑄬𑄢𑄴 𑄛𑄳𑄢𑄧𑄟𑄚𑄴 𑄃𑄧𑄇𑄴𑄖𑄧,𑄾:𑄸𑄻 PM,𑄾:𑄸𑄻:𑄹𑄾 PM,𑄾:𑄸𑄻:𑄹𑄾 PM GMT -𑄺,𑄾:𑄸𑄻:𑄹𑄾 PM 𑄛𑄪𑄉𑄮 𑄞𑄨𑄘𑄬𑄢𑄴 𑄘𑄨𑄚𑄮𑄃𑄣𑄮𑄢𑄴 𑄃𑄧𑄇𑄴𑄖𑄧
+ce,03:04,03:04:05,03:04:05 GMT-5,"03:04:05 Малхбален Америка, стандартан хан",20:25,20:25:38,20:25:38 GMT-4,"20:25:38 Малхбален Америка, аьхкенан хан"
+ceb,3:04 AM,3:04:05 AM,3:04:05 AM GMT -5,3:04:05 AM Eastern Standard Time,8:25 PM,8:25:38 PM,8:25:38 PM GMT -4,8:25:38 PM Eastern Daylight Time
+cgg,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+cho,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+chr,3:04 ᏌᎾᎴ,3:04:05 ᏌᎾᎴ,3:04:05 ᏌᎾᎴ EST,3:04:05 ᏌᎾᎴ ᏗᎧᎸᎬ ᏗᏜ ᎠᏟᎶᏍᏗ ᎠᏟᎢᎵᏒ,8:25 ᏒᎯᏱᎢ,8:25:38 ᏒᎯᏱᎢ,8:25:38 ᏒᎯᏱᎢ EDT,8:25:38 ᏒᎯᏱᎢ ᏗᎧᎸᎬ ᏗᏜ ᎪᎯ ᎢᎦ ᎠᏟᎢᎵᏒ
+cic,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ckb,٣:٠٤ ب.ن,٣:٠٤:٠٥ ب.ن,٣:٠٤:٠٥ ب.ن گرینیچ -٥,٣:٠٤:٠٥ ب.ن گرینیچ -٠٥:٠٠,٨:٢٥ د.ن,٨:٢٥:٣٨ د.ن,٨:٢٥:٣٨ د.ن گرینیچ -٤,٨:٢٥:٣٨ د.ن گرینیچ -٠٤:٠٠
+ckb-IR,٠٣:٠٤,٠٣:٠٤:٠٥,٠٣:٠٤:٠٥ گرینیچ -٥,٠٣:٠٤:٠٥ گرینیچ -٠٥:٠٠,٢٠:٢٥,٢٠:٢٥:٣٨,٢٠:٢٥:٣٨ گرینیچ -٤,٢٠:٢٥:٣٨ گرینیچ -٠٤:٠٠
+co,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+cop,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+cs,3:04,3:04:05,3:04:05 EST,"3:04:05, severoamerický východní standardní čas",20:25,20:25:38,20:25:38 EDT,"20:25:38, severoamerický východní letní čas"
+csw,3:04 ᐊᒼ,3:04:05 ᐊᒼ,3:04:05 ᐊᒼ GMT-5,3:04:05 ᐊᒼ GMT-05:00,8:25 ᐲᒼ,8:25:38 ᐲᒼ,8:25:38 ᐲᒼ GMT-4,8:25:38 ᐲᒼ GMT-04:00
+cu,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+cv,03:04,03:04:05,03:04:05 (EST),03:04:05 (Тухӑҫ Америка стандартлӑ вӑхӑчӗ),20:25,20:25:38,20:25:38 (EDT),20:25:38 (Тухӑҫ Америка ҫуллахи вӑхӑчӗ)
+cy,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Amser Safonol Dwyrain Gogledd America,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Amser Haf Dwyrain Gogledd America
+da,03.04,03.04.05,03.04.05 GMT-5,03.04.05 Eastern-normaltid,20.25,20.25.38,20.25.38 GMT-4,20.25.38 Eastern-sommertid
+da-GL,03.04,03.04.05,03.04.05 GMT-5,03.04.05 Eastern-normaltid,20.25,20.25.38,20.25.38 GMT-4,20.25.38 Eastern-sommertid
+dav,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+de,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Nordamerikanische Ostküsten-Normalzeit,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Nordamerikanische Ostküsten-Sommerzeit
+de-AT,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Nordamerikanische Ostküsten-Normalzeit,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Nordamerikanische Ostküsten-Sommerzeit
+de-BE,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Nordamerikanische Ostküsten-Normalzeit,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Nordamerikanische Ostküsten-Sommerzeit
+de-CH,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Nordamerikanische Ostküsten-Normalzeit,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Nordamerikanische Ostküsten-Sommerzeit
+de-IT,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Nordamerikanische Ostküsten-Normalzeit,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Nordamerikanische Ostküsten-Sommerzeit
+de-LI,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Nordamerikanische Ostküsten-Normalzeit,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Nordamerikanische Ostküsten-Sommerzeit
+de-LU,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Nordamerikanische Ostküsten-Normalzeit,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Nordamerikanische Ostküsten-Sommerzeit
+dje,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+doi,3:04 सवेर,3:04:05 सवेर,3:04:05 सवेर GMT-5,3:04:05 सवेर उत्तरी अमरीकी मानक पूर्वी समां,8:25 स’ञ,8:25:38 स’ञ,8:25:38 स’ञ GMT-4,8:25:38 स’ञ उत्तरी अमरीकी डेलाइट पूर्वी समां
+dsb,3:04,3:04:05,3:04:05 GMT-5,3:04:05 Pódpołnocnoameriski pódzajtšny standardny cas,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Pódpołnocnoameriski pódzajtšny lěśojski cas
+dua,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+dv,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+dyo,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+dz,ཆུ་ཚོད་ ༣ སྐར་མ་ ༠༤ སྔ་ཆ་,ཆུ་ཚོད་༣:༠༤:༠༥ སྔ་ཆ་,ཆུ་ཚོད་ ༣ སྐར་མ་ ༠༤:༠༥ སྔ་ཆ་ ཇི་ཨེམ་ཏི་-༥,ཆུ་ཚོད་ ༣ སྐར་མ་ ༠༤:༠༥ སྔ་ཆ་ བྱང་ཨ་མི་རི་ཀ་ཤར་ཕྱོགས་ཚད་ལྡན་ཆུ་ཚོད,ཆུ་ཚོད་ ༨ སྐར་མ་ ༢༥ ཕྱི་ཆ་,ཆུ་ཚོད་༨:༢༥:༣༨ ཕྱི་ཆ་,ཆུ་ཚོད་ ༨ སྐར་མ་ ༢༥:༣༨ ཕྱི་ཆ་ ཇི་ཨེམ་ཏི་-༤,ཆུ་ཚོད་ ༨ སྐར་མ་ ༢༥:༣༨ ཕྱི་ཆ་ བྱང་ཨ་མི་རི་ཀ་ཤར་ཕྱོགས་ཉིན་སྲུང་ཆུ་ཚོད
+ebu,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ee,ŋdi ga 3:04,ŋdi ga 3:04:05,ŋdi ga 3:04:05 -5 GMT,ŋdi ga 3:04:05 Eastern America nutome gaƒoƒo me,ɣetrɔ ga 8:25,ɣetrɔ ga 8:25:38,ɣetrɔ ga 8:25:38 -4 GMT,ɣetrɔ ga 8:25:38 Eastern America kele gaƒoƒo me
+ee-TG,03:04,03:04:05,03:04:05 -5 GMT,03:04:05 Eastern America nutome gaƒoƒo me,20:25,20:25:38,20:25:38 -4 GMT,20:25:38 Eastern America kele gaƒoƒo me
+el,3:04 π.μ.,3:04:05 π.μ.,3:04:05 π.μ. GMT-5,3:04:05 π.μ. Ανατολική χειμερινή ώρα Βόρειας Αμερικής,8:25 μ.μ.,8:25:38 μ.μ.,8:25:38 μ.μ. GMT-4,8:25:38 μ.μ. Ανατολική θερινή ώρα Βόρειας Αμερικής
+el-CY,3:04 π.μ.,3:04:05 π.μ.,3:04:05 π.μ. GMT-5,3:04:05 π.μ. Ανατολική χειμερινή ώρα Βόρειας Αμερικής,8:25 μ.μ.,8:25:38 μ.μ.,8:25:38 μ.μ. GMT-4,8:25:38 μ.μ. Ανατολική θερινή ώρα Βόρειας Αμερικής
+el-polyton,3:04 π.μ.,3:04:05 π.μ.,3:04:05 π.μ. GMT-5,3:04:05 π.μ. Ανατολική χειμερινή ώρα Βόρειας Αμερικής,8:25 μ.μ.,8:25:38 μ.μ.,8:25:38 μ.μ. GMT-4,8:25:38 μ.μ. Ανατολική θερινή ώρα Βόρειας Αμερικής
+en,3:04 AM,3:04:05 AM,3:04:05 AM EST,3:04:05 AM Eastern Standard Time,8:25 PM,8:25:38 PM,8:25:38 PM EDT,8:25:38 PM Eastern Daylight Time
+en-001,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-150,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-AE,3:04 AM,3:04:05 AM,3:04:05 AM GMT-5,3:04:05 AM Eastern Standard Time,8:25 PM,8:25:38 PM,8:25:38 PM GMT-4,8:25:38 PM Eastern Daylight Time
+en-AG,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-AI,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-AS,3:04 AM,3:04:05 AM,3:04:05 AM EST,3:04:05 AM Eastern Standard Time,8:25 PM,8:25:38 PM,8:25:38 PM EDT,8:25:38 PM Eastern Daylight Time
+en-AT,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-AU,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-BB,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-BE,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-BI,03:04,03:04:05,03:04:05 EST,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 EDT,20:25:38 Eastern Daylight Time
+en-BM,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-BS,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-BW,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-BZ,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-CA,3:04 a.m.,3:04:05 a.m.,3:04:05 a.m. EST,3:04:05 a.m. Eastern Standard Time,8:25 p.m.,8:25:38 p.m.,8:25:38 p.m. EDT,8:25:38 p.m. Eastern Daylight Time
+en-CC,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-CH,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-CK,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-CM,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-CX,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-CY,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-CZ,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-DE,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-DG,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-DK,03.04,03.04.05,03.04.05 GMT-5,03.04.05 Eastern Standard Time,20.25,20.25.38,20.25.38 GMT-4,20.25.38 Eastern Daylight Time
+en-DM,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-Dsrt,03:04,03:04:05,03:04:05 𐐘𐐣𐐓 -5,03:04:05 𐐀𐑅𐐻𐐲𐑉𐑌 𐐝𐐻𐐰𐑌𐐼𐐲𐑉𐐼 𐐓𐐴𐑋,20:25,20:25:38,20:25:38 𐐘𐐣𐐓 -4,20:25:38 𐐀𐑅𐐻𐐲𐑉𐑌 𐐔𐐩𐑊𐐴𐐻 𐐓𐐴𐑋
+en-EE,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-ER,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-ES,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-FI,3.04,3.04.05,3.04.05 GMT-5,3.04.05 Eastern Standard Time,20.25,20.25.38,20.25.38 GMT-4,20.25.38 Eastern Daylight Time
+en-FJ,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-FK,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-FM,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-FR,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-GB,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-GD,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-GE,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-GG,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-GH,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-GI,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-GM,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-GS,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-GU,3:04 AM,3:04:05 AM,3:04:05 AM EST,3:04:05 AM Eastern Standard Time,8:25 PM,8:25:38 PM,8:25:38 PM EDT,8:25:38 PM Eastern Daylight Time
+en-GY,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-HK,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-HU,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-ID,03.04,03.04.05,03.04.05 GMT-5,03.04.05 Eastern Standard Time,20.25,20.25.38,20.25.38 GMT-4,20.25.38 Eastern Daylight Time
+en-IE,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-IL,3:04,3:04:05,3:04:05 GMT-5,3:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-IM,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-IN,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-IO,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-IT,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-JE,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-JM,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-JP,3:04,3:04:05,3:04:05 GMT-5,3:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-KE,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-KI,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-KN,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-KY,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-LC,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-LR,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-LS,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-LT,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-LV,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-MG,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-MH,3:04 AM,3:04:05 AM,3:04:05 AM GMT-5,3:04:05 AM Eastern Standard Time,8:25 PM,8:25:38 PM,8:25:38 PM GMT-4,8:25:38 PM Eastern Daylight Time
+en-MO,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-MP,3:04 AM,3:04:05 AM,3:04:05 AM GMT-5,3:04:05 AM Eastern Standard Time,8:25 PM,8:25:38 PM,8:25:38 PM GMT-4,8:25:38 PM Eastern Daylight Time
+en-MS,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-MT,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-MU,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-MV,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-MW,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-MY,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-NA,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-NF,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-NG,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-NL,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-NO,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-NR,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-NU,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-NZ,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-PG,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-PH,3:04 AM,3:04:05 AM,3:04:05 AM EST,3:04:05 AM Eastern Standard Time,8:25 PM,8:25:38 PM,8:25:38 PM EDT,8:25:38 PM Eastern Daylight Time
+en-PK,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-PL,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-PN,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-PR,3:04 AM,3:04:05 AM,3:04:05 AM EST,3:04:05 AM Eastern Standard Time,8:25 PM,8:25:38 PM,8:25:38 PM EDT,8:25:38 PM Eastern Daylight Time
+en-PT,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-PW,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-RO,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-RW,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-SB,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-SC,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-SD,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-SE,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-SG,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-SH,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-SI,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-SK,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-SL,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-SS,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-SX,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-SZ,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-Shaw,03:04,03:04:05,03:04:05 ·𐑜𐑥𐑑-5,03:04:05 ·𐑜𐑥𐑑-05:00,20:25,20:25:38,20:25:38 ·𐑜𐑥𐑑-4,20:25:38 ·𐑜𐑥𐑑-04:00
+en-TC,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-TK,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-TO,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-TT,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-TV,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-TZ,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-UA,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-UG,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-UM,3:04 AM,3:04:05 AM,3:04:05 AM EST,3:04:05 AM Eastern Standard Time,8:25 PM,8:25:38 PM,8:25:38 PM EDT,8:25:38 PM Eastern Daylight Time
+en-VC,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-VG,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-VI,3:04 AM,3:04:05 AM,3:04:05 AM EST,3:04:05 AM Eastern Standard Time,8:25 PM,8:25:38 PM,8:25:38 PM EDT,8:25:38 PM Eastern Daylight Time
+en-VU,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-WS,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-ZA,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+en-ZM,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am Eastern Standard Time,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm Eastern Daylight Time
+en-ZW,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+eo,03:04,03:04:05,03:04:05 UTC-5,03:04:05 orienta nordamerika norma tempo,20:25,20:25:38,20:25:38 UTC-4,20:25:38 orienta nordamerika somera tempo
+es,3:04,3:04:05,3:04:05 GMT-5,3:04:05 (hora estándar oriental),20:25,20:25:38,20:25:38 GMT-4,20:25:38 (hora de verano oriental)
+es-419,3:04 a.m.,3:04:05 a.m.,3:04:05 a.m. GMT-5,3:04:05 a.m. hora estándar oriental,8:25 p.m.,8:25:38 p.m.,8:25:38 p.m. GMT-4,8:25:38 p.m. hora de verano oriental
+es-AR,3:04 a. m.,3:04:05 a. m.,3:04:05 a. m. GMT-5,3:04:05 a. m. hora estándar oriental,8:25 p. m.,8:25:38 p. m.,8:25:38 p. m. GMT-4,8:25:38 p. m. hora de verano oriental
+es-BO,3:04 a. m.,3:04:05 a. m.,3:04:05 a. m. GMT-5,3:04:05 a. m. hora estándar oriental,8:25 p. m.,8:25:38 p. m.,8:25:38 p. m. GMT-4,8:25:38 p. m. hora de verano oriental
+es-BR,03:04,03:04:05,03:04:05 GMT-5,03:04:05 hora estándar oriental,20:25,20:25:38,20:25:38 GMT-4,20:25:38 hora de verano oriental
+es-BZ,03:04,03:04:05,03:04:05 GMT-5,03:04:05 hora estándar oriental,20:25,20:25:38,20:25:38 GMT-4,20:25:38 hora de verano oriental
+es-CL,3:04 a. m.,3:04:05 a. m.,3:04:05 a. m. GMT-5,3:04:05 a. m. hora estándar oriental,8:25 p. m.,8:25:38 p. m.,8:25:38 p. m. GMT-4,8:25:38 p. m. hora de verano oriental
+es-CO,3:04 a. m.,3:04:05 a. m.,3:04:05 a. m. GMT-5,3:04:05 a. m. hora estándar oriental,8:25 p. m.,8:25:38 p. m.,8:25:38 p. m. GMT-4,8:25:38 p. m. hora de verano oriental
+es-CR,3:04 a. m.,3:04:05 a. m.,3:04:05 a. m. GMT-5,3:04:05 a. m. hora estándar oriental,8:25 p. m.,8:25:38 p. m.,8:25:38 p. m. GMT-4,8:25:38 p. m. hora de verano oriental
+es-CU,3:04 a.m.,3:04:05 a.m.,3:04:05 a.m. GMT-5,3:04:05 a.m. hora estándar oriental,8:25 p.m.,8:25:38 p.m.,8:25:38 p.m. GMT-4,8:25:38 p.m. hora de verano oriental
+es-DO,3:04 a. m.,3:04:05 a. m.,3:04:05 a. m. GMT-5,3:04:05 a. m. hora estándar oriental,8:25 p. m.,8:25:38 p. m.,8:25:38 p. m. GMT-4,8:25:38 p. m. hora de verano oriental
+es-EA,3:04,3:04:05,3:04:05 GMT-5,3:04:05 (hora estándar oriental),20:25,20:25:38,20:25:38 GMT-4,20:25:38 (hora de verano oriental)
+es-EC,3:04 a. m.,3:04:05 a. m.,3:04:05 a. m. GMT-5,3:04:05 a. m. hora estándar oriental,8:25 p. m.,8:25:38 p. m.,8:25:38 p. m. GMT-4,8:25:38 p. m. hora de verano oriental
+es-GQ,3:04,3:04:05,3:04:05 GMT-5,3:04:05 (hora estándar oriental),20:25,20:25:38,20:25:38 GMT-4,20:25:38 (hora de verano oriental)
+es-GT,3:04 a. m.,3:04:05 a. m.,3:04:05 a. m. GMT-5,3:04:05 a. m. hora estándar oriental,8:25 p. m.,8:25:38 p. m.,8:25:38 p. m. GMT-4,8:25:38 p. m. hora de verano oriental
+es-HN,3:04 a. m.,3:04:05 a. m.,3:04:05 a. m. GMT-5,3:04:05 a. m. hora estándar oriental,8:25 p. m.,8:25:38 p. m.,8:25:38 p. m. GMT-4,8:25:38 p. m. hora de verano oriental
+es-IC,3:04,3:04:05,3:04:05 GMT-5,3:04:05 (hora estándar oriental),20:25,20:25:38,20:25:38 GMT-4,20:25:38 (hora de verano oriental)
+es-MX,3:04 a.m.,3:04:05 a.m.,3:04:05 a.m. GMT-5,3:04:05 a.m. hora estándar oriental,8:25 p.m.,8:25:38 p.m.,8:25:38 p.m. GMT-4,8:25:38 p.m. hora de verano oriental
+es-NI,3:04 a. m.,3:04:05 a. m.,3:04:05 a. m. GMT-5,3:04:05 a. m. hora estándar oriental,8:25 p. m.,8:25:38 p. m.,8:25:38 p. m. GMT-4,8:25:38 p. m. hora de verano oriental
+es-PA,3:04 a. m.,3:04:05 a. m.,3:04:05 a. m. GMT-5,3:04:05 a. m. hora estándar oriental,8:25 p. m.,8:25:38 p. m.,8:25:38 p. m. GMT-4,8:25:38 p. m. hora de verano oriental
+es-PE,3:04 a. m.,3:04:05 a. m.,3:04:05 a. m. GMT-5,3:04:05 a. m. hora estándar oriental,8:25 p. m.,8:25:38 p. m.,8:25:38 p. m. GMT-4,8:25:38 p. m. hora de verano oriental
+es-PH,3:04 a. m.,3:04:05 a. m.,3:04:05 a. m. GMT-5,3:04:05 a. m. hora estándar oriental,8:25 p. m.,8:25:38 p. m.,8:25:38 p. m. GMT-4,8:25:38 p. m. hora de verano oriental
+es-PR,3:04 a. m.,3:04:05 a. m.,3:04:05 a. m. GMT-5,3:04:05 a. m. hora estándar oriental,8:25 p. m.,8:25:38 p. m.,8:25:38 p. m. GMT-4,8:25:38 p. m. hora de verano oriental
+es-PY,3:04 a. m.,3:04:05 a. m.,3:04:05 a. m. GMT-5,3:04:05 a. m. hora estándar oriental,8:25 p. m.,8:25:38 p. m.,8:25:38 p. m. GMT-4,8:25:38 p. m. hora de verano oriental
+es-SV,3:04 a. m.,3:04:05 a. m.,3:04:05 a. m. GMT-5,3:04:05 a. m. hora estándar oriental,8:25 p. m.,8:25:38 p. m.,8:25:38 p. m. GMT-4,8:25:38 p. m. hora de verano oriental
+es-US,3:04 a.m.,3:04:05 a.m.,3:04:05 a.m. EST,3:04:05 a.m. hora estándar oriental,8:25 p.m.,8:25:38 p.m.,8:25:38 p.m. EDT,8:25:38 p.m. hora de verano oriental
+es-UY,3:04 a. m.,3:04:05 a. m.,3:04:05 a. m. GMT-5,3:04:05 a. m. hora estándar oriental,8:25 p. m.,8:25:38 p. m.,8:25:38 p. m. GMT-4,8:25:38 p. m. hora de verano oriental
+es-VE,3:04 a. m.,3:04:05 a. m.,3:04:05 a. m. GMT-5,3:04:05 a. m. hora estándar oriental,8:25 p. m.,8:25:38 p. m.,8:25:38 p. m. GMT-4,8:25:38 p. m. hora de verano oriental
+et,03:04,03:04:05,03:04:05 GMT −5,03:04:05 Idaranniku standardaeg,20:25,20:25:38,20:25:38 GMT −4,20:25:38 Idaranniku suveaeg
+eu,03:04,03:04:05,03:04:05 (EST),03:04:05 (Ipar Amerikako ekialdeko ordu estandarra),20:25,20:25:38,20:25:38 (EDT),20:25:38 (Ipar Amerikako ekialdeko udako ordua)
+ewo,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+fa,۳:۰۴,۳:۰۴:۰۵,۳:۰۴:۰۵ (‎−۵ گرینویچ),۳:۰۴:۰۵ (وقت عادی شرق امریکا),۲۰:۲۵,۲۰:۲۵:۳۸,۲۰:۲۵:۳۸ (‎−۴ گرینویچ),۲۰:۲۵:۳۸ (وقت تابستانی شرق امریکا)
+fa-AF,۳:۰۴,۳:۰۴:۰۵,۳:۰۴:۰۵ (‎−۵ گرینویچ),۳:۰۴:۰۵ (وقت عادی شرق امریکا),۲۰:۲۵,۲۰:۲۵:۳۸,۲۰:۲۵:۳۸ (‎−۴ گرینویچ),۲۰:۲۵:۳۸ (وقت تابستانی شرق امریکا)
+ff,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ff-Adlm,𞥐𞥓:𞥐𞥔,𞥐𞥓:𞥐𞥔:𞥐𞥕,𞥐𞥓:𞥐𞥔:𞥐𞥕 𞤑𞤖𞤘-𞥕,𞥐𞥓:𞥐𞥔:𞥐𞥕 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤖𞤢𞤱𞤪𞤵𞤲𞥋𞤣𞤫 𞤊𞤵𞤯𞤲𞤢𞥄𞤲𞤺𞤫𞥅𞤪𞤭 𞤐𞤢𞤲𞥆𞤢𞥄𞤲𞤺𞤫 𞤀𞤥𞤫𞤪𞤭𞤳𞤢𞥄,𞥒𞥐:𞥒𞥕,𞥒𞥐:𞥒𞥕:𞥓𞥘,𞥒𞥐:𞥒𞥕:𞥓𞥘 𞤑𞤖𞤘-𞥔,𞥒𞥐:𞥒𞥕:𞥓𞥘 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤕𞤫𞥅𞤯𞤵 𞤊𞤵𞤯𞤲𞤢𞥄𞤲𞤺𞤫𞥅𞤪𞤭 𞤐𞤢𞤲𞥆𞤢𞥄𞤲𞤺𞤫 𞤀𞤥𞤫𞤪𞤭𞤳𞤢𞥄
+ff-Adlm-BF,𞥐𞥓:𞥐𞥔,𞥐𞥓:𞥐𞥔:𞥐𞥕,𞥐𞥓:𞥐𞥔:𞥐𞥕 𞤑𞤖𞤘-𞥕,𞥐𞥓:𞥐𞥔:𞥐𞥕 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤖𞤢𞤱𞤪𞤵𞤲𞥋𞤣𞤫 𞤊𞤵𞤯𞤲𞤢𞥄𞤲𞤺𞤫𞥅𞤪𞤭 𞤐𞤢𞤲𞥆𞤢𞥄𞤲𞤺𞤫 𞤀𞤥𞤫𞤪𞤭𞤳𞤢𞥄,𞥒𞥐:𞥒𞥕,𞥒𞥐:𞥒𞥕:𞥓𞥘,𞥒𞥐:𞥒𞥕:𞥓𞥘 𞤑𞤖𞤘-𞥔,𞥒𞥐:𞥒𞥕:𞥓𞥘 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤕𞤫𞥅𞤯𞤵 𞤊𞤵𞤯𞤲𞤢𞥄𞤲𞤺𞤫𞥅𞤪𞤭 𞤐𞤢𞤲𞥆𞤢𞥄𞤲𞤺𞤫 𞤀𞤥𞤫𞤪𞤭𞤳𞤢𞥄
+ff-Adlm-CM,𞥐𞥓:𞥐𞥔,𞥐𞥓:𞥐𞥔:𞥐𞥕,𞥐𞥓:𞥐𞥔:𞥐𞥕 𞤑𞤖𞤘-𞥕,𞥐𞥓:𞥐𞥔:𞥐𞥕 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤖𞤢𞤱𞤪𞤵𞤲𞥋𞤣𞤫 𞤊𞤵𞤯𞤲𞤢𞥄𞤲𞤺𞤫𞥅𞤪𞤭 𞤐𞤢𞤲𞥆𞤢𞥄𞤲𞤺𞤫 𞤀𞤥𞤫𞤪𞤭𞤳𞤢𞥄,𞥒𞥐:𞥒𞥕,𞥒𞥐:𞥒𞥕:𞥓𞥘,𞥒𞥐:𞥒𞥕:𞥓𞥘 𞤑𞤖𞤘-𞥔,𞥒𞥐:𞥒𞥕:𞥓𞥘 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤕𞤫𞥅𞤯𞤵 𞤊𞤵𞤯𞤲𞤢𞥄𞤲𞤺𞤫𞥅𞤪𞤭 𞤐𞤢𞤲𞥆𞤢𞥄𞤲𞤺𞤫 𞤀𞤥𞤫𞤪𞤭𞤳𞤢𞥄
+ff-Adlm-GH,𞥓:𞥐𞥔 𞤀𞤎,𞥓:𞥐𞥔:𞥐𞥕 𞤀𞤎,𞥓:𞥐𞥔:𞥐𞥕 𞤀𞤎 𞤑𞤖𞤘-𞥕,𞥓:𞥐𞥔:𞥐𞥕 𞤀𞤎 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤖𞤢𞤱𞤪𞤵𞤲𞥋𞤣𞤫 𞤊𞤵𞤯𞤲𞤢𞥄𞤲𞤺𞤫𞥅𞤪𞤭 𞤐𞤢𞤲𞥆𞤢𞥄𞤲𞤺𞤫 𞤀𞤥𞤫𞤪𞤭𞤳𞤢𞥄,𞥘:𞥒𞥕 𞤇𞤎,𞥘:𞥒𞥕:𞥓𞥘 𞤇𞤎,𞥘:𞥒𞥕:𞥓𞥘 𞤇𞤎 𞤑𞤖𞤘-𞥔,𞥘:𞥒𞥕:𞥓𞥘 𞤇𞤎 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤕𞤫𞥅𞤯𞤵 𞤊𞤵𞤯𞤲𞤢𞥄𞤲𞤺𞤫𞥅𞤪𞤭 𞤐𞤢𞤲𞥆𞤢𞥄𞤲𞤺𞤫 𞤀𞤥𞤫𞤪𞤭𞤳𞤢𞥄
+ff-Adlm-GM,𞥓:𞥐𞥔 𞤀𞤎,𞥓:𞥐𞥔:𞥐𞥕 𞤀𞤎,𞥓:𞥐𞥔:𞥐𞥕 𞤀𞤎 𞤑𞤖𞤘-𞥕,𞥓:𞥐𞥔:𞥐𞥕 𞤀𞤎 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤖𞤢𞤱𞤪𞤵𞤲𞥋𞤣𞤫 𞤊𞤵𞤯𞤲𞤢𞥄𞤲𞤺𞤫𞥅𞤪𞤭 𞤐𞤢𞤲𞥆𞤢𞥄𞤲𞤺𞤫 𞤀𞤥𞤫𞤪𞤭𞤳𞤢𞥄,𞥘:𞥒𞥕 𞤇𞤎,𞥘:𞥒𞥕:𞥓𞥘 𞤇𞤎,𞥘:𞥒𞥕:𞥓𞥘 𞤇𞤎 𞤑𞤖𞤘-𞥔,𞥘:𞥒𞥕:𞥓𞥘 𞤇𞤎 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤕𞤫𞥅𞤯𞤵 𞤊𞤵𞤯𞤲𞤢𞥄𞤲𞤺𞤫𞥅𞤪𞤭 𞤐𞤢𞤲𞥆𞤢𞥄𞤲𞤺𞤫 𞤀𞤥𞤫𞤪𞤭𞤳𞤢𞥄
+ff-Adlm-GW,𞥐𞥓:𞥐𞥔,𞥐𞥓:𞥐𞥔:𞥐𞥕,𞥐𞥓:𞥐𞥔:𞥐𞥕 𞤑𞤖𞤘-𞥕,𞥐𞥓:𞥐𞥔:𞥐𞥕 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤖𞤢𞤱𞤪𞤵𞤲𞥋𞤣𞤫 𞤊𞤵𞤯𞤲𞤢𞥄𞤲𞤺𞤫𞥅𞤪𞤭 𞤐𞤢𞤲𞥆𞤢𞥄𞤲𞤺𞤫 𞤀𞤥𞤫𞤪𞤭𞤳𞤢𞥄,𞥒𞥐:𞥒𞥕,𞥒𞥐:𞥒𞥕:𞥓𞥘,𞥒𞥐:𞥒𞥕:𞥓𞥘 𞤑𞤖𞤘-𞥔,𞥒𞥐:𞥒𞥕:𞥓𞥘 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤕𞤫𞥅𞤯𞤵 𞤊𞤵𞤯𞤲𞤢𞥄𞤲𞤺𞤫𞥅𞤪𞤭 𞤐𞤢𞤲𞥆𞤢𞥄𞤲𞤺𞤫 𞤀𞤥𞤫𞤪𞤭𞤳𞤢𞥄
+ff-Adlm-LR,𞥓:𞥐𞥔 𞤀𞤎,𞥓:𞥐𞥔:𞥐𞥕 𞤀𞤎,𞥓:𞥐𞥔:𞥐𞥕 𞤀𞤎 𞤑𞤖𞤘-𞥕,𞥓:𞥐𞥔:𞥐𞥕 𞤀𞤎 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤖𞤢𞤱𞤪𞤵𞤲𞥋𞤣𞤫 𞤊𞤵𞤯𞤲𞤢𞥄𞤲𞤺𞤫𞥅𞤪𞤭 𞤐𞤢𞤲𞥆𞤢𞥄𞤲𞤺𞤫 𞤀𞤥𞤫𞤪𞤭𞤳𞤢𞥄,𞥘:𞥒𞥕 𞤇𞤎,𞥘:𞥒𞥕:𞥓𞥘 𞤇𞤎,𞥘:𞥒𞥕:𞥓𞥘 𞤇𞤎 𞤑𞤖𞤘-𞥔,𞥘:𞥒𞥕:𞥓𞥘 𞤇𞤎 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤕𞤫𞥅𞤯𞤵 𞤊𞤵𞤯𞤲𞤢𞥄𞤲𞤺𞤫𞥅𞤪𞤭 𞤐𞤢𞤲𞥆𞤢𞥄𞤲𞤺𞤫 𞤀𞤥𞤫𞤪𞤭𞤳𞤢𞥄
+ff-Adlm-MR,𞥓:𞥐𞥔 𞤀𞤎,𞥓:𞥐𞥔:𞥐𞥕 𞤀𞤎,𞥓:𞥐𞥔:𞥐𞥕 𞤀𞤎 𞤑𞤖𞤘-𞥕,𞥓:𞥐𞥔:𞥐𞥕 𞤀𞤎 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤖𞤢𞤱𞤪𞤵𞤲𞥋𞤣𞤫 𞤊𞤵𞤯𞤲𞤢𞥄𞤲𞤺𞤫𞥅𞤪𞤭 𞤐𞤢𞤲𞥆𞤢𞥄𞤲𞤺𞤫 𞤀𞤥𞤫𞤪𞤭𞤳𞤢𞥄,𞥘:𞥒𞥕 𞤇𞤎,𞥘:𞥒𞥕:𞥓𞥘 𞤇𞤎,𞥘:𞥒𞥕:𞥓𞥘 𞤇𞤎 𞤑𞤖𞤘-𞥔,𞥘:𞥒𞥕:𞥓𞥘 𞤇𞤎 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤕𞤫𞥅𞤯𞤵 𞤊𞤵𞤯𞤲𞤢𞥄𞤲𞤺𞤫𞥅𞤪𞤭 𞤐𞤢𞤲𞥆𞤢𞥄𞤲𞤺𞤫 𞤀𞤥𞤫𞤪𞤭𞤳𞤢𞥄
+ff-Adlm-NE,𞥐𞥓:𞥐𞥔,𞥐𞥓:𞥐𞥔:𞥐𞥕,𞥐𞥓:𞥐𞥔:𞥐𞥕 𞤑𞤖𞤘-𞥕,𞥐𞥓:𞥐𞥔:𞥐𞥕 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤖𞤢𞤱𞤪𞤵𞤲𞥋𞤣𞤫 𞤊𞤵𞤯𞤲𞤢𞥄𞤲𞤺𞤫𞥅𞤪𞤭 𞤐𞤢𞤲𞥆𞤢𞥄𞤲𞤺𞤫 𞤀𞤥𞤫𞤪𞤭𞤳𞤢𞥄,𞥒𞥐:𞥒𞥕,𞥒𞥐:𞥒𞥕:𞥓𞥘,𞥒𞥐:𞥒𞥕:𞥓𞥘 𞤑𞤖𞤘-𞥔,𞥒𞥐:𞥒𞥕:𞥓𞥘 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤕𞤫𞥅𞤯𞤵 𞤊𞤵𞤯𞤲𞤢𞥄𞤲𞤺𞤫𞥅𞤪𞤭 𞤐𞤢𞤲𞥆𞤢𞥄𞤲𞤺𞤫 𞤀𞤥𞤫𞤪𞤭𞤳𞤢𞥄
+ff-Adlm-NG,𞥐𞥓:𞥐𞥔,𞥐𞥓:𞥐𞥔:𞥐𞥕,𞥐𞥓:𞥐𞥔:𞥐𞥕 𞤑𞤖𞤘-𞥕,𞥐𞥓:𞥐𞥔:𞥐𞥕 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤖𞤢𞤱𞤪𞤵𞤲𞥋𞤣𞤫 𞤊𞤵𞤯𞤲𞤢𞥄𞤲𞤺𞤫𞥅𞤪𞤭 𞤐𞤢𞤲𞥆𞤢𞥄𞤲𞤺𞤫 𞤀𞤥𞤫𞤪𞤭𞤳𞤢𞥄,𞥒𞥐:𞥒𞥕,𞥒𞥐:𞥒𞥕:𞥓𞥘,𞥒𞥐:𞥒𞥕:𞥓𞥘 𞤑𞤖𞤘-𞥔,𞥒𞥐:𞥒𞥕:𞥓𞥘 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤕𞤫𞥅𞤯𞤵 𞤊𞤵𞤯𞤲𞤢𞥄𞤲𞤺𞤫𞥅𞤪𞤭 𞤐𞤢𞤲𞥆𞤢𞥄𞤲𞤺𞤫 𞤀𞤥𞤫𞤪𞤭𞤳𞤢𞥄
+ff-Adlm-SL,𞥓:𞥐𞥔 𞤀𞤎,𞥓:𞥐𞥔:𞥐𞥕 𞤀𞤎,𞥓:𞥐𞥔:𞥐𞥕 𞤀𞤎 𞤑𞤖𞤘-𞥕,𞥓:𞥐𞥔:𞥐𞥕 𞤀𞤎 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤖𞤢𞤱𞤪𞤵𞤲𞥋𞤣𞤫 𞤊𞤵𞤯𞤲𞤢𞥄𞤲𞤺𞤫𞥅𞤪𞤭 𞤐𞤢𞤲𞥆𞤢𞥄𞤲𞤺𞤫 𞤀𞤥𞤫𞤪𞤭𞤳𞤢𞥄,𞥘:𞥒𞥕 𞤇𞤎,𞥘:𞥒𞥕:𞥓𞥘 𞤇𞤎,𞥘:𞥒𞥕:𞥓𞥘 𞤇𞤎 𞤑𞤖𞤘-𞥔,𞥘:𞥒𞥕:𞥓𞥘 𞤇𞤎 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤕𞤫𞥅𞤯𞤵 𞤊𞤵𞤯𞤲𞤢𞥄𞤲𞤺𞤫𞥅𞤪𞤭 𞤐𞤢𞤲𞥆𞤢𞥄𞤲𞤺𞤫 𞤀𞤥𞤫𞤪𞤭𞤳𞤢𞥄
+ff-Adlm-SN,𞥐𞥓:𞥐𞥔,𞥐𞥓:𞥐𞥔:𞥐𞥕,𞥐𞥓:𞥐𞥔:𞥐𞥕 𞤑𞤖𞤘-𞥕,𞥐𞥓:𞥐𞥔:𞥐𞥕 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤖𞤢𞤱𞤪𞤵𞤲𞥋𞤣𞤫 𞤊𞤵𞤯𞤲𞤢𞥄𞤲𞤺𞤫𞥅𞤪𞤭 𞤐𞤢𞤲𞥆𞤢𞥄𞤲𞤺𞤫 𞤀𞤥𞤫𞤪𞤭𞤳𞤢𞥄,𞥒𞥐:𞥒𞥕,𞥒𞥐:𞥒𞥕:𞥓𞥘,𞥒𞥐:𞥒𞥕:𞥓𞥘 𞤑𞤖𞤘-𞥔,𞥒𞥐:𞥒𞥕:𞥓𞥘 𞤑𞤭𞤶𞤮𞥅𞤪𞤫 𞤕𞤫𞥅𞤯𞤵 𞤊𞤵𞤯𞤲𞤢𞥄𞤲𞤺𞤫𞥅𞤪𞤭 𞤐𞤢𞤲𞥆𞤢𞥄𞤲𞤺𞤫 𞤀𞤥𞤫𞤪𞤭𞤳𞤢𞥄
+ff-Latn,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ff-Latn-BF,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ff-Latn-CM,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ff-Latn-GH,3:04 subaka,3:04:05 subaka,3:04:05 subaka GMT-5,3:04:05 subaka GMT-05:00,8:25 kikiiɗe,8:25:38 kikiiɗe,8:25:38 kikiiɗe GMT-4,8:25:38 kikiiɗe GMT-04:00
+ff-Latn-GM,3:04 subaka,3:04:05 subaka,3:04:05 subaka GMT-5,3:04:05 subaka GMT-05:00,8:25 kikiiɗe,8:25:38 kikiiɗe,8:25:38 kikiiɗe GMT-4,8:25:38 kikiiɗe GMT-04:00
+ff-Latn-GN,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ff-Latn-GW,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ff-Latn-LR,3:04 subaka,3:04:05 subaka,3:04:05 subaka GMT-5,3:04:05 subaka GMT-05:00,8:25 kikiiɗe,8:25:38 kikiiɗe,8:25:38 kikiiɗe GMT-4,8:25:38 kikiiɗe GMT-04:00
+ff-Latn-MR,3:04 subaka,3:04:05 subaka,3:04:05 subaka GMT-5,3:04:05 subaka GMT-05:00,8:25 kikiiɗe,8:25:38 kikiiɗe,8:25:38 kikiiɗe GMT-4,8:25:38 kikiiɗe GMT-04:00
+ff-Latn-NE,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ff-Latn-NG,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ff-Latn-SL,3:04 subaka,3:04:05 subaka,3:04:05 subaka GMT-5,3:04:05 subaka GMT-05:00,8:25 kikiiɗe,8:25:38 kikiiɗe,8:25:38 kikiiɗe GMT-4,8:25:38 kikiiɗe GMT-04:00
+fi,3.04,3.04.05,3.04.05 UTC-5,3.04.05 Yhdysvaltain itäinen normaaliaika,20.25,20.25.38,20.25.38 UTC-4,20.25.38 Yhdysvaltain itäinen kesäaika
+fil,3:04 AM,3:04:05 AM,3:04:05 AM GMT-5,3:04:05 AM Standard na Oras sa Silangan ng Hilangang Amerika,8:25 PM,8:25:38 PM,8:25:38 PM GMT-4,8:25:38 PM Daylight na Oras sa Silangan ng Hilagang Amerika
+fo,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern vanlig tíð,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern summartíð
+fo-DK,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern vanlig tíð,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern summartíð
+fr,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+fr-BE,03:04,03:04:05,03:04:05 UTC−5,3 h 04 min 05 s heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20 h 25 min 38 s heure d’été de l’Est nord-américain
+fr-BF,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+fr-BI,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+fr-BJ,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+fr-BL,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+fr-CA,03 h 04,03 h 04 min 05 s,03 h 04 min 05 s HNE,03 h 04 min 05 s heure normale de l’Est,20 h 25,20 h 25 min 38 s,20 h 25 min 38 s HAE,20 h 25 min 38 s heure avancée de l’Est
+fr-CD,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+fr-CF,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+fr-CG,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+fr-CH,03:04,03:04:05,03:04:05 UTC−5,03.04:05 h heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20.25:38 h heure d’été de l’Est nord-américain
+fr-CI,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+fr-CM,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+fr-DJ,3:04 AM,3:04:05 AM,3:04:05 AM UTC−5,3:04:05 AM heure normale de l’Est nord-américain,8:25 PM,8:25:38 PM,8:25:38 PM UTC−4,8:25:38 PM heure d’été de l’Est nord-américain
+fr-DZ,3:04 AM,3:04:05 AM,3:04:05 AM UTC−5,3:04:05 AM heure normale de l’Est nord-américain,8:25 PM,8:25:38 PM,8:25:38 PM UTC−4,8:25:38 PM heure d’été de l’Est nord-américain
+fr-GA,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+fr-GF,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+fr-GN,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+fr-GP,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+fr-GQ,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+fr-HT,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+fr-KM,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+fr-LU,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+fr-MA,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+fr-MC,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+fr-MF,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+fr-MG,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+fr-ML,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+fr-MQ,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+fr-MR,3:04 AM,3:04:05 AM,3:04:05 AM UTC−5,3:04:05 AM heure normale de l’Est nord-américain,8:25 PM,8:25:38 PM,8:25:38 PM UTC−4,8:25:38 PM heure d’été de l’Est nord-américain
+fr-MU,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+fr-NC,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+fr-NE,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+fr-PF,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+fr-PM,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+fr-RE,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+fr-RW,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+fr-SC,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+fr-SN,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+fr-SY,3:04 AM,3:04:05 AM,3:04:05 AM UTC−5,3:04:05 AM heure normale de l’Est nord-américain,8:25 PM,8:25:38 PM,8:25:38 PM UTC−4,8:25:38 PM heure d’été de l’Est nord-américain
+fr-TD,3:04 AM,3:04:05 AM,3:04:05 AM UTC−5,3:04:05 AM heure normale de l’Est nord-américain,8:25 PM,8:25:38 PM,8:25:38 PM UTC−4,8:25:38 PM heure d’été de l’Est nord-américain
+fr-TG,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+fr-TN,3:04 AM,3:04:05 AM,3:04:05 AM UTC−5,3:04:05 AM heure normale de l’Est nord-américain,8:25 PM,8:25:38 PM,8:25:38 PM UTC−4,8:25:38 PM heure d’été de l’Est nord-américain
+fr-VU,3:04 AM,3:04:05 AM,3:04:05 AM UTC−5,3:04:05 AM heure normale de l’Est nord-américain,8:25 PM,8:25:38 PM,8:25:38 PM UTC−4,8:25:38 PM heure d’été de l’Est nord-américain
+fr-WF,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+fr-YT,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+frr,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+fur,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+fy,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern-standerttiid,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern-simmertiid
+ga,03:04,03:04:05,03:04:05 MAG-5,03:04:05 Am Caighdeánach Oirthearach Mheiriceá Thuaidh,20:25,20:25:38,20:25:38 MAG-4,20:25:38 Am Samhraidh Oirthearach Mheiriceá Thuaidh
+ga-GB,03:04,03:04:05,03:04:05 MAG-5,03:04:05 Am Caighdeánach Oirthearach Mheiriceá Thuaidh,20:25,20:25:38,20:25:38 MAG-4,20:25:38 Am Samhraidh Oirthearach Mheiriceá Thuaidh
+gaa,3:04 AM,3:04:05 AM,3:04:05 AM GMT-5,3:04:05 AM GMT-05:00,8:25 PM,8:25:38 PM,8:25:38 PM GMT-4,8:25:38 PM GMT-04:00
+gd,03:04,03:04:05,03:04:05 EST,03:04:05 Bun-àm Aimeireaga an Ear,20:25,20:25:38,20:25:38 EDT,20:25:38 Tìde samhraidh Aimeireaga an Ear
+gez,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+gez-ER,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+gl,03:04,03:04:05,03:04:05 GMT-5,"03:04:05 hora estándar do leste, América do Norte",20:25,20:25:38,20:25:38 GMT-4,"20:25:38 hora de verán do leste, América do Norte"
+gn,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+gsw,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+gsw-FR,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+gsw-LI,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+gu,03:04 AM,03:04:05 AM,03:04:05 AM GMT-5,03:04:05 AM ઉત્તર અમેરિકન પૂર્વી માનક સમય,08:25 PM,08:25:38 PM,08:25:38 PM GMT-4,08:25:38 PM ઉત્તર અમેરિકન પૂર્વી દિવસ સમય
+guz,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+gv,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ha,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Tsayayyen Lokacin Gabas dake Arewacin Amurika,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Lokacin Rana ta Gabas dake Arewacin Amurika
+ha-Arab,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ha-Arab-SD,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ha-GH,3:04 SF,3:04:05 SF,3:04:05 SF GMT-5,3:04:05 SF Tsayayyen Lokacin Gabas dake Arewacin Amurika,8:25 YM,8:25:38 YM,8:25:38 YM GMT-4,8:25:38 YM Lokacin Rana ta Gabas dake Arewacin Amurika
+ha-NE,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Tsayayyen Lokacin Gabas dake Arewacin Amurika,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Lokacin Rana ta Gabas dake Arewacin Amurika
+haw,3:04 AM,3:04:05 AM,3:04:05 AM GMT-5,3:04:05 AM GMT-05:00,8:25 PM,8:25:38 PM,8:25:38 PM GMT-4,8:25:38 PM GMT-04:00
+he,3:04,3:04:05,3:04:05 GMT-5‎‎,3:04:05 שעון החוף המזרחי (חורף),20:25,20:25:38,20:25:38 GMT-4‎‎,20:25:38 שעון החוף המזרחי (קיץ)
+hi,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am उत्तरी अमेरिकी पूर्वी मानक समय,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm उत्तरी अमेरिकी पूर्वी डेलाइट समय
+hi-Latn,3:04 AM,3:04:05 AM,3:04:05 AM GMT-5,3:04:05 AM North America Eastern Standard Time,8:25 PM,8:25:38 PM,8:25:38 PM GMT-4,8:25:38 PM North America Eastern Daylight Time
+hnj,𞅀𞅃:𞅀𞅄,𞅀𞅃:𞅀𞅄:𞅀𞅅,𞅀𞅃:𞅀𞅄:𞅀𞅅 GMT-𞅅,𞅀𞅃:𞅀𞅄:𞅀𞅅 GMT-𞅀𞅅:𞅀𞅀,𞅂𞅀:𞅂𞅅,𞅂𞅀:𞅂𞅅:𞅃𞅈,𞅂𞅀:𞅂𞅅:𞅃𞅈 GMT-𞅄,𞅂𞅀:𞅂𞅅:𞅃𞅈 GMT-𞅀𞅄:𞅀𞅀
+hnj-Hmnp,𞅀𞅃:𞅀𞅄,𞅀𞅃:𞅀𞅄:𞅀𞅅,𞅀𞅃:𞅀𞅄:𞅀𞅅 GMT-𞅅,𞅀𞅃:𞅀𞅄:𞅀𞅅 GMT-𞅀𞅅:𞅀𞅀,𞅂𞅀:𞅂𞅅,𞅂𞅀:𞅂𞅅:𞅃𞅈,𞅂𞅀:𞅂𞅅:𞅃𞅈 GMT-𞅄,𞅂𞅀:𞅂𞅅:𞅃𞅈 GMT-𞅀𞅄:𞅀𞅀
+hr,03:04,03:04:05,03:04:05 GMT -5,03:04:05 (istočno standardno vrijeme),20:25,20:25:38,20:25:38 GMT -4,20:25:38 (istočno ljetno vrijeme)
+hr-BA,03:04,03:04:05,03:04:05 GMT -5,03:04:05 (istočno standardno vrijeme),20:25,20:25:38,20:25:38 GMT -4,20:25:38 (istočno ljetno vrijeme)
+hsb,3:04 hodź.,3:04:05,3:04:05 GMT-5,3:04:05 sewjeroameriski wuchodny standardny čas,20:25 hodź.,20:25:38,20:25:38 GMT-4,20:25:38 sewjeroameriski wuchodny lětni čas
+ht,03:04,03:04:05,03:04:05 UTC−5,03:04:05 heure normale de l’Est nord-américain,20:25,20:25:38,20:25:38 UTC−4,20:25:38 heure d’été de l’Est nord-américain
+hu,3:04,3:04:05,3:04:05 GMT-5,3:04:05 keleti államokbeli zónaidő,20:25,20:25:38,20:25:38 GMT-4,20:25:38 keleti államokbeli nyári idő
+hy,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Արևելյան Ամերիկայի ստանդարտ ժամանակ,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Արևելյան Ամերիկայի ամառային ժամանակ
+ia,03:04,03:04:05,03:04:05 GMT-5,03:04:05 hora normal del est,20:25,20:25:38,20:25:38 GMT-4,20:25:38 hora estive del est
+id,03.04,03.04.05,03.04.05 EST,03.04.05 Waktu Standar Timur,20.25,20.25.38,20.25.38 EDT,20.25.38 Waktu Musim Panas Timur
+ie,03:04,03:04:05,03:04:05 TMG-5,03:04:05 TMG-05:00,20:25,20:25:38,20:25:38 TMG-4,20:25:38 TMG-04:00
+ig,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Oge Izugbe Mpaghara Ọwụwa Anyanwụ,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Oge Ihe Mpaghara Ọwụwa Anyanwụ
+ii,03:04,03:04:05,03:04:05 ꋧꃅꎕꏦꄮꈉ-5,03:04:05 ꋧꃅꎕꏦꄮꈉ-05:00,20:25,20:25:38,20:25:38 ꋧꃅꎕꏦꄮꈉ-4,20:25:38 ꋧꃅꎕꏦꄮꈉ-04:00
+io,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+is,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Staðaltími í austurhluta Bandaríkjanna og Kanada,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Sumartími í austurhluta Bandaríkjanna og Kanada
+it,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Ora standard orientale USA,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Ora legale orientale USA
+it-CH,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Ora standard orientale USA,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Ora legale orientale USA
+it-SM,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Ora standard orientale USA,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Ora legale orientale USA
+it-VA,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Ora standard orientale USA,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Ora legale orientale USA
+iu,3:04 AM,3:04:05 AM,3:04:05 AM GMT-5,3:04:05 AM GMT-05:00,8:25 PM,8:25:38 PM,8:25:38 PM GMT-4,8:25:38 PM GMT-04:00
+iu-Latn,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ja,3:04,3:04:05,3:04:05 GMT-5,3時04分05秒 米国東部標準時,20:25,20:25:38,20:25:38 GMT-4,20時25分38秒 米国東部夏時間
+jbo,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+jgo,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+jmc,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+jv,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Wektu Standar sisih Wetan,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Wektu Ketigo sisih Wetah
+ka,03:04,03:04:05,03:04:05 GMT-5,03:04:05 ჩრდილოეთ ამერიკის აღმოსავლეთის სტანდარტული დრო,20:25,20:25:38,20:25:38 GMT-4,20:25:38 ჩრდილოეთ ამერიკის აღმოსავლეთის ზაფხულის დრო
+kaa,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+kaa-Cyrl,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+kaa-Latn,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+kab,3:04 n tufat,3:04:05 n tufat,3:04:05 n tufat GMT-5,3:04:05 n tufat GMT-05:00,8:25 n tmeddit,8:25:38 n tmeddit,8:25:38 n tmeddit GMT-4,8:25:38 n tmeddit GMT-04:00
+kaj,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+kam,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+kcg,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+kde,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+kea,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Ora Padron Oriental,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Ora di Veron Oriental
+kek,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ken,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+kgp,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Óra Pã Rãjur tá,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Rỹ Kã óra Rãjur tá
+khq,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ki,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+kk,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Солтүстік Америка стандартты шығыс уақыты,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Солтүстік Америка жазғы шығыс уақыты
+kk-Arab,03:04,03:04:05,03:04:05 GMT-5,03:04:05 سولتۇستىك امەريكا ستاندارتتى شىعىس ۋاقىتى,20:25,20:25:38,20:25:38 GMT-4,20:25:38 سولتۇستىك امەريكا جازعى شىعىس ۋاقىتى
+kk-Cyrl,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Солтүстік Америка стандартты шығыс уақыты,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Солтүстік Америка жазғы шығыс уақыты
+kk-KZ,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Солтүстік Америка стандартты шығыс уақыты,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Солтүстік Америка жазғы шығыс уақыты
+kkj,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+kl,03.04,03.04.05,03.04.05 GMT-5,03.04.05 GMT-05:00,20.25,20.25.38,20.25.38 GMT-4,20.25.38 GMT-04:00
+kln,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+km,3:04 AM,3:04:05 AM,3:04:05 AM ម៉ោង​សកល -5,3:04:05 AM ម៉ោងស្តង់ដារនៅទ្វីបអាមេរិកខាងជើងភាគខាងកើត,8:25 PM,8:25:38 PM,8:25:38 PM ម៉ោង​សកល -4,8:25:38 PM ម៉ោងពេលថ្ងៃនៅទ្វីបអាមេរិកខាងជើងភាគខាងកើត
+kn,03:04 AM,03:04:05 AM,03:04:05 AM GMT-5,03:04:05 AM ಉತ್ತರ ಅಮೆರಿಕದ ಪೂರ್ವದ ಪ್ರಮಾಣಿತ ಸಮಯ,08:25 PM,08:25:38 PM,08:25:38 PM GMT-4,08:25:38 PM ಉತ್ತರ ಅಮೆರಿಕದ ಪೂರ್ವದ ದಿನದ ಸಮಯ
+ko,오전 3:04,오전 3:04:05,오전 3시 4분 5초 GMT-5,오전 3시 4분 5초 미 동부 표준시,오후 8:25,오후 8:25:38,오후 8시 25분 38초 GMT-4,오후 8시 25분 38초 미 동부 하계 표준시
+ko-CN,03:04,03:04:05,GMT-5 03:04:05,미 동부 표준시 03:04:05,20:25,20:25:38,GMT-4 20:25:38,미 동부 하계 표준시 20:25:38
+ko-KP,오전 3:04,오전 3:04:05,오전 3시 4분 5초 GMT-5,오전 3시 4분 5초 미 동부 표준시,오후 8:25,오후 8:25:38,오후 8시 25분 38초 GMT-4,오후 8시 25분 38초 미 동부 하계 표준시
+kok,3:04 AM,3:04:05 AM,3:04:05 AM GMT-5,3:04:05 AM उदेंत प्रमाणित वेळ,8:25 PM,8:25:38 PM,8:25:38 PM GMT-4,8:25:38 PM उदेंत डेलायट वेळ
+kok-Deva,3:04 AM,3:04:05 AM,3:04:05 AM GMT-5,3:04:05 AM उदेंत प्रमाणित वेळ,8:25 PM,8:25:38 PM,8:25:38 PM GMT-4,8:25:38 PM उदेंत डेलायट वेळ
+kok-Latn,AM 3:04,AM 3:04:05,AM 3:04:05 GMT-5,AM 3:04:05 GMT-05:00,PM 8:25,PM 8:25:38,PM 8:25:38 GMT-4,PM 8:25:38 GMT-04:00
+kpe,3:04 AM,3:04:05 AM,3:04:05 AM GMT-5,3:04:05 AM GMT-05:00,8:25 PM,8:25:38 PM,8:25:38 PM GMT-4,8:25:38 PM GMT-04:00
+kpe-GN,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ks,۳:۰۴ AM,۳:۰۴:۰۵ AM,۳:۰۴:۰۵ AM GMT-۵,۳:۰۴:۰۵ AM مشرقی سٹینڑاڑ ٹایِم,۸:۲۵ PM,۸:۲۵:۳۸ PM,۸:۲۵:۳۸ PM GMT-۴,۸:۲۵:۳۸ PM مشرقی ڈےلایِٔٹ ٹایِم
+ks-Arab,۳:۰۴ AM,۳:۰۴:۰۵ AM,۳:۰۴:۰۵ AM GMT-۵,۳:۰۴:۰۵ AM مشرقی سٹینڑاڑ ٹایِم,۸:۲۵ PM,۸:۲۵:۳۸ PM,۸:۲۵:۳۸ PM GMT-۴,۸:۲۵:۳۸ PM مشرقی ڈےلایِٔٹ ٹایِم
+ks-Deva,AM 3:04,AM 3:04:05,AM 3:04:05 जी एम टी -5,AM 3:04:05 मशरिकी स्टैन्डर्ड वख,PM 8:25,PM 8:25:38,PM 8:25:38 जी एम टी -4,PM 8:25:38 मशरिकी डे लाइट वख
+ksb,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ksf,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ksh,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ku,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Saeta Standard a Rojhilat ya Amerîkaya Bakur,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Saeta Havînê ya Rojhilat ya Amerîkaya Bakur
+ku-Arab,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ku-Arab-IR,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ku-Latn,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Saeta Standard a Rojhilat ya Amerîkaya Bakur,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Saeta Havînê ya Rojhilat ya Amerîkaya Bakur
+ku-Latn-IQ,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Saeta Standard a Rojhilat ya Amerîkaya Bakur,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Saeta Havînê ya Rojhilat ya Amerîkaya Bakur
+ku-Latn-SY,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Saeta Standard a Rojhilat ya Amerîkaya Bakur,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Saeta Havînê ya Rojhilat ya Amerîkaya Bakur
+ku-TR,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Saeta Standard a Rojhilat ya Amerîkaya Bakur,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Saeta Havînê ya Rojhilat ya Amerîkaya Bakur
+kw,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+kxv,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am veḍahapu mananka belā,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm veḍahapu ḍelaaiṭ belā
+kxv-Deva,3:04 ए एम,3:04:05 ए एम,3:04:05 ए एम GMT-5,3:04:05 ए एम वेड़ा हॉपु मानांकॉ बेला,8:25 पी एम,8:25:38 पी एम,8:25:38 पी एम GMT-4,8:25:38 पी एम वेड़ा हॉपु डेलाइट बेला
+kxv-Latn,3:04 am,3:04:05 am,3:04:05 am GMT-5,3:04:05 am veḍahapu mananka belā,8:25 pm,8:25:38 pm,8:25:38 pm GMT-4,8:25:38 pm veḍahapu ḍelaaiṭ belā
+kxv-Orya,3:04 ଏ ଏମ,3:04:05 ଏ ଏମ,3:04:05 ଏ ଏମ GMT-5,3:04:05 ଏ ଏମ ୱେଡ଼ାହପୁ ଜାଗାତି ମାନାଙ୍କ ବେଲା,8:25 ପି ଏମ,8:25:38 ପି ଏମ,8:25:38 ପି ଏମ GMT-4,8:25:38 ପି ଏମ ୱେଡ଼ାହପୁ ଜାଗାତି ଡେଲାଇଟ୍ ବେଲା
+kxv-Telu,3:04 ఎ ఎమ్,3:04:05 ఎ ఎమ్,3:04:05 ఎ ఎమ్ GMT-5,3:04:05 ఎ ఎమ్ తూర్పు ప్రామాణిక సమయం,8:25 పి ఎమ్,8:25:38 పి ఎమ్,8:25:38 పి ఎమ్ GMT-4,8:25:38 పి ఎమ్ తూర్పు పగటి వెలుతురు సమయం
+ky,03:04,03:04:05,03:04:05 GMT-5,"03:04:05 Түндүк Америка, чыгыш кышкы убактысы",20:25,20:25:38,20:25:38 GMT-4,"20:25:38 Түндүк Америка, чыгыш жайкы убактысы"
+la,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+lag,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+lb,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Nordamerikanesch Ostküsten-Normalzäit,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Nordamerikanesch Ostküsten-Summerzäit
+lg,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+lij,03:04,03:04:05,03:04:05 UTC−5,03:04:05 UTC−05:00,20:25,20:25:38,20:25:38 UTC−4,20:25:38 UTC−04:00
+lkt,3:04 AM,3:04:05 AM,3:04:05 AM GMT-5,3:04:05 AM GMT-05:00,8:25 PM,8:25:38 PM,8:25:38 PM GMT-4,8:25:38 PM GMT-04:00
+lld,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Ora standard dl’America dl Nord orientala,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Ora da d’isté dl’America dl Nord orientala
+lmo,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ln,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ln-AO,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ln-CF,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ln-CG,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+lo,3:04,3:04:05,3 ໂມງ 4 ນາທີ 05 ວິນາທີ GMT-5,3 ໂມງ 4 ນາທີ 05 ວິນາທີ ເວລາມາດຕະຖານຕາເວັນອອກ,20:25,20:25:38,20 ໂມງ 25 ນາທີ 38 ວິນາທີ GMT-4,20 ໂມງ 25 ນາທີ 38 ວິນາທີ ເວລາກາງເວັນຕາເວັນອອກ
+lrc,۰۳:۰۴,۰۳:۰۴:۰۵,۰۳:۰۴:۰۵ GMT-۵,۰۳:۰۴:۰۵ GMT-۰۵:۰۰,۲۰:۲۵,۲۰:۲۵:۳۸,۲۰:۲۵:۳۸ GMT-۴,۲۰:۲۵:۳۸ GMT-۰۴:۰۰
+lrc-IQ,۳:۰۴ AM,۳:۰۴:۰۵ AM,۳:۰۴:۰۵ AM GMT-۵,۳:۰۴:۰۵ AM GMT-۰۵:۰۰,۸:۲۵ PM,۸:۲۵:۳۸ PM,۸:۲۵:۳۸ PM GMT-۴,۸:۲۵:۳۸ PM GMT-۰۴:۰۰
+lt,03:04,03:04:05,03:04:05 GMT−5,03:04:05 Šiaurės Amerikos rytų žiemos laikas,20:25,20:25:38,20:25:38 GMT−4,20:25:38 Šiaurės Amerikos rytų vasaros laikas
+ltg,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+lu,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+luo,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+luy,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+lv,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Austrumu ziemas laiks,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Austrumu vasaras laiks
+lzz,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+mai,3:04 भोर,3:04:05 भोर,3:04:05 भोर जीएमटी-5,3:04:05 भोर उत्तरी अमेरिकी पूर्वी मानक समय,8:25 सांझ,8:25:38 सांझ,8:25:38 सांझ जीएमटी-4,8:25:38 सांझ उत्तरी अमेरिकी पूर्वी डेलाइट समय
+mas,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+mas-TZ,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+mdf,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+mer,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+mfe,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+mg,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+mgh,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+mgo,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+mhn,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+mi,3:04 AM,3:04:05 AM,3:04:05 AM GMT-5,3:04:05 AM Wā Arowhānui Rāwhiti,8:25 PM,8:25:38 PM,8:25:38 PM GMT-4,8:25:38 PM Wā Awatea Rāwhiti
+mic,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+mk,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Источно стандардно време во Северна Америка,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Источно летно сметање на времето во Северна Америка
+ml,3:04 AM,3:04:05 AM,ജിഎംടി-5 3:04:05 AM,ഈസ്റ്റേൺ സ്റ്റാൻഡേർഡ് സമയം 3:04:05 AM,8:25 PM,8:25:38 PM,ജിഎംടി-4 8:25:38 PM,ഈസ്റ്റേൺ ഡേലൈറ്റ് സമയം 8:25:38 PM
+mn,03:04,03:04:05,03:04:05 (GMT-5),03:04:05 (Зүүн эргийн стандарт цаг),20:25,20:25:38,20:25:38 (GMT-4),20:25:38 (Зүүн эргийн зуны цаг)
+mn-Mong,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+mn-Mong-MN,03:04,03:04:05,03:04:05 (GMT -5),03:04:05 (ᠵᠡᠭᠥᠨ ᠡᠷᠭᠡ ᠎ᠢᠢᠨ ᠰᠲ᠋ᠠᠨ᠋ᠳᠠᠷᠳ᠋ ᠴᠠᠭ),20:25,20:25:38,20:25:38 (GMT -4),20:25:38 (ᠵᠡᠭᠥᠨ ᠡᠷᠭᠡ ᠎ᠢᠢᠨ ᠵᠣᠨ ᠎᠎᠎ᠤ ᠴᠠᠭ)
+mni,৩:০৪ নুমাং,৩:০৪:০৫ নুমাং,৩:০৪:০৫ নুমাং জি এম টি -৫,৩:০৪:০৫ নুমাং নোর্থ অমেরিকান ইষ্টর্ন ষ্টেন্দর্দ টাইম,৮:২৫ PM,৮:২৫:৩৮ PM,৮:২৫:৩৮ PM জি এম টি -৪,৮:২৫:৩৮ PM নোর্থ অমেরিকান ইষ্টর্ন দেলাইট টাইম
+mni-Beng,৩:০৪ নুমাং,৩:০৪:০৫ নুমাং,৩:০৪:০৫ নুমাং জি এম টি -৫,৩:০৪:০৫ নুমাং নোর্থ অমেরিকান ইষ্টর্ন ষ্টেন্দর্দ টাইম,৮:২৫ PM,৮:২৫:৩৮ PM,৮:২৫:৩৮ PM জি এম টি -৪,৮:২৫:৩৮ PM নোর্থ অমেরিকান ইষ্টর্ন দেলাইট টাইম
+mni-Mtei,꯰꯳:꯰꯴,꯰꯳:꯰꯴:꯰꯵,꯰꯳:꯰꯴:꯰꯵ GMT-꯵,꯰꯳:꯰꯴:꯰꯵ GMT-꯰꯵:꯰꯰,꯲꯰:꯲꯵,꯲꯰:꯲꯵:꯳꯸,꯲꯰:꯲꯵:꯳꯸ GMT-꯴,꯲꯰:꯲꯵:꯳꯸ GMT-꯰꯴:꯰꯰
+moh,3:04 AM,3:04:05 AM,3:04:05 AM GMT-5,3:04:05 AM GMT-05:00,8:25 PM,8:25:38 PM,8:25:38 PM GMT-4,8:25:38 PM GMT-04:00
+mr,३:०४ AM,३:०४:०५ AM,३:०४:०५ AM [GMT]-५,३:०४:०५ AM पौर्वात्य प्रमाण वेळ,८:२५ PM,८:२५:३८ PM,८:२५:३८ PM [GMT]-४,८:२५:३८ PM पौर्वात्य सूर्यप्रकाश वेळ
+ms,3:04 PG,3:04:05 PG,3:04:05 PG GMT-5,3:04:05 PG Waktu Piawai Timur,8:25 PTG,8:25:38 PTG,8:25:38 PTG GMT-4,8:25:38 PTG Waktu Siang Timur
+ms-Arab,3:04 AM,3:04:05 AM,3:04:05 AM GMT-5,3:04:05 AM GMT-05:00,8:25 PM,8:25:38 PM,8:25:38 PM GMT-4,8:25:38 PM GMT-04:00
+ms-Arab-BN,3:04 AM,3:04:05 AM,3:04:05 AM GMT-5,3:04:05 AM GMT-05:00,8:25 PM,8:25:38 PM,8:25:38 PM GMT-4,8:25:38 PM GMT-04:00
+ms-BN,3:04 PG,3:04:05 PG,3:04:05 PG GMT-5,3:04:05 PG Waktu Piawai Timur,8:25 PTG,8:25:38 PTG,8:25:38 PTG GMT-4,8:25:38 PTG Waktu Siang Timur
+ms-ID,03.04,03.04.05,03.04.05 GMT-5,03.04.05 Waktu Piawai Timur,20.25,20.25.38,20.25.38 GMT-4,20.25.38 Waktu Siang Timur
+ms-SG,3:04 PG,3:04:05 PG,3:04:05 PG GMT-5,3:04:05 PG Waktu Piawai Timur,8:25 PTG,8:25:38 PTG,8:25:38 PTG GMT-4,8:25:38 PTG Waktu Siang Timur
+mt,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+mua,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+mus,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+mww,𞅀𞅃:𞅀𞅄,𞅀𞅃:𞅀𞅄:𞅀𞅅,𞅀𞅃:𞅀𞅄:𞅀𞅅 GMT-𞅅,𞅀𞅃:𞅀𞅄:𞅀𞅅 GMT-𞅀𞅅:𞅀𞅀,𞅂𞅀:𞅂𞅅,𞅂𞅀:𞅂𞅅:𞅃𞅈,𞅂𞅀:𞅂𞅅:𞅃𞅈 GMT-𞅄,𞅂𞅀:𞅂𞅅:𞅃𞅈 GMT-𞅀𞅄:𞅀𞅀
+mww-Hmnp,𞅀𞅃:𞅀𞅄,𞅀𞅃:𞅀𞅄:𞅀𞅅,𞅀𞅃:𞅀𞅄:𞅀𞅅 GMT-𞅅,𞅀𞅃:𞅀𞅄:𞅀𞅅 GMT-𞅀𞅅:𞅀𞅀,𞅂𞅀:𞅂𞅅,𞅂𞅀:𞅂𞅅:𞅃𞅈,𞅂𞅀:𞅂𞅅:𞅃𞅈 GMT-𞅄,𞅂𞅀:𞅂𞅅:𞅃𞅈 GMT-𞅀𞅄:𞅀𞅀
+my,၃:၀၄,၃:၀၄:၀၅,GMT-၅ ၀၃:၀၄:၀၅,အရှေ့ပိုင်းစံတော်ချိန် ၀၃:၀၄:၀၅,၂၀:၂၅,၂၀:၂၅:၃၈,GMT-၄ ၂၀:၂၅:၃၈,အရှေ့ပိုင်း နွေရာသီစံတော်ချိန် ၂၀:၂၅:၃၈
+myv,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+mzn,۰۳:۰۴,۰۳:۰۴:۰۵,۰۳:۰۴:۰۵ GMT-۵,۰۳:۰۴:۰۵ GMT-۰۵:۰۰,۲۰:۲۵,۲۰:۲۵:۳۸,۲۰:۲۵:۳۸ GMT-۴,۲۰:۲۵:۳۸ GMT-۰۴:۰۰
+naq,3:04 ǁgoagas,3:04:05 ǁgoagas,3:04:05 ǁgoagas GMT-5,3:04:05 ǁgoagas GMT-05:00,8:25 ǃuias,8:25:38 ǃuias,8:25:38 ǃuias GMT-4,8:25:38 ǃuias GMT-04:00
+nb,03:04,03:04:05,03:04:05 EST,03:04:05 normaltid for den nordamerikanske østkysten,20:25,20:25:38,20:25:38 EDT,20:25:38 sommertid for den nordamerikanske østkysten
+nb-SJ,03:04,03:04:05,03:04:05 EST,03:04:05 normaltid for den nordamerikanske østkysten,20:25,20:25:38,20:25:38 EDT,20:25:38 sommertid for den nordamerikanske østkysten
+nd,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+nds,03:04,03:04:05,03:04:05 UTC-5,03:04:05 UTC-05.00,20:25,20:25:38,20:25:38 UTC-4,20:25:38 UTC-04.00
+nds-NL,03:04,03:04:05,03:04:05 UTC-5,03:04:05 UTC-05.00,20:25,20:25:38,20:25:38 UTC-4,20:25:38 UTC-04.00
+ne,०३:०४,०३:०४:०५,०३:०४:०५ GMT-५,०३:०४:०५ पूर्वी मानक समय,२०:२५,२०:२५:३८,२०:२५:३८ GMT-४,२०:२५:३८ पूर्वी दिवा समय
+ne-IN,३:०४ पूर्वाह्न,३:०४:०५ पूर्वाह्न,३:०४:०५ पूर्वाह्न GMT-५,३:०४:०५ पूर्वाह्न पूर्वी मानक समय,८:२५ अपराह्न,८:२५:३८ अपराह्न,८:२५:३८ अपराह्न GMT-४,८:२५:३८ अपराह्न पूर्वी दिवा समय
+nl,03:04,03:04:05,03:04:05 EST,03:04:05 Eastern-standaardtijd,20:25,20:25:38,20:25:38 EDT,20:25:38 Eastern-zomertijd
+nl-AW,03:04,03:04:05,03:04:05 EST,03:04:05 Eastern-standaardtijd,20:25,20:25:38,20:25:38 EDT,20:25:38 Eastern-zomertijd
+nl-BE,03:04,03:04:05,03:04:05 EST,03:04:05 Eastern-standaardtijd,20:25,20:25:38,20:25:38 EDT,20:25:38 Eastern-zomertijd
+nl-BQ,03:04,03:04:05,03:04:05 EST,03:04:05 Eastern-standaardtijd,20:25,20:25:38,20:25:38 EDT,20:25:38 Eastern-zomertijd
+nl-CW,03:04,03:04:05,03:04:05 EST,03:04:05 Eastern-standaardtijd,20:25,20:25:38,20:25:38 EDT,20:25:38 Eastern-zomertijd
+nl-SR,03:04,03:04:05,03:04:05 EST,03:04:05 Eastern-standaardtijd,20:25,20:25:38,20:25:38 EDT,20:25:38 Eastern-zomertijd
+nl-SX,03:04,03:04:05,03:04:05 EST,03:04:05 Eastern-standaardtijd,20:25,20:25:38,20:25:38 EDT,20:25:38 Eastern-zomertijd
+nmg,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+nn,03:04,03:04:05,03:04:05 EST,03:04:05 normaltid for den nordamerikanske austkysten,20:25,20:25:38,20:25:38 EDT,20:25:38 sommartid for den nordamerikanske austkysten
+nnh,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+no,03:04,03:04:05,03:04:05 EST,03:04:05 normaltid for den nordamerikanske østkysten,20:25,20:25:38,20:25:38 EDT,20:25:38 sommertid for den nordamerikanske østkysten
+nqo,߀߃:߀߄,߀߃:߀߄:߀߅,߀߃:߀߄:߀߅ ߜ߭ߕߖ-߅,߀߃:߀߄:߀߅ ߞߐ߰ߘߎ߰ ߊߡߋߙߌߞߌ߬ ߕߟߋ߬ߓߐ ߕߎ߬ߡߘߊ߬ ߛߎߡߊ߲ߘߊ߲ߕߊ,߂߀:߂߅,߂߀:߂߅:߃߈,߂߀:߂߅:߃߈ ߜ߭ߕߖ-߄,߂߀:߂߅:߃߈ ߞߐ߰ߘߎ߰ ߊߡߋߙߌߞߌ߬ ߕߟߋ߬ߡߊ߬ ߕߎߡߘߊ
+nr,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+nso,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+nus,3:04 RW,3:04:05 RW,GMT-5 3:04:05 RW,GMT-05:00 3:04:05 RW,8:25 TŊ,8:25:38 TŊ,GMT-4 8:25:38 TŊ,GMT-04:00 8:25:38 TŊ
+nv,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ny,3:04 AM,3:04:05 AM,3:04:05 AM GMT-5,3:04:05 AM GMT-05:00,8:25 PM,8:25:38 PM,8:25:38 PM GMT-4,8:25:38 PM GMT-04:00
+nyn,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+oc,03:04,03:04:05,03:04:05 UTC-5,03:04:05 UTC-05:00,20:25,20:25:38,20:25:38 UTC-4,20:25:38 UTC-04:00
+oc-ES,03:04,03:04:05,03:04:05 UTC-5,03:04:05 UTC-05:00,20:25,20:25:38,20:25:38 UTC-4,20:25:38 UTC-04:00
+oka,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+oka-US,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+om,3:04 WD,3:04:05 WD,3:04:05 WD EST,3:04:05 WD Sa’aatii Istaandaardii Bahaa,8:25 WB,8:25:38 WB,8:25:38 WB EDT,8:25:38 WB Sa’aatii Guyyaa Bahaa
+om-KE,03:04,03:04:05,03:04:05 EST,03:04:05 Sa’aatii Istaandaardii Bahaa,20:25,20:25:38,20:25:38 EDT,20:25:38 Sa’aatii Guyyaa Bahaa
+or,3:04 AM,3:04:05 AM,3:04:05 AM GMT-5,3:04:05 AM ପୂର୍ବାଞ୍ଚଳ ମାନାଙ୍କ ସମୟ,8:25 PM,8:25:38 PM,8:25:38 PM GMT-4,8:25:38 PM ପୂର୍ବାଞ୍ଚଳ ଦିବାଲୋକ ସମୟ
+os,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+os-RU,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+osa,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+pa,3:04 AM,3:04:05 AM,3:04:05 AM GMT-5,3:04:05 AM ਉੱਤਰੀ ਅਮਰੀਕੀ ਪੂਰਬੀ ਮਿਆਰੀ ਵੇਲਾ,8:25 PM,8:25:38 PM,8:25:38 PM GMT-4,8:25:38 PM ਉੱਤਰੀ ਅਮਰੀਕੀ ਪੂਰਬੀ ਪ੍ਰਕਾਸ਼ ਵੇਲਾ
+pa-Arab,۳:۰۴ AM,۳:۰۴:۰۵ AM,۳:۰۴:۰۵ AM GMT-۵,۳:۰۴:۰۵ AM GMT-۰۵:۰۰,۸:۲۵ PM,۸:۲۵:۳۸ PM,۸:۲۵:۳۸ PM GMT-۴,۸:۲۵:۳۸ PM GMT-۰۴:۰۰
+pa-Guru,3:04 AM,3:04:05 AM,3:04:05 AM GMT-5,3:04:05 AM ਉੱਤਰੀ ਅਮਰੀਕੀ ਪੂਰਬੀ ਮਿਆਰੀ ਵੇਲਾ,8:25 PM,8:25:38 PM,8:25:38 PM GMT-4,8:25:38 PM ਉੱਤਰੀ ਅਮਰੀਕੀ ਪੂਰਬੀ ਪ੍ਰਕਾਸ਼ ਵੇਲਾ
+pap,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+pap-AW,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+pcm,03:04,03:04:05,3:04:05 GMT-5,03:04:05 Nọ́t Amẹ́ríká Ístán Ériá Fíksd Taim,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Nọ́t Amẹ́ríká Ístán Ériá Délaít Taim
+pi,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+pi-Latn,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+pis,03:04,03:04:05,03:04:05 GMT -5,03:04:05 GMT -05:00,20:25,20:25:38,20:25:38 GMT -4,20:25:38 GMT -04:00
+pl,03:04,03:04:05,03:04:05 GMT-5,03:04:05 czas wschodnioamerykański standardowy,20:25,20:25:38,20:25:38 GMT-4,20:25:38 czas wschodnioamerykański letni
+pms,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+prg,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ps,۳:۰۴,۳:۰۴:۰۵,۳:۰۴:۰۵ (GMT-۵),۳:۰۴:۰۵ (ختيځ معياري وخت),۲۰:۲۵,۲۰:۲۵:۳۸,۲۰:۲۵:۳۸ (GMT-۴),۲۰:۲۵:۳۸ (ختيځ د رڼا ورځې وخت)
+ps-PK,۳:۰۴ غ.م.,۳:۰۴:۰۵ غ.م.,۳:۰۴:۰۵ غ.م. GMT-۵,۳:۰۴:۰۵ غ.م. ختيځ معياري وخت,۸:۲۵ غ.و.,۸:۲۵:۳۸ غ.و.,۸:۲۵:۳۸ غ.و. GMT-۴,۸:۲۵:۳۸ غ.و. ختيځ د رڼا ورځے وخت
+pt,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Horário Padrão do Leste,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Horário de Verão do Leste
+pt-AO,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Hora padrão oriental norte-americana,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Hora de verão oriental norte-americana
+pt-CH,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Hora padrão oriental norte-americana,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Hora de verão oriental norte-americana
+pt-CV,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Hora padrão oriental norte-americana,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Hora de verão oriental norte-americana
+pt-GQ,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Hora padrão oriental norte-americana,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Hora de verão oriental norte-americana
+pt-GW,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Hora padrão oriental norte-americana,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Hora de verão oriental norte-americana
+pt-LU,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Hora padrão oriental norte-americana,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Hora de verão oriental norte-americana
+pt-MO,3:04 a.m.,3:04:05 a.m.,3:04:05 a.m. GMT-5,3:04:05 a.m. Hora padrão oriental norte-americana,8:25 p.m.,8:25:38 p.m.,8:25:38 p.m. GMT-4,8:25:38 p.m. Hora de verão oriental norte-americana
+pt-MZ,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Hora padrão oriental norte-americana,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Hora de verão oriental norte-americana
+pt-PT,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Hora padrão oriental norte-americana,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Hora de verão oriental norte-americana
+pt-ST,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Hora padrão oriental norte-americana,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Hora de verão oriental norte-americana
+pt-TL,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Hora padrão oriental norte-americana,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Hora de verão oriental norte-americana
+qu,3:04 a.m.,3:04:05 a.m.,3:04:05 a.m. GMT-5,3:04:05 a.m. Hora Estandar del Este,8:25 p.m.,8:25:38 p.m.,8:25:38 p.m. GMT-4,8:25:38 p.m. Hora de Verano del Este
+qu-BO,3:04 a.m.,3:04:05 a.m.,3:04:05 a.m. GMT-5,3:04:05 a.m. Hora Estandar del Este,8:25 p.m.,8:25:38 p.m.,8:25:38 p.m. GMT-4,8:25:38 p.m. Hora de Verano del Este
+qu-EC,3:04 a.m.,3:04:05 a.m.,3:04:05 a.m. GMT-5,3:04:05 a.m. Hora Estandar del Este,8:25 p.m.,8:25:38 p.m.,8:25:38 p.m. GMT-4,8:25:38 p.m. Hora de Verano del Este
+quc,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+raj,३:०४ AM,३:०४:०५ AM,३:०४:०५ AM GMT-५,३:०४:०५ AM GMT-०५:००,८:२५ PM,८:२५:३८ PM,८:२५:३८ PM GMT-४,८:२५:३८ PM GMT-०४:००
+rhg,3:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+rhg-Rohg,3:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+rhg-Rohg-BD,3:04 AM,3:04:05 AM,3:04:05 AM GMT-5,3:04:05 AM GMT-05:00,8:25 PM,8:25:38 PM,8:25:38 PM GMT-4,8:25:38 PM GMT-04:00
+rif,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+rm,03:04,03:04:05,03:04:05 GMT-5,03:04:05 temp normal da l’ost USA,20:25,20:25:38,20:25:38 GMT-4,20:25:38 temp da stad da l’ost USA
+rn,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ro,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Ora standard orientală nord-americană,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Ora de vară orientală nord-americană
+ro-MD,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Ora standard orientală nord-americană,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Ora de vară orientală nord-americană
+rof,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ru,03:04,03:04:05,03:04:05 GMT-5,"03:04:05 Восточная Америка, стандартное время",20:25,20:25:38,20:25:38 GMT-4,"20:25:38 Восточная Америка, летнее время"
+ru-BY,03:04,03:04:05,03:04:05 GMT-5,"03:04:05 Восточная Америка, стандартное время",20:25,20:25:38,20:25:38 GMT-4,"20:25:38 Восточная Америка, летнее время"
+ru-KG,03:04,03:04:05,03:04:05 GMT-5,"03:04:05 Восточная Америка, стандартное время",20:25,20:25:38,20:25:38 GMT-4,"20:25:38 Восточная Америка, летнее время"
+ru-KZ,03:04,03:04:05,03:04:05 GMT-5,"03:04:05 Восточная Америка, стандартное время",20:25,20:25:38,20:25:38 GMT-4,"20:25:38 Восточная Америка, летнее время"
+ru-MD,03:04,03:04:05,03:04:05 GMT-5,"03:04:05 Восточная Америка, стандартное время",20:25,20:25:38,20:25:38 GMT-4,"20:25:38 Восточная Америка, летнее время"
+ru-UA,03:04,03:04:05,03:04:05 GMT-5,"03:04:05 Восточная Америка, стандартное время",20:25,20:25:38,20:25:38 GMT-4,"20:25:38 Восточная Америка, летнее время"
+rw,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+rwk,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+sa,३:०४ AM,३:०४:०५ AM,३:०४:०५ AM जी.एम.टी. -५,३:०४:०५ AM उत्तर अमेरिका: पौर्व आदर्श समयः,८:२५ PM,८:२५:३८ PM,८:२५:३८ PM जी.एम.टी. -४,८:२५:३८ PM उत्तर अमेरिका: पौर्व अयाम समय:
+sah,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+saq,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+sat,᱓:᱐᱔ AM,᱓:᱐᱔:᱐᱕ AM,᱓:᱐᱔:᱐᱕ AM ᱡᱤᱮᱢᱴᱤ-᱕,᱓:᱐᱔:᱐᱕ AM ᱤᱥᱴᱟᱨᱱ ᱮᱥᱴᱮᱱᱰᱟᱨᱰ ᱚᱠᱛᱚ,᱘:᱒᱕ PM,᱘:᱒᱕:᱓᱘ PM,᱘:᱒᱕:᱓᱘ PM ᱡᱤᱮᱢᱴᱤ-᱔,᱘:᱒᱕:᱓᱘ PM ᱤᱥᱴᱟᱨᱱ ᱥᱤᱧᱟᱜ ᱵᱚᱠᱛᱚ
+sat-Deva,०३:०४,०३:०४:०५,०३:०४:०५ GMT-५,०३:०४:०५ GMT-०५:००,२०:२५,२०:२५:३८,२०:२५:३८ GMT-४,२०:२५:३८ GMT-०४:००
+sat-Olck,᱓:᱐᱔ AM,᱓:᱐᱔:᱐᱕ AM,᱓:᱐᱔:᱐᱕ AM ᱡᱤᱮᱢᱴᱤ-᱕,᱓:᱐᱔:᱐᱕ AM ᱤᱥᱴᱟᱨᱱ ᱮᱥᱴᱮᱱᱰᱟᱨᱰ ᱚᱠᱛᱚ,᱘:᱒᱕ PM,᱘:᱒᱕:᱓᱘ PM,᱘:᱒᱕:᱓᱘ PM ᱡᱤᱮᱢᱴᱤ-᱔,᱘:᱒᱕:᱓᱘ PM ᱤᱥᱴᱟᱨᱱ ᱥᱤᱧᱟᱜ ᱵᱚᱠᱛᱚ
+sbp,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+sc,03:04,03:04:05,03:04:05 OIO,03:04:05 Ora istandard orientale USA,20:25,20:25:38,20:25:38 OLO,20:25:38 Ora legale orientale USA
+scn,03:04,03:04:05,03:04:05 EST,03:04:05 Ura sulari livantina,20:25,20:25:38,20:25:38 EDT,20:25:38 Ura ligali livantina
+sd,٣:٠٤ صبح,٣:٠٤:٠٥ صبح,٣:٠٤:٠٥ صبح GMT-٥,٣:٠٤:٠٥ صبح مشرقي معياري وقت,٨:٢٥ شام,٨:٢٥:٣٨ شام,٨:٢٥:٣٨ شام GMT-٤,٨:٢٥:٣٨ شام مشرقي ڏينهن جو وقت
+sd-Arab,٣:٠٤ صبح,٣:٠٤:٠٥ صبح,٣:٠٤:٠٥ صبح GMT-٥,٣:٠٤:٠٥ صبح مشرقي معياري وقت,٨:٢٥ شام,٨:٢٥:٣٨ شام,٨:٢٥:٣٨ شام GMT-٤,٨:٢٥:٣٨ شام مشرقي ڏينهن جو وقت
+sd-Deva,3:04 AM,3:04:05 AM,3:04:05 AM जीएमटी-5,3:04:05 AM ओभरी मअयारी वक्त,8:25 PM,8:25:38 PM,8:25:38 PM जीएमटी-4,8:25:38 PM ओभरी दीं॒ह जो वक्त
+sdh,٠٣:٠٤,٠٣:٠٤:٠٥,٠٣:٠٤:٠٥ GMT-٥,٠٣:٠٤:٠٥ GMT-٠٥:٠٠,٢٠:٢٥,٢٠:٢٥:٣٨,٢٠:٢٥:٣٨ GMT-٤,٢٠:٢٥:٣٨ GMT-٠٤:٠٠
+sdh-IQ,٠٣:٠٤,٠٣:٠٤:٠٥,٠٣:٠٤:٠٥ GMT-٥,٠٣:٠٤:٠٥ GMT-٠٥:٠٠,٢٠:٢٥,٢٠:٢٥:٣٨,٢٠:٢٥:٣٨ GMT-٤,٢٠:٢٥:٣٨ GMT-٠٤:٠٠
+se,03:04,03:04:05,03:04:05 UTC−5,03:04:05 UTC−05:00,20:25,20:25:38,20:25:38 UTC−4,20:25:38 UTC−04:00
+se-FI,03:04,03:04:05,03:04:05 -5 GMT,03:04:05 dálveáigi nuortan,20:25,20:25:38,20:25:38 -4 GMT,20:25:38 geasseáigi nuortan
+se-SE,03:04,03:04:05,03:04:05 UTC−5,03:04:05 UTC−05:00,20:25,20:25:38,20:25:38 UTC−4,20:25:38 UTC−04:00
+seh,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ses,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+sg,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+sgs,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+shi,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+shi-Latn,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+shi-Tfng,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+shn,03:04,03:04:05,03:04:05 GMT-5,03:04:05 လၵ်းၸဵင် ၶၢဝ်းယၢမ်း ပွတ်းဢွၵ်ႇ,20:25,20:25:38,20:25:38 GMT-4,20:25:38 ၶၢဝ်းယၢမ်း ၵၢင်ဝၼ်း ပွတ်းဢွၵ်ႇ
+shn-TH,03:04,03:04:05,03:04:05 GMT-5,03:04:05 လၵ်းၸဵင် ၶၢဝ်းယၢမ်း ပွတ်းဢွၵ်ႇ,20:25,20:25:38,20:25:38 GMT-4,20:25:38 ၶၢဝ်းယၢမ်း ၵၢင်ဝၼ်း ပွတ်းဢွၵ်ႇ
+si,03.04,03.04.05,03.04.05 ග්‍රිමවේ-5,03.04.05 උතුරු ඇමරිකානු නැගෙනහිර සම්මත වේලාව,20.25,20.25.38,20.25.38 ග්‍රිමවේ-4,20.25.38 උතුරු ඇමරිකානු නැගෙනහිර දිවාආලෝක වේලාව
+sid,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+sk,3:04,3:04:05,3:04:05 GMT-5,3:04:05 severoamerický východný štandardný čas,20:25,20:25:38,20:25:38 GMT-4,20:25:38 severoamerický východný letný čas
+skr,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+sl,03:04,03:04:05,03:04:05 GMT -5,03:04:05 Vzhodni standardni čas,20:25,20:25:38,20:25:38 GMT -4,20:25:38 Vzhodni poletni čas
+sma,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+sma-NO,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+smj,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+smj-NO,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+smn,3.04,3.04.05,3.04.05 GMT-5,3.04.05 GMT-05:00,20.25,20.25.38,20.25.38 GMT-4,20.25.38 GMT-04:00
+sms,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+sn,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+so,3:04 GH,3:04:05 GH,3:04:05 GH GMT-5,3:04:05 GH Waqtiga Caadiga Ah ee Bariga Waqooyiga Ameerika,8:25 GD,8:25:38 GD,8:25:38 GD GMT-4,8:25:38 GD Waqtiga Dharaarta ee Bariga Waqooyiga Ameerika
+so-DJ,3:04 GH,3:04:05 GH,3:04:05 GH GMT-5,3:04:05 GH Waqtiga Caadiga Ah ee Bariga Waqooyiga Ameerika,8:25 GD,8:25:38 GD,8:25:38 GD GMT-4,8:25:38 GD Waqtiga Dharaarta ee Bariga Waqooyiga Ameerika
+so-ET,3:04 GH,3:04:05 GH,3:04:05 GH GMT-5,3:04:05 GH Waqtiga Caadiga Ah ee Bariga Waqooyiga Ameerika,8:25 GD,8:25:38 GD,8:25:38 GD GMT-4,8:25:38 GD Waqtiga Dharaarta ee Bariga Waqooyiga Ameerika
+so-KE,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Waqtiga Caadiga Ah ee Bariga Waqooyiga Ameerika,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Waqtiga Dharaarta ee Bariga Waqooyiga Ameerika
+sq,3:04 p.d.,3:04:05 p.d.,"3:04:05 p.d., GMT-5","3:04:05 p.d., Ora standarde e SHBA-së Lindore",8:25 m.d.,8:25:38 m.d.,"8:25:38 m.d., GMT-4","8:25:38 m.d., Ora verore e SHBA-së Lindore"
+sq-MK,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Ora standarde e SHBA-së Lindore,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Ora verore e SHBA-së Lindore
+sq-XK,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Ora standarde e SHBA-së Lindore,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Ora verore e SHBA-së Lindore
+sr,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Северноамеричко источно стандардно време,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Северноамеричко источно летње време
+sr-Cyrl,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Северноамеричко источно стандардно време,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Северноамеричко источно летње време
+sr-Cyrl-BA,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Сјеверноамеричко источно стандардно вријеме,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Сјеверноамеричко источно љетње вријеме
+sr-Cyrl-ME,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Северноамеричко источно стандардно време,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Северноамеричко источно летње време
+sr-Cyrl-XK,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Северноамеричко источно стандардно време,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Северноамеричко источно летње време
+sr-Latn,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Severnoameričko istočno standardno vreme,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Severnoameričko istočno letnje vreme
+sr-Latn-BA,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Sjevernoameričko istočno standardno vrijeme,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Sjevernoameričko istočno ljetnje vrijeme
+sr-Latn-ME,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Severnoameričko istočno standardno vreme,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Severnoameričko istočno letnje vreme
+sr-Latn-XK,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Severnoameričko istočno standardno vreme,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Severnoameričko istočno letnje vreme
+ss,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ss-SZ,3:04 AM,3:04:05 AM,3:04:05 AM GMT-5,3:04:05 AM GMT-05:00,8:25 PM,8:25:38 PM,8:25:38 PM GMT-4,8:25:38 PM GMT-04:00
+ssy,03:04,03:04:05,3:04:05 AM GMT-5,3:04:05 AM GMT-05:00,20:25,20:25:38,8:25:38 PM GMT-4,8:25:38 PM GMT-04:00
+st,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+st-LS,3:04 AM,3:04:05 AM,3:04:05 AM GMT-5,3:04:05 AM GMT-05:00,8:25 PM,8:25:38 PM,8:25:38 PM GMT-4,8:25:38 PM GMT-04:00
+su,3.04,3.04.05,3.04.05 GMT-5,3.04.05 Waktu Standar Wétan,20.25,20.25.38,20.25.38 GMT-4,20.25.38 Waktu Usum Panas Wétan
+su-Latn,3.04,3.04.05,3.04.05 GMT-5,3.04.05 Waktu Standar Wétan,20.25,20.25.38,20.25.38 GMT-4,20.25.38 Waktu Usum Panas Wétan
+suz,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+suz-Deva,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+suz-Sunu,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+sv,03:04,03:04:05,03:04:05 GMT−5,03:04:05 östnordamerikansk normaltid,20:25,20:25:38,20:25:38 GMT−4,20:25:38 östnordamerikansk sommartid
+sv-AX,03:04,03:04:05,03:04:05 GMT−5,03:04:05 östnordamerikansk normaltid,20:25,20:25:38,20:25:38 GMT−4,20:25:38 östnordamerikansk sommartid
+sv-FI,3.04,3.04.05,3.04.05 GMT−5,03.04.05 östnordamerikansk normaltid,20.25,20.25.38,20.25.38 GMT−4,20.25.38 östnordamerikansk sommartid
+sw,03:04,03:04:05,03:04:05 GMT -5,03:04:05 Saa za Wastani za Mashariki,20:25,20:25:38,20:25:38 GMT -4,20:25:38 Saa za Mchana za Mashariki
+sw-CD,03:04,03:04:05,03:04:05 GMT -5,03:04:05 Saa za Wastani za Mashariki,20:25,20:25:38,20:25:38 GMT -4,20:25:38 Saa za Mchana za Mashariki
+sw-KE,03:04,03:04:05,03:04:05 GMT -5,03:04:05 Saa za Wastani za Mashariki,20:25,20:25:38,20:25:38 GMT -4,20:25:38 Saa za Mchana za Mashariki
+sw-UG,03:04,03:04:05,03:04:05 GMT -5,03:04:05 Saa za Wastani za Mashariki,20:25,20:25:38,20:25:38 GMT -4,20:25:38 Saa za Mchana za Mashariki
+syr,3:04 ܏ܩܛ‌,3:04:05 ܏ܩܛ‌,3:04:05 ܏ܩܛ‌ GMT-5,3:04:05 ܏ܩܛ‌ ܥܕܢܐ ܡܫܘܚܬܢܝܬܐ ܡܕܢܚܝܬܐ ܕܐܡܪܝܟܐ ܓܪܒܝܝܬܐ,8:25 ܏ܒܛ‌,8:25:38 ܏ܒܛ‌,8:25:38 ܏ܒܛ‌ GMT-4,8:25:38 ܏ܒܛ‌ ܥܕܢܐ ܕܒܗܪ ܝܘܡܐ ܡܕܢܚܝܬܐ ܕܐܡܪܝܟܐ ܓܪܒܝܝܬܐ
+syr-SY,3:04 ܏ܩܛ‌,3:04:05 ܏ܩܛ‌,3:04:05 ܏ܩܛ‌ GMT-5,3:04:05 ܏ܩܛ‌ ܥܕܢܐ ܡܫܘܚܬܢܝܬܐ ܡܕܢܚܝܬܐ ܕܐܡܪܝܟܐ ܓܪܒܝܝܬܐ,8:25 ܏ܒܛ‌,8:25:38 ܏ܒܛ‌,8:25:38 ܏ܒܛ‌ GMT-4,8:25:38 ܏ܒܛ‌ ܥܕܢܐ ܕܒܗܪ ܝܘܡܐ ܡܕܢܚܝܬܐ ܕܐܡܪܝܟܐ ܓܪܒܝܝܬܐ
+szl,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ta,3:04 AM,3:04:05 AM,3:04:05 AM GMT-5,3:04:05 AM கிழக்கத்திய நிலையான நேரம்,8:25 PM,8:25:38 PM,8:25:38 PM GMT-4,8:25:38 PM கிழக்கத்திய பகலொளி நேரம்
+ta-LK,03:04,03:04:05,03:04:05 GMT-5,03:04:05 கிழக்கத்திய நிலையான நேரம்,20:25,20:25:38,20:25:38 GMT-4,20:25:38 கிழக்கத்திய பகலொளி நேரம்
+ta-MY,3:04 AM,3:04:05 AM,3:04:05 AM GMT-5,3:04:05 AM கிழக்கத்திய நிலையான நேரம்,8:25 PM,8:25:38 PM,8:25:38 PM GMT-4,8:25:38 PM கிழக்கத்திய பகலொளி நேரம்
+ta-SG,3:04 AM,3:04:05 AM,3:04:05 AM GMT-5,3:04:05 AM கிழக்கத்திய நிலையான நேரம்,8:25 PM,8:25:38 PM,8:25:38 PM GMT-4,8:25:38 PM கிழக்கத்திய பகலொளி நேரம்
+te,3:04 AM,3:04:05 AM,3:04:05 AM GMT-5,3:04:05 AM తూర్పు ప్రామాణిక సమయం,8:25 PM,8:25:38 PM,8:25:38 PM GMT-4,8:25:38 PM తూర్పు పగటి వెలుతురు సమయం
+teo,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+teo-KE,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+tg,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Вақти стандартии шарқӣ,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Вақти рӯзонаи шарқӣ
+th,03:04,03:04:05,3 นาฬิกา 04 นาที 05 วินาที GMT-5,3 นาฬิกา 04 นาที 05 วินาที เวลามาตรฐานทางตะวันออกในอเมริกาเหนือ,20:25,20:25:38,20 นาฬิกา 25 นาที 38 วินาที GMT-4,20 นาฬิกา 25 นาที 38 วินาที เวลาออมแสงทางตะวันออกในอเมริกาเหนือ
+ti,3:04 ቅ.ቀ.,3:04:05 ቅ.ቀ.,3:04:05 ቅ.ቀ. GMT-5,3:04:05 ቅ.ቀ. ናይ መደበኛ ግዘ ምብራቓዊ ኣመሪካ,8:25 ድ.ቀ.,8:25:38 ድ.ቀ.,8:25:38 ድ.ቀ. GMT-4,8:25:38 ድ.ቀ. ናይ መዓልቲ ግዘ ምብራቓዊ አመሪካ
+ti-ER,3:04 ቅ.ቀ.,3:04:05 ቅ.ቀ.,3:04:05 ቅ.ቀ. GMT-5,3:04:05 ቅ.ቀ. ናይ መደበኛ ግዘ ምብራቓዊ ኣመሪካ,8:25 ድ.ቀ.,8:25:38 ድ.ቀ.,8:25:38 ድ.ቀ. GMT-4,8:25:38 ድ.ቀ. ናይ መዓልቲ ግዘ ምብራቓዊ አመሪካ
+tig,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+tk,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Demirgazyk Amerika gündogar standart wagty,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Demirgazyk Amerika gündogar tomusky wagty
+tn,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+tn-BW,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+to,3:04 HH,3:04:05 HH,3:04:05 HH GMT-5,3:04:05 HH houa fakaʻamelika-tokelau hahake taimi totonu,8:25 EA,8:25:38 EA,8:25:38 EA GMT-4,8:25:38 EA houa fakaʻamelika-tokelau hahake taimi liliu
+tok,03:04,03:04:05,tenpo GMT-5 la 03:04:05,tenpo GMT-05:00 la 03:04:05,20:25,20:25:38,tenpo GMT-4 la 20:25:38,tenpo GMT-04:00 la 20:25:38
+tpi,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+tr,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Kuzey Amerika Doğu Standart Saati,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Kuzey Amerika Doğu Yaz Saati
+tr-CY,3:04 ÖÖ,3:04:05 ÖÖ,3:04:05 ÖÖ GMT-5,3:04:05 ÖÖ Kuzey Amerika Doğu Standart Saati,8:25 ÖS,8:25:38 ÖS,8:25:38 ÖS GMT-4,8:25:38 ÖS Kuzey Amerika Doğu Yaz Saati
+trv,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+trw,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ts,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+tt,3:04,3:04:05,3:04:05 GMT-5,3:04:05 Төньяк Америка гадәти көнчыгыш вакыты,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Төньяк Америка җәйге көнчыгыш вакыты
+twq,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+tyv,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+tzm,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ug,03:04,03:04:05,03:04:05 GMT-5,03:04:05 شەرقىي قىسىم ئۆلچەملىك ۋاقتى,20:25,20:25:38,20:25:38 GMT-4,20:25:38 شەرقىي قىسىم يازلىق ۋاقتى
+uk,03:04,03:04:05,03:04:05 GMT-5,03:04:05 за північноамериканським східним стандартним часом,20:25,20:25:38,20:25:38 GMT-4,20:25:38 за північноамериканським східним літнім часом
+und,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+ur,3:04 AM,3:04:05 AM,3:04:05 AM GMT -5,3:04:05 AM ایسٹرن اسٹینڈرڈ ٹائم,8:25 PM,8:25:38 PM,8:25:38 PM GMT -4,8:25:38 PM ایسٹرن ڈے لائٹ ٹائم
+ur-IN,۳:۰۴ AM,۳:۰۴:۰۵ AM,۳:۰۴:۰۵ AM GMT-۵,۳:۰۴:۰۵ AM ایسٹرن اسٹینڈرڈ ٹائم,۸:۲۵ PM,۸:۲۵:۳۸ PM,۸:۲۵:۳۸ PM GMT-۴,۸:۲۵:۳۸ PM ایسٹرن ڈے لائٹ ٹائم
+uz,03:04,03:04:05,3:04:05 (GMT-5),3:04:05 (Sharqiy Amerika standart vaqti),20:25,20:25:38,20:25:38 (GMT-4),20:25:38 (Sharqiy Amerika yozgi vaqti)
+uz-Arab,۰۳:۰۴,۰۳:۰۴:۰۵,۰۳:۰۴:۰۵ GMT-۵,۰۳:۰۴:۰۵ GMT-۰۵:۰۰,۲۰:۲۵,۲۰:۲۵:۳۸,۲۰:۲۵:۳۸ GMT-۴,۲۰:۲۵:۳۸ GMT-۰۴:۰۰
+uz-Cyrl,03:04,03:04:05,03:04:05 (GMT-5),03:04:05 (Шимолий Америка шарқий стандарт вақти),20:25,20:25:38,20:25:38 (GMT-4),20:25:38 (Шимолий Америка шарқий кундузги вақти)
+uz-Latn,03:04,03:04:05,3:04:05 (GMT-5),3:04:05 (Sharqiy Amerika standart vaqti),20:25,20:25:38,20:25:38 (GMT-4),20:25:38 (Sharqiy Amerika yozgi vaqti)
+vai,3:04 AM,3:04:05 AM,3:04:05 AM GMT-5,3:04:05 AM GMT-05:00,8:25 PM,8:25:38 PM,8:25:38 PM GMT-4,8:25:38 PM GMT-04:00
+vai-Latn,3:04 AM,3:04:05 AM,3:04:05 AM GMT-5,3:04:05 AM GMT-05:00,8:25 PM,8:25:38 PM,8:25:38 PM GMT-4,8:25:38 PM GMT-04:00
+vai-Vaii,3:04 AM,3:04:05 AM,3:04:05 AM GMT-5,3:04:05 AM GMT-05:00,8:25 PM,8:25:38 PM,8:25:38 PM GMT-4,8:25:38 PM GMT-04:00
+ve,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+vec,03:04,03:04:05,03:04:05 UTC-5,03:04:05 Ora normale de’l nord Amèrega orientale,20:25,20:25:38,20:25:38 UTC-4,20:25:38 Ora d’istà de’l nord Amèrega orientale
+vi,03:04,03:04:05,03:04:05 EST,03:04:05 Giờ chuẩn miền Đông,20:25,20:25:38,20:25:38 EDT,20:25:38 Giờ mùa hè miền Đông
+vmw,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+vo,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+vun,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+wa,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+wae,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+wal,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+wbp,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+wo,03:04,03:04:05,03:04:05 GMT-5,03:04:05 EST (waxtu estàndaaru penku),20:25,20:25:38,20:25:38 GMT-4,20:25:38 EDT (waxtu bëccëgu penku)
+xh,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Eastern Standard Time,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Eastern Daylight Time
+xnr,3:04 भ्यागा,3:04:05 भ्यागा,3:04:05 भ्यागा ग्री॰ मै॰ टै॰-5,3:04:05 भ्यागा उत्तरी अमरिकी पैलेी दा मानक टैम,8:25 दपेहरा/संजा,8:25:38 दपेहरा/संजा,8:25:38 दपेहरा/संजा ग्री॰ मै॰ टै॰-4,8:25:38 दपेहरा/संजा उत्तरी अमरिकी पैलेी दे ध्याड़े दे उजाले दा टैम
+xog,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+yav,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+yi,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+yo,3:4,3:4:5,3:04:05 WAT-5,03:04:05 Akókò Àsikò Ìha Ìla Oòrùn,20:25,20:25:38,20:25:38 WAT-4,20:25:38 Àkókò ojúmọmọ Ìhà Ìlà Oòrun
+yo-BJ,3:4,3:4:5,3:04:05 WAT-5,03:04:05 Akókò Àsikò Ìha Ìla Oòrùn,20:25,20:25:38,20:25:38 WAT-4,20:25:38 Àkókò ojúmɔmɔ Ìhà Ìlà Oòrun
+yrl,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Hurariyu Retewa Lesiti yara,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Hurariyu Kurasí Ara Lesiti
+yrl-CO,3:04 a. m.,3:04:05 a. m.,3:04:05 a. m. GMT-5,3:04:05 a. m. Hurariyu Retewa Lesiti yara,8:25 p. m.,8:25:38 p. m.,8:25:38 p. m. GMT-4,8:25:38 p. m. Hurariyu Kurasí Ara Lesiti
+yrl-VE,3:04 a. m.,3:04:05 a. m.,3:04:05 a. m. GMT-5,3:04:05 a. m. Hurariyu Retewa Lesiti yara,8:25 p. m.,8:25:38 p. m.,8:25:38 p. m. GMT-4,8:25:38 p. m. Hurariyu Kurasí Ara Lesiti
+yue,上晝3:04,上晝3:04:05,上晝3:04:05 [GMT-5],上晝3:04:05 [東部標準時間],下晝8:25,下晝8:25:38,下晝8:25:38 [GMT-4],下晝8:25:38 [東部夏令時間]
+yue-Hans,03:04,03:04:05,03:04:05 [GMT-5],03:04:05 [东部标准时间],20:25,20:25:38,20:25:38 [GMT-4],20:25:38 [东部夏令时间]
+yue-Hant,上晝3:04,上晝3:04:05,上晝3:04:05 [GMT-5],上晝3:04:05 [東部標準時間],下晝8:25,下晝8:25:38,下晝8:25:38 [GMT-4],下晝8:25:38 [東部夏令時間]
+yue-Hant-CN,03:04,03:04:05,03:04:05 [GMT-5],03:04:05 [東部標準時間],20:25,20:25:38,20:25:38 [GMT-4],20:25:38 [東部夏令時間]
+yue-Hant-MO,上晝3:04,上晝3:04:05,上晝3:04:05 [GMT-5],上晝3:04:05 [東部標準時間],下晝8:25,下晝8:25:38,下晝8:25:38 [GMT-4],下晝8:25:38 [東部夏令時間]
+za,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+zgh,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+zh,03:04,03:04:05,GMT-5 03:04:05,北美东部标准时间 03:04:05,20:25,20:25:38,GMT-4 20:25:38,北美东部夏令时间 20:25:38
+zh-Hans,03:04,03:04:05,GMT-5 03:04:05,北美东部标准时间 03:04:05,20:25,20:25:38,GMT-4 20:25:38,北美东部夏令时间 20:25:38
+zh-Hans-HK,上午3:04,上午3:04:05,GMT-5 上午3:04:05,北美东部标准时间 上午3:04:05,下午8:25,下午8:25:38,GMT-4 下午8:25:38,北美东部夏令时间 下午8:25:38
+zh-Hans-MO,上午3:04,上午3:04:05,GMT-5 上午3:04:05,北美东部标准时间 上午3:04:05,下午8:25,下午8:25:38,GMT-4 下午8:25:38,北美东部夏令时间 下午8:25:38
+zh-Hans-MY,上午3:04,上午3:04:05,GMT-5 上午3:04:05,北美东部标准时间 上午3:04:05,下午8:25,下午8:25:38,GMT-4 下午8:25:38,北美东部夏令时间 下午8:25:38
+zh-Hans-SG,上午3:04,上午3:04:05,GMT-5 上午3:04:05,北美东部标准时间 上午3:04:05,下午8:25,下午8:25:38,GMT-4 下午8:25:38,北美东部夏令时间 下午8:25:38
+zh-Hant,凌晨3:04,凌晨3:04:05,凌晨3:04:05 [EST],凌晨3:04:05 [東部標準時間],晚上8:25,晚上8:25:38,晚上8:25:38 [EDT],晚上8:25:38 [東部夏令時間]
+zh-Hant-HK,上午3:04,上午3:04:05,上午3:04:05 [EST],上午3:04:05 [北美東部標準時間],下午8:25,下午8:25:38,下午8:25:38 [EDT],下午8:25:38 [北美東部夏令時間]
+zh-Hant-MO,上午3:04,上午3:04:05,上午3:04:05 [EST],上午3:04:05 [北美東部標準時間],下午8:25,下午8:25:38,下午8:25:38 [EDT],下午8:25:38 [北美東部夏令時間]
+zh-Hant-MY,上午3:04,上午3:04:05,EST 上午3:04:05,東部標準時間 上午3:04:05,下午8:25,下午8:25:38,EDT 下午8:25:38,東部夏令時間 下午8:25:38
+zh-Latn,03:04,03:04:05,03:04:05 GMT-5,03:04:05 GMT-05:00,20:25,20:25:38,20:25:38 GMT-4,20:25:38 GMT-04:00
+zu,03:04,03:04:05,03:04:05 GMT-5,03:04:05 Isikhathi sase-North American East esijwayelekile,20:25,20:25:38,20:25:38 GMT-4,20:25:38 Isikhathi sase-North American East sasemini

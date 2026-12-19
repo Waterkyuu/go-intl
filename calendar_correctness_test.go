@@ -11,8 +11,8 @@ import (
 	_ "time/tzdata"
 )
 
-// calendarFixtures reads fixed CLDR answers without invoking the production generator.
-func calendarFixtures(t *testing.T, filename string) [][]string {
+// calendarFixtures reads frozen CLDR answers without invoking the production generator.
+func calendarFixtures(t *testing.T, filename string, count int, header string) [][]string {
 	t.Helper()
 	file, err := os.Open("internal/cldrtext/testdata/" + filename)
 	if err != nil {
@@ -23,118 +23,236 @@ func calendarFixtures(t *testing.T, filename string) [][]string {
 	if err != nil {
 		t.Fatal(err)
 	}
-	return rows
+	if len(rows) != count+1 || !slices.Equal(rows[0], strings.Split(header, ",")) {
+		t.Fatalf("%s: expected header %q and %d records, got %d total rows", filename, header, count, len(rows))
+	}
+	return rows[1:]
 }
 
-// TestCalendarDates checks four Gregorian widths in winter and summer for all published locales.
-func TestCalendarDates(t *testing.T) {
-	rows := calendarFixtures(t, "dates.csv")
-	if len(rows) != 767 || len(rows[0]) != 9 {
-		t.Fatal("expected header and 766 date rows")
-	}
-	days := []time.Time{
-		time.Date(2026, 1, 2, 0, 0, 0, 0, time.UTC),
-		time.Date(2026, 7, 18, 0, 0, 0, 0, time.UTC),
-	}
-	styles := []DateStyle{Short, Medium, Long, Full}
-	seen := map[string]bool{}
-	for _, row := range rows[1:] {
-		tag := row[0]
-		if seen[tag] {
-			t.Fatalf("duplicate locale %s", tag)
-		}
-		seen[tag] = true
-		catalog, err := New(tag, []Source{Define(tag, nil)})
-		if err != nil {
-			t.Fatal(err)
-		}
-		locale := catalog.Locale(tag)
-		for i, day := range days {
-			for j, style := range styles {
-				want := row[1+i*len(styles)+j]
-				if got := locale.Date(day, style); got != want {
-					t.Errorf("%s %s %s = %q, want %q", tag, day, style, got, want)
-				}
-			}
-		}
-	}
-	t.Logf("checked %d Gregorian dates in %d locales", len(seen)*len(styles)*len(days), len(seen))
-}
-
-// calendarCatalogs builds independent standalone, configured, and precompiled views.
-func calendarCatalogs(t *testing.T, rows [][]string) (*Catalog, []translationTestCatalog) {
+// calendarLocation uses IANA rules so winter and summer exercise different zone names.
+func calendarLocation(t *testing.T) *time.Location {
 	t.Helper()
-	locales := map[string]bool{}
-	seen := map[string]bool{}
-	patterns := map[string]string{}
-	for _, row := range rows {
-		id := strings.Join(row[:4], "/")
-		if seen[id] {
-			t.Fatalf("duplicate %s", id)
-		}
-		seen[id] = true
-		kind, width := row[2], row[3]
-		if kind != "date" && kind != "time" || !slices.Contains(dateStyles[:], width) || row[8] == "" {
-			t.Fatalf("invalid %s", id)
-		}
-		patterns[kind+"."+width] = "{when, " + kind + ", " + width + "}"
-		locales[row[0]] = true
-	}
-	if len(locales) != 135 || len(patterns) != 8 {
-		t.Fatalf("got %d locales and %d patterns", len(locales), len(patterns))
-	}
-	sources := make([]Source, 0, len(locales))
-	empty := make([]Source, 0, len(locales))
-	for _, tag := range slices.Sorted(maps.Keys(locales)) {
-		sources = append(sources, Define(tag, patterns))
-		empty = append(empty, Define(tag, nil))
-	}
-	plain, err := New("ak", empty)
-	if err != nil {
-		t.Fatal(err)
-	}
-	catalog, err := New("ak", sources, WithDateTime())
-	if err != nil {
-		t.Fatal(err)
-	}
-	return plain, translationTestCatalogs(t, catalog)
-}
-
-// TestCalendarCLDR527 replays every original difference through five entry points.
-func TestCalendarCLDR527(t *testing.T) {
-	rows := calendarFixtures(t, "calendar.csv")
-	if len(rows) != 528 || len(rows[0]) != 10 || rows[0][8] != "cldr_48.2" {
-		t.Fatal("expected header and 527 CLDR observations")
-	}
 	location, err := time.LoadLocation("America/New_York")
 	if err != nil {
 		t.Fatal(err)
 	}
-	plain, loaders := calendarCatalogs(t, rows[1:])
-	catalog := loaders[0].catalog
-	for _, row := range rows[1:] {
+	return location
+}
+
+// calendarWidths follows the fixture columns, independently of the runtime width IDs.
+var calendarWidths = []DateStyle{Short, Medium, Long, Full}
+
+// calendarAnswers loads eight expected strings per published locale.
+func calendarAnswers(t *testing.T, filename string) map[string][]string {
+	t.Helper()
+	rows := calendarFixtures(
+		t,
+		filename,
+		766,
+		"locale,jan_short,jan_medium,jan_long,jan_full,jul_short,jul_medium,jul_long,jul_full",
+	)
+	answers := make(map[string][]string, len(rows))
+	for _, row := range rows {
+		tag := row[0]
+		if tag == "" || answers[tag] != nil || slices.Contains(row[1:], "") {
+			t.Fatalf("%s: missing answer or invalid locale %q", filename, tag)
+		}
+		answers[tag] = row[1:]
+	}
+	return answers
+}
+
+// calendarViews shares one standalone catalog and three message loaders across related cases.
+type calendarViews struct {
+	// plain formats without installing WithDateTime.
+	plain *Catalog
+	// loaders starts with the runtime catalog, followed by both compiled formats.
+	loaders []translationTestCatalog
+}
+
+// calendarCatalogs builds the same eight message patterns for every supplied tag.
+func calendarCatalogs(t *testing.T, tags []string) calendarViews {
+	t.Helper()
+	patterns := map[string]string{}
+	for _, kind := range []string{"date", "time"} {
+		for _, width := range calendarWidths {
+			patterns[kind+"."+string(width)] = "{when, " + kind + ", " + string(width) + "}"
+		}
+	}
+	sources := make([]Source, 0, len(tags))
+	empty := make([]Source, 0, len(tags))
+	for _, tag := range tags {
+		sources = append(sources, Define(tag, patterns))
+		empty = append(empty, Define(tag, nil))
+	}
+	plain, err := New(tags[0], empty)
+	if err != nil {
+		t.Fatal(err)
+	}
+	catalog, err := New(tags[0], sources, WithDateTime())
+	if err != nil {
+		t.Fatal(err)
+	}
+	return calendarViews{plain: plain, loaders: translationTestCatalogs(t, catalog)}
+}
+
+// calendarCase describes a single CLDR expectation shared by all five entry points.
+type calendarCase struct {
+	// tag is the requested locale, possibly without its default script.
+	tag string
+	// when preserves the sample's civil time and IANA location.
+	when time.Time
+	// kind selects the date or time formatter.
+	kind string
+	// width selects the published pattern length.
+	width DateStyle
+	// want is the exact UTF-8 answer, including spaces and direction marks.
+	want string
+}
+
+// check compares every entry point to the independent answer, never to another formatter.
+func (views calendarViews) check(t *testing.T, tc calendarCase) {
+	t.Helper()
+	bound := views.loaders[0].catalog
+	for _, view := range []*Catalog{views.plain, bound} {
+		locale := view.Locale(tc.tag)
+		format := locale.Date
+		if tc.kind == "time" {
+			format = locale.Time
+		}
+		if got := format(tc.when, tc.width); got != tc.want {
+			t.Errorf("%s %s %s %s helper (prebound=%t) = %q, want %q",
+				tc.tag, tc.when, tc.kind, tc.width, view == bound, got, tc.want)
+		}
+	}
+	for _, loader := range views.loaders {
+		key := tc.kind + "." + string(tc.width)
+		got, err := loader.catalog.Locale(tc.tag).Format(key, Values{"when": tc.when})
+		if err != nil || got != tc.want {
+			t.Errorf("%s %s %s %s = %q, %v, want %q", tc.tag, tc.when, key, loader.name, got, err, tc.want)
+		}
+	}
+}
+
+// checkMatrix isolates each tag so the catalog matcher cannot substitute a sibling locale.
+func checkMatrix(t *testing.T, kind string, answers map[string][]string) {
+	t.Helper()
+	location := calendarLocation(t)
+	instants := []time.Time{
+		time.Date(2026, time.January, 2, 3, 4, 5, 0, location),
+		time.Date(2026, time.July, 18, 20, 25, 38, 0, location),
+	}
+	for _, tag := range slices.Sorted(maps.Keys(answers)) {
+		views := calendarCatalogs(t, []string{tag})
+		for i, when := range instants {
+			for j, width := range calendarWidths {
+				views.check(t, calendarCase{
+					tag: tag, when: when, kind: kind, width: width,
+					want: answers[tag][i*len(calendarWidths)+j],
+				})
+			}
+		}
+	}
+	t.Logf("checked %d %s cases in %d locales through five entry points",
+		len(answers)*len(instants)*len(calendarWidths), kind, len(answers))
+}
+
+// TestCalendarDates checks Gregorian date patterns in every published locale.
+func TestCalendarDates(t *testing.T) {
+	checkMatrix(t, "date", calendarAnswers(t, "dates.csv"))
+}
+
+// TestCalendarTimes checks winter and summer clock patterns in every published locale.
+func TestCalendarTimes(t *testing.T) {
+	checkMatrix(t, "time", calendarAnswers(t, "times.csv"))
+}
+
+// TestCalendarRegions checks scriptless tags against the expanded locales' frozen
+// answers, so two equally incorrect runtime lookups cannot mask a regression.
+func TestCalendarRegions(t *testing.T) {
+	pairs := calendarFixtures(t, "regions.csv", 24, "region,expanded")
+	for _, kind := range []string{"date", "time"} {
+		published := calendarAnswers(t, kind+"s.csv")
+		regional := make(map[string][]string, len(pairs))
+		for _, pair := range pairs {
+			short, expanded := pair[0], pair[1]
+			parts := strings.Split(expanded, "-")
+			if len(parts) != 3 || short != parts[0]+"-"+parts[2] || regional[short] != nil ||
+				published[short] != nil || published[expanded] == nil {
+				t.Fatalf("invalid or duplicate regional mapping %q", pair)
+			}
+			regional[short] = published[expanded]
+		}
+		checkMatrix(t, kind, regional)
+	}
+}
+
+// TestCalendarTransitions takes UTC inputs to distinguish both occurrences
+// of a repeated local hour and to catch accidental formatting in UTC.
+func TestCalendarTransitions(t *testing.T) {
+	location := calendarLocation(t)
+	views := calendarCatalogs(t, []string{"en"})
+	for _, tc := range []struct {
+		// utc identifies an unambiguous instant on either side of a boundary.
+		utc string
+		// date is the local day in New York.
+		date string
+		// clock includes the specific name for the offset at that instant.
+		clock string
+	}{
+		{"2024-03-01T04:59:59Z", "February 29, 2024", "11:59:59\u202fPM Eastern Standard Time"},
+		{"2024-03-01T05:00:00Z", "March 1, 2024", "12:00:00\u202fAM Eastern Standard Time"},
+		{"2026-01-01T04:59:59Z", "December 31, 2025", "11:59:59\u202fPM Eastern Standard Time"},
+		{"2026-01-01T05:00:00Z", "January 1, 2026", "12:00:00\u202fAM Eastern Standard Time"},
+		{"2026-03-08T06:59:59Z", "March 8, 2026", "1:59:59\u202fAM Eastern Standard Time"},
+		{"2026-03-08T07:00:00Z", "March 8, 2026", "3:00:00\u202fAM Eastern Daylight Time"},
+		{"2026-11-01T05:30:00Z", "November 1, 2026", "1:30:00\u202fAM Eastern Daylight Time"},
+		{"2026-11-01T06:30:00Z", "November 1, 2026", "1:30:00\u202fAM Eastern Standard Time"},
+	} {
+		instant, err := time.Parse(time.RFC3339, tc.utc)
+		if err != nil {
+			t.Fatal(err)
+		}
+		when := instant.In(location)
+		views.check(t, calendarCase{tag: "en", when: when, kind: "date", width: Long, want: tc.date})
+		views.check(t, calendarCase{tag: "en", when: when, kind: "time", width: Full, want: tc.clock})
+	}
+}
+
+// TestCalendarCLDR527 replays every original difference through five entry points.
+func TestCalendarCLDR527(t *testing.T) {
+	rows := calendarFixtures(
+		t,
+		"calendar.csv",
+		527,
+		"locale,instant,kind,width,pattern,numbering_system,golocales_v0.2.0,go_intl_ee0f08c,cldr_48.2,matched_before",
+	)
+	location := calendarLocation(t)
+	locales := map[string]bool{}
+	seen := map[string]bool{}
+	patterns := map[string]bool{}
+	var cases []calendarCase
+	for _, row := range rows {
 		id := strings.Join(row[:4], "/")
-		tag, kind, width, want := row[0], row[2], row[3], row[8]
+		tag, kind, width := row[0], row[2], DateStyle(row[3])
+		if seen[id] || kind != "date" && kind != "time" || !slices.Contains(calendarWidths, width) || row[8] == "" {
+			t.Fatalf("invalid or duplicate case %s", id)
+		}
+		seen[id] = true
+		locales[tag] = true
+		patterns[kind+"."+string(width)] = true
 		when, err := time.ParseInLocation(time.RFC3339, row[1], location)
 		if err != nil || when.Location() != location {
 			t.Fatalf("%s: expected a New York instant, got %v, %v", id, when, err)
 		}
-		for _, view := range []*Catalog{plain, catalog} {
-			locale := view.Locale(tag)
-			format := locale.Date
-			if kind == "time" {
-				format = locale.Time
-			}
-			if got := format(when, DateStyle(width)); got != want {
-				t.Errorf("%s helper (prebound=%t) = %q, want %q", id, view == catalog, got, want)
-			}
-		}
-		for _, loader := range loaders {
-			got, err := loader.catalog.Locale(tag).Format(kind+"."+width, Values{"when": when})
-			if err != nil || got != want {
-				t.Errorf("%s %s = %q, %v, want %q", id, loader.name, got, err, want)
-			}
-		}
+		cases = append(cases, calendarCase{tag: tag, when: when, kind: kind, width: width, want: row[8]})
 	}
-	t.Logf("checked %d CLDR cases with two helpers and %d catalog loaders", len(rows)-1, len(loaders))
+	if len(locales) != 135 || len(patterns) != 8 {
+		t.Fatalf("got %d locales and %d patterns", len(locales), len(patterns))
+	}
+	views := calendarCatalogs(t, slices.Sorted(maps.Keys(locales)))
+	for _, tc := range cases {
+		views.check(t, tc)
+	}
+	t.Logf("checked %d CLDR cases through five entry points", len(cases))
 }

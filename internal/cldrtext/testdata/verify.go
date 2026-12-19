@@ -11,6 +11,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 )
 
@@ -42,11 +43,14 @@ func document(name string) object {
 	return data
 }
 
-// samples fixes the independent civil date, clock and zone facts used by both CSV files.
+// samples fixes the independent civil date, clock and zone facts used by all fixtures.
 var samples = []string{"2026-01-02T03:04:05-05:00", "2026-07-18T20:25:38-04:00"}
 
-// fields recognizes only the tokens in the two fixtures. Quoted words are literals.
-var fields = regexp.MustCompile(`'[^']*'|M+|y+|c+|E+|d+|m+|s+|z+|[a-zA-Z]`)
+// fields recognizes only the tokens in the fixtures. Quoted words are literals.
+var fields = regexp.MustCompile(`'[^']*'|M+|y+|c+|E+|d+|h+|H+|m+|s+|z+|[a-zA-Z]`)
+
+// offsetFields preserves the sign, direction marks and suffix of a localized GMT offset.
+var offsetFields = regexp.MustCompile(`HH?([:.]?)mm`)
 
 // calendar holds the resolved fields for one locale in the published JSON.
 type calendar struct {
@@ -58,6 +62,8 @@ type calendar struct {
 	digits []rune
 	// tag selects time zone names when needed.
 	tag string
+	// zones holds the resolved location, metazone and GMT labels for this locale.
+	zones any
 }
 
 // load reads independent published data for one locale.
@@ -69,27 +75,60 @@ func load(tag string, systems any) calendar {
 	if len(digits) != 10 {
 		log.Fatal("invalid digits for ", tag)
 	}
-	return calendar{dates: dates, tag: tag, system: system, digits: digits}
+	zones := field(document(base+"timeZoneNames"), "main", tag, "dates", "timeZoneNames")
+	return calendar{dates: dates, tag: tag, system: system, digits: digits, zones: zones}
 }
 
-// zone selects the specific name for the fixture's winter or summer instant.
-func (c calendar) zone(width string, index int) string {
-	zones := field(document("main/"+c.tag+"/timeZoneNames"), "main", c.tag, "dates", "timeZoneNames")
+// checkNewYork verifies the fixed metazone used by both instants.
+func checkNewYork() {
 	locations := field(document("supplemental/metaZones"), "supplemental", "metaZones", "metazoneInfo", "timezone")
 	rules := field(locations, "America", "New_York").([]any)
-	if len(rules) != 1 {
+	if len(rules) != 1 || field(rules[0], "usesMetazone", "_mzone") != "America_Eastern" {
 		log.Fatal("review New York metazone intervals")
 	}
-	meta := field(rules[0], "usesMetazone", "_mzone").(string)
-	names := field(zones, "metazone", meta).(object)
-	if names[width] != nil {
-		return field(names, width, []string{"standard", "daylight"}[index]).(string)
+}
+
+// optionalName returns an empty string for a missing specific time zone name.
+func optionalName(value any, keys ...string) string {
+	for _, key := range keys {
+		node, _ := value.(object)
+		value = node[key]
 	}
-	// Missing short names in these samples use whole-hour localized GMT offsets.
-	if width != "short" || field(zones, "hourFormat") != "+HH:mm;-HH:mm" || c.system != "latn" {
+	name, _ := value.(string)
+	return name
+}
+
+// zone tries the city and metazone before rendering the negative whole-hour
+// offset of the sample. The long form always pads hours and minutes.
+func (c calendar) zone(width string, index int) string {
+	season := []string{"standard", "daylight"}[index]
+	if name := optionalName(c.zones, "zone", "America", "New_York", width, season); name != "" {
+		return name
+	}
+	if name := optionalName(c.zones, "metazone", "America_Eastern", width, season); name != "" {
+		return name
+	}
+	_, negative, ok := strings.Cut(field(c.zones, "hourFormat").(string), ";")
+	if !ok || !offsetFields.MatchString(negative) {
 		log.Fatal("unexpected offset format for ", c.tag)
 	}
-	return strings.ReplaceAll(field(zones, "gmtFormat").(string), "{0}", []string{"-5", "-4"}[index])
+	hour := samples[index][20:22]
+	replacement := hour[1:]
+	if width == "long" {
+		replacement = hour + "${1}00"
+	}
+	offset := offsetFields.ReplaceAllString(negative, replacement)
+	return strings.ReplaceAll(field(c.zones, "gmtFormat").(string), "{0}", c.localize(offset))
+}
+
+// localize replaces decimal digits only in numeric pattern fields.
+func (c calendar) localize(value string) string {
+	return strings.Map(func(r rune) rune {
+		if r >= '0' && r <= '9' {
+			return c.digits[r-'0']
+		}
+		return r
+	}, value)
 }
 
 // flexible selects the day period at one of the two non-boundary sample times.
@@ -122,7 +161,12 @@ func (c calendar) render(kind, width string, index int) (string, string) {
 		"d":  day,
 		"dd": samples[index][8:10],
 		"h":  []string{"3", "8"}[index],
+		"hh": []string{"03", "08"}[index],
+		"H":  []string{"3", "20"}[index],
+		"HH": samples[index][11:13],
+		"m":  []string{"4", "25"}[index],
 		"mm": samples[index][14:16],
+		"s":  []string{"5", "38"}[index],
 		"ss": samples[index][17:19],
 	}
 	if !plain {
@@ -137,12 +181,7 @@ func (c calendar) render(kind, width string, index int) (string, string) {
 			return strings.Trim(key, "'")
 		}
 		if value, ok := nums[key]; ok {
-			return strings.Map(func(r rune) rune {
-				if r >= '0' && r <= '9' {
-					return c.digits[r-'0']
-				}
-				return r
-			}, value)
+			return c.localize(value)
 		}
 		switch key {
 		case "MMM":
@@ -161,7 +200,7 @@ func (c calendar) render(kind, width string, index int) (string, string) {
 			return field(c.dates, "dayPeriods", "format", "abbreviated", []string{"am", "pm"}[index]).(string)
 		case "B":
 			return c.flexible(index)
-		case "z":
+		case "z", "zz", "zzz":
 			return c.zone("short", index)
 		case "zzzz":
 			return c.zone("long", index)
@@ -186,12 +225,86 @@ func records(name string, count int) [][]string {
 	return rows[1:]
 }
 
+// verifyRegions reconstructs every scriptless regional spelling that resolves
+// to a published language-script-region locale without its own direct entry.
+func verifyRegions(tags []string) {
+	likely := field(document("supplemental/likelySubtags"), "supplemental", "likelySubtags").(object)
+	pairs := make(map[string]string)
+	for _, tag := range tags {
+		parts := strings.Split(tag, "-")
+		if len(parts) != 3 || len(parts[1]) != 4 || len(parts[2]) > 3 {
+			continue
+		}
+		short := parts[0] + "-" + parts[2]
+		if slices.Contains(tags, short) {
+			continue
+		}
+		expanded, ok := likely[short].(string)
+		if !ok {
+			base := strings.Split(field(likely, parts[0]).(string), "-")
+			expanded = base[0] + "-" + base[1] + "-" + parts[2]
+		}
+		if expanded == tag {
+			pairs[short] = tag
+		}
+	}
+	for _, row := range records("regions.csv", 24) {
+		if len(row) != 2 || row[1] == "" || pairs[row[0]] != row[1] {
+			log.Fatalf("unexpected regional mapping %q", row)
+		}
+		delete(pairs, row[0])
+	}
+	if len(pairs) != 0 {
+		log.Fatalf("missing regional mappings %v", pairs)
+	}
+}
+
+// verifyMatrices checks every published locale against the same two instants.
+func verifyMatrices(systems any) {
+	var tags []string
+	for _, tag := range field(document("availableLocales"), "availableLocales", "full").([]any) {
+		tags = append(tags, tag.(string))
+	}
+	slices.Sort(tags)
+	dates, times := records("dates.csv", 766), records("times.csv", 766)
+	if len(tags) != len(dates) {
+		log.Fatalf("unexpected CLDR locale count %d", len(tags))
+	}
+	for i, tag := range tags {
+		c := load(tag, systems)
+		for kind, row := range map[string][]string{"date": dates[i], "time": times[i]} {
+			if len(row) != 9 || row[0] != tag {
+				log.Fatalf("expected eight %s answers for %s in row %d", kind, tag, i+2)
+			}
+			for j, want := range row[1:] {
+				width := []string{"short", "medium", "long", "full"}[j%4]
+				pattern, text := c.render(kind, width, j/4)
+				if text != want {
+					log.Fatalf(
+						"%s %s %s %s (%s): fixture %q, CLDR %q",
+						tag,
+						samples[j/4],
+						kind,
+						width,
+						pattern,
+						want,
+						text,
+					)
+				}
+			}
+		}
+	}
+	verifyRegions(tags)
+}
+
 // main verifies the frozen expectations and recounts agreement before the fixes.
 func main() {
 	if len(os.Args) != 2 {
 		log.Fatal("usage: go run ./internal/cldrtext/testdata PATH_TO_MERGED_CLDR_PACKAGE")
 	}
 	systems := field(document("supplemental/numberingSystems"), "supplemental", "numberingSystems")
+	checkNewYork()
+	verifyMatrices(systems)
 	counts := map[string]int{}
 	rootMonths := 0
 	for _, row := range records("calendar.csv", 527) {
@@ -217,15 +330,7 @@ func main() {
 		}
 		counts[status]++
 	}
-	for _, row := range records("dates.csv", 766) {
-		c := load(row[0], systems)
-		for i, want := range row[1:] {
-			_, text := c.render("date", []string{"short", "medium", "long", "full"}[i%4], i/4)
-			if text != want {
-				log.Fatalf("date mismatch %s column %d: %q, CLDR gives %q", row[0], i+2, want, text)
-			}
-		}
-	}
-	fmt.Println("Verified 6,128 dates and 527 original differences. Pre-fix matches", counts)
+	fmt.Println("Verified 6,128 dates, 6,128 times and 24 regional mappings (384 cases).")
+	fmt.Println("Verified 527 original differences. Pre-fix matches", counts)
 	fmt.Println("Original differences with root month labels", rootMonths)
 }
