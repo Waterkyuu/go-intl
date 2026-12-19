@@ -2,6 +2,566 @@
 // Licensed under the Unicode License v3. See LICENSE.
 package cldrtext
 
+var pluralLocales = [...]string{
+	"af", "ak", "am", "an", "ar", "ars", "as", "asa", "ast", "az", "bal", "be",
+	"bem", "bez", "bg", "bho", "blo", "bm", "bn", "bo", "br", "brx", "bs", "ca",
+	"ce", "ceb", "cgg", "chr", "ckb", "cs", "csw", "cv", "cy", "da", "de", "doi",
+	"dsb", "dv", "dz", "ee", "el", "en", "eo", "es", "et", "eu", "fa", "ff",
+	"fi", "fil", "fo", "fr", "fur", "fy", "ga", "gd", "gl", "gsw", "gu", "guw",
+	"gv", "ha", "haw", "he", "hi", "hnj", "hr", "hsb", "hu", "hy", "ia", "id",
+	"ie", "ig", "ii", "io", "is", "it", "iu", "ja", "jbo", "jgo", "jmc", "jv",
+	"jw", "ka", "kab", "kaj", "kcg", "kde", "kea", "kk", "kkj", "kl", "km", "kn",
+	"ko", "kok", "kok-Latn", "ks", "ksb", "ksh", "ku", "kw", "ky", "lag", "lb", "lg",
+	"lij", "lkt", "lld", "ln", "lo", "lt", "lv", "mas", "mg", "mgo", "mk", "ml",
+	"mn", "mo", "mr", "ms", "mt", "my", "nah", "naq", "nb", "nd", "ne", "nl",
+	"nn", "nnh", "no", "nqo", "nr", "nso", "ny", "nyn", "om", "or", "os", "osa",
+	"pa", "pap", "pcm", "pl", "prg", "ps", "pt", "pt-AO", "pt-CH", "pt-CV", "pt-FR", "pt-GQ",
+	"pt-GW", "pt-LU", "pt-MO", "pt-MZ", "pt-PT", "pt-ST", "pt-TL", "rm", "ro", "rof", "ru", "rwk",
+	"sah", "saq", "sat", "sc", "scn", "sd", "sdh", "se", "seh", "ses", "sg", "sgs",
+	"sh", "shi", "si", "sk", "sl", "sma", "smi", "smj", "smn", "sms", "sn", "so",
+	"sq", "sr", "ss", "ssy", "st", "su", "sv", "sw", "syr", "ta", "te", "teo",
+	"th", "ti", "tig", "tk", "tl", "tn", "to", "tpi", "tr", "ts", "tzm", "ug",
+	"uk", "und", "ur", "uz", "ve", "vec", "vi", "vo", "vun", "wa", "wae", "wo",
+	"xh", "xog", "yi", "yo", "yue", "zh", "zu",
+}
+
+var pluralPrograms = [...]Rules{
+	{1, 0}, {2, 0}, {3, 0}, {1, 0}, {4, 0}, {4, 0}, {3, 40}, {1, 0}, {5, 0}, {1, 41}, {1, 1}, {6, 42},
+	{1, 0}, {1, 0}, {1, 0}, {2, 0}, {7, 43}, {0, 0}, {3, 40}, {0, 0}, {8, 0}, {1, 0}, {9, 0}, {10, 44},
+	{1, 0}, {11, 0}, {1, 0}, {1, 0}, {1, 0}, {12, 0}, {2, 0}, {7, 0}, {13, 45}, {14, 0}, {5, 0}, {3, 0},
+	{15, 0}, {1, 0}, {0, 0}, {1, 0}, {1, 0}, {5, 46}, {1, 0}, {16, 0}, {5, 0}, {1, 0}, {3, 0}, {17, 0},
+	{5, 0}, {11, 1}, {1, 0}, {18, 1}, {1, 0}, {5, 0}, {19, 1}, {20, 47}, {5, 0}, {1, 0}, {3, 48}, {2, 0},
+	{21, 0}, {1, 0}, {1, 0}, {22, 0}, {3, 48}, {0, 0}, {9, 0}, {15, 0}, {1, 49}, {17, 1}, {5, 0}, {0, 0},
+	{5, 0}, {0, 0}, {0, 0}, {5, 0}, {23, 0}, {10, 50}, {24, 0}, {0, 0}, {0, 0}, {1, 0}, {1, 0}, {0, 0},
+	{0, 0}, {1, 51}, {17, 0}, {1, 0}, {1, 0}, {0, 0}, {0, 0}, {1, 52}, {1, 0}, {1, 0}, {0, 0}, {3, 0},
+	{0, 0}, {3, 53}, {3, 53}, {1, 0}, {1, 0}, {7, 0}, {1, 0}, {25, 54}, {1, 0}, {26, 0}, {1, 0}, {1, 0},
+	{5, 55}, {0, 0}, {10, 50}, {2, 0}, {0, 1}, {27, 0}, {28, 0}, {1, 0}, {2, 0}, {1, 0}, {29, 56}, {1, 0},
+	{1, 0}, {30, 1}, {1, 53}, {0, 1}, {31, 0}, {0, 0}, {1, 0}, {24, 0}, {1, 0}, {1, 0}, {1, 57}, {5, 0},
+	{1, 0}, {1, 0}, {1, 0}, {0, 0}, {1, 0}, {2, 0}, {1, 0}, {1, 0}, {1, 0}, {1, 58}, {1, 0}, {0, 0},
+	{2, 0}, {1, 0}, {3, 0}, {32, 0}, {28, 0}, {1, 0}, {33, 0}, {10, 0}, {10, 0}, {10, 0}, {10, 0}, {10, 0},
+	{10, 0}, {10, 0}, {10, 0}, {10, 0}, {10, 0}, {10, 0}, {10, 0}, {1, 0}, {30, 1}, {1, 0}, {34, 0}, {1, 0},
+	{0, 0}, {1, 0}, {24, 0}, {5, 50}, {10, 55}, {1, 0}, {1, 0}, {24, 0}, {1, 0}, {0, 0}, {0, 0}, {35, 0},
+	{9, 0}, {36, 0}, {37, 0}, {12, 0}, {38, 0}, {24, 0}, {24, 0}, {24, 0}, {24, 0}, {24, 0}, {1, 0}, {1, 0},
+	{1, 59}, {9, 0}, {1, 0}, {1, 0}, {1, 0}, {0, 0}, {5, 60}, {5, 0}, {1, 0}, {1, 0}, {1, 0}, {1, 0},
+	{0, 0}, {2, 0}, {1, 0}, {1, 61}, {11, 1}, {1, 0}, {0, 0}, {0, 0}, {1, 0}, {1, 0}, {39, 0}, {1, 0},
+	{34, 62}, {0, 0}, {5, 0}, {1, 0}, {1, 0}, {10, 50}, {0, 1}, {1, 0}, {1, 0}, {2, 0}, {1, 0}, {0, 0},
+	{1, 0}, {1, 0}, {5, 0}, {0, 0}, {0, 0}, {0, 0}, {3, 0},
+}
+
+// classify evaluates the compiled rules on plain decimal operands.
+func classify(id uint8, i, v, w, f, t int) Form {
+	n := i
+	if t != 0 {
+		n = -1
+	}
+	switch id {
+	case 1:
+		if n == 1 {
+			return one
+		}
+	case 2:
+		if n >= 0 && n <= 1 {
+			return one
+		}
+	case 3:
+		if (i == 0) || (n == 1) {
+			return one
+		}
+	case 4:
+		if n == 0 {
+			return zero
+		}
+		if n == 1 {
+			return one
+		}
+		if n == 2 {
+			return two
+		}
+		if n%100 >= 3 && n%100 <= 10 {
+			return few
+		}
+		if n%100 >= 11 && n%100 <= 99 {
+			return many
+		}
+	case 5:
+		if (i == 1) && (v == 0) {
+			return one
+		}
+	case 6:
+		if (n%10 == 1) && !(n%100 == 11) {
+			return one
+		}
+		if (n%10 >= 2 && n%10 <= 4) && !(n%100 >= 12 && n%100 <= 14) {
+			return few
+		}
+		if (n%10 == 0) || (n%10 >= 5 && n%10 <= 9) || (n%100 >= 11 && n%100 <= 14) {
+			return many
+		}
+	case 7:
+		if n == 0 {
+			return zero
+		}
+		if n == 1 {
+			return one
+		}
+	case 8:
+		if (n%10 == 1) && !(n%100 == 11 || n%100 == 71 || n%100 == 91) {
+			return one
+		}
+		if (n%10 == 2) && !(n%100 == 12 || n%100 == 72 || n%100 == 92) {
+			return two
+		}
+		if ((n%10 >= 3 && n%10 <= 4) || n%10 == 9) && !((n%100 >= 10 && n%100 <= 19) || (n%100 >= 70 && n%100 <= 79) || (n%100 >= 90 && n%100 <= 99)) {
+			return few
+		}
+		if !(n == 0) && (n%1000000 == 0) {
+			return many
+		}
+	case 9:
+		if (v == 0) && (i%10 == 1) && !(i%100 == 11) || (f%10 == 1) && !(f%100 == 11) {
+			return one
+		}
+		if (v == 0) && (i%10 >= 2 && i%10 <= 4) && !(i%100 >= 12 && i%100 <= 14) || (f%10 >= 2 && f%10 <= 4) && !(f%100 >= 12 && f%100 <= 14) {
+			return few
+		}
+	case 10:
+		if (i == 1) && (v == 0) {
+			return one
+		}
+		if (0 == 0) && !(i == 0) && (i%1000000 == 0) && (v == 0) || !(0 >= 0 && 0 <= 5) {
+			return many
+		}
+	case 11:
+		if (v == 0) && (i == 1 || i == 2 || i == 3) || (v == 0) && !(i%10 == 4 || i%10 == 6 || i%10 == 9) || !(v == 0) && !(f%10 == 4 || f%10 == 6 || f%10 == 9) {
+			return one
+		}
+	case 12:
+		if (i == 1) && (v == 0) {
+			return one
+		}
+		if (i >= 2 && i <= 4) && (v == 0) {
+			return few
+		}
+		if !(v == 0) {
+			return many
+		}
+	case 13:
+		if n == 0 {
+			return zero
+		}
+		if n == 1 {
+			return one
+		}
+		if n == 2 {
+			return two
+		}
+		if n == 3 {
+			return few
+		}
+		if n == 6 {
+			return many
+		}
+	case 14:
+		if (n == 1) || !(t == 0) && (i == 0 || i == 1) {
+			return one
+		}
+	case 15:
+		if (v == 0) && (i%100 == 1) || (f%100 == 1) {
+			return one
+		}
+		if (v == 0) && (i%100 == 2) || (f%100 == 2) {
+			return two
+		}
+		if (v == 0) && (i%100 >= 3 && i%100 <= 4) || (f%100 >= 3 && f%100 <= 4) {
+			return few
+		}
+	case 16:
+		if n == 1 {
+			return one
+		}
+		if (0 == 0) && !(i == 0) && (i%1000000 == 0) && (v == 0) || !(0 >= 0 && 0 <= 5) {
+			return many
+		}
+	case 17:
+		if i == 0 || i == 1 {
+			return one
+		}
+	case 18:
+		if i == 0 || i == 1 {
+			return one
+		}
+		if (0 == 0) && !(i == 0) && (i%1000000 == 0) && (v == 0) || !(0 >= 0 && 0 <= 5) {
+			return many
+		}
+	case 19:
+		if n == 1 {
+			return one
+		}
+		if n == 2 {
+			return two
+		}
+		if n >= 3 && n <= 6 {
+			return few
+		}
+		if n >= 7 && n <= 10 {
+			return many
+		}
+	case 20:
+		if n == 1 || n == 11 {
+			return one
+		}
+		if n == 2 || n == 12 {
+			return two
+		}
+		if (n >= 3 && n <= 10) || (n >= 13 && n <= 19) {
+			return few
+		}
+	case 21:
+		if (v == 0) && (i%10 == 1) {
+			return one
+		}
+		if (v == 0) && (i%10 == 2) {
+			return two
+		}
+		if (v == 0) && (i%100 == 0 || i%100 == 20 || i%100 == 40 || i%100 == 60 || i%100 == 80) {
+			return few
+		}
+		if !(v == 0) {
+			return many
+		}
+	case 22:
+		if (i == 1) && (v == 0) || (i == 0) && !(v == 0) {
+			return one
+		}
+		if (i == 2) && (v == 0) {
+			return two
+		}
+	case 23:
+		if (t == 0) && (i%10 == 1) && !(i%100 == 11) || (t%10 == 1) && !(t%100 == 11) {
+			return one
+		}
+	case 24:
+		if n == 1 {
+			return one
+		}
+		if n == 2 {
+			return two
+		}
+	case 25:
+		if n == 0 {
+			return zero
+		}
+		if n == 1 {
+			return one
+		}
+		if (n%100 == 2 || n%100 == 22 || n%100 == 42 || n%100 == 62 || n%100 == 82) || (n%1000 == 0) && ((n%100000 >= 1000 && n%100000 <= 20000) || n%100000 == 40000 || n%100000 == 60000 || n%100000 == 80000) || !(n == 0) && (n%1000000 == 100000) {
+			return two
+		}
+		if n%100 == 3 || n%100 == 23 || n%100 == 43 || n%100 == 63 || n%100 == 83 {
+			return few
+		}
+		if !(n == 1) && (n%100 == 1 || n%100 == 21 || n%100 == 41 || n%100 == 61 || n%100 == 81) {
+			return many
+		}
+	case 26:
+		if n == 0 {
+			return zero
+		}
+		if (i == 0 || i == 1) && !(n == 0) {
+			return one
+		}
+	case 27:
+		if (n%10 == 1) && !(n%100 >= 11 && n%100 <= 19) {
+			return one
+		}
+		if (n%10 >= 2 && n%10 <= 9) && !(n%100 >= 11 && n%100 <= 19) {
+			return few
+		}
+		if !(f == 0) {
+			return many
+		}
+	case 28:
+		if (n%10 == 0) || (n%100 >= 11 && n%100 <= 19) || (v == 2) && (f%100 >= 11 && f%100 <= 19) {
+			return zero
+		}
+		if (n%10 == 1) && !(n%100 == 11) || (v == 2) && (f%10 == 1) && !(f%100 == 11) || !(v == 2) && (f%10 == 1) {
+			return one
+		}
+	case 29:
+		if (v == 0) && (i%10 == 1) && !(i%100 == 11) || (f%10 == 1) && !(f%100 == 11) {
+			return one
+		}
+	case 30:
+		if (i == 1) && (v == 0) {
+			return one
+		}
+		if !(v == 0) || (n == 0) || !(n == 1) && (n%100 >= 1 && n%100 <= 19) {
+			return few
+		}
+	case 31:
+		if n == 1 {
+			return one
+		}
+		if n == 2 {
+			return two
+		}
+		if (n == 0) || (n%100 >= 3 && n%100 <= 10) {
+			return few
+		}
+		if n%100 >= 11 && n%100 <= 19 {
+			return many
+		}
+	case 32:
+		if (i == 1) && (v == 0) {
+			return one
+		}
+		if (v == 0) && (i%10 >= 2 && i%10 <= 4) && !(i%100 >= 12 && i%100 <= 14) {
+			return few
+		}
+		if (v == 0) && !(i == 1) && (i%10 >= 0 && i%10 <= 1) || (v == 0) && (i%10 >= 5 && i%10 <= 9) || (v == 0) && (i%100 >= 12 && i%100 <= 14) {
+			return many
+		}
+	case 33:
+		if i >= 0 && i <= 1 {
+			return one
+		}
+		if (0 == 0) && !(i == 0) && (i%1000000 == 0) && (v == 0) || !(0 >= 0 && 0 <= 5) {
+			return many
+		}
+	case 34:
+		if (v == 0) && (i%10 == 1) && !(i%100 == 11) {
+			return one
+		}
+		if (v == 0) && (i%10 >= 2 && i%10 <= 4) && !(i%100 >= 12 && i%100 <= 14) {
+			return few
+		}
+		if (v == 0) && (i%10 == 0) || (v == 0) && (i%10 >= 5 && i%10 <= 9) || (v == 0) && (i%100 >= 11 && i%100 <= 14) {
+			return many
+		}
+	case 35:
+		if (n%10 == 1) && !(n%100 == 11) {
+			return one
+		}
+		if n == 2 {
+			return two
+		}
+		if !(n == 2) && (n%10 >= 2 && n%10 <= 9) && !(n%100 >= 11 && n%100 <= 19) {
+			return few
+		}
+		if !(f == 0) {
+			return many
+		}
+	case 36:
+		if (i == 0) || (n == 1) {
+			return one
+		}
+		if n >= 2 && n <= 10 {
+			return few
+		}
+	case 37:
+		if (n == 0 || n == 1) || (i == 0) && (f == 1) {
+			return one
+		}
+	case 38:
+		if (v == 0) && (i%100 == 1) {
+			return one
+		}
+		if (v == 0) && (i%100 == 2) {
+			return two
+		}
+		if (v == 0) && (i%100 >= 3 && i%100 <= 4) || !(v == 0) {
+			return few
+		}
+	case 39:
+		if (n >= 0 && n <= 1) || (n >= 11 && n <= 99) {
+			return one
+		}
+	case 40:
+		if n == 1 || n == 5 || n == 7 || n == 8 || n == 9 || n == 10 {
+			return one
+		}
+		if n == 2 || n == 3 {
+			return two
+		}
+		if n == 4 {
+			return few
+		}
+		if n == 6 {
+			return many
+		}
+	case 41:
+		if (i%10 == 1 || i%10 == 2 || i%10 == 5 || i%10 == 7 || i%10 == 8) || (i%100 == 20 || i%100 == 50 || i%100 == 70 || i%100 == 80) {
+			return one
+		}
+		if (i%10 == 3 || i%10 == 4) || (i%1000 == 100 || i%1000 == 200 || i%1000 == 300 || i%1000 == 400 || i%1000 == 500 || i%1000 == 600 || i%1000 == 700 || i%1000 == 800 || i%1000 == 900) {
+			return few
+		}
+		if (i == 0) || (i%10 == 6) || (i%100 == 40 || i%100 == 60 || i%100 == 90) {
+			return many
+		}
+	case 42:
+		if (n%10 == 2 || n%10 == 3) && !(n%100 == 12 || n%100 == 13) {
+			return few
+		}
+	case 43:
+		if i == 0 {
+			return zero
+		}
+		if i == 1 {
+			return one
+		}
+		if i == 2 || i == 3 || i == 4 || i == 5 || i == 6 {
+			return few
+		}
+	case 44:
+		if n == 1 || n == 3 {
+			return one
+		}
+		if n == 2 {
+			return two
+		}
+		if n == 4 {
+			return few
+		}
+	case 45:
+		if n == 0 || n == 7 || n == 8 || n == 9 {
+			return zero
+		}
+		if n == 1 {
+			return one
+		}
+		if n == 2 {
+			return two
+		}
+		if n == 3 || n == 4 {
+			return few
+		}
+		if n == 5 || n == 6 {
+			return many
+		}
+	case 46:
+		if (n%10 == 1) && !(n%100 == 11) {
+			return one
+		}
+		if (n%10 == 2) && !(n%100 == 12) {
+			return two
+		}
+		if (n%10 == 3) && !(n%100 == 13) {
+			return few
+		}
+	case 47:
+		if n == 1 || n == 11 {
+			return one
+		}
+		if n == 2 || n == 12 {
+			return two
+		}
+		if n == 3 || n == 13 {
+			return few
+		}
+	case 48:
+		if n == 1 {
+			return one
+		}
+		if n == 2 || n == 3 {
+			return two
+		}
+		if n == 4 {
+			return few
+		}
+		if n == 6 {
+			return many
+		}
+	case 49:
+		if n == 1 || n == 5 {
+			return one
+		}
+	case 50:
+		if n == 11 || n == 8 || n == 80 || n == 800 {
+			return many
+		}
+	case 51:
+		if i == 1 {
+			return one
+		}
+		if (i == 0) || ((i%100 >= 2 && i%100 <= 20) || i%100 == 40 || i%100 == 60 || i%100 == 80) {
+			return many
+		}
+	case 52:
+		if (n%10 == 6) || (n%10 == 9) || (n%10 == 0) && !(n == 0) {
+			return many
+		}
+	case 53:
+		if n == 1 {
+			return one
+		}
+		if n == 2 || n == 3 {
+			return two
+		}
+		if n == 4 {
+			return few
+		}
+	case 54:
+		if (n >= 1 && n <= 4) || ((n%100 >= 1 && n%100 <= 4) || (n%100 >= 21 && n%100 <= 24) || (n%100 >= 41 && n%100 <= 44) || (n%100 >= 61 && n%100 <= 64) || (n%100 >= 81 && n%100 <= 84)) {
+			return one
+		}
+		if (n == 5) || (n%100 == 5) {
+			return many
+		}
+	case 55:
+		if n == 11 || n == 8 || (n >= 80 && n <= 89) || (n >= 800 && n <= 899) {
+			return many
+		}
+	case 56:
+		if (i%10 == 1) && !(i%100 == 11) {
+			return one
+		}
+		if (i%10 == 2) && !(i%100 == 12) {
+			return two
+		}
+		if (i%10 == 7 || i%10 == 8) && !(i%100 == 17 || i%100 == 18) {
+			return many
+		}
+	case 57:
+		if n >= 1 && n <= 4 {
+			return one
+		}
+	case 58:
+		if n == 1 || n == 5 || (n >= 7 && n <= 9) {
+			return one
+		}
+		if n == 2 || n == 3 {
+			return two
+		}
+		if n == 4 {
+			return few
+		}
+		if n == 6 {
+			return many
+		}
+	case 59:
+		if n == 1 {
+			return one
+		}
+		if (n%10 == 4) && !(n%100 == 14) {
+			return many
+		}
+	case 60:
+		if (n%10 == 1 || n%10 == 2) && !(n%100 == 11 || n%100 == 12) {
+			return one
+		}
+	case 61:
+		if (n%10 == 6 || n%10 == 9) || (n == 10) {
+			return few
+		}
+	case 62:
+		if (n%10 == 3) && !(n%100 == 13) {
+			return few
+		}
+	}
+	return other
+}
+
 var locales = [...]string{
 	"aa",
 	"aa-DJ",

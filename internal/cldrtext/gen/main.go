@@ -160,6 +160,9 @@ func generate() error {
 	var out bytes.Buffer
 	fmt.Fprintf(&out, "// Code generated from Unicode CLDR %s by go generate. DO NOT EDIT.\n", version)
 	out.WriteString("// Licensed under the Unicode License v3. See LICENSE.\npackage cldrtext\n")
+	if err := writePlurals(&out, license); err != nil {
+		return fmt.Errorf("generate plural rules: %w", err)
+	}
 	if err := writePhrases(&out, license); err != nil {
 		return err
 	}
