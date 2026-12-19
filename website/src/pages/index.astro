@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import { sitePath } from "../components/navigation";
 import Site from "../layouts/Site.astro";
 import Home from "../components/Home";
+import BinarySize from "../components/BinarySize.astro";
 import TranslationExample from "../components/TranslationExample.astro";
 
 const entries = await getCollection("docs");
@@ -16,11 +17,42 @@ const guides = entries
 ---
 
 <Site
-  title="go-intl – Simpler, High-Performance Go i18n & Localization Library"
-  description="Localize Go apps with a simple translation API, ICU-style plurals and language fallback. Compare go-intl and go-i18n with code examples and 13 benchmarks."
+  title="go-intl – Simple, fast, lightweight Go internationalization"
+  description="Translate Go apps with a simple API and high-performance lookups. Compare go-intl and go-i18n with live examples, 13 benchmarks and executable sizes."
 >
   <Home guides={guides}>
     <TranslationExample />
+    <section id="binary-size" aria-labelledby="size-title">
+      <div class="frame grid items-center gap-9 py-14 md:py-20 lg:grid-cols-[2fr_3fr] lg:gap-20">
+        <div>
+          <h2
+            id="size-title"
+            class="text-[32px] leading-[1.1] font-semibold tracking-tight md:text-[40px]"
+          >
+            <span class="text-primary">Smaller</span> binaries.
+          </h2>
+          <p class="mt-4 max-w-xl text-[17px] leading-relaxed text-secondary">
+            All three programs print <code>Ready</code>. Plain Go prints the
+            string directly. The other two define one English message in Go and
+            look it up by key.
+          </p>
+          <p class="mt-3 max-w-xl text-[17px] leading-relaxed text-secondary">
+            In this example, the go-intl executable was{" "}
+            <strong class="text-ink">
+              26.3% smaller on macOS and 27.2% smaller on Linux
+            </strong>{" "}
+            than the go-i18n executable.
+          </p>
+          <a
+            class="mt-6 inline-block text-primary hover:underline"
+            href={sitePath("guides/performance/#executable-size")}
+          >
+            Reproduce the size comparison <span aria-hidden="true">›</span>
+          </a>
+        </div>
+        <BinarySize />
+      </div>
+    </section>
   </Home>
   <script src="../components/globe_drag.ts"></script>
 </Site>

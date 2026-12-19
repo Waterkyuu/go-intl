@@ -339,6 +339,7 @@ func TestComplexInterpolationBoundaries(t *testing.T) {
 			values:  Values{"n": uint64(math.MaxUint64)}, want: "exact 9,223,372,036,854,775,808/X", trace: "x"},
 		{name: "adjacent-float-exact", pattern: "{n, plural, one {Wrong} other {Wrong} =1.0000000000000002 {exact {x}}}",
 			values: Values{"n": math.Nextafter(1, math.Inf(1))}, want: "exact X", trace: "x"},
+		{name: "negative-zero-render", pattern: "{n, number}/{n, plural, =0 {#} other {Wrong}}", values: Values{"n": math.Copysign(0, -1)}, want: "-0/-0"},
 		{name: "negative-zero-exact", pattern: "{n, plural, =0 {zero {x}} other {Wrong}}",
 			values: Values{"n": math.Copysign(0, -1)}, want: "zero X", trace: "x"},
 		{name: "nan-count", pattern: "{n, plural, other {{x}}}", values: Values{"n": math.NaN()},
@@ -404,7 +405,7 @@ func TestComplexInterpolationBoundaries(t *testing.T) {
 			reference := observe(func(values Values) (string, error) {
 				var out strings.Builder
 				renderer := messageRender{code: parser.code, locale: dictionary, values: values}
-				if err := renderer.body(&out, 0, len(parser.code), nil); err != nil {
+				if err := renderer.body(&out, 0, len(parser.code), ""); err != nil {
 					return "", fmt.Errorf("format en %q: %w", "message", err)
 				}
 				return out.String(), nil
@@ -438,8 +439,12 @@ func TestComplexInterpolationBoundaries(t *testing.T) {
 func TestDateTimeArguments(t *testing.T) {
 	d := newDictionary(language.French)
 	when := time.Date(2026, time.May, 4, 18, 15, 0, 0, time.UTC)
-	for _, kind := range []string{"date", "time"} {
-		for _, style := range []string{"", "short", "medium", "long", "full"} {
+	for kind, expected := range map[string][5]string{
+		// The French short pattern uses dd/MM/y, so the year retains all digits.
+		"date": {"4 mai 2026", "04/05/2026", "4 mai 2026", "4 mai 2026", "lundi 4 mai 2026"},
+		"time": {"18:15:00", "18:15", "18:15:00", "18:15:00 UTC", "18:15:00 UTC"},
+	} {
+		for i, style := range []string{"", "short", "medium", "long", "full"} {
 			pattern := "{v, " + kind
 			if style != "" {
 				pattern += ", " + style
@@ -448,7 +453,7 @@ func TestDateTimeArguments(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			want := formatDateTime(d.dates, when, kind, style)
+			want := expected[i]
 			got, err := m.render(&d, Values{"v": when})
 			if err != nil || got != want {
 				t.Errorf("%s/%s = %q, %v; want %q", kind, style, got, err, want)

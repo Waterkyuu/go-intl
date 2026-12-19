@@ -7,7 +7,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/bep/golocales"
 	"github.com/nicksnyder/go-i18n/v2/i18n"
 	intl "github.com/waterkyuu/go-intl"
 	"golang.org/x/text/language"
@@ -44,7 +43,8 @@ func comparisonIdentity(text string) string { return text }
 // syntaxComparisons covers native overlap and labels equivalent Go template expressions separately.
 // Ordinal rules, plural offsets and nested independent plural counts have no native go-i18n equivalent.
 // Those remain covered by the root module's BenchmarkMessageSyntax rather than a synthetic comparison.
-func syntaxComparisons() []syntaxComparison {
+func syntaxComparisons(t testing.TB) []syntaxComparison {
+	t.Helper()
 	cases := []syntaxComparison{
 		{name: "native/literal/plain", locale: "en", pattern: "Ready",
 			reference: i18n.Message{Other: "Ready"}, want: "Ready"},
@@ -264,14 +264,15 @@ func syntaxComparisons() []syntaxComparison {
 			referenceValues: map[string]any{"n": n}, want: want,
 		})
 	}
-	return append(cases, formattingComparisons()...)
+	return append(cases, formattingComparisons(t)...)
 }
 
 // formattingComparisons times external formatters through cached Go templates for go-i18n.
-// Both sides use the same underlying x/text and golocales versions, selected by this module.
+// Both sides share the same x/text number and go-intl CLDR calendar formatters.
 // Function values use the built-in call action so go-i18n retains its normal template cache;
 // setting LocalizeConfig.Funcs would instead reparse templates on every translation.
-func formattingComparisons() []syntaxComparison {
+func formattingComparisons(t testing.TB) []syntaxComparison {
+	t.Helper()
 	cases := []syntaxComparison{}
 	for _, localized := range []struct {
 		// locale selects localized digits and separators.
@@ -286,8 +287,9 @@ func formattingComparisons() []syntaxComparison {
 		percent string
 	}{
 		{locale: "en", grouped: "12,345", small: "7", decimal: "1,234.5", percent: "25%"},
-		{locale: "fr", grouped: "12\u00a0345", small: "7", decimal: "1\u00a0234,5", percent: "25\u00a0%"},
-		{locale: "ar", grouped: "١٢٬٣٤٥", small: "٧", decimal: "١٬٢٣٤٫٥", percent: "٢٥٪\u061c"},
+		// Use locales with identical grouping and digits in both CLDR releases.
+		{locale: "fr-CA", grouped: "12\u00a0345", small: "7", decimal: "1\u00a0234,5", percent: "25\u00a0%"},
+		{locale: "ar-u-nu-arab", grouped: "١٢٬٣٤٥", small: "٧", decimal: "١٬٢٣٤٫٥", percent: "٢٥٪\u061c"},
 	} {
 		printer := message.NewPrinter(language.MustParse(localized.locale))
 		// These callbacks execute for each placeholder during the timed translation.
@@ -362,37 +364,44 @@ func formattingComparisons() []syntaxComparison {
 		0,
 		time.FixedZone("BENCH", 3600),
 	)
-	dates := golocales.New("en")
+	catalog, err := intl.New("en", []intl.Source{intl.Define("en", nil)}, intl.WithTimeZoneNames())
+	if err != nil {
+		t.Fatal(err)
+	}
+	dates := catalog.Locale("en")
 	for _, calendar := range []struct {
 		// kind selects date or time syntax.
 		kind string
 		// style specifies the requested width, including the default.
 		style string
-		// format is the same CLDR formatter used by go-intl for this width.
-		format func(time.Time) string
 		// want is the independently specified expected output.
 		want string
 	}{
-		{kind: "date", style: "default", format: dates.FormatDateMedium, want: "May 4, 2026"},
-		{kind: "date", style: "short", format: dates.FormatDateShort, want: "5/4/26"},
-		{kind: "date", style: "medium", format: dates.FormatDateMedium, want: "May 4, 2026"},
-		{kind: "date", style: "long", format: dates.FormatDateLong, want: "May 4, 2026"},
-		{kind: "date", style: "full", format: dates.FormatDateFull, want: "Monday, May 4, 2026"},
-		{kind: "time", style: "default", format: dates.FormatTimeMedium, want: "6:15:09\u202fpm"},
-		{kind: "time", style: "short", format: dates.FormatTimeShort, want: "6:15\u202fpm"},
-		{kind: "time", style: "medium", format: dates.FormatTimeMedium, want: "6:15:09\u202fpm"},
-		{kind: "time", style: "long", format: dates.FormatTimeLong, want: "6:15:09\u202fpm BENCH"},
-		{kind: "time", style: "full", format: dates.FormatTimeFull, want: "6:15:09\u202fpm BENCH"},
+		{kind: "date", style: "default", want: "May 4, 2026"},
+		{kind: "date", style: "short", want: "5/4/26"},
+		{kind: "date", style: "medium", want: "May 4, 2026"},
+		{kind: "date", style: "long", want: "May 4, 2026"},
+		{kind: "date", style: "full", want: "Monday, May 4, 2026"},
+		{kind: "time", style: "default", want: "6:15:09\u202fPM"},
+		{kind: "time", style: "short", want: "6:15\u202fPM"},
+		{kind: "time", style: "medium", want: "6:15:09\u202fPM"},
+		{kind: "time", style: "long", want: "6:15:09\u202fPM BENCH"},
+		{kind: "time", style: "full", want: "6:15:09\u202fPM BENCH"},
 	} {
 		suffix := ", " + calendar.style
 		if calendar.style == "default" {
 			suffix = ""
 		}
+		format := dates.Date
+		if calendar.kind == "time" {
+			format = dates.Time
+		}
+		adapter := func(v time.Time) string { return format(v, intl.DateStyle(calendar.style)) }
 		cases = append(cases, syntaxComparison{
 			name: "formatter-adapter/" + calendar.kind + "/" + calendar.style, locale: "en",
 			pattern: "{when, " + calendar.kind + suffix + "}", values: intl.Values{"when": when},
 			reference:       i18n.Message{Other: "{{call .format .when}}"},
-			referenceValues: map[string]any{"when": when, "format": calendar.format}, want: calendar.want,
+			referenceValues: map[string]any{"when": when, "format": adapter}, want: calendar.want,
 		})
 	}
 	return cases
@@ -401,7 +410,8 @@ func formattingComparisons() []syntaxComparison {
 // prepare binds both implementations and warms their rendering paths after checking equal output.
 func (tc syntaxComparison) prepare(t testing.TB) (intl.Translator, *i18n.Localizer, *i18n.LocalizeConfig) {
 	t.Helper()
-	catalog, err := intl.New(tc.locale, []intl.Source{intl.Define(tc.locale, map[string]string{"message": tc.pattern})})
+	source := intl.Define(tc.locale, map[string]string{"message": tc.pattern})
+	catalog, err := intl.New(tc.locale, []intl.Source{source}, intl.WithTimeZoneNames())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -445,7 +455,7 @@ func (tc syntaxComparison) prepare(t testing.TB) (intl.Translator, *i18n.Localiz
 
 // TestSyntaxComparisonFixtures checks all paired outputs even when benchmarks are not requested.
 func TestSyntaxComparisonFixtures(t *testing.T) {
-	for _, tc := range syntaxComparisons() {
+	for _, tc := range syntaxComparisons(t) {
 		t.Run(tc.name, func(t *testing.T) {
 			tc.prepare(t)
 		})
@@ -456,7 +466,7 @@ func TestSyntaxComparisonFixtures(t *testing.T) {
 // Use -benchmem to report ns/op, B/op and allocs/op; setup, parsing and validation are excluded.
 // Adapter callbacks run inside the timed loop; no rendered or formatted output is precomputed.
 func BenchmarkSyntaxComparison(b *testing.B) {
-	for _, tc := range syntaxComparisons() {
+	for _, tc := range syntaxComparisons(b) {
 		b.Run(tc.name, func(b *testing.B) {
 			translate, localizer, config := tc.prepare(b)
 			b.Run("go-intl", func(b *testing.B) {

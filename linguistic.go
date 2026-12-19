@@ -1,13 +1,11 @@
 package intl
 
 import (
-	"math"
 	"strconv"
 	"strings"
 	"time"
 
 	"github.com/waterkyuu/go-intl/internal/cldrtext"
-	"golang.org/x/text/feature/plural"
 )
 
 // List joins items using the selected locale's long CLDR conjunction patterns.
@@ -51,31 +49,45 @@ func (l Locale) List(items []string) string {
 
 // relativeSeconds orders units from seconds through years as in the CLDR rows.
 // A month is one twelfth of a 365-day year.
-var relativeSeconds = [...]float64{1, 60, 3600, 86400, 7 * 86400, 365 * 86400 / 12, 365 * 86400}
+var relativeSeconds = [...]uint64{1, 60, 3600, 86400, 7 * 86400, 365 * 86400 / 12, 365 * 86400}
 
 // RelativeTime describes target relative to reference using the largest elapsed
 // unit from seconds to years. It rounds to the nearest integer with ties toward
 // the future. Days are 24 hours and months are one twelfth of a 365-day year.
 func (l Locale) RelativeTime(target, reference time.Time) string {
-	seconds := float64(target.Unix()) - float64(reference.Unix())
-	seconds += float64(target.Nanosecond()-reference.Nanosecond()) / 1e9
+	// Compare wall clocks even when only one input carries a monotonic reading.
+	past := target.Round(0).Before(reference)
+	if past {
+		target, reference = reference, target
+	}
+	seconds := uint64(target.Unix()) - uint64(reference.Unix())
+	nanos := target.Nanosecond() - reference.Nanosecond()
+	if nanos < 0 {
+		seconds--
+		nanos += 1e9
+	}
 	unit := len(relativeSeconds) - 1
-	for unit > 0 && math.Abs(seconds) < relativeSeconds[unit] {
+	for unit > 0 && seconds < relativeSeconds[unit] {
 		unit--
 	}
-	value := math.Floor(seconds/relativeSeconds[unit] + 0.5)
-	tag := l.Tag()
-	table := cldrtext.For(tag)
-	if unit == 0 && value == 0 && table.Now() != "" {
+	// Only the remainder needs nanosecond precision, even across millennia.
+	width := relativeSeconds[unit]
+	count := seconds / width
+	remainder := seconds%width*1e9 + uint64(nanos)
+	half := width * 500000000
+	if remainder > half || (remainder == half && !past) {
+		count++
+	}
+	d := &l.catalog.locales[l.chain[0]]
+	table := cldrtext.For(d.tag)
+	if count == 0 && table.Now() != "" {
 		return table.Now()
 	}
-	count := math.Abs(value)
-	integer := pluralOperand(strconv.FormatFloat(count, 'f', 0, 64))
-	form := plural.Cardinal.MatchPlural(tag, integer, 0, 0, 0, 0)
-	pattern := table.Relative(unit, seconds < 0, form)
+	pattern := table.Relative(unit, past, d.rules.Cardinal(count))
 	// Some forms, such as Arabic duals, include the count in the word itself.
-	if !strings.Contains(pattern, "{0}") {
+	before, after, hasNumber := strings.Cut(pattern, "{0}")
+	if !hasNumber {
 		return pattern
 	}
-	return strings.Replace(pattern, "{0}", l.Number(count), 1)
+	return before + d.numbers.Text(strconv.FormatUint(count, 10), cldrtext.Decimal) + after
 }

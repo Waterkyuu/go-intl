@@ -1,12 +1,13 @@
 <div align="center">
   <img src="./assets/logo-go-intl.png" width="300" alt="Logo de go-intl"/>
   <h1>go-intl</h1>
-  <p><em>Une bibliothèque d’internationalisation Go performante, avec une API simple pour partager les traductions entre applications de terminal, de bureau et serveur.</em></p>
+  <p><em>Une bibliothèque d’internationalisation Go légère et performante, avec une API simple pour partager les traductions entre applications de terminal, de bureau et serveur.</em></p>
   <p style="color: #2879c9"><strong><em>La réponse définitive à l’internationalisation en Go</em></strong></p>
   <p>
     <a href="https://waterkyuu.github.io/go-intl/"><img src="https://img.shields.io/badge/Docs-go--intl-ff8c1a.svg" alt="Docs"/></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License"/></a>
     <a href="https://pkg.go.dev/github.com/waterkyuu/go-intl"><img src="https://pkg.go.dev/badge/github.com/waterkyuu/go-intl.svg" alt="Go Reference"/></a>
+    <a href="./internal/cldrtext/testdata/README.md"><img src="https://img.shields.io/badge/Unicode_CLDR-48.2-2563eb.svg" alt="Unicode CLDR 48.2"/></a>
   </p>
   <p><a href="./README.md">English</a> · <a href="./README.zh-CN.md">简体中文</a> · <a href="./README.ja-JP.md">日本語</a> · <a href="./README.ko-KR.md">한국어</a> · <a href="./README.es-ES.md">Español</a> · <strong>Français</strong></p>
 </div>
@@ -58,7 +59,7 @@ loc.MustLocalize(&i18n.LocalizeConfig{
 
 ### Performances
 
-Dans les tests ci-dessous, go-intl a été **9,05 fois** plus rapide que go-i18n pour les recherches répétées d’une même clé (12,9 ns contre 116,8 ns). Aucune des deux bibliothèques n’a alloué de mémoire lors de ce test. Pour le traitement d’un pluriel en anglais, go-intl a été **4,14 fois** plus rapide (81,2 ns contre 336,5 ns).
+Dans les tests ci-dessous, go-intl a été **8,08 fois** plus rapide que go-i18n pour les recherches répétées d’une même clé (13,87 ns contre 112,10 ns). Aucune des deux bibliothèques n’a alloué de mémoire lors de ce test. Pour le traitement d’un pluriel en anglais, go-intl a été **4,36 fois** plus rapide (91,49 ns contre 399,30 ns).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/benchmark.dark.svg"/>
@@ -66,13 +67,28 @@ Dans les tests ci-dessous, go-intl a été **9,05 fois** plus rapide que go-i18n
   <img src="./assets/benchmark.svg" width="100%" alt="13 tests de traduction comparant go-intl et go-i18n : durée, octets alloués, nombre d’allocations, rapports de vitesse et de mémoire"/>
 </picture>
 
-Apple M3 Pro, Go 1.27.1 (darwin/arm64). Les dix cas d’interpolation utilisent les médianes de six exécutions de la comparaison v0.1.1. Les deux recherches statiques et le pluriel anglais conservent les médianes initiales de trois exécutions. Chaque cellule indique `ns/op · B/op · allocs/op`. Les rapports de vitesse et de mémoire correspondent aux valeurs de go-i18n divisées par celles de go-intl pour `ns/op` et `B/op`, respectivement. Un tiret (`—`) signifie que les deux bibliothèques n’effectuent aucune allocation.
+Mesures sur Apple M3 Pro avec Go 1.27.1 (darwin/arm64). Les 13 cas présentent la médiane de sept exécutions avec un seul processeur logique. Chaque cellule indique `ns/op · B/op · allocs/op`. Les rapports de vitesse et de mémoire correspondent aux valeurs de go-i18n divisées par celles de go-intl pour `ns/op` et `B/op`, respectivement. Un tiret (`—`) signifie que les deux bibliothèques n’effectuent aucune allocation.
 
-[Résultats des tests v0.1.1](https://github.com/Waterkyuu/go-intl/releases/tag/v0.1.1) · [Tests initiaux et méthodologie](./PERFORMANCE.md)
+[Résultats et méthodologie](./benchmarks/results/translation-2026-12-20.md) · [Mesures brutes](./benchmarks/results/translation-2026-12-20.txt)
 
 [La conception de go-intl](https://waterkyuu.hashnode.dev/the-definitive-answer-to-internationalization-in-go-behind-go-intl-s-high-performance-design)
 
+### Taille de l’exécutable
+
+Les trois programmes affichent `Ready`. Le programme Go de référence affiche directement le texte. Les deux autres définissent un message en anglais dans le code Go et le recherchent par clé.
+
+| Plateforme | Go de référence | go-intl | go-i18n | Taille ajoutée par go-intl |
+| --- | ---: | ---: | ---: | ---: |
+| macOS arm64 | 1,50 MiB | **2,53 MiB** | 3,43 MiB | +1,03 MiB |
+| Linux amd64 | 1,44 MiB | **2,58 MiB** | 3,55 MiB | +1,14 MiB |
+
+Dans cet exemple, l’exécutable compilé avec go-intl occupe **26,3 % d’espace en moins sur macOS et 27,2 % de moins sur Linux** que celui compilé avec go-i18n.
+
+Vous pouvez [reproduire la comparaison](./benchmarks/README.md#executable-size) avec Go 1.27.1 et `-trimpath -ldflags='-s -w'`. Les tailles indiquées sont celles des exécutables complets. L’augmentation de taille dépend des bibliothèques déjà liées à votre application.
+
 ## Prise en main
+
+[Guide de migration de v0.2 vers v0.3](./MIGRATING-v0.3.md)
 
 Le paquet principal nécessite Go 1.25 ou une version ultérieure. Pour essayer l’exemple dans un nouveau module, exécutez les commandes ci-dessous. Dans un module Go existant, exécutez uniquement `go get`.
 
@@ -266,7 +282,7 @@ Dans une application de terminal ou de bureau, conservez `catalog.Translations(p
 
 Chaque `select`, `plural` ou `selectordinal` nécessite un cas `other`. Chaque cas peut contenir des messages imbriqués. Les sélecteurs de pluriel exacts utilisent la quantité initiale ; la catégorie et `#` utilisent la quantité ajustée. Seule la branche sélectionnée nécessite des valeurs. Les fonctions de rappel du texte enrichi renvoient des chaînes, ce qui permet à l’interface d’appliquer des styles de terminal ou d’autres présentations. Pour une sortie HTML, échappez le texte traduit selon son contexte de sortie.
 
-Les fonctions auxiliaires de la langue comprennent `Number`, `Percent`, `Currency`, `Date`, `Time`, `LanguageName`, `List` et `RelativeTime`. Les dates conservent le fuseau horaire du `time.Time` fourni. `Currency` accepte un code ISO 4217 et renvoie une erreur pour les codes inconnus. `List` utilise les formes longues de conjonction. `RelativeTime` utilise les durées écoulées, avec des journées de 24 heures et des mois correspondant à un douzième d’une année de 365 jours.
+Les fonctions auxiliaires de la langue comprennent `Number`, `Percent`, `Currency`, `Date`, `Time`, [`display.LanguageName(locale, tag)`](README.md#optional-formatting-data), `List` et `RelativeTime`. Les dates conservent le fuseau horaire du `time.Time` fourni. `Currency` accepte un code ISO 4217 et renvoie une erreur pour les codes inconnus. `List` utilise les formes longues de conjonction. `RelativeTime` utilise les durées écoulées, avec des journées de 24 heures et des mois correspondant à un douzième d’une année de 365 jours.
 
 Utilisez `locale.RightToLeft()` pour choisir le sens de mise en page selon la langue et le système d’écriture sélectionnés.
 

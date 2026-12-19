@@ -9,6 +9,8 @@ sidebar:
 
 Ahead-of-time compilation parses translation files and compiles ICU patterns during your build. The application loads compiled data instead of compiling source patterns at startup. It keeps the same translation calls, namespaces, language matching, per-key fallback, empty translations, `Has`, and `Raw`.
 
+Date and time placeholders work by default. Compiled data stores the patterns. To show localized time zone names, pass the option when loading, using `locales.NewCatalog(intl.WithTimeZoneNames())` or `intl.LoadCompiled(data, intl.WithTimeZoneNames())`. The same data works with either setting.
+
 Choose the deployment model based on how you update translations:
 
 | Model                   | Runtime loading                            | Update procedure                                      |

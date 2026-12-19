@@ -1,12 +1,13 @@
 <div align="center">
   <img src="./assets/logo-go-intl.png" width="300" alt="go-intl logo"/>
   <h1>go-intl</h1>
-  <p><em>A high-performance Go internationalization library with a simple API for sharing translations across terminal, desktop, and server applications.</em></p>
+  <p><em>A lightweight, high-performance Go internationalization library with a simple API for sharing translations across terminal, desktop, and server applications.</em></p>
   <p style="color: #2879c9"><strong><em>The ultimate answer to Go internationalization</em></strong></p>
   <p>
     <a href="https://waterkyuu.github.io/go-intl/"><img src="https://img.shields.io/badge/Docs-go--intl-ff8c1a.svg" alt="Docs"/></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License"/></a>
     <a href="https://pkg.go.dev/github.com/waterkyuu/go-intl"><img src="https://pkg.go.dev/badge/github.com/waterkyuu/go-intl.svg" alt="Go Reference"/></a>
+    <a href="./internal/cldrtext/testdata/README.md"><img src="https://img.shields.io/badge/Unicode_CLDR-48.2-2563eb.svg" alt="Unicode CLDR 48.2"/></a>
   </p>
   <p><strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a> · <a href="./README.ja-JP.md">日本語</a> · <a href="./README.ko-KR.md">한국어</a> · <a href="./README.es-ES.md">Español</a> · <a href="./README.fr-FR.md">Français</a></p>
 </div>
@@ -58,7 +59,7 @@ loc.MustLocalize(&i18n.LocalizeConfig{
 
 ### Performance
 
-In the benchmarks below, go-intl achieved a **9.05× speedup** over go-i18n for repeated lookups of the same key (12.9 vs. 116.8 ns) and a **4.14× speedup** for an English plural (81.2 vs. 336.5 ns). Both libraries made zero allocations for the repeated lookup.
+In the benchmarks below, go-intl achieved an **8.08× speedup** over go-i18n for repeated lookups of the same key (13.87 vs. 112.10 ns) and a **4.36× speedup** for an English plural (91.49 vs. 399.30 ns). Both libraries made zero allocations for the repeated lookup.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/benchmark.dark.svg"/>
@@ -66,13 +67,28 @@ In the benchmarks below, go-intl achieved a **9.05× speedup** over go-i18n for 
   <img src="./assets/benchmark.svg" width="100%" alt="13 translation benchmarks comparing go-intl and go-i18n by time, allocated bytes, allocation count, speedup, and memory ratio"/>
 </picture>
 
-Measured on an Apple M3 Pro with Go 1.27.1 (darwin/arm64). The ten interpolation cases use medians from the six-run v0.1.1 comparison. The two static lookups and the English plural use the original three-run medians. Each cell reports `ns/op · B/op · allocs/op`. Speedup and memory ratio are go-i18n divided by go-intl for `ns/op` and `B/op`, respectively. A dash (`—`) means both libraries allocate zero.
+Measured on an Apple M3 Pro with Go 1.27.1 (darwin/arm64). All 13 cases use the median of seven runs with one logical processor. Each cell reports `ns/op · B/op · allocs/op`. Speedup and memory ratio are go-i18n divided by go-intl for `ns/op` and `B/op`, respectively. A dash (`—`) means both libraries allocate zero.
 
-[v0.1.1 benchmark results](https://github.com/Waterkyuu/go-intl/releases/tag/v0.1.1) · [Original benchmarks and methodology](./PERFORMANCE.md)
+[Benchmark results and methodology](./benchmarks/results/translation-2026-12-20.md) · [Raw measurements](./benchmarks/results/translation-2026-12-20.txt)
 
 [The design behind go-intl](https://waterkyuu.hashnode.dev/the-definitive-answer-to-internationalization-in-go-behind-go-intl-s-high-performance-design)
 
+### Executable size
+
+All three programs print `Ready`. The plain Go program prints it directly. The other two define one English message in Go and look it up by key.
+
+| Target | Plain Go | go-intl | go-i18n | go-intl increase over plain Go |
+| --- | ---: | ---: | ---: | ---: |
+| macOS arm64 | 1.50 MiB | **2.53 MiB** | 3.43 MiB | +1.03 MiB |
+| Linux amd64 | 1.44 MiB | **2.58 MiB** | 3.55 MiB | +1.14 MiB |
+
+In this example, the go-intl executable was **26.3% smaller on macOS and 27.2% smaller on Linux** than the go-i18n executable.
+
+[Reproduce the size comparison](./benchmarks/README.md#executable-size) with Go 1.27.1 and `-trimpath -ldflags='-s -w'`. The figures measure complete executables. The incremental cost depends on what your application already links.
+
 ## Get started
+
+[Upgrading from v0.2 to v0.3](./MIGRATING-v0.3.md)
 
 The core package requires Go 1.25 or later. To try the example in a new module, run the commands below. In an existing Go module, run just the `go get` command.
 
@@ -289,7 +305,19 @@ For a terminal or desktop app, store `catalog.Translations(preference, "Inbox")`
 
 Each `select`, `plural` or `selectordinal` requires an `other` case. Each case can contain nested messages. Exact plural selectors use the original count. The category and `#` use the adjusted count. Only the selected branch needs values. Rich-text callbacks return strings, so a UI can apply terminal styles or other presentation. For HTML output, pass translated text through the escaping appropriate to its output context.
 
-Standalone locale helpers include `Number`, `Percent`, `Currency`, `Date`, `Time`, `LanguageName`, `List` and `RelativeTime`. Dates retain the location on the supplied `time.Time`. Currency accepts an ISO 4217 code and returns an error for unknown codes. `List` uses long conjunction patterns. `RelativeTime` uses elapsed durations with 24-hour days and months of one twelfth of a 365-day year.
+### Optional formatting data
+
+Date and time placeholders work in every catalog. To display localized time zone names, add `intl.WithTimeZoneNames()` when creating the catalog.
+
+```go
+catalog, err := intl.New("en", sources, intl.WithTimeZoneNames())
+```
+
+For a January instant in New York, an English full clock shows `GMT-05:00` by default and `Eastern Standard Time` with the option. The same setting applies to `Locale.Time` and time placeholders. Pass it at load time to `intl.NewCompiled`, `intl.LoadCompiled` or a generated constructor. The [size report](benchmarks/results/optional-zones-2026-12-20.md) compares both modes.
+
+For language names, import `github.com/waterkyuu/go-intl/display` from the same module. Replace `locale.LanguageName(tag)` with `display.LanguageName(locale, tag)`.
+
+Standalone locale helpers include `Number`, `Percent`, `Currency`, `Date`, `Time`, `List` and `RelativeTime`. Standalone `Date` and `Time` work without the option and retain the location on the supplied `time.Time`. Currency accepts an ISO 4217 code and returns an error for unknown codes. `List` uses long conjunction patterns. `RelativeTime` uses elapsed durations with 24-hour days and months of one twelfth of a 365-day year.
 
 Use `locale.RightToLeft()` to choose the layout direction for the selected language and script.
 

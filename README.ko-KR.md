@@ -1,12 +1,13 @@
 <div align="center">
   <img src="./assets/logo-go-intl.png" width="300" alt="go-intl 로고"/>
   <h1>go-intl</h1>
-  <p><em>간단한 API로 터미널, 데스크톱, 서버 애플리케이션에서 번역을 공유할 수 있는 고성능 Go 국제화 라이브러리입니다.</em></p>
+  <p><em>간단한 API로 터미널, 데스크톱, 서버 애플리케이션에서 번역을 공유할 수 있는 가볍고 빠른 Go 국제화 라이브러리입니다.</em></p>
   <p style="color: #2879c9"><strong><em>Go 국제화를 위한 궁극의 해답</em></strong></p>
   <p>
     <a href="https://waterkyuu.github.io/go-intl/"><img src="https://img.shields.io/badge/Docs-go--intl-ff8c1a.svg" alt="Docs"/></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License"/></a>
     <a href="https://pkg.go.dev/github.com/waterkyuu/go-intl"><img src="https://pkg.go.dev/badge/github.com/waterkyuu/go-intl.svg" alt="Go Reference"/></a>
+    <a href="./internal/cldrtext/testdata/README.md"><img src="https://img.shields.io/badge/Unicode_CLDR-48.2-2563eb.svg" alt="Unicode CLDR 48.2"/></a>
   </p>
   <p><a href="./README.md">English</a> · <a href="./README.zh-CN.md">简体中文</a> · <a href="./README.ja-JP.md">日本語</a> · <strong>한국어</strong> · <a href="./README.es-ES.md">Español</a> · <a href="./README.fr-FR.md">Français</a></p>
 </div>
@@ -58,7 +59,7 @@ loc.MustLocalize(&i18n.LocalizeConfig{
 
 ### 성능
 
-아래 벤치마크에서 같은 키를 반복해서 조회할 때 go-intl은 go-i18n보다 **9.05배** 빨랐습니다(12.9 ns 대 116.8 ns). 이때 두 라이브러리 모두 메모리를 할당하지 않았습니다. 영어 복수형을 처리할 때는 go-intl이 **4.14배** 빨랐습니다(81.2 ns 대 336.5 ns).
+아래 벤치마크에서 같은 키를 반복해서 조회할 때 go-intl은 go-i18n보다 **8.08배** 빨랐습니다(13.87 ns 대 112.10 ns). 이때 두 라이브러리 모두 메모리를 할당하지 않았습니다. 영어 복수형을 처리할 때는 go-intl이 **4.36배** 빨랐습니다(91.49 ns 대 399.30 ns).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/benchmark.dark.svg"/>
@@ -66,13 +67,28 @@ loc.MustLocalize(&i18n.LocalizeConfig{
   <img src="./assets/benchmark.svg" width="100%" alt="번역 벤치마크 13개에서 go-intl과 go-i18n의 실행 시간, 할당 바이트 수, 할당 횟수, 속도 비율, 메모리 비율 비교"/>
 </picture>
 
-Apple M3 Pro, Go 1.27.1(darwin/arm64)에서 측정했습니다. 보간 사례 10개는 v0.1.1 비교를 6회 실행한 중앙값을 사용합니다. 정적 조회 2개와 영어 복수형 사례는 기존 3회 실행의 중앙값을 유지합니다. 각 셀은 `ns/op · B/op · allocs/op`를 표시합니다. 속도 비율과 메모리 비율은 각각 go-i18n의 `ns/op`와 `B/op`를 go-intl의 값으로 나눈 것입니다. 대시(`—`)는 두 라이브러리 모두 메모리 할당이 없음을 뜻합니다.
+Apple M3 Pro, Go 1.27.1(darwin/arm64) 환경에서 논리 프로세서 하나로 13개 사례를 각각 7회 측정한 후 중앙값을 사용했습니다. 각 셀은 `ns/op · B/op · allocs/op`를 표시합니다. 속도 비율과 메모리 비율은 각각 go-i18n의 `ns/op`와 `B/op`를 go-intl의 값으로 나눈 것입니다. 대시(`—`)는 두 라이브러리 모두 메모리 할당이 없음을 뜻합니다.
 
-[v0.1.1 벤치마크 결과](https://github.com/Waterkyuu/go-intl/releases/tag/v0.1.1) · [기존 벤치마크와 측정 방법](./PERFORMANCE.md)
+[벤치마크 결과 및 측정 방법](./benchmarks/results/translation-2026-12-20.md) · [원본 측정 데이터](./benchmarks/results/translation-2026-12-20.txt)
 
 [go-intl 설계의 배경](https://waterkyuu.hashnode.dev/the-definitive-answer-to-internationalization-in-go-behind-go-intl-s-high-performance-design)
 
+### 실행 파일 크기
+
+세 프로그램 모두 `Ready`를 출력합니다. 기본 Go 프로그램은 문자열을 직접 출력하고, 나머지 두 프로그램은 Go 코드에 영어 메시지 하나를 정의한 뒤 키로 조회합니다.
+
+| 대상 플랫폼 | 번역 라이브러리 없이 빌드 | go-intl | go-i18n | go-intl 사용 시 증가량 |
+| --- | ---: | ---: | ---: | ---: |
+| macOS arm64 | 1.50 MiB | **2.53 MiB** | 3.43 MiB | +1.03 MiB |
+| Linux amd64 | 1.44 MiB | **2.58 MiB** | 3.55 MiB | +1.14 MiB |
+
+이 예제에서 go-intl로 빌드한 실행 파일은 go-i18n으로 빌드한 실행 파일보다 **macOS에서 26.3%, Linux에서 27.2% 작았습니다**.
+
+표의 수치는 Go 1.27.1에서 `-trimpath -ldflags='-s -w'`로 빌드한 실행 파일 전체의 크기입니다. 실제 증가량은 애플리케이션에 이미 링크된 라이브러리에 따라 달라집니다. [측정 코드와 재현 방법](./benchmarks/README.md#executable-size)
+
 ## 시작하기
+
+[v0.2에서 v0.3으로 업그레이드](./MIGRATING-v0.3.md)
 
 핵심 패키지는 Go 1.25 이상이 필요합니다. 새 모듈에서 예제를 실행하려면 다음 명령을 사용하세요. 기존 Go 모듈에서는 `go get` 명령만 실행하면 됩니다.
 
@@ -266,7 +282,7 @@ func Inbox(catalog *intl.Catalog) http.HandlerFunc {
 
 `select`, `plural`, `selectordinal`에는 각각 `other` 분기가 필요합니다. 각 분기에는 메시지를 중첩할 수 있습니다. 정확한 수를 지정하는 복수형 선택자는 원래 수량을 사용하고, 범주와 `#`는 오프셋을 뺀 수량을 사용합니다. 값은 선택된 분기에서 필요한 것만 제공하면 됩니다. 서식 있는 텍스트의 콜백은 문자열을 반환하므로 UI에서 터미널 스타일이나 다른 표시 방식을 적용할 수 있습니다. HTML로 출력할 때는 출력 위치의 문맥에 맞게 번역문을 이스케이프하세요.
 
-로캘의 보조 함수로는 `Number`, `Percent`, `Currency`, `Date`, `Time`, `LanguageName`, `List`, `RelativeTime`이 있습니다. 날짜는 전달된 `time.Time`의 시간대를 유지합니다. `Currency`는 ISO 4217 코드를 받고 알 수 없는 코드에는 오류를 반환합니다. `List`는 긴 형식의 접속 패턴을 사용합니다. `RelativeTime`은 경과 시간을 기준으로 하며 하루는 24시간, 한 달은 365일의 12분의 1로 계산합니다.
+로캘의 보조 함수로는 `Number`, `Percent`, `Currency`, `Date`, `Time`, [`display.LanguageName(locale, tag)`](README.md#optional-formatting-data), `List`, `RelativeTime`이 있습니다. 날짜는 전달된 `time.Time`의 시간대를 유지합니다. `Currency`는 ISO 4217 코드를 받고 알 수 없는 코드에는 오류를 반환합니다. `List`는 긴 형식의 접속 패턴을 사용합니다. `RelativeTime`은 경과 시간을 기준으로 하며 하루는 24시간, 한 달은 365일의 12분의 1로 계산합니다.
 
 `locale.RightToLeft()`로 선택된 언어와 문자 체계에 맞는 레이아웃 방향을 결정하세요.
 

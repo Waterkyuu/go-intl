@@ -1,12 +1,13 @@
 <div align="center">
   <img src="./assets/logo-go-intl.png" width="300" alt="go-intl ロゴ"/>
   <h1>go-intl</h1>
-  <p><em>シンプルな API でターミナル、デスクトップ、サーバーアプリケーション間の翻訳を共有できる、高性能な Go 国際化ライブラリ。</em></p>
+  <p><em>シンプルな API でターミナル、デスクトップ、サーバーアプリケーション間の翻訳を共有できる、軽量で高性能な Go 国際化ライブラリ。</em></p>
   <p style="color: #2879c9"><strong><em>Go の国際化の決定版</em></strong></p>
   <p>
     <a href="https://waterkyuu.github.io/go-intl/"><img src="https://img.shields.io/badge/Docs-go--intl-ff8c1a.svg" alt="Docs"/></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License"/></a>
     <a href="https://pkg.go.dev/github.com/waterkyuu/go-intl"><img src="https://pkg.go.dev/badge/github.com/waterkyuu/go-intl.svg" alt="Go Reference"/></a>
+    <a href="./internal/cldrtext/testdata/README.md"><img src="https://img.shields.io/badge/Unicode_CLDR-48.2-2563eb.svg" alt="Unicode CLDR 48.2"/></a>
   </p>
   <p><a href="./README.md">English</a> · <a href="./README.zh-CN.md">简体中文</a> · <strong>日本語</strong> · <a href="./README.ko-KR.md">한국어</a> · <a href="./README.es-ES.md">Español</a> · <a href="./README.fr-FR.md">Français</a></p>
 </div>
@@ -58,7 +59,7 @@ loc.MustLocalize(&i18n.LocalizeConfig{
 
 ### パフォーマンス
 
-以下のベンチマークでは、同じキーを繰り返し検索したときの go-intl の処理速度は go-i18n の **9.05 倍**（12.9 ns 対 116.8 ns）でした。この検索では、どちらのライブラリもメモリを割り当てませんでした。英語の複数形の処理では、go-intl は go-i18n の **4.14 倍**（81.2 ns 対 336.5 ns）の速度でした。
+以下のベンチマークでは、同じキーを繰り返し検索したときの go-intl の処理速度は go-i18n の **8.08 倍**（13.87 ns 対 112.10 ns）でした。この検索では、どちらのライブラリもメモリを割り当てませんでした。英語の複数形の処理では、go-intl は go-i18n の **4.36 倍**（91.49 ns 対 399.30 ns）の速度でした。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/benchmark.dark.svg"/>
@@ -66,13 +67,28 @@ loc.MustLocalize(&i18n.LocalizeConfig{
   <img src="./assets/benchmark.svg" width="100%" alt="go-intl と go-i18n の 13 種類の翻訳ベンチマーク：実行時間、割り当てバイト数、割り当て回数、速度比、メモリ比"/>
 </picture>
 
-Apple M3 Pro、Go 1.27.1（darwin/arm64）で測定。10 種類の補間ケースは v0.1.1 の比較を 6 回実行した中央値です。2 種類の静的検索と英語の複数形は、元の 3 回実行の中央値を使用しています。各セルは `ns/op · B/op · allocs/op` を示します。速度比とメモリ比は、それぞれ go-i18n の `ns/op` と `B/op` を go-intl の値で割ったものです。ダッシュ（`—`）は両ライブラリとも割り当てがゼロであることを示します。
+Apple M3 Pro、Go 1.27.1（darwin/arm64）で論理プロセッサを 1 つに制限し、全 13 ケースで 7 回の測定の中央値を使用しました。各セルは `ns/op · B/op · allocs/op` を示します。速度比とメモリ比は、それぞれ go-i18n の `ns/op` と `B/op` を go-intl の値で割ったものです。ダッシュ（`—`）は両ライブラリとも割り当てがゼロであることを示します。
 
-[v0.1.1 のベンチマーク結果](https://github.com/Waterkyuu/go-intl/releases/tag/v0.1.1) · [元のベンチマークと測定方法](./PERFORMANCE.md)
+[ベンチマーク結果と測定方法](./benchmarks/results/translation-2026-12-20.md) · [測定データ](./benchmarks/results/translation-2026-12-20.txt)
 
 [go-intl の設計の背景](https://waterkyuu.hashnode.dev/the-definitive-answer-to-internationalization-in-go-behind-go-intl-s-high-performance-design)
 
+### 実行ファイルのサイズ
+
+3 つのプログラムはすべて `Ready` を出力します。比較用の Go プログラムは文字列を直接出力し、残りの 2 つは Go コード内で英語のメッセージを 1 件定義し、キーで取得します。
+
+| 対象環境 | 翻訳ライブラリなし | go-intl | go-i18n | go-intl 導入による増加分 |
+| --- | ---: | ---: | ---: | ---: |
+| macOS arm64 | 1.50 MiB | **2.53 MiB** | 3.43 MiB | +1.03 MiB |
+| Linux amd64 | 1.44 MiB | **2.58 MiB** | 3.55 MiB | +1.14 MiB |
+
+この例では、go-intl を使った実行ファイルは go-i18n を使った場合よりも **macOS で 26.3%、Linux で 27.2%** 小さくなりました。
+
+表の値は Go 1.27.1 と `-trimpath -ldflags='-s -w'` でビルドした実行ファイル全体のサイズです。実際の増加分は、アプリケーションがすでにリンクしているライブラリによって異なります。[測定コードと再現手順](./benchmarks/README.md#executable-size)
+
 ## はじめに
+
+[v0.2 から v0.3 への移行ガイド](./MIGRATING-v0.3.md)
 
 コアパッケージには Go 1.25 以降が必要です。新しいモジュールで試すには以下のコマンドを実行してください。既存の Go モジュールでは `go get` のみを実行します。
 
@@ -266,7 +282,7 @@ func Inbox(catalog *intl.Catalog) http.HandlerFunc {
 
 `select`、`plural`、`selectordinal` にはそれぞれ `other` 分岐が必要です。各分岐にはメッセージをネストできます。完全一致の複数形セレクターは元の数値を使い、カテゴリと `#` はオフセットを引いた数値を使います。値の指定は選択された分岐に必要なものだけで構いません。リッチテキストのコールバックは文字列を返すため、ターミナルのスタイルなどを適用できます。HTML に出力する場合は、出力先のコンテキストに応じたエスケープ処理を行ってください。
 
-ロケールには `Number`、`Percent`、`Currency`、`Date`、`Time`、`LanguageName`、`List`、`RelativeTime` も用意されています。日付は渡された `time.Time` のタイムゾーンを維持します。`Currency` は ISO 4217 コードを受け取り、未知のコードにはエラーを返します。`List` は長い形式の接続表現を使います。`RelativeTime` は経過時間に基づき、1 日を 24 時間、1 か月を 365 日の 12 分の 1 として計算します。
+ロケールには `Number`、`Percent`、`Currency`、`Date`、`Time`、[`display.LanguageName(locale, tag)`](README.md#optional-formatting-data)、`List`、`RelativeTime` も用意されています。日付は渡された `time.Time` のタイムゾーンを維持します。`Currency` は ISO 4217 コードを受け取り、未知のコードにはエラーを返します。`List` は長い形式の接続表現を使います。`RelativeTime` は経過時間に基づき、1 日を 24 時間、1 か月を 365 日の 12 分の 1 として計算します。
 
 `locale.RightToLeft()` で、選択した言語と文字体系に応じたレイアウト方向を判断できます。
 

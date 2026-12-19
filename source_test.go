@@ -53,6 +53,23 @@ func TestLoadFSFormats(t *testing.T) {
 	}
 }
 
+// TestLoadFSDecoderText covers anchor punctuation, final whitespace and TOML 1.1 escapes.
+func TestLoadFSDecoderText(t *testing.T) {
+	files := fstest.MapFS{
+		"en/menu.yaml": &fstest.MapFile{Data: []byte("key: &an:chor value\ncopy: *an:chor\nfoo: |\n  x\n   ")},
+		"en/help.toml": &fstest.MapFile{Data: []byte("text = {\n title = \"Hi\\x21\",\n}\n")},
+	}
+	got, err := LoadNamespacesFS(files, "en/menu.yaml", "en/help.toml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	menu := map[string]string{"menu.key": "value", "menu.copy": "value", "menu.foo": "x\n \n"}
+	help := map[string]string{"help.text.title": "Hi!"}
+	if len(got) != 2 || !maps.Equal(got[0].messages, menu) || !maps.Equal(got[1].messages, help) {
+		t.Fatalf("unexpected translations %#v", got)
+	}
+}
+
 // TestLoadFSInvalidDocuments verifies per-file diagnostics and all-or-nothing results.
 func TestLoadFSInvalidDocuments(t *testing.T) {
 	cases := []struct {
@@ -73,7 +90,15 @@ func TestLoadFSInvalidDocuments(t *testing.T) {
 		{"duplicate TOML key", "en.toml", "a = \"hi\"\na = \"bye\""},
 		{"TOML path collision", "en.toml", "\"a.b\"=\"one\"\n[a]\nb=\"two\""},
 		{"TOML numeric leaf", "en.toml", "a = 3"},
+		{"TOML array leaf", "en.toml", "a = ['text']"},
+		{"TOML date leaf", "en.toml", "a = 2000-02-29"},
+		{"TOML sealed table", "en.toml", "a = {}\na.b = 'text'"},
 		{"duplicate YAML key", "en.yaml", "a: hi\na: bye"},
+		{"YAML path collision after merge", "en.yaml", "a.b: hi\n<<: {a: {b: bye}}"},
+		{"YAML unseparated comment", "en.yaml", "a: \"hi\"#oops"},
+		{"YAML unindented quoted line", "en.yaml", "a: \"hi\nbye\""},
+		{"YAML alias key", "en.yaml", "a: &b name\n*b : value"},
+		{"YAML non-string tag", "en.yaml", "a: !!binary SGk="},
 		{"YAML boolean leaf", "en.yaml", "a: true"},
 		{"YAML second document", "en.yaml", "a: hi\n---\nb: bye"},
 		{"YAML numeric key", "en.yaml", "a:\n  2: hi"},
@@ -208,16 +233,26 @@ func TestLoadFSGlobs(t *testing.T) {
 
 // BenchmarkLoadFSYAML measures startup work as a single translation table grows.
 func BenchmarkLoadFSYAML(b *testing.B) {
+	benchmarkLoadTable(b, "en.yaml", "menu.item%d: 'Choice %d'\n")
+}
+
+// BenchmarkLoadFSTOML measures the equivalent dotted keys in TOML.
+func BenchmarkLoadFSTOML(b *testing.B) {
+	benchmarkLoadTable(b, "en.toml", "menu.item%d = 'Choice %d'\n")
+}
+
+// benchmarkLoadTable excludes fixture generation from catalog loading times.
+func benchmarkLoadTable(b *testing.B, name, line string) {
 	for _, count := range []int{1000, 4000} {
 		var data strings.Builder
 		for i := range count {
-			fmt.Fprintf(&data, "menu.item%d: 'Choice %d'\n", i, i)
+			fmt.Fprintf(&data, line, i, i)
 		}
-		files := fstest.MapFS{"en.yaml": &fstest.MapFile{Data: []byte(data.String())}}
+		files := fstest.MapFS{name: &fstest.MapFile{Data: []byte(data.String())}}
 		b.Run(fmt.Sprint(count), func(b *testing.B) {
 			b.ReportAllocs()
 			for b.Loop() {
-				if _, err := LoadFS(files, "en.yaml"); err != nil {
+				if _, err := LoadFS(files, name); err != nil {
 					b.Fatal(err)
 				}
 			}

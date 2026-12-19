@@ -1,6 +1,17 @@
 # Translation benchmarks
 
+The [currency formatting report](benchmarks/results/currency-2026-12-20.md)
+compares seven monetary workloads and two stripped executable probes before
+and after the switch to CLDR 48.2 currency data.
+
+The [calendar rewrite report](benchmarks/results/calendar-2026-12-19.md) includes
+five-run comparisons for all 13 translation workloads, date and time rendering,
+parallel clock translations and stripped executable sizes. The measurements
+below describe the earlier lookup and calling-pattern experiments.
+
 Measurements use Go 1.27.1 on an Apple M3 Pro (darwin/arm64, 11 logical CPUs). The head-to-head rendering comparison uses 1,024 distinct static keys in one English namespace plus a greeting and a cardinal plural. The spread trace visits each key once per cycle. Static probes use separate string storage from the dictionary key. Both sides reuse argument maps in the head-to-head comparison. Measurements report medians of three runs. Parallel ns/op measures aggregate throughput across workers.
+
+See the [executable size comparison](benchmarks/README.md#executable-size) for stripped binaries on macOS and Linux.
 
 ## Rendering
 
@@ -27,7 +38,7 @@ The go-i18n baseline reuses a warmed localizer and supplies template arguments e
 ### Where to spend optimization time
 
 1. Bind the locale at the view or request boundary. Reusing the scoped translator removed 80% of the fresh-bind greeting time and five allocations. Rebinding only the namespace added 9 ns on this single-level namespace. In the upstream hot-key profile, locale matching accounted for 64% of CPU samples, bounding the gain from eliminating that work alone at 2.8× on that workload.
-2. For number-heavy screens, profile number formatting before changing key lookup. Each dictionary now owns a printer and its date formatter. Binding the printer at construction reduced grouped French plural calls from 413 ns and 560 B to 324 ns and 384 B. In the final CPU profile, number formatting accounted for 0.94 of 1.28 CPU seconds under translation, or 21% of all 4.38 process CPU seconds including runtime work. Completely eliminating those samples alone bounds the process CPU reduction at 21% with other costs held fixed.
+2. For number-heavy screens, profile number formatting before changing key lookup. Each dictionary now binds number rules and calendar patterns at construction. Use `intl.WithTimeZoneNames()` for localized zone names. In the earlier implementation, binding the printer at construction reduced grouped French plural calls from 413 ns and 560 B to 324 ns and 384 B. In the final CPU profile, number formatting accounted for 0.94 of 1.28 CPU seconds under translation, or 21% of all 4.38 process CPU seconds including runtime work. Completely eliminating those samples alone bounds the process CPU reduction at 21% with other costs held fixed.
 3. In a view that already owns stable arguments, reusing them saved 336 B and two allocations per greeting. For changing arguments, keep mutable maps local to their rendering goroutine. Application-level gains depend on the mix of static, interpolated and formatted messages.
 
 ## Index prototype

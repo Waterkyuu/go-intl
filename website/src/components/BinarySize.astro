@@ -1,0 +1,132 @@
+---
+// Stripped executable sizes in bytes from benchmarks/size (Go 1.27.1).
+const targets = [
+  { label: "macOS arm64", plain: 1571202, intl: 2651074, i18n: 3597842 },
+  { label: "Linux amd64", plain: 1507488, intl: 2707616, i18n: 3719328 },
+];
+const maximum = Math.max(...targets.map((target) => target.i18n));
+const mib = (bytes: number) => `${(bytes / 1024 ** 2).toFixed(2)} MiB`;
+---
+
+<fieldset class="size-chart not-content">
+  <legend>Target platform</legend>
+  {targets.map(({ label, plain, intl, i18n }, index) => (
+    <Fragment>
+      <input
+        id={`target-${index}`}
+        type="radio"
+        name="size-target"
+        checked={index === 0}
+      />
+      <label for={`target-${index}`}>{label}</label>
+      <div
+        class="measurements"
+        role="group"
+        aria-label={`Executable size on ${label}`}
+      >
+        <dl>
+          {[
+            { name: "Plain Go", bytes: plain },
+            { name: "go-intl", bytes: intl },
+            { name: "go-i18n", bytes: i18n },
+          ].map(({ name, bytes }) => (
+            <div
+              class:list={["measurement", { highlight: name === "go-intl" }]}
+            >
+              <dt>{name}</dt>
+              <dd>{mib(bytes)}</dd>
+              <dd class="track" aria-hidden="true">
+                <div style={{ width: `${(100 * bytes) / maximum}%` }}></div>
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p>
+          go-intl adds <strong>{mib(intl - plain)}</strong> over plain Go.
+        </p>
+      </div>
+    </Fragment>
+  ))}
+</fieldset>
+
+<style>
+  .size-chart {
+    --accent: var(--color-primary, var(--sl-color-text-accent));
+    display: flex;
+    flex-wrap: wrap;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: var(--color-ink, var(--sl-color-white));
+    font-variant-numeric: tabular-nums;
+  }
+  :global(.sl-markdown-content) .size-chart {
+    margin-block: 1.5rem;
+  }
+  legend,
+  input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+  label {
+    border-radius: 999px;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  label:hover {
+    color: var(--accent);
+  }
+  input:checked + label {
+    color: var(--color-surface, var(--sl-color-bg));
+    background: var(--accent);
+  }
+  input:focus-visible + label {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .measurements {
+    display: none;
+    order: 1;
+    width: 100%;
+  }
+  input:checked + label + .measurements {
+    display: block;
+  }
+  dl,
+  dd {
+    margin: 0;
+  }
+  .measurement {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: 0.375rem;
+    margin-top: 1.125rem;
+    font-weight: 500;
+  }
+  .track {
+    grid-column: 1 / -1;
+    background: color-mix(in srgb, currentColor 7%, transparent);
+    border-radius: 999px;
+  }
+  .track div {
+    height: 0.625rem;
+    border-radius: inherit;
+    background: color-mix(in srgb, currentColor 46%, transparent);
+  }
+  .highlight {
+    color: var(--accent);
+    font-weight: 650;
+  }
+  .highlight .track div {
+    background: currentColor;
+  }
+  p {
+    margin: 1.25rem 0 0;
+    font-size: 0.9375rem;
+  }
+</style>

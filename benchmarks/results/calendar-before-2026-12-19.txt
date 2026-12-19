@@ -1,0 +1,334 @@
+suite: translation-250ms
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl/benchmarks
+cpu: Apple M3 Pro
+BenchmarkTranslation/one/go-intl 	 9745323	        30.05 ns/op	       8 B/op	       1 allocs/op
+BenchmarkTranslation/one/go-i18n 	 1000000	       370.4 ns/op	     275 B/op	       7 allocs/op
+BenchmarkTranslation/hello/go-intl         	 5225820	        55.93 ns/op	      24 B/op	       2 allocs/op
+BenchmarkTranslation/hello/go-i18n         	  929847	       366.9 ns/op	     288 B/op	       7 allocs/op
+BenchmarkTranslation/integer/go-intl       	 3319663	        89.59 ns/op	      24 B/op	       3 allocs/op
+BenchmarkTranslation/integer/go-i18n       	  977994	       361.7 ns/op	     280 B/op	       7 allocs/op
+BenchmarkTranslation/separated/go-intl     	 4295570	        70.36 ns/op	      24 B/op	       2 allocs/op
+BenchmarkTranslation/separated/go-i18n     	  688994	       483.8 ns/op	     320 B/op	       9 allocs/op
+BenchmarkTranslation/adjacent/go-intl      	 4305174	        68.95 ns/op	      24 B/op	       2 allocs/op
+BenchmarkTranslation/adjacent/go-i18n      	  696357	       575.7 ns/op	     320 B/op	       9 allocs/op
+BenchmarkTranslation/fields4/go-intl       	 2892817	       100.3 ns/op	      24 B/op	       2 allocs/op
+BenchmarkTranslation/fields4/go-i18n       	  404024	       754.0 ns/op	     384 B/op	      13 allocs/op
+BenchmarkTranslation/fields8/go-intl       	 1999411	       151.2 ns/op	      40 B/op	       2 allocs/op
+BenchmarkTranslation/fields8/go-i18n       	  251388	      1297 ns/op	     528 B/op	      21 allocs/op
+BenchmarkTranslation/fields16/go-intl      	 1000000	       272.2 ns/op	     136 B/op	       3 allocs/op
+BenchmarkTranslation/fields16/go-i18n      	  145178	      2324 ns/op	     816 B/op	      37 allocs/op
+BenchmarkTranslation/fields32/go-intl      	  692234	       513.7 ns/op	     264 B/op	       3 allocs/op
+BenchmarkTranslation/fields32/go-i18n      	   66614	      4383 ns/op	    1520 B/op	      70 allocs/op
+BenchmarkTranslation/repeat16/go-intl      	 1000000	       258.0 ns/op	     136 B/op	       3 allocs/op
+BenchmarkTranslation/repeat16/go-i18n      	  140024	      2274 ns/op	     816 B/op	      37 allocs/op
+BenchmarkTranslation/hot/go-intl           	22138178	        12.91 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslation/hot/go-i18n           	 2845782	       105.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslation/spread/go-intl        	18823528	        17.88 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslation/spread/go-i18n        	 2315298	       127.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslation/plural/go-intl        	 3125145	        97.11 ns/op	      16 B/op	       2 allocs/op
+BenchmarkTranslation/plural/go-i18n        	  707302	       418.4 ns/op	     344 B/op	       8 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl/benchmarks
+cpu: Apple M3 Pro
+BenchmarkTranslation/one/go-intl 	10513634	        28.52 ns/op	       8 B/op	       1 allocs/op
+BenchmarkTranslation/one/go-i18n 	  967273	       341.6 ns/op	     275 B/op	       7 allocs/op
+BenchmarkTranslation/hello/go-intl         	 5540988	        54.00 ns/op	      24 B/op	       2 allocs/op
+BenchmarkTranslation/hello/go-i18n         	 1000000	       355.6 ns/op	     288 B/op	       7 allocs/op
+BenchmarkTranslation/integer/go-intl       	 3318888	        90.44 ns/op	      24 B/op	       3 allocs/op
+BenchmarkTranslation/integer/go-i18n       	 1000000	       362.0 ns/op	     280 B/op	       7 allocs/op
+BenchmarkTranslation/separated/go-intl     	 4136820	        71.52 ns/op	      24 B/op	       2 allocs/op
+BenchmarkTranslation/separated/go-i18n     	  668212	       515.0 ns/op	     320 B/op	       9 allocs/op
+BenchmarkTranslation/adjacent/go-intl      	 4068162	        80.44 ns/op	      24 B/op	       2 allocs/op
+BenchmarkTranslation/adjacent/go-i18n      	  487431	       544.3 ns/op	     320 B/op	       9 allocs/op
+BenchmarkTranslation/fields4/go-intl       	 2997074	        98.13 ns/op	      24 B/op	       2 allocs/op
+BenchmarkTranslation/fields4/go-i18n       	  403132	       945.6 ns/op	     384 B/op	      13 allocs/op
+BenchmarkTranslation/fields8/go-intl       	 1912591	       154.7 ns/op	      40 B/op	       2 allocs/op
+BenchmarkTranslation/fields8/go-i18n       	  252070	      1356 ns/op	     528 B/op	      21 allocs/op
+BenchmarkTranslation/fields16/go-intl      	 1000000	       287.8 ns/op	     136 B/op	       3 allocs/op
+BenchmarkTranslation/fields16/go-i18n      	  124156	      2733 ns/op	     816 B/op	      37 allocs/op
+BenchmarkTranslation/fields32/go-intl      	  546202	       628.6 ns/op	     264 B/op	       3 allocs/op
+BenchmarkTranslation/fields32/go-i18n      	   65331	      4815 ns/op	    1520 B/op	      70 allocs/op
+BenchmarkTranslation/repeat16/go-intl      	 1000000	       273.4 ns/op	     136 B/op	       3 allocs/op
+BenchmarkTranslation/repeat16/go-i18n      	  139371	      2350 ns/op	     816 B/op	      37 allocs/op
+BenchmarkTranslation/hot/go-intl           	19292499	        14.70 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslation/hot/go-i18n           	 1333369	       198.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslation/spread/go-intl        	17626666	        16.50 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslation/spread/go-i18n        	 2305896	       131.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslation/plural/go-intl        	 3049026	        97.96 ns/op	      16 B/op	       2 allocs/op
+BenchmarkTranslation/plural/go-i18n        	  709204	       436.9 ns/op	     344 B/op	       8 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl/benchmarks
+cpu: Apple M3 Pro
+BenchmarkTranslation/one/go-intl 	10688724	        30.19 ns/op	       8 B/op	       1 allocs/op
+BenchmarkTranslation/one/go-i18n 	 1000000	       367.3 ns/op	     275 B/op	       7 allocs/op
+BenchmarkTranslation/hello/go-intl         	 4893514	        61.05 ns/op	      24 B/op	       2 allocs/op
+BenchmarkTranslation/hello/go-i18n         	  826446	       385.6 ns/op	     288 B/op	       7 allocs/op
+BenchmarkTranslation/integer/go-intl       	 2953236	        98.91 ns/op	      24 B/op	       3 allocs/op
+BenchmarkTranslation/integer/go-i18n       	  680451	       398.3 ns/op	     280 B/op	       7 allocs/op
+BenchmarkTranslation/separated/go-intl     	 4016227	        77.69 ns/op	      24 B/op	       2 allocs/op
+BenchmarkTranslation/separated/go-i18n     	  624241	       515.8 ns/op	     320 B/op	       9 allocs/op
+BenchmarkTranslation/adjacent/go-intl      	 4038802	        75.99 ns/op	      24 B/op	       2 allocs/op
+BenchmarkTranslation/adjacent/go-i18n      	  629640	       509.1 ns/op	     320 B/op	       9 allocs/op
+BenchmarkTranslation/fields4/go-intl       	 2875088	       105.1 ns/op	      24 B/op	       2 allocs/op
+BenchmarkTranslation/fields4/go-i18n       	  384255	       782.9 ns/op	     384 B/op	      13 allocs/op
+BenchmarkTranslation/fields8/go-intl       	 1764856	       166.3 ns/op	      40 B/op	       2 allocs/op
+BenchmarkTranslation/fields8/go-i18n       	  235966	      1343 ns/op	     528 B/op	      21 allocs/op
+BenchmarkTranslation/fields16/go-intl      	 1000000	       283.7 ns/op	     136 B/op	       3 allocs/op
+BenchmarkTranslation/fields16/go-i18n      	  134106	      2288 ns/op	     816 B/op	      37 allocs/op
+BenchmarkTranslation/fields32/go-intl      	  645177	       568.7 ns/op	     264 B/op	       3 allocs/op
+BenchmarkTranslation/fields32/go-i18n      	   68352	      4452 ns/op	    1520 B/op	      70 allocs/op
+BenchmarkTranslation/repeat16/go-intl      	 1000000	       259.0 ns/op	     136 B/op	       3 allocs/op
+BenchmarkTranslation/repeat16/go-i18n      	  136614	      2495 ns/op	     816 B/op	      37 allocs/op
+BenchmarkTranslation/hot/go-intl           	22014914	        13.52 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslation/hot/go-i18n           	 2827422	       106.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslation/spread/go-intl        	18669874	        15.98 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslation/spread/go-i18n        	 2490992	       120.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslation/plural/go-intl        	 3153285	        92.30 ns/op	      16 B/op	       2 allocs/op
+BenchmarkTranslation/plural/go-i18n        	  745410	       395.8 ns/op	     344 B/op	       8 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl/benchmarks
+cpu: Apple M3 Pro
+BenchmarkTranslation/one/go-intl 	 9784774	        29.30 ns/op	       8 B/op	       1 allocs/op
+BenchmarkTranslation/one/go-i18n 	 1000000	       347.7 ns/op	     275 B/op	       7 allocs/op
+BenchmarkTranslation/hello/go-intl         	 5661494	        56.57 ns/op	      24 B/op	       2 allocs/op
+BenchmarkTranslation/hello/go-i18n         	  974631	       365.3 ns/op	     288 B/op	       7 allocs/op
+BenchmarkTranslation/integer/go-intl       	 3118188	        98.70 ns/op	      24 B/op	       3 allocs/op
+BenchmarkTranslation/integer/go-i18n       	  994666	       364.5 ns/op	     280 B/op	       7 allocs/op
+BenchmarkTranslation/separated/go-intl     	 4165294	        71.02 ns/op	      24 B/op	       2 allocs/op
+BenchmarkTranslation/separated/go-i18n     	  692148	       484.7 ns/op	     320 B/op	       9 allocs/op
+BenchmarkTranslation/adjacent/go-intl      	 4151168	        71.28 ns/op	      24 B/op	       2 allocs/op
+BenchmarkTranslation/adjacent/go-i18n      	  686610	       498.1 ns/op	     320 B/op	       9 allocs/op
+BenchmarkTranslation/fields4/go-intl       	 3055258	        97.20 ns/op	      24 B/op	       2 allocs/op
+BenchmarkTranslation/fields4/go-i18n       	  403311	       754.7 ns/op	     384 B/op	      13 allocs/op
+BenchmarkTranslation/fields8/go-intl       	 1995525	       149.8 ns/op	      40 B/op	       2 allocs/op
+BenchmarkTranslation/fields8/go-i18n       	  248773	      1307 ns/op	     528 B/op	      21 allocs/op
+BenchmarkTranslation/fields16/go-intl      	 1000000	       270.9 ns/op	     136 B/op	       3 allocs/op
+BenchmarkTranslation/fields16/go-i18n      	  137754	      2159 ns/op	     816 B/op	      37 allocs/op
+BenchmarkTranslation/fields32/go-intl      	  688645	       484.6 ns/op	     264 B/op	       3 allocs/op
+BenchmarkTranslation/fields32/go-i18n      	   71334	      4190 ns/op	    1520 B/op	      70 allocs/op
+BenchmarkTranslation/repeat16/go-intl      	 1000000	       256.9 ns/op	     136 B/op	       3 allocs/op
+BenchmarkTranslation/repeat16/go-i18n      	  140359	      2182 ns/op	     816 B/op	      37 allocs/op
+BenchmarkTranslation/hot/go-intl           	20397524	        14.71 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslation/hot/go-i18n           	 2709552	       108.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslation/spread/go-intl        	18806910	        16.71 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslation/spread/go-i18n        	 2423691	       123.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslation/plural/go-intl        	 3325708	        94.65 ns/op	      16 B/op	       2 allocs/op
+BenchmarkTranslation/plural/go-i18n        	  703227	       426.7 ns/op	     344 B/op	       8 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl/benchmarks
+cpu: Apple M3 Pro
+BenchmarkTranslation/one/go-intl 	10632217	        29.09 ns/op	       8 B/op	       1 allocs/op
+BenchmarkTranslation/one/go-i18n 	 1000000	       340.0 ns/op	     275 B/op	       7 allocs/op
+BenchmarkTranslation/hello/go-intl         	 5696107	        53.00 ns/op	      24 B/op	       2 allocs/op
+BenchmarkTranslation/hello/go-i18n         	 1000000	       355.9 ns/op	     288 B/op	       7 allocs/op
+BenchmarkTranslation/integer/go-intl       	 3345268	        90.62 ns/op	      24 B/op	       3 allocs/op
+BenchmarkTranslation/integer/go-i18n       	 1000000	       359.0 ns/op	     280 B/op	       7 allocs/op
+BenchmarkTranslation/separated/go-intl     	 4291873	        70.21 ns/op	      24 B/op	       2 allocs/op
+BenchmarkTranslation/separated/go-i18n     	  696398	       470.7 ns/op	     320 B/op	       9 allocs/op
+BenchmarkTranslation/adjacent/go-intl      	 4215537	        70.12 ns/op	      24 B/op	       2 allocs/op
+BenchmarkTranslation/adjacent/go-i18n      	  696486	       470.3 ns/op	     320 B/op	       9 allocs/op
+BenchmarkTranslation/fields4/go-intl       	 3084938	        97.44 ns/op	      24 B/op	       2 allocs/op
+BenchmarkTranslation/fields4/go-i18n       	  408234	       749.2 ns/op	     384 B/op	      13 allocs/op
+BenchmarkTranslation/fields8/go-intl       	 1921624	       155.9 ns/op	      40 B/op	       2 allocs/op
+BenchmarkTranslation/fields8/go-i18n       	  253635	      1285 ns/op	     528 B/op	      21 allocs/op
+BenchmarkTranslation/fields16/go-intl      	 1000000	       273.5 ns/op	     136 B/op	       3 allocs/op
+BenchmarkTranslation/fields16/go-i18n      	  139474	      2142 ns/op	     816 B/op	      37 allocs/op
+BenchmarkTranslation/fields32/go-intl      	  703611	       483.3 ns/op	     264 B/op	       3 allocs/op
+BenchmarkTranslation/fields32/go-i18n      	   72031	      4167 ns/op	    1520 B/op	      70 allocs/op
+BenchmarkTranslation/repeat16/go-intl      	 1000000	       257.6 ns/op	     136 B/op	       3 allocs/op
+BenchmarkTranslation/repeat16/go-i18n      	  141826	      2823 ns/op	     816 B/op	      37 allocs/op
+BenchmarkTranslation/hot/go-intl           	22142467	        13.25 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslation/hot/go-i18n           	 2690490	       110.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslation/spread/go-intl        	18641451	        16.12 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslation/spread/go-i18n        	 2472927	       121.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslation/plural/go-intl        	 3240897	        93.89 ns/op	      16 B/op	       2 allocs/op
+BenchmarkTranslation/plural/go-i18n        	  688224	       523.7 ns/op	     344 B/op	       8 allocs/op
+PASS
+suite: calendar-150ms
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkMessageSyntax/date/default         	  760792	       231.6 ns/op	      88 B/op	       6 allocs/op
+BenchmarkMessageSyntax/date/short           	  877923	       239.8 ns/op	      56 B/op	       4 allocs/op
+BenchmarkMessageSyntax/date/medium          	 1000000	       217.0 ns/op	      88 B/op	       6 allocs/op
+BenchmarkMessageSyntax/date/long            	 1000000	       218.6 ns/op	      88 B/op	       6 allocs/op
+BenchmarkMessageSyntax/date/full            	  936240	       254.5 ns/op	     128 B/op	       7 allocs/op
+BenchmarkMessageSyntax/time/default         	  856852	       265.7 ns/op	      80 B/op	       5 allocs/op
+BenchmarkMessageSyntax/time/short           	 1000000	       214.7 ns/op	      80 B/op	       5 allocs/op
+BenchmarkMessageSyntax/time/medium          	  787329	       268.7 ns/op	      80 B/op	       5 allocs/op
+BenchmarkMessageSyntax/time/long            	  717726	       308.2 ns/op	     120 B/op	       6 allocs/op
+BenchmarkMessageSyntax/time/full            	  624529	       345.8 ns/op	     120 B/op	       6 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkMessageSyntax/date/default         	 1000000	       222.8 ns/op	      88 B/op	       6 allocs/op
+BenchmarkMessageSyntax/date/short           	  888668	       251.1 ns/op	      56 B/op	       4 allocs/op
+BenchmarkMessageSyntax/date/medium          	 1000000	       223.1 ns/op	      88 B/op	       6 allocs/op
+BenchmarkMessageSyntax/date/long            	  970459	       223.5 ns/op	      88 B/op	       6 allocs/op
+BenchmarkMessageSyntax/date/full            	  794715	       261.6 ns/op	     128 B/op	       7 allocs/op
+BenchmarkMessageSyntax/time/default         	  849908	       273.6 ns/op	      80 B/op	       5 allocs/op
+BenchmarkMessageSyntax/time/short           	 1000000	       220.7 ns/op	      80 B/op	       5 allocs/op
+BenchmarkMessageSyntax/time/medium          	  843633	       274.4 ns/op	      80 B/op	       5 allocs/op
+BenchmarkMessageSyntax/time/long            	  749089	       307.8 ns/op	     120 B/op	       6 allocs/op
+BenchmarkMessageSyntax/time/full            	  623016	       354.6 ns/op	     120 B/op	       6 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkMessageSyntax/date/default         	 1000000	       220.1 ns/op	      88 B/op	       6 allocs/op
+BenchmarkMessageSyntax/date/short           	  929052	       247.8 ns/op	      56 B/op	       4 allocs/op
+BenchmarkMessageSyntax/date/medium          	 1000000	       229.3 ns/op	      88 B/op	       6 allocs/op
+BenchmarkMessageSyntax/date/long            	  992623	       236.0 ns/op	      88 B/op	       6 allocs/op
+BenchmarkMessageSyntax/date/full            	  888175	       264.6 ns/op	     128 B/op	       7 allocs/op
+BenchmarkMessageSyntax/time/default         	  827696	       275.7 ns/op	      80 B/op	       5 allocs/op
+BenchmarkMessageSyntax/time/short           	 1000000	       219.6 ns/op	      80 B/op	       5 allocs/op
+BenchmarkMessageSyntax/time/medium          	  830737	       276.1 ns/op	      80 B/op	       5 allocs/op
+BenchmarkMessageSyntax/time/long            	  729372	       319.8 ns/op	     120 B/op	       6 allocs/op
+BenchmarkMessageSyntax/time/full            	  614352	       358.6 ns/op	     120 B/op	       6 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkMessageSyntax/date/default         	 1000000	       216.0 ns/op	      88 B/op	       6 allocs/op
+BenchmarkMessageSyntax/date/short           	  927854	       244.5 ns/op	      56 B/op	       4 allocs/op
+BenchmarkMessageSyntax/date/medium          	 1000000	       219.1 ns/op	      88 B/op	       6 allocs/op
+BenchmarkMessageSyntax/date/long            	 1000000	       216.8 ns/op	      88 B/op	       6 allocs/op
+BenchmarkMessageSyntax/date/full            	  935185	       254.4 ns/op	     128 B/op	       7 allocs/op
+BenchmarkMessageSyntax/time/default         	  864258	       276.8 ns/op	      80 B/op	       5 allocs/op
+BenchmarkMessageSyntax/time/short           	 1000000	       220.8 ns/op	      80 B/op	       5 allocs/op
+BenchmarkMessageSyntax/time/medium          	  786097	       281.0 ns/op	      80 B/op	       5 allocs/op
+BenchmarkMessageSyntax/time/long            	  744621	       314.3 ns/op	     120 B/op	       6 allocs/op
+BenchmarkMessageSyntax/time/full            	  603856	       369.7 ns/op	     120 B/op	       6 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkMessageSyntax/date/default         	 1000000	       222.4 ns/op	      88 B/op	       6 allocs/op
+BenchmarkMessageSyntax/date/short           	  852390	       254.3 ns/op	      56 B/op	       4 allocs/op
+BenchmarkMessageSyntax/date/medium          	 1000000	       221.5 ns/op	      88 B/op	       6 allocs/op
+BenchmarkMessageSyntax/date/long            	 1000000	       223.5 ns/op	      88 B/op	       6 allocs/op
+BenchmarkMessageSyntax/date/full            	  869845	       262.0 ns/op	     128 B/op	       7 allocs/op
+BenchmarkMessageSyntax/time/default         	  819936	       270.7 ns/op	      80 B/op	       5 allocs/op
+BenchmarkMessageSyntax/time/short           	  975014	       217.6 ns/op	      80 B/op	       5 allocs/op
+BenchmarkMessageSyntax/time/medium          	  850058	       265.8 ns/op	      80 B/op	       5 allocs/op
+BenchmarkMessageSyntax/time/long            	  739422	       305.6 ns/op	     120 B/op	       6 allocs/op
+BenchmarkMessageSyntax/time/full            	  630748	       351.8 ns/op	     120 B/op	       6 allocs/op
+PASS
+suite: parallel-200ms
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkParallelTime/hot           	  452317	       466.5 ns/op	     160 B/op	       6 allocs/op
+BenchmarkParallelTime/hot-4         	 1978965	       120.1 ns/op	     160 B/op	       6 allocs/op
+BenchmarkParallelTime/hot-8         	 2344834	       123.9 ns/op	     160 B/op	       6 allocs/op
+BenchmarkParallelTime/spread        	  573864	       495.9 ns/op	     202 B/op	       6 allocs/op
+BenchmarkParallelTime/spread-4      	 1786875	       135.1 ns/op	     202 B/op	       6 allocs/op
+BenchmarkParallelTime/spread-8      	 1993510	       119.5 ns/op	     202 B/op	       6 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkParallelTime/hot           	  598173	       451.9 ns/op	     160 B/op	       6 allocs/op
+BenchmarkParallelTime/hot-4         	 2010116	       119.7 ns/op	     160 B/op	       6 allocs/op
+BenchmarkParallelTime/hot-8         	 2357433	       102.4 ns/op	     160 B/op	       6 allocs/op
+BenchmarkParallelTime/spread        	  587994	       499.6 ns/op	     202 B/op	       6 allocs/op
+BenchmarkParallelTime/spread-4      	 1696773	       133.9 ns/op	     202 B/op	       6 allocs/op
+BenchmarkParallelTime/spread-8      	 2007633	       139.8 ns/op	     202 B/op	       6 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkParallelTime/hot           	  473636	       518.1 ns/op	     160 B/op	       6 allocs/op
+BenchmarkParallelTime/hot-4         	  967221	       209.3 ns/op	     160 B/op	       6 allocs/op
+BenchmarkParallelTime/hot-8         	 2268195	       107.5 ns/op	     160 B/op	       6 allocs/op
+BenchmarkParallelTime/spread        	  526401	       515.0 ns/op	     202 B/op	       6 allocs/op
+BenchmarkParallelTime/spread-4      	 1728031	       145.6 ns/op	     202 B/op	       6 allocs/op
+BenchmarkParallelTime/spread-8      	 1991023	       129.3 ns/op	     202 B/op	       6 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkParallelTime/hot           	  576276	       470.7 ns/op	     160 B/op	       6 allocs/op
+BenchmarkParallelTime/hot-4         	 1951646	       129.1 ns/op	     160 B/op	       6 allocs/op
+BenchmarkParallelTime/hot-8         	 2316372	       101.7 ns/op	     160 B/op	       6 allocs/op
+BenchmarkParallelTime/spread        	  593300	       504.7 ns/op	     202 B/op	       6 allocs/op
+BenchmarkParallelTime/spread-4      	 1797993	       138.8 ns/op	     202 B/op	       6 allocs/op
+BenchmarkParallelTime/spread-8      	 2029821	       125.2 ns/op	     202 B/op	       6 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkParallelTime/hot           	  582352	       465.0 ns/op	     160 B/op	       6 allocs/op
+BenchmarkParallelTime/hot-4         	 1823762	       124.1 ns/op	     160 B/op	       6 allocs/op
+BenchmarkParallelTime/hot-8         	 2412225	       103.4 ns/op	     160 B/op	       6 allocs/op
+BenchmarkParallelTime/spread        	  573424	       513.6 ns/op	     202 B/op	       6 allocs/op
+BenchmarkParallelTime/spread-4      	 1781956	       137.4 ns/op	     202 B/op	       6 allocs/op
+BenchmarkParallelTime/spread-8      	 2058145	       117.9 ns/op	     202 B/op	       6 allocs/op
+PASS
+suite: followup-1s
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl/benchmarks
+cpu: Apple M3 Pro
+BenchmarkTranslation/hot/go-intl         	86104318	        12.45 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslation/hot/go-i18n         	10977290	       111.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslation/plural/go-intl      	13313091	        95.63 ns/op	      16 B/op	       2 allocs/op
+BenchmarkTranslation/plural/go-i18n      	 2938094	       403.2 ns/op	     344 B/op	       8 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl/benchmarks
+cpu: Apple M3 Pro
+BenchmarkTranslation/hot/go-intl         	90509115	        13.58 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslation/hot/go-i18n         	10593757	       110.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslation/plural/go-intl      	12909680	       107.9 ns/op	      16 B/op	       2 allocs/op
+BenchmarkTranslation/plural/go-i18n      	 3033172	       395.7 ns/op	     344 B/op	       8 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl/benchmarks
+cpu: Apple M3 Pro
+BenchmarkTranslation/hot/go-intl         	92598550	        13.54 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslation/hot/go-i18n         	10248967	       112.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslation/plural/go-intl      	12629047	        95.55 ns/op	      16 B/op	       2 allocs/op
+BenchmarkTranslation/plural/go-i18n      	 3040010	       401.7 ns/op	     344 B/op	       8 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl/benchmarks
+cpu: Apple M3 Pro
+BenchmarkTranslation/hot/go-intl         	81616689	        13.27 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslation/hot/go-i18n         	11011370	       109.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslation/plural/go-intl      	12836575	        96.07 ns/op	      16 B/op	       2 allocs/op
+BenchmarkTranslation/plural/go-i18n      	 2982441	       398.9 ns/op	     344 B/op	       8 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl/benchmarks
+cpu: Apple M3 Pro
+BenchmarkTranslation/hot/go-intl         	75788479	        16.03 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslation/hot/go-i18n         	10799281	       109.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslation/plural/go-intl      	12792892	        94.23 ns/op	      16 B/op	       2 allocs/op
+BenchmarkTranslation/plural/go-i18n      	 2750380	       427.0 ns/op	     344 B/op	       8 allocs/op
+PASS

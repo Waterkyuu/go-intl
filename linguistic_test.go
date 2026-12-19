@@ -81,3 +81,25 @@ func TestRelativeTime(t *testing.T) {
 		t.Errorf("distant date = %q", got)
 	}
 }
+
+// TestRelativeTimePrecision isolates one-nanosecond transitions near long unit boundaries.
+func TestRelativeTimePrecision(t *testing.T) {
+	ref := time.Unix(-1, 987654321)
+	// year follows the fixed duration used by RelativeTime.
+	const year = 365 * 24 * time.Hour
+	for _, tc := range []struct {
+		// delta is measured from a reference that straddles the Unix epoch.
+		delta time.Duration
+		// want follows elapsed-unit selection before rounding.
+		want string
+	}{
+		{year - 1, "in 12 months"}, {year, "in 1 year"},
+		{year*3/2 - 1, "in 1 year"}, {year * 3 / 2, "in 2 years"},
+		{-year * 3 / 2, "1 year ago"}, {-year*3/2 - 1, "2 years ago"},
+		{-500*time.Millisecond - 1, "1 second ago"}, {500*time.Millisecond - 1, "now"},
+	} {
+		if got := linguisticLocale(t, "en").RelativeTime(ref.Add(tc.delta), ref); got != tc.want {
+			t.Errorf("delta %s: got %q, want %q", tc.delta, got, tc.want)
+		}
+	}
+}

@@ -1,5 +1,11 @@
 # Go development guidelines
 
+## Third-party dependency approval
+
+- Obtain the user's explicit approval before introducing any new third-party dependency anywhere in this repository, including production code, tests, benchmarks, examples, developer tools, CI, and the website. This applies to direct and transitive dependencies, including those introduced by upgrades.
+- Before requesting approval, name the proposed dependency and version, explain why it is needed, and compare alternatives. Summarize maintenance status, expected effects on binary or bundle size and performance, and how correctness will be verified. Identify any new transitive dependencies in the same request.
+- For core functionality, prefer the standard library, existing dependencies, and authoritative data sources. A request to implement a feature alone does not authorize adding dependencies.
+
 ## Repository tooling
 
 - Use Go for repository automation and developer tools. Keep shell usage to short workflow command orchestration.

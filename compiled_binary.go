@@ -34,7 +34,7 @@ const (
 // WriteCompiled writes a deterministic, versioned binary catalog containing compiled messages.
 // The result can be loaded with LoadCompiled, read from disk or embedded with go:embed.
 // Source templates are retained for Raw, but are not parsed by LoadCompiled.
-// Runtime fallback options are not serialized; supply them again when loading.
+// Runtime options are not serialized. Supply fallback options and WithTimeZoneNames again when loading.
 func (c *Catalog) WriteCompiled(out io.Writer) error {
 	data := encodeCompiledCatalog(c.compiledData())
 	n, err := out.Write(data)
@@ -50,7 +50,7 @@ func (c *Catalog) WriteCompiled(out io.Writer) error {
 // LoadCompiled validates a binary catalog and constructs a read-only Catalog without parsing ICU.
 // It checks container and instruction versions, checksum, lengths and instruction structure.
 // The catalog owns its decoded strings and programs; callers may change data after this returns.
-// Options configure runtime fallback without changing the binary format.
+// Runtime options are not serialized. Pass WithTimeZoneNames to localize zone names.
 func LoadCompiled(data []byte, options ...Option) (*Catalog, error) {
 	if len(data) < compiledHeaderSize {
 		return nil, fmt.Errorf("compiled catalog header: %w", io.ErrUnexpectedEOF)
