@@ -464,11 +464,11 @@ func TestTranslationMock2000(t *testing.T) {
 	for _, locale := range []string{"en", "fr", "ar", "ru", "zh"} {
 		sources = append(sources, Define(locale, messages[locale]))
 	}
-	catalog, err := New("en", sources, WithDateTime())
+	catalog, err := New("en", sources)
 	if err != nil {
 		t.Fatal(err)
 	}
-	loaders := translationTestCatalogs(t, catalog, WithDateTime())
+	loaders := translationTestCatalogs(t, catalog)
 	var encoder *json.Encoder
 	if path := os.Getenv("GO_INTL_MOCK_RESULTS"); path != "" {
 		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {

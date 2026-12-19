@@ -85,15 +85,15 @@ func calendarCatalogs(t *testing.T, tags []string) calendarViews {
 		sources = append(sources, Define(tag, patterns))
 		empty = append(empty, Define(tag, nil))
 	}
-	plain, err := New(tags[0], empty, WithDateTime())
+	plain, err := New(tags[0], empty, WithTimeZoneNames())
 	if err != nil {
 		t.Fatal(err)
 	}
-	catalog, err := New(tags[0], sources, WithDateTime())
+	catalog, err := New(tags[0], sources, WithTimeZoneNames())
 	if err != nil {
 		t.Fatal(err)
 	}
-	return calendarViews{plain: plain, loaders: translationTestCatalogs(t, catalog, WithDateTime())}
+	return calendarViews{plain: plain, loaders: translationTestCatalogs(t, catalog, WithTimeZoneNames())}
 }
 
 // calendarCase describes a single CLDR expectation shared by all five entry points.

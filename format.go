@@ -55,6 +55,3 @@ func (l Locale) Percent(ratio float64) string {
 func WithTimeZoneNames() Option {
 	return func(options *catalogOptions) { options.zones = cldrtext.ZoneName }
 }
-
-// WithDateTime is a temporary compatibility alias for the migration.
-func WithDateTime() Option { return WithTimeZoneNames() }
