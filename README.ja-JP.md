@@ -72,6 +72,19 @@ Apple M3 Pro、Go 1.27.1（darwin/arm64）で測定。10 種類の補間ケー�
 
 [go-intl の設計の背景](https://waterkyuu.hashnode.dev/the-definitive-answer-to-internationalization-in-go-behind-go-intl-s-high-performance-design)
 
+### 必要な書式データだけをリンクして実行ファイルを小さく
+
+1 つのキーを翻訳するサンプルでは、どちらの環境でも go-intl を使うと、go-i18n を使った場合に比べて実行ファイルのサイズが **約 21%** 小さくなりました。比較用の Go プログラムは、同じ文字列 `Ready` を直接出力します。
+
+| 対象環境 | 翻訳ライブラリなし | go-intl | go-i18n | go-intl 導入による増加分 |
+| --- | ---: | ---: | ---: | ---: |
+| macOS arm64 | 1.50 MiB | **2.71 MiB** | 3.43 MiB | +1.21 MiB |
+| Linux amd64 | 1.44 MiB | **2.79 MiB** | 3.55 MiB | +1.35 MiB |
+
+Go のリンカーは、使われていない日付と時刻の書式データを除外します。メッセージに `date` または `time` のプレースホルダーがある場合は、カタログの作成時に `intl.WithDateTime()` を渡します。`Locale.Date` と `Locale.Time` を直接呼び出す場合、このオプションは不要です。言語名をユーザーの言語で表示する場合にのみ `github.com/waterkyuu/go-intl/display` をインポートします。
+
+表の値は Go 1.27.1 と `-trimpath -ldflags='-s -w'` でビルドした実行ファイル全体のサイズです。実際の増加分は、アプリケーションがすでにリンクしているライブラリによって異なります。[測定コードと再現手順](./benchmarks/README.md#executable-size)
+
 ## はじめに
 
 コアパッケージには Go 1.25 以降が必要です。新しいモジュールで試すには以下のコマンドを実行してください。既存の Go モジュールでは `go get` のみを実行します。

@@ -72,6 +72,19 @@ Apple M3 Pro, Go 1.27.1 (darwin/arm64). Los diez casos de interpolación usan la
 
 [El diseño de go-intl](https://waterkyuu.hashnode.dev/the-definitive-answer-to-internationalization-in-go-behind-go-intl-s-high-performance-design)
 
+### Ejecutables más pequeños con datos de formato opcionales
+
+En el ejemplo que traduce una sola clave, el ejecutable de go-intl ocupó **aproximadamente un 21 % menos** que el de go-i18n en ambas plataformas. El programa de referencia en Go imprime directamente el mismo texto, `Ready`.
+
+| Plataforma | Go de referencia | go-intl | go-i18n | Aumento con go-intl |
+| --- | ---: | ---: | ---: | ---: |
+| macOS arm64 | 1,50 MiB | **2,71 MiB** | 3,43 MiB | +1,21 MiB |
+| Linux amd64 | 1,44 MiB | **2,79 MiB** | 3,55 MiB | +1,35 MiB |
+
+El enlazador de Go omite las tablas de fecha y hora que no se usan. Si los mensajes incluyen marcadores `date` o `time`, pasa `intl.WithDateTime()` al crear el catálogo. Las llamadas directas a `Locale.Date` y `Locale.Time` no requieren esta opción. Importa `github.com/waterkyuu/go-intl/display` solo si necesitas mostrar los nombres de los idiomas en la lengua del usuario.
+
+Puedes [reproducir la comparación](./benchmarks/README.md#executable-size) con Go 1.27.1 y `-trimpath -ldflags='-s -w'`. Las cifras corresponden a los ejecutables completos. El aumento de tamaño depende de las bibliotecas que ya estén enlazadas en tu aplicación.
+
 ## Primeros pasos
 
 El paquete principal requiere Go 1.25 o posterior. Para probar el ejemplo en un módulo nuevo, ejecuta estos comandos. En un módulo Go existente, ejecuta solo `go get`.
