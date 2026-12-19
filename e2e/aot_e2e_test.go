@@ -126,7 +126,7 @@ func TestGenerated(t *testing.T) {
         NewCatalog,
         func(options ...intl.Option) (*intl.Catalog, error) { return intl.LoadCompiled(compiledLocales, options...) },
     } {
-        c, err := load()
+        c, err := load(intl.WithDateTime())
         if err != nil { t.Fatal(err) }
         view := c.Match("fr-CA, en;q=0.5").Scope("Menu")
         if got := view.Text("hello", intl.Values{"name":"Ada"}); got != "Bonjour Ada" { t.Fatal(got) }
@@ -139,11 +139,11 @@ func TestGenerated(t *testing.T) {
         if !view.Has("empty") || view.Text("empty") != "" { t.Fatal("empty fallback") }
         if raw, ok := view.Raw("literal"); !ok || raw != "'{quoted}'" { t.Fatal(raw, ok) }
         when := time.Date(2026, 5, 4, 18, 15, 0, 0, time.UTC)
-        if _, err := view.Format("date", intl.Values{"d":when}); err != nil { t.Fatal(err) }
-        configured, err := load(intl.WithFallbacks("de"))
+        if got := view.Text("date", intl.Values{"d":when}); got != "5/4/26" { t.Fatal(got) }
+        configured, err := load(intl.WithDateTime(), intl.WithFallbacks("de"))
         if err != nil { t.Fatal(err) }
         if got := configured.Translations("fr", "Menu")("help"); got != "Hilfe" { t.Fatal(got) }
-        configured, err = load(intl.WithLocaleFallbacks(map[string][]string{"fr": {"de"}}))
+        configured, err = load(intl.WithLocaleFallbacks(map[string][]string{"fr": {"de"}}), intl.WithDateTime())
         if err != nil { t.Fatal(err) }
         if got := configured.Translations("fr", "Menu")("help"); got != "Hilfe" { t.Fatal(got) }
     }
