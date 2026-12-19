@@ -48,23 +48,23 @@ func TestCalendarTimes(t *testing.T) {
 	zh := CalendarFor(language.TraditionalChinese)
 	for h, want := range map[int]string{0: "凌晨12:04", 5: "清晨5:04", 8: "上午8:04", 12: "中午12:04", 13: "下午1:04", 19: "晚上7:04"} {
 		v := time.Date(2026, 1, 2, h, 4, 5, 0, time.UTC)
-		if got := zh.Time(v, 1); got != want {
+		if got := zh.Time(v, 1, ZoneName); got != want {
 			t.Errorf("hour %d = %q, want %q", h, got, want)
 		}
 	}
 	for h, want := range map[int]string{0: "12:04\u202fAM", 12: "12:04\u202fPM", 23: "11:04\u202fPM"} {
 		v := time.Date(2026, 1, 2, h, 4, 5, 0, time.UTC)
-		if got := en.Time(v, 1); got != want {
+		if got := en.Time(v, 1, ZoneName); got != want {
 			t.Errorf("hour %d = %q, want %q", h, got, want)
 		}
 	}
 	zone := strings.Repeat("custom", 30)
 	v := time.Date(2026, 1, 2, 23, 4, 5, 0, time.FixedZone(zone, -9*3600))
-	if got := en.Time(v, 3); got != "11:04:05\u202fPM "+zone {
+	if got := en.Time(v, 3, ZoneName); got != "11:04:05\u202fPM "+zone {
 		t.Fatalf("long custom zone = %q", got)
 	}
 	// Australian English retains the lowercase markers from its CLDR parent.
-	if got := CalendarFor(language.MustParse("en-AU")).Time(v, 1); got != "11:04\u202fpm" {
+	if got := CalendarFor(language.MustParse("en-AU")).Time(v, 1, ZoneName); got != "11:04\u202fpm" {
 		t.Errorf("Australian English short clock = %q", got)
 	}
 }
@@ -78,7 +78,7 @@ func TestCalendarDST(t *testing.T) {
 	c := CalendarFor(language.English)
 	for h, want := range map[int]string{6: "1:30:00\u202fAM Eastern Standard Time", 7: "3:30:00\u202fAM Eastern Daylight Time"} {
 		v := time.Date(2026, 3, 8, h, 30, 0, 0, time.UTC).In(location)
-		if got := c.Time(v, 3); got != want {
+		if got := c.Time(v, 3, ZoneName); got != want {
 			t.Errorf("UTC hour %d = %q, want %q", h, got, want)
 		}
 	}
@@ -96,7 +96,7 @@ func TestGeneratedCalendars(t *testing.T) {
 	for i, name := range calendarTags {
 		c := Calendar(i)
 		for width := range 4 {
-			for _, got := range []string{c.Date(v, width), c.Time(v, width)} {
+			for _, got := range []string{c.Date(v, width), c.Time(v, width, ZoneName)} {
 				if got == "" || !utf8.ValidString(got) || strings.Contains(got, "↑↑↑") || strings.Contains(got, "∅∅∅") {
 					t.Errorf("invalid %s width %d = %q", name, width, got)
 				}
@@ -227,7 +227,7 @@ func TestCalendarZoneNames(t *testing.T) {
 		}
 		v := time.Date(2026, tc.month, 2, 3, 4, 5, 0, loc)
 		for width, want := range map[int]string{2: tc.short, 3: tc.full} {
-			if got := c.Time(v, width); got != "03:04:05 "+want {
+			if got := c.Time(v, width, ZoneName); got != "03:04:05 "+want {
 				t.Errorf("%s width %d = %q, want zone %q", tc.zone, width, got, want)
 			}
 		}
@@ -239,13 +239,15 @@ func TestCalendarZoneNames(t *testing.T) {
 func TestCalendarUnnamedZone(t *testing.T) {
 	v := time.Date(2026, 1, 2, 3, 4, 5, 0, time.FixedZone("", 5*3600+30*60))
 	zh := CalendarFor(language.TraditionalChinese)
-	if got := zh.Time(v, 3); got != "凌晨3:04:05 [GMT+05:30]" {
-		t.Errorf("full clock = %q", got)
-	}
 	fr := CalendarFor(language.French)
-	v = time.Date(2026, 1, 2, 3, 4, 5, 0, time.FixedZone("", -5*3600))
-	if got := fr.Time(v, 2); got != "03:04:05 UTC−5" {
-		t.Errorf("long clock = %q", got)
+	west := time.Date(2026, 1, 2, 3, 4, 5, 0, time.FixedZone("", -5*3600))
+	for _, lookup := range []ZoneLookup{nil, ZoneName} {
+		if got := zh.Time(v, 3, lookup); got != "凌晨3:04:05 [GMT+05:30]" {
+			t.Errorf("full clock = %q", got)
+		}
+		if got := fr.Time(west, 2, lookup); got != "03:04:05 UTC−5" {
+			t.Errorf("long clock = %q", got)
+		}
 	}
 }
 

@@ -214,7 +214,7 @@ func (r *messageRender) format(op instruction, value any) (string, error) {
 			return "", fmt.Errorf("argument %q requires time.Time", op.text)
 		}
 		if op.kind == opTime {
-			return r.locale.dates.FormatTime(t, op.end, r.locale.zones), nil
+			return r.locale.dates.Time(t, op.end, r.locale.zones), nil
 		}
 		return r.locale.dates.Date(t, op.end), nil
 	default:

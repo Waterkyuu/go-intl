@@ -36,7 +36,7 @@ func (l Locale) Date(value time.Time, style DateStyle) string {
 // Zone fields use localized GMT offsets unless WithTimeZoneNames is set.
 func (l Locale) Time(value time.Time, style DateStyle) string {
 	d := &l.catalog.locales[l.chain[0]]
-	return d.dates.FormatTime(value, style.width(), d.zones)
+	return d.dates.Time(value, style.width(), d.zones)
 }
 
 // Number uses local digits and grouping, rounding to at most three decimals with ties to even.

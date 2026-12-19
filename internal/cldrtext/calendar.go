@@ -173,13 +173,8 @@ func (c Calendar) Date(value time.Time, width int) string {
 	return string(dst)
 }
 
-// Time executes a clock pattern without changing the input location.
-func (c Calendar) Time(value time.Time, width int) string {
-	return c.FormatTime(value, width, ZoneName)
-}
-
-// FormatTime renders a clock with numeric offsets unless a name resolver is supplied.
-func (c Calendar) FormatTime(value time.Time, width int, lookup ZoneLookup) string {
+// Time renders a clock with numeric offsets unless a name resolver is supplied.
+func (c Calendar) Time(value time.Time, width int, lookup ZoneLookup) string {
 	row := &clockFormats[clockRows[c]]
 	h, m, s := value.Clock()
 	var buf [128]byte

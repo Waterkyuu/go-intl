@@ -34,10 +34,17 @@ func BenchmarkZoneClock(b *testing.B) {
 			cal := CalendarFor(language.MustParse(tc.tag))
 			b.ReportAllocs()
 			for b.Loop() {
-				cal.Time(tc.instant, tc.width)
+				cal.Time(tc.instant, tc.width, ZoneName)
 			}
 		})
 	}
+	b.Run("offset", func(b *testing.B) {
+		cal := CalendarFor(language.English)
+		b.ReportAllocs()
+		for b.Loop() {
+			cal.Time(jan, 3, nil)
+		}
+	})
 	b.Run("spread", func(b *testing.B) {
 		times := make([]time.Time, len(locations))
 		for i, loc := range locations {
@@ -50,7 +57,7 @@ func BenchmarkZoneClock(b *testing.B) {
 		b.ReportAllocs()
 		j, k := 0, 0
 		for b.Loop() {
-			calendars[j].Time(times[k], 3)
+			calendars[j].Time(times[k], 3, ZoneName)
 			j = (j + 1) % len(calendars)
 			k = (k + 1) % len(times)
 		}
