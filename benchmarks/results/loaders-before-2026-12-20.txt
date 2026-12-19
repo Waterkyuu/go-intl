@@ -1,0 +1,63 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkLoadFSYAML/1000         	     351	    853962 ns/op	  761779 B/op	    8081 allocs/op
+BenchmarkLoadFSYAML/4000         	     100	   3555537 ns/op	 3069032 B/op	   32123 allocs/op
+BenchmarkLoadFSTOML/1000         	     244	   1210296 ns/op	  398987 B/op	    3061 allocs/op
+BenchmarkLoadFSTOML/4000         	      24	  13148694 ns/op	 1656484 B/op	   12236 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkLoadFSYAML/1000         	     351	    857757 ns/op	  761779 B/op	    8081 allocs/op
+BenchmarkLoadFSYAML/4000         	     100	   3524902 ns/op	 3069032 B/op	   32123 allocs/op
+BenchmarkLoadFSTOML/1000         	     237	   1255271 ns/op	  399016 B/op	    3061 allocs/op
+BenchmarkLoadFSTOML/4000         	      21	  14121899 ns/op	 1661646 B/op	   12254 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkLoadFSYAML/1000         	     345	    872945 ns/op	  761779 B/op	    8081 allocs/op
+BenchmarkLoadFSYAML/4000         	      99	   3592456 ns/op	 3069032 B/op	   32123 allocs/op
+BenchmarkLoadFSTOML/1000         	     244	   1219654 ns/op	  398987 B/op	    3061 allocs/op
+BenchmarkLoadFSTOML/4000         	      24	  12611188 ns/op	 1666240 B/op	   12279 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkLoadFSYAML/1000         	     355	    852380 ns/op	  761778 B/op	    8081 allocs/op
+BenchmarkLoadFSYAML/4000         	     100	   3553627 ns/op	 3069032 B/op	   32123 allocs/op
+BenchmarkLoadFSTOML/1000         	     247	   1223524 ns/op	  398976 B/op	    3061 allocs/op
+BenchmarkLoadFSTOML/4000         	      21	  13421907 ns/op	 1661652 B/op	   12254 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkLoadFSYAML/1000         	     344	    871787 ns/op	  761779 B/op	    8081 allocs/op
+BenchmarkLoadFSYAML/4000         	     100	   3582301 ns/op	 3069032 B/op	   32123 allocs/op
+BenchmarkLoadFSTOML/1000         	     244	   1225428 ns/op	  398984 B/op	    3061 allocs/op
+BenchmarkLoadFSTOML/4000         	      24	  12438722 ns/op	 1656473 B/op	   12236 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkLoadFSYAML/1000         	     349	    863966 ns/op	  761779 B/op	    8081 allocs/op
+BenchmarkLoadFSYAML/4000         	     100	   3541194 ns/op	 3069032 B/op	   32123 allocs/op
+BenchmarkLoadFSTOML/1000         	     247	   1203361 ns/op	  398975 B/op	    3061 allocs/op
+BenchmarkLoadFSTOML/4000         	      24	  12460764 ns/op	 1666240 B/op	   12279 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkLoadFSYAML/1000         	     343	    869107 ns/op	  761779 B/op	    8081 allocs/op
+BenchmarkLoadFSYAML/4000         	     100	   3597225 ns/op	 3069032 B/op	   32123 allocs/op
+BenchmarkLoadFSTOML/1000         	     248	   1202233 ns/op	  398972 B/op	    3061 allocs/op
+BenchmarkLoadFSTOML/4000         	      22	  12582176 ns/op	 1659769 B/op	   12248 allocs/op
+PASS
