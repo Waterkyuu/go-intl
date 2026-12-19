@@ -26,7 +26,7 @@ Run from the repository root.
 
 ```sh
 out=$(mktemp -d)
-go -C benchmarks build -trimpath -ldflags='-s -w' -o "$out/" ./size/...
+go -C benchmarks build -trimpath -ldflags='-s -w' -o "$out/" ./size/plain ./size/go_intl ./size/go_i18n
 "$out/plain"
 "$out/go_intl"
 "$out/go_i18n"
@@ -39,7 +39,7 @@ Stripped executable sizes in bytes with Go 1.27.1 and x/text v0.43.0
 | --- | ---: | ---: |
 | Plain Go | 1,571,202 | 1,507,488 |
 | go-intl before the split (`b48c1b6`) | 8,750,306 | 8,290,464 |
-| go-intl with default options | 2,921,762 | 2,986,144 |
+| go-intl with default options (`693b376`) | 2,651,074 | 2,707,616 |
 | go-i18n (`93061b1f8a26`) | 3,597,842 | 3,719,328 |
 
 The Linux builds used `GOOS=linux GOARCH=amd64 CGO_ENABLED=0`.
@@ -47,6 +47,12 @@ The earlier go-intl row used the same probe with the module replacement
 pointing to the earlier checkout. Subtract the plain executable to estimate
 the incremental cost for this program. Other applications may already link
 some of the same code. File size does not measure runtime memory use.
+
+The [loader size report](results/loaders-2026-12-20.md#executable-sizes)
+compares go-intl before and after the switch to internal TOML and YAML
+decoders. The single-key program shrank by 264.3 KiB on macOS and 272 KiB
+on Linux. A separate program using `LoadFS` shrank by 706.4 KiB and
+772 KiB, respectively.
 
 The default catalog supports date and time placeholders and uses localized GMT
 offsets. Passing `intl.WithTimeZoneNames()` links the zone name tables. See the
