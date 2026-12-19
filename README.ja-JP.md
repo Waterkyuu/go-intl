@@ -7,6 +7,7 @@
     <a href="https://waterkyuu.github.io/go-intl/"><img src="https://img.shields.io/badge/Docs-go--intl-ff8c1a.svg" alt="Docs"/></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License"/></a>
     <a href="https://pkg.go.dev/github.com/waterkyuu/go-intl"><img src="https://pkg.go.dev/badge/github.com/waterkyuu/go-intl.svg" alt="Go Reference"/></a>
+    <a href="./internal/cldrtext/testdata/README.md"><img src="https://img.shields.io/badge/Unicode_CLDR-48.2-2563eb.svg" alt="Unicode CLDR 48.2"/></a>
   </p>
   <p><a href="./README.md">English</a> · <a href="./README.zh-CN.md">简体中文</a> · <strong>日本語</strong> · <a href="./README.ko-KR.md">한국어</a> · <a href="./README.es-ES.md">Español</a> · <a href="./README.fr-FR.md">Français</a></p>
 </div>
@@ -86,6 +87,8 @@ Apple M3 Pro、Go 1.27.1（darwin/arm64）で論理プロセッサを 1 つに�
 表の値は Go 1.27.1 と `-trimpath -ldflags='-s -w'` でビルドした実行ファイル全体のサイズです。実際の増加分は、アプリケーションがすでにリンクしているライブラリによって異なります。[測定コードと再現手順](./benchmarks/README.md#executable-size)
 
 ## はじめに
+
+[v0.2 から v0.3 への移行ガイド](./MIGRATING-v0.3.md)
 
 コアパッケージには Go 1.25 以降が必要です。新しいモジュールで試すには以下のコマンドを実行してください。既存の Go モジュールでは `go get` のみを実行します。
 

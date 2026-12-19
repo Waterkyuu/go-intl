@@ -7,6 +7,7 @@
     <a href="https://waterkyuu.github.io/go-intl/"><img src="https://img.shields.io/badge/Docs-go--intl-ff8c1a.svg" alt="Docs"/></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License"/></a>
     <a href="https://pkg.go.dev/github.com/waterkyuu/go-intl"><img src="https://pkg.go.dev/badge/github.com/waterkyuu/go-intl.svg" alt="Go Reference"/></a>
+    <a href="./internal/cldrtext/testdata/README.md"><img src="https://img.shields.io/badge/Unicode_CLDR-48.2-2563eb.svg" alt="Unicode CLDR 48.2"/></a>
   </p>
   <p><a href="./README.md">English</a> · <a href="./README.zh-CN.md">简体中文</a> · <a href="./README.ja-JP.md">日本語</a> · <a href="./README.ko-KR.md">한국어</a> · <strong>Español</strong> · <a href="./README.fr-FR.md">Français</a></p>
 </div>
@@ -86,6 +87,8 @@ En este ejemplo, el ejecutable de go-intl ocupó **un 26,3 % menos en macOS y un
 Puedes [reproducir la comparación](./benchmarks/README.md#executable-size) con Go 1.27.1 y `-trimpath -ldflags='-s -w'`. Las cifras corresponden a los ejecutables completos. El aumento de tamaño depende de las bibliotecas que ya estén enlazadas en tu aplicación.
 
 ## Primeros pasos
+
+[Guía de migración de v0.2 a v0.3](./MIGRATING-v0.3.md)
 
 El paquete principal requiere Go 1.25 o posterior. Para probar el ejemplo en un módulo nuevo, ejecuta estos comandos. En un módulo Go existente, ejecuta solo `go get`.
 

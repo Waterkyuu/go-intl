@@ -7,6 +7,7 @@
     <a href="https://waterkyuu.github.io/go-intl/"><img src="https://img.shields.io/badge/Docs-go--intl-ff8c1a.svg" alt="Docs"/></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License"/></a>
     <a href="https://pkg.go.dev/github.com/waterkyuu/go-intl"><img src="https://pkg.go.dev/badge/github.com/waterkyuu/go-intl.svg" alt="Go Reference"/></a>
+    <a href="./internal/cldrtext/testdata/README.md"><img src="https://img.shields.io/badge/Unicode_CLDR-48.2-2563eb.svg" alt="Unicode CLDR 48.2"/></a>
   </p>
   <p><a href="./README.md">English</a> · <strong>简体中文</strong> · <a href="./README.ja-JP.md">日本語</a> · <a href="./README.ko-KR.md">한국어</a> · <a href="./README.es-ES.md">Español</a> · <a href="./README.fr-FR.md">Français</a></p>
 </div>
@@ -86,6 +87,8 @@ loc.MustLocalize(&i18n.LocalizeConfig{
 以上为 Go 1.27.1 使用 `-trimpath -ldflags='-s -w'` 构建的完整可执行文件大小。实际增量取决于应用已链接的依赖。[查看测试代码与复现步骤](./benchmarks/README.md#executable-size)
 
 ## 快速开始
+
+[从 v0.2 升级到 v0.3](./MIGRATING-v0.3.md)
 
 核心库需要 Go 1.25 或更高版本。运行以下命令创建示例模块。如果项目已有 `go.mod`，在项目目录执行最后一行 `go get` 即可。
 
