@@ -1,11 +1,12 @@
 ---
 title: Performance
-description: Compare go-intl and go-i18n lookup, interpolation, and plural benchmarks by time, allocated bytes, and allocation count.
+description: Compare go-intl and go-i18n executable sizes, lookup speed, and allocations across 13 translation benchmarks.
 sidebar:
   order: 10
 ---
 
 import BenchmarkResults from "../../../components/BenchmarkResults";
+import BinarySize from "../../../components/BinarySize.astro";
 
 ## Rendering benchmarks
 
@@ -32,3 +33,37 @@ go test -C benchmarks -run '^$' -bench '^BenchmarkTranslation$' -benchmem -cpu=1
 ```
 
 The [benchmark source](https://github.com/Waterkyuu/go-intl/blob/main/benchmarks/translation_benchmark_test.go) defines each case. The [performance report](https://github.com/Waterkyuu/go-intl/blob/main/PERFORMANCE.md) includes the original measurements, startup costs, parallel throughput, and profiling commands.
+
+## Executable size
+
+Each program prints `Ready`. Plain Go prints the string directly. The other two programs register one English message in Go and translate it by key. In this example, the go-intl executable was **about 21% smaller** than the go-i18n executable on both platforms.
+
+<BinarySize />
+
+The bars show complete executables built with Go 1.27.1 and `golang.org/x/text` v0.43.0. Subtracting the plain Go baseline gives the extra size for this example. Your application may already link some of the same dependencies.
+
+### Include only the formatting data you use
+
+- Ordinary translations, interpolation, and plurals leave date and language name tables out of the executable.
+- For [date and time placeholders](../messages/#format-numbers-dates-and-times-inside-messages), pass `intl.WithDateTime()` to the catalog constructor, including when loading a precompiled catalog. Calling `Locale.Date` or `Locale.Time` directly also links the date tables and needs no option.
+- Import `github.com/waterkyuu/go-intl/display` for [localized language names](../formatting/). It belongs to the same Go module.
+
+### Reproduce the size comparison
+
+Build the [three example programs](https://github.com/Waterkyuu/go-intl/tree/main/benchmarks/size) from the repository root. These commands strip debugging information and write the executables to a temporary directory.
+
+```sh
+out=$(mktemp -d)
+go -C benchmarks build -trimpath -ldflags='-s -w' -o "$out/" ./size/...
+"$out/plain"
+"$out/go_intl"
+"$out/go_i18n"
+wc -c "$out/"*
+```
+
+To cross-compile the same examples for Linux amd64, run the following in the same shell.
+
+```sh
+GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go -C benchmarks build -trimpath -ldflags='-s -w' -o "$out/" ./size/...
+wc -c "$out/"*
+```
