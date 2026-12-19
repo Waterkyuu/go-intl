@@ -272,7 +272,8 @@ func (p *pool) writeText(out *bytes.Buffer, name string) {
 		text.WriteString(s)
 		offsets = append(offsets, strconv.Itoa(text.Len()))
 	}
-	fmt.Fprintf(out, "\nconst %sText = %s\n", name, quote(text.String()))
+	fmt.Fprintf(out, "\n// %sText stores deduplicated UTF-8 labels indexed by %sOffsets.\n", name, name)
+	fmt.Fprintf(out, "const %sText = %s\n", name, quote(text.String()))
 	writePacked(out, name+"Offsets", "uint32", offsets)
 }
 
