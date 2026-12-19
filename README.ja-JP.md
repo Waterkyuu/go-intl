@@ -1,7 +1,7 @@
 <div align="center">
   <img src="./assets/logo-go-intl.png" width="300" alt="go-intl ロゴ"/>
   <h1>go-intl</h1>
-  <p><em>シンプルな API でターミナル、デスクトップ、サーバーアプリケーション間の翻訳を共有できる、高性能な Go 国際化ライブラリ。</em></p>
+  <p><em>シンプルな API でターミナル、デスクトップ、サーバーアプリケーション間の翻訳を共有できる、軽量で高性能な Go 国際化ライブラリ。</em></p>
   <p style="color: #2879c9"><strong><em>Go の国際化の決定版</em></strong></p>
   <p>
     <a href="https://waterkyuu.github.io/go-intl/"><img src="https://img.shields.io/badge/Docs-go--intl-ff8c1a.svg" alt="Docs"/></a>
@@ -74,12 +74,14 @@ Apple M3 Pro、Go 1.27.1（darwin/arm64）で測定。10 種類の補間ケー�
 
 ### 必要な書式データだけをリンクして実行ファイルを小さく
 
-1 つのキーを翻訳するサンプルでは、どちらの環境でも go-intl を使うと、go-i18n を使った場合に比べて実行ファイルのサイズが **約 19–20%** 小さくなりました。比較用の Go プログラムは、同じ文字列 `Ready` を直接出力します。
+1 つのキーを翻訳するサンプルでは、go-intl を使った実行ファイルは go-i18n を使った場合よりも **macOS で 26.3%、Linux で 27.2%** 小さくなりました。比較用の Go プログラムは、同じ文字列 `Ready` を直接出力します。
 
 | 対象環境 | 翻訳ライブラリなし | go-intl | go-i18n | go-intl 導入による増加分 |
 | --- | ---: | ---: | ---: | ---: |
-| macOS arm64 | 1.50 MiB | **2.79 MiB** | 3.43 MiB | +1.29 MiB |
-| Linux amd64 | 1.44 MiB | **2.85 MiB** | 3.55 MiB | +1.41 MiB |
+| macOS arm64 | 1.50 MiB | **2.53 MiB** | 3.43 MiB | +1.03 MiB |
+| Linux amd64 | 1.44 MiB | **2.58 MiB** | 3.55 MiB | +1.14 MiB |
+
+別の [`LoadFS` の測定例](./benchmarks/results/loaders-2026-12-20.md#executable-sizes)では、内蔵の TOML・YAML パーサーへの切り替えにより、実行ファイルが macOS で 706.4 KiB、Linux で 772 KiB 小さくなりました。
 
 日付と時刻は追加設定なしで書式化できます。タイムゾーンは既定でローカライズされた GMT オフセットで表示されます。タイムゾーン名を表示するには `intl.WithTimeZoneNames()` を指定します。言語名を表示する場合は `github.com/waterkyuu/go-intl/display` をインポートします。
 

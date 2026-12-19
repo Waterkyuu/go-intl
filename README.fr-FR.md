@@ -1,7 +1,7 @@
 <div align="center">
   <img src="./assets/logo-go-intl.png" width="300" alt="Logo de go-intl"/>
   <h1>go-intl</h1>
-  <p><em>Une bibliothèque d’internationalisation Go performante, avec une API simple pour partager les traductions entre applications de terminal, de bureau et serveur.</em></p>
+  <p><em>Une bibliothèque d’internationalisation Go légère et performante, avec une API simple pour partager les traductions entre applications de terminal, de bureau et serveur.</em></p>
   <p style="color: #2879c9"><strong><em>La réponse définitive à l’internationalisation en Go</em></strong></p>
   <p>
     <a href="https://waterkyuu.github.io/go-intl/"><img src="https://img.shields.io/badge/Docs-go--intl-ff8c1a.svg" alt="Docs"/></a>
@@ -74,12 +74,14 @@ Apple M3 Pro, Go 1.27.1 (darwin/arm64). Les dix cas d’interpolation utilisent 
 
 ### Des exécutables plus légers grâce aux données de formatage facultatives
 
-Dans l’exemple qui traduit une seule clé, l’exécutable compilé avec go-intl occupe **environ 19–20 % d’espace en moins** que celui compilé avec go-i18n sur les deux plateformes. Le programme Go de référence affiche directement le même texte, `Ready`.
+Dans l’exemple qui traduit une seule clé, l’exécutable compilé avec go-intl occupe **26,3 % d’espace en moins sur macOS et 27,2 % de moins sur Linux** que celui compilé avec go-i18n. Le programme Go de référence affiche directement le même texte, `Ready`.
 
 | Plateforme | Go de référence | go-intl | go-i18n | Taille ajoutée par go-intl |
 | --- | ---: | ---: | ---: | ---: |
-| macOS arm64 | 1,50 MiB | **2,79 MiB** | 3,43 MiB | +1,29 MiB |
-| Linux amd64 | 1,44 MiB | **2,85 MiB** | 3,55 MiB | +1,41 MiB |
+| macOS arm64 | 1,50 MiB | **2,53 MiB** | 3,43 MiB | +1,03 MiB |
+| Linux amd64 | 1,44 MiB | **2,58 MiB** | 3,55 MiB | +1,14 MiB |
+
+Dans un autre [exemple avec `LoadFS`](./benchmarks/results/loaders-2026-12-20.md#executable-sizes), le passage aux analyseurs TOML et YAML intégrés a réduit la taille de l’exécutable de 706,4 KiB sur macOS et de 772 KiB sur Linux.
 
 Les dates et les heures fonctionnent sans configuration. Par défaut, le décalage par rapport à GMT suit le format local. Pour afficher les noms de fuseaux horaires, passez `intl.WithTimeZoneNames()`. Pour les noms de langues, importez `github.com/waterkyuu/go-intl/display`.
 

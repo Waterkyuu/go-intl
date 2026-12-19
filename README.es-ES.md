@@ -1,7 +1,7 @@
 <div align="center">
   <img src="./assets/logo-go-intl.png" width="300" alt="Logotipo de go-intl"/>
   <h1>go-intl</h1>
-  <p><em>Una biblioteca de internacionalización para Go de alto rendimiento, con una API sencilla para compartir traducciones entre aplicaciones de terminal, escritorio y servidor.</em></p>
+  <p><em>Una biblioteca de internacionalización para Go, ligera y de alto rendimiento, con una API sencilla para compartir traducciones entre aplicaciones de terminal, escritorio y servidor.</em></p>
   <p style="color: #2879c9"><strong><em>La respuesta definitiva a la internacionalización en Go</em></strong></p>
   <p>
     <a href="https://waterkyuu.github.io/go-intl/"><img src="https://img.shields.io/badge/Docs-go--intl-ff8c1a.svg" alt="Docs"/></a>
@@ -74,12 +74,14 @@ Apple M3 Pro, Go 1.27.1 (darwin/arm64). Los diez casos de interpolación usan la
 
 ### Ejecutables más pequeños con datos de formato opcionales
 
-En el ejemplo que traduce una sola clave, el ejecutable de go-intl ocupó **aproximadamente un 19–20 % menos** que el de go-i18n en ambas plataformas. El programa de referencia en Go imprime directamente el mismo texto, `Ready`.
+En el ejemplo que traduce una sola clave, el ejecutable de go-intl ocupó **un 26,3 % menos en macOS y un 27,2 % menos en Linux** que el de go-i18n. El programa de referencia en Go imprime directamente el mismo texto, `Ready`.
 
 | Plataforma | Go de referencia | go-intl | go-i18n | Aumento con go-intl |
 | --- | ---: | ---: | ---: | ---: |
-| macOS arm64 | 1,50 MiB | **2,79 MiB** | 3,43 MiB | +1,29 MiB |
-| Linux amd64 | 1,44 MiB | **2,85 MiB** | 3,55 MiB | +1,41 MiB |
+| macOS arm64 | 1,50 MiB | **2,53 MiB** | 3,43 MiB | +1,03 MiB |
+| Linux amd64 | 1,44 MiB | **2,58 MiB** | 3,55 MiB | +1,14 MiB |
+
+En otro [ejemplo con `LoadFS`](./benchmarks/results/loaders-2026-12-20.md#executable-sizes), el cambio a los analizadores integrados de TOML y YAML redujo el tamaño del ejecutable en 706,4 KiB en macOS y 772 KiB en Linux.
 
 Las fechas y horas funcionan de forma predeterminada. La zona horaria se muestra como una diferencia respecto a GMT en el formato local. Para mostrar nombres de zonas horarias, pasa `intl.WithTimeZoneNames()`. Para los nombres de idiomas, importa `github.com/waterkyuu/go-intl/display`.
 

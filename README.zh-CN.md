@@ -1,7 +1,7 @@
 <div align="center">
   <img src="./assets/logo-go-intl.png" width="300" alt="go-intl 标志"/>
   <h1>go-intl</h1>
-  <p><em>高性能 Go 国际化库，用更简单的 API 让终端、桌面和服务端应用共用一套翻译。</em></p>
+  <p><em>轻量、高性能的 Go 国际化库，用简单的 API 让终端、桌面和服务端应用共用一套翻译。</em></p>
   <p style="color: #2879c9"><strong><em>The ultimate answer to Go internationalization</em></strong></p>
   <p>
     <a href="https://waterkyuu.github.io/go-intl/"><img src="https://img.shields.io/badge/Docs-go--intl-ff8c1a.svg" alt="Docs"/></a>
@@ -74,12 +74,14 @@ loc.MustLocalize(&i18n.LocalizeConfig{
 
 ### 按需链接，减小可执行文件体积
 
-在只翻译一个键的示例中，使用 go-intl 构建的可执行文件在两个平台上都比使用 go-i18n 时**小约 19–20%**。三个程序都输出 `Ready`，其中原生 Go 程序直接打印字符串。
+在只翻译一个键的示例中，与 go-i18n 相比，使用 go-intl 构建的可执行文件**在 macOS 上小 26.3%，在 Linux 上小 27.2%**。三个程序都输出 `Ready`，其中原生 Go 程序直接打印字符串。
 
 | 目标平台 | 原生 Go | go-intl | go-i18n | go-intl 相对原生 Go 的增量 |
 | --- | ---: | ---: | ---: | ---: |
-| macOS arm64 | 1.50 MiB | **2.79 MiB** | 3.43 MiB | +1.29 MiB |
-| Linux amd64 | 1.44 MiB | **2.85 MiB** | 3.55 MiB | +1.41 MiB |
+| macOS arm64 | 1.50 MiB | **2.53 MiB** | 3.43 MiB | +1.03 MiB |
+| Linux amd64 | 1.44 MiB | **2.58 MiB** | 3.55 MiB | +1.14 MiB |
+
+在另一组 [`LoadFS` 示例测试](./benchmarks/results/loaders-2026-12-20.md#executable-sizes)中，改用内置 TOML 和 YAML 解析器后，可执行文件在 macOS 上缩小了 706.4 KiB，在 Linux 上缩小了 772 KiB。
 
 日期和时间默认可用。时间格式包含时区时，默认显示本地化的 GMT 偏移量。需要显示“北美东部标准时间”等时区名称时，传入 `intl.WithTimeZoneNames()`。需要显示本地化语言名称时，再导入 `github.com/waterkyuu/go-intl/display`。
 

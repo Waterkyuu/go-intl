@@ -1,7 +1,7 @@
 <div align="center">
   <img src="./assets/logo-go-intl.png" width="300" alt="go-intl logo"/>
   <h1>go-intl</h1>
-  <p><em>A high-performance Go internationalization library with a simple API for sharing translations across terminal, desktop, and server applications.</em></p>
+  <p><em>A lightweight, high-performance Go internationalization library with a simple API for sharing translations across terminal, desktop, and server applications.</em></p>
   <p style="color: #2879c9"><strong><em>The ultimate answer to Go internationalization</em></strong></p>
   <p>
     <a href="https://waterkyuu.github.io/go-intl/"><img src="https://img.shields.io/badge/Docs-go--intl-ff8c1a.svg" alt="Docs"/></a>
@@ -74,12 +74,14 @@ Measured on an Apple M3 Pro with Go 1.27.1 (darwin/arm64). The ten interpolation
 
 ### Smaller binaries with optional formatting data
 
-For a program that translates one key, the go-intl executable was **about 19–20% smaller** than the go-i18n executable on both targets. The plain Go baseline prints the same `Ready` string directly.
+For a program that translates one key, the go-intl executable was **26.3% smaller on macOS and 27.2% smaller on Linux** than the go-i18n executable. The plain Go baseline prints the same `Ready` string directly.
 
 | Target | Plain Go | go-intl | go-i18n | go-intl increase over plain Go |
 | --- | ---: | ---: | ---: | ---: |
-| macOS arm64 | 1.50 MiB | **2.79 MiB** | 3.43 MiB | +1.29 MiB |
-| Linux amd64 | 1.44 MiB | **2.85 MiB** | 3.55 MiB | +1.41 MiB |
+| macOS arm64 | 1.50 MiB | **2.53 MiB** | 3.43 MiB | +1.03 MiB |
+| Linux amd64 | 1.44 MiB | **2.58 MiB** | 3.55 MiB | +1.14 MiB |
+
+In a separate [`LoadFS` example](./benchmarks/results/loaders-2026-12-20.md#executable-sizes), switching to the built-in TOML and YAML decoders reduced the executable size by 706.4 KiB on macOS and 772 KiB on Linux.
 
 Date and time formatting works by default. Zone fields use localized GMT offsets. Pass `intl.WithTimeZoneNames()` for localized time zone names. Import `github.com/waterkyuu/go-intl/display` for localized language names.
 
