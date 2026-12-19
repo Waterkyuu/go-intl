@@ -253,6 +253,10 @@ func (r *messageRender) choose(start int, op instruction, value any) (int, strin
 			return 0, "", err
 		}
 		original = n
+		// Exact zero selectors ignore the sign, while pound and decimal output preserve it.
+		if original == "-0" {
+			original = "0"
+		}
 		adjusted = n
 		if offset := r.code[start]; offset.kind == opOffset {
 			start++
@@ -314,9 +318,6 @@ func numberText(value any) (string, error) {
 func floatText(n float64, bits int) (string, error) {
 	if math.IsNaN(n) || math.IsInf(n, 0) {
 		return "", fmt.Errorf("expected a finite number")
-	}
-	if n == 0 {
-		return "0", nil
 	}
 	return strconv.FormatFloat(n, 'f', -1, bits), nil
 }

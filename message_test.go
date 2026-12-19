@@ -339,6 +339,7 @@ func TestComplexInterpolationBoundaries(t *testing.T) {
 			values:  Values{"n": uint64(math.MaxUint64)}, want: "exact 9,223,372,036,854,775,808/X", trace: "x"},
 		{name: "adjacent-float-exact", pattern: "{n, plural, one {Wrong} other {Wrong} =1.0000000000000002 {exact {x}}}",
 			values: Values{"n": math.Nextafter(1, math.Inf(1))}, want: "exact X", trace: "x"},
+		{name: "negative-zero-render", pattern: "{n, number}/{n, plural, =0 {#} other {Wrong}}", values: Values{"n": math.Copysign(0, -1)}, want: "-0/-0"},
 		{name: "negative-zero-exact", pattern: "{n, plural, =0 {zero {x}} other {Wrong}}",
 			values: Values{"n": math.Copysign(0, -1)}, want: "zero X", trace: "x"},
 		{name: "nan-count", pattern: "{n, plural, other {{x}}}", values: Values{"n": math.NaN()},
