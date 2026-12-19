@@ -87,8 +87,10 @@ directly against the frozen date and time strings for the expanded tag.
 Each tag runs in an isolated catalog to prevent fallback to a sibling.
 
 [The calendar tests](../../../calendar_correctness_test.go) compare each
-answer through standalone helpers, helpers with `WithDateTime()`, runtime
-messages, Go AOT and binary AOT. Extra English cases use UTC instants
+answer through helpers with and without messages, runtime messages, Go AOT
+and binary AOT. All five paths request `WithTimeZoneNames()` for the named
+fixtures. [Zone policy tests](../../../date_time_test.go) check both modes
+with the same compiled messages. Extra English cases use UTC instants
 converted to New York time to test leap day, the year boundary, the skipped
 spring hour and the repeated autumn hour. These samples do not cover all
 time zones or historical metazone changes.

@@ -19,7 +19,7 @@
 - Plural categories follow the CLDR rules of the language supplying the message. Provide the categories needed for that language in the pattern.
 - Exact selectors such as `=0` compare the original count. With an offset, category selection and `#` use the count minus the offset. Offsets are nonnegative integers.
 - Pass Go numeric values for numbers and plurals, and `time.Time` values for dates and times.
-- Pass `intl.WithDateTime()` to `intl.New`, `intl.NewCompiled`, `intl.LoadCompiled` or the generated constructor if any message uses a date or time placeholder. Standalone `Locale.Date` and `Locale.Time` need no option.
+- Date and time placeholders work by default. Zone fields use localized GMT offsets. For names, pass `intl.WithTimeZoneNames()` to `intl.New`, `intl.NewCompiled`, `intl.LoadCompiled` or the generated constructor. This also affects `Locale.Time`.
 - `{name}` converts its argument to text. Use `number` or a Locale helper for localized numeric formatting.
 - Number patterns support no style, `integer`, or `percent`. Date/time patterns support no style, `short`, `medium`, `long`, or `full`. Use `Locale.Currency` for currency.
 
