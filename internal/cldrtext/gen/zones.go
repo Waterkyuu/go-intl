@@ -6,6 +6,7 @@ import (
 	"maps"
 	"slices"
 	"strconv"
+	"strings"
 
 	"golang.org/x/text/unicode/cldr"
 )
@@ -24,6 +25,14 @@ type zoneTable struct {
 	rows pool
 	// locales maps each calendar to its shared row.
 	locales []string
+	// shortRows shares short zone names without duplicating long translations.
+	shortRows pool
+	// shortLocales selects one short name row per calendar.
+	shortLocales []string
+	// offsetsByLocale indexes the localized GMT fallback patterns.
+	offsetsByLocale []string
+	// formats interns GMT wrappers and signed hour patterns.
+	formats pool
 }
 
 // newZoneTable retains the current CLDR mapping for each IANA location.
@@ -45,12 +54,32 @@ func newZoneTable(db *cldr.CLDR) *zoneTable {
 }
 
 // add appends one row with adjacent standard and daylight IDs for each zone.
-func (z *zoneTable) add(source calendarSource) {
-	names := make([]string, 0, 2*len(z.ids.literals))
-	for _, id := range z.ids.literals {
-		names = append(names, source["standard/"+id], source["daylight/"+id])
+func (z *zoneTable) add(source calendarSource) error {
+	row := func(prefix string, rows *pool) string {
+		names := make([]string, 0, 2*len(z.ids.literals))
+		for _, id := range z.ids.literals {
+			names = append(names, source[prefix+"standard/"+id], source[prefix+"daylight/"+id])
+		}
+		return strconv.Itoa(rows.add("{" + z.names.indices(names) + "}"))
 	}
-	z.locales = append(z.locales, strconv.Itoa(z.rows.add("{"+z.names.indices(names)+"}")))
+	z.locales = append(z.locales, row("", &z.rows))
+	z.shortLocales = append(z.shortLocales, row("short/", &z.shortRows))
+	pre, post, ok := strings.Cut(source["gmt"], "{0}")
+	signs := strings.Split(source["offset"], ";")
+	if !ok || len(signs) != 2 || source["zero"] == "" {
+		return fmt.Errorf("invalid GMT or offset pattern")
+	}
+	for i, pattern := range signs {
+		sign, rest, found := strings.Cut(pattern, "H")
+		sep, end, minutes := strings.Cut(strings.TrimPrefix(rest, "H"), "mm")
+		if !found || !minutes {
+			return fmt.Errorf("unsupported hour pattern %q", pattern)
+		}
+		signs[i] = "{" + quote(pre+sign) + "," + quote(sep) + "," + quote(end+post) + "}"
+	}
+	format := "{" + quote(source["zero"]) + ",[2][3]string{" + strings.Join(signs, ",") + "}}"
+	z.offsetsByLocale = append(z.offsetsByLocale, strconv.Itoa(z.formats.add(format)))
+	return nil
 }
 
 // splitNames chooses a shared prefix and suffix per name at generation time.
@@ -91,6 +120,10 @@ func (z *zoneTable) write(out *bytes.Buffer) error {
 	writePacked(out, "zoneIndexes", "uint16", z.offsets)
 	writePacked(out, "zoneRows", "uint16", z.locales)
 	writeArray(out, "zoneNames", fmt.Sprintf("[%d]uint16", 2*len(z.ids.literals)), z.rows.literals)
+	writePacked(out, "shortZoneRows", "uint16", z.shortLocales)
+	writeArray(out, "shortZoneNames", fmt.Sprintf("[%d]uint16", 2*len(z.ids.literals)), z.shortRows.literals)
+	writePacked(out, "gmtRows", "uint16", z.offsetsByLocale)
+	writeArray(out, "gmtFormats", "gmtFormat", z.formats.literals)
 	writePacked(out, "zoneParts", "[2]uint16", pairs)
 	parts.writeText(out, "zone")
 	return nil

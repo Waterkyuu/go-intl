@@ -1,29 +1,46 @@
 package main
 
 import (
+	"encoding/xml"
 	"fmt"
 	"slices"
+	"strings"
 	"testing"
 )
 
-// TestCompilePattern locks down escaping, legacy short years and generator failures.
+// TestCompilePattern keeps literal escaping and the distinction between y and yy.
 func TestCompilePattern(t *testing.T) {
 	var literals pool
-	program, err := compilePattern("d 'o''clock' MMMM y", dateFields, true, &literals)
+	program, err := compilePattern("d 'o''clock' MMMM y yy", dateFields, &literals)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if program != "{day,literal+0,longMonth,literal+1,shortYear}" ||
+	if program != "{day,literal+0,longMonth,literal+1,year,literal+1,shortYear}" ||
 		!slices.Equal(literals.literals, []string{`" o'clock "`, `" "`}) {
 		t.Fatalf("compiled %s with %q", program, literals.literals)
 	}
 	for _, pattern := range []string{"", "y 'open", "QQQ", "yyyyy", "HH:mm"} {
-		if _, err := compilePattern(pattern, dateFields, false, &literals); err == nil {
+		if _, err := compilePattern(pattern, dateFields, &literals); err == nil {
 			t.Errorf("accepted pattern %q", pattern)
 		}
 	}
-	if _, err := compilePattern("MMM d", clockFields, false, &literals); err == nil {
+	if _, err := compilePattern("MMM d", clockFields, &literals); err == nil {
 		t.Fatal("clock accepted a date field")
+	}
+}
+
+// TestCalendarParents prevents collation inheritance from overriding date formats.
+func TestCalendarParents(t *testing.T) {
+	data := `<supplementalData>
+		<parentLocales><parentLocale parent="root" locales="zh_Hant yue_Hans"/></parentLocales>
+		<parentLocales component="collations"><parentLocale parent="zh_Hant" locales="yue yue_Hant"/></parentLocales>
+	</supplementalData>`
+	parents, err := calendarParents(xml.NewDecoder(strings.NewReader(data)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(parents) != 2 || parents["zh_Hant"] != "root" || parents["yue_Hans"] != "root" {
+		t.Fatalf("unexpected calendar parents %v", parents)
 	}
 }
 

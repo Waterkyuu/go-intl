@@ -45,7 +45,7 @@ var clockFields = map[string]string{
 }
 
 // compilePattern decodes quoting once and folds adjacent literal bytes into a single operation.
-func compilePattern(pattern string, fields map[string]string, short bool, literals *pool) (string, error) {
+func compilePattern(pattern string, fields map[string]string, literals *pool) (string, error) {
 	if pattern == "" {
 		return "", fmt.Errorf("empty calendar pattern")
 	}
@@ -83,10 +83,6 @@ func compilePattern(pattern string, fields map[string]string, short bool, litera
 		op, ok := fields[pattern[start:i]]
 		if !ok {
 			return "", fmt.Errorf("unsupported field %q in %q", pattern[start:i], pattern)
-		}
-		// Preserve two-digit years for every short date, including single-y patterns.
-		if short && op == "year" {
-			op = "shortYear"
 		}
 		ops = append(ops, op)
 	}
@@ -137,10 +133,7 @@ func dateRecord(s calendarSource, indexes []string, labels *pool) (string, error
 		for n := 1; n <= 12; n++ {
 			key := strconv.Itoa(n)
 			name := firstLabel(s["month/"+width+"/"+key], s["month/wide/"+key])
-			// A neutral root label such as M01 has no translated month name.
-			if name == fmt.Sprintf("M%02d", n) {
-				name = name[1:]
-			}
+			// Root month names such as M01 are text, including the leading M.
 			values[n-1] = name
 		}
 		if slices.Contains(values, "") {
@@ -190,11 +183,21 @@ func writeCalendars(out *bytes.Buffer) error {
 		locales[strings.Join(parts, "-")] = name
 	}
 	tags := slices.Sorted(maps.Keys(locales))
+	digits := make(map[string][]rune)
+	for _, system := range db.Supplemental().NumberingSystems.NumberingSystem {
+		digits[system.Id] = []rune(system.Digits)
+	}
+	zeros := make([]string, len(tags))
 	var labels, dates, clocks, periods, programs, literals pool
 	dateIDs, clockIDs := make([]string, len(tags)), make([]string, len(tags))
 	zones := newZoneTable(db)
 	for i, tag := range tags {
 		source := resolveCalendar(db, parents, locales[tag])
+		zero, err := decimalZero(digits[source["digits"]])
+		if err != nil {
+			return fmt.Errorf("%s numbering system %s: %w", tag, source["digits"], err)
+		}
+		zeros[i] = strconv.Itoa(int(zero))
 		indexes := make([]string, 0, 8)
 		flexible := false
 		for _, kind := range []string{"date/", "time/"} {
@@ -204,7 +207,16 @@ func writeCalendars(out *bytes.Buffer) error {
 			}
 			// Keep the same order as the AOT message width field.
 			for _, width := range []string{"medium", "short", "long", "full"} {
-				program, err := compilePattern(source[kind+width], fields, width == "short", &literals)
+				selected := fields
+				switch override := source["numbers/"+kind+width]; override {
+				case "":
+				case "M=romanlow":
+					selected = maps.Clone(fields)
+					selected["M"] = "romanMonth"
+				default:
+					return fmt.Errorf("%s %s%s: unsupported numbering override %q", tag, kind, width, override)
+				}
+				program, err := compilePattern(source[kind+width], selected, &literals)
 				if err != nil {
 					return fmt.Errorf("%s %s%s: %w", tag, kind, width, err)
 				}
@@ -229,12 +241,18 @@ func writeCalendars(out *bytes.Buffer) error {
 			}
 			period = periods.add("{" + strings.Join(hours, ",") + "}")
 		}
-		clockIDs[i] = strconv.Itoa(
-			clocks.add(
-				"{patterns:[4]uint16{" + strings.Join(indexes[4:], ",") + "},period:" + strconv.Itoa(period) + "}",
-			),
-		)
-		zones.add(source)
+		am, pm := source["period/am"], source["period/pm"]
+		// Preserve the public English spelling used in existing messages.
+		if tag == "en" || strings.HasPrefix(tag, "en-") {
+			am, pm = "am", "pm"
+		}
+		clockIDs[i] = strconv.Itoa(clocks.add(fmt.Sprintf(
+			"{patterns:[4]uint16{%s},period:%d,halfDay:[2]string{%s,%s}}",
+			strings.Join(indexes[4:], ","), period, quote(am), quote(pm),
+		)))
+		if err := zones.add(source); err != nil {
+			return fmt.Errorf("zone %s: %w", tag, err)
+		}
 		tags[i] = quote(tag)
 	}
 	if max(len(tags), len(programs.literals), len(labels.literals), len(dates.literals), len(clocks.literals)) > 1<<16 {
@@ -244,6 +262,7 @@ func writeCalendars(out *bytes.Buffer) error {
 		"\n// Calendar data © 2019-2025 Unicode, Inc. Licensed under the Unicode License v3. See LICENSE.\n",
 	)
 	writeArray(out, "calendarTags", "string", tags)
+	writePacked(out, "calendarZeros", "rune", zeros)
 	writeArray(out, "calendarPrograms", "[]field", programs.literals)
 	writeArray(out, "calendarLiterals", "string", literals.literals)
 	labels.writeText(out, "calendar")
@@ -253,6 +272,19 @@ func writeCalendars(out *bytes.Buffer) error {
 	writeArray(out, "clockFormats", "clockFormat", clocks.literals)
 	writeArray(out, "dayPeriods", "[24]string", periods.literals)
 	return zones.write(out)
+}
+
+// decimalZero validates the compact representation used by the numeric fields.
+func decimalZero(digits []rune) (rune, error) {
+	if len(digits) != 10 {
+		return 0, fmt.Errorf("expected ten decimal digits")
+	}
+	for i, digit := range digits {
+		if digit != digits[0]+rune(i) {
+			return 0, fmt.Errorf("non-consecutive digits %q", string(digits))
+		}
+	}
+	return digits[0], nil
 }
 
 // indices interns text and returns the IDs as a generated initializer.

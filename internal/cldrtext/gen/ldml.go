@@ -1,7 +1,9 @@
 package main
 
 import (
+	"archive/zip"
 	"bytes"
+	"encoding/xml"
 	"fmt"
 	"strings"
 
@@ -12,21 +14,50 @@ import (
 // Keys include the field width or context so partial locale overrides stay local.
 type calendarSource map[string]string
 
-// set skips alternate forms and explicit inheritance markers.
-func (s calendarSource) set(key string, field *cldr.Common) {
+// set uses the contributed-or-better threshold of the published CLDR JSON.
+func (s calendarSource) set(key string, field *cldr.Common) bool {
+	if field.Draft == "unconfirmed" || field.Draft == "provisional" {
+		return false
+	}
 	if text := field.Data(); field.Alt == "" && text != "" && text != "↑↑↑" {
 		s[key] = text
+		return true
 	}
+	return false
 }
 
-// overlay applies a child locale after its ancestors, including draft translations
-// that the JSON distribution replaces with root placeholders such as M01.
+// overlay applies a child locale after its ancestors.
 func (s calendarSource) overlay(ldml *cldr.LDML) {
-	if ldml == nil || ldml.Dates == nil {
+	if ldml == nil {
+		return
+	}
+	if ldml.Numbers != nil {
+		for _, system := range ldml.Numbers.DefaultNumberingSystem {
+			s.set("digits", system)
+		}
+	}
+	if ldml.Dates == nil {
 		return
 	}
 	if zones := ldml.Dates.TimeZoneNames; zones != nil {
+		for _, value := range zones.HourFormat {
+			s.set("offset", value)
+		}
+		for _, value := range zones.GmtFormat {
+			s.set("gmt", value)
+		}
+		for _, value := range zones.GmtZeroFormat {
+			s.set("zero", value)
+		}
 		for _, zone := range zones.Metazone {
+			for _, names := range zone.Short {
+				for _, name := range names.Standard {
+					s.set("short/standard/"+zone.Type, name)
+				}
+				for _, name := range names.Daylight {
+					s.set("short/daylight/"+zone.Type, name)
+				}
+			}
 			for _, names := range zone.Long {
 				for _, name := range names.Standard {
 					s.set("standard/"+zone.Type, name)
@@ -53,7 +84,9 @@ func (s calendarSource) calendar(cal *cldr.Calendar) {
 		for _, width := range cal.DateFormats.DateFormatLength {
 			for _, f := range width.DateFormat {
 				for _, p := range f.Pattern {
-					s.set("date/"+width.Type, &p.Common)
+					if s.set("date/"+width.Type, &p.Common) {
+						s["numbers/date/"+width.Type] = p.Numbers
+					}
 				}
 			}
 		}
@@ -120,18 +153,77 @@ func readCalendars() (*cldr.CLDR, map[string]string, error) {
 	}
 	var decoder cldr.Decoder
 	decoder.SetDirFilter("main", "supplemental")
-	decoder.SetSectionFilter("dates")
+	decoder.SetSectionFilter("dates", "numbers")
 	db, err := decoder.DecodeZip(bytes.NewReader(data))
 	if err != nil {
 		return nil, nil, fmt.Errorf("decode calendars: %w", err)
 	}
-	parents := make(map[string]string)
-	for _, group := range db.Supplemental().ParentLocales.ParentLocale {
-		for _, name := range strings.Fields(group.Locales) {
-			parents[name] = group.Parent
+	// x/text flattens multiple parentLocales elements, which would apply
+	// collation-only parents to dates (for example yue-Hant to zh-Hant).
+	archive, err := zip.NewReader(bytes.NewReader(data), int64(len(data)))
+	if err != nil {
+		return nil, nil, fmt.Errorf("open CLDR archive: %w", err)
+	}
+	file, err := archive.Open("common/supplemental/supplementalData.xml")
+	if err != nil {
+		return nil, nil, fmt.Errorf("open CLDR parents: %w", err)
+	}
+	defer func() { _ = file.Close() }()
+	parents, err := calendarParents(xml.NewDecoder(file))
+	if err != nil {
+		return nil, nil, fmt.Errorf("decode CLDR parents: %w", err)
+	}
+	// The nonlikelyScript rule also applies to scripts omitted from the
+	// explicit list, such as Latin-script Chinese.
+	scripts := make(map[string]string)
+	for _, likely := range db.Supplemental().LikelySubtags.LikelySubtag {
+		if strings.Contains(likely.From, "_") {
+			continue
+		}
+		_, tail, _ := strings.Cut(likely.To, "_")
+		script, _, _ := strings.Cut(tail, "_")
+		scripts[likely.From] = script
+	}
+	for _, name := range db.Locales() {
+		base, suffix, _ := strings.Cut(name, "_")
+		if len(suffix) == 4 && parents[name] == "" && scripts[base] != "" && scripts[base] != suffix {
+			parents[name] = "root"
 		}
 	}
 	return db, parents, nil
+}
+
+// calendarParents keeps only inheritance rules that apply to all components.
+func calendarParents(decoder *xml.Decoder) (map[string]string, error) {
+	var doc struct {
+		// Groups separates general inheritance from component overrides.
+		Groups []struct {
+			// Component is empty for general rules.
+			Component string `xml:"component,attr"`
+			// Rules assigns each group of locales to its parent.
+			Rules []struct {
+				// Parent is the locale inherited by all listed children.
+				Parent string `xml:"parent,attr"`
+				// Locales is the space-separated set of children.
+				Locales string `xml:"locales,attr"`
+			} `xml:"parentLocale"`
+		} `xml:"parentLocales"`
+	}
+	if err := decoder.Decode(&doc); err != nil {
+		return nil, err
+	}
+	parents := make(map[string]string)
+	for _, group := range doc.Groups {
+		if group.Component != "" {
+			continue
+		}
+		for _, rule := range group.Rules {
+			for _, name := range strings.Fields(rule.Locales) {
+				parents[name] = rule.Parent
+			}
+		}
+	}
+	return parents, nil
 }
 
 // resolveCalendar applies the CLDR parent chain from root to the requested locale.
