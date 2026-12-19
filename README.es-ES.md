@@ -58,7 +58,7 @@ loc.MustLocalize(&i18n.LocalizeConfig{
 
 ### Rendimiento
 
-En las pruebas siguientes, go-intl fue **9,05 veces** más rápido que go-i18n al consultar repetidamente la misma clave (12,9 ns frente a 116,8 ns). Ninguna de las dos bibliotecas asignó memoria en esa prueba. Al procesar un plural en inglés, go-intl fue **4,14 veces** más rápido (81,2 ns frente a 336,5 ns).
+En las pruebas siguientes, go-intl fue **8,08 veces** más rápido que go-i18n al consultar repetidamente la misma clave (13,87 ns frente a 112,10 ns). Ninguna de las dos bibliotecas asignó memoria en esa prueba. Al procesar un plural en inglés, go-intl fue **4,36 veces** más rápido (91,49 ns frente a 399,30 ns).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/benchmark.dark.svg"/>
@@ -66,9 +66,9 @@ En las pruebas siguientes, go-intl fue **9,05 veces** más rápido que go-i18n a
   <img src="./assets/benchmark.svg" width="100%" alt="13 pruebas de traducción que comparan go-intl y go-i18n en tiempo, bytes asignados, número de asignaciones y factores de velocidad y memoria"/>
 </picture>
 
-Apple M3 Pro, Go 1.27.1 (darwin/arm64). Los diez casos de interpolación usan las medianas de seis ejecuciones de la comparación de v0.1.1. Las dos búsquedas estáticas y el plural en inglés conservan las medianas originales de tres ejecuciones. Cada celda muestra `ns/op · B/op · allocs/op`. Los factores de velocidad y memoria se calculan dividiendo los valores de go-i18n entre los de go-intl para `ns/op` y `B/op`, respectivamente. Un guion (`—`) indica que ambas bibliotecas realizan cero asignaciones.
+Mediciones en un Apple M3 Pro con Go 1.27.1 (darwin/arm64). Los 13 casos muestran la mediana de siete ejecuciones con un solo procesador lógico. Cada celda muestra `ns/op · B/op · allocs/op`. Los factores de velocidad y memoria se calculan dividiendo los valores de go-i18n entre los de go-intl para `ns/op` y `B/op`, respectivamente. Un guion (`—`) indica que ambas bibliotecas realizan cero asignaciones.
 
-[Resultados de rendimiento de v0.1.1](https://github.com/Waterkyuu/go-intl/releases/tag/v0.1.1) · [Pruebas originales y metodología](./PERFORMANCE.md)
+[Resultados y metodología](./benchmarks/results/translation-2026-12-20.md) · [Mediciones originales](./benchmarks/results/translation-2026-12-20.txt)
 
 [El diseño de go-intl](https://waterkyuu.hashnode.dev/the-definitive-answer-to-internationalization-in-go-behind-go-intl-s-high-performance-design)
 

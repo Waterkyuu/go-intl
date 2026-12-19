@@ -58,7 +58,7 @@ loc.MustLocalize(&i18n.LocalizeConfig{
 
 ### パフォーマンス
 
-以下のベンチマークでは、同じキーを繰り返し検索したときの go-intl の処理速度は go-i18n の **9.05 倍**（12.9 ns 対 116.8 ns）でした。この検索では、どちらのライブラリもメモリを割り当てませんでした。英語の複数形の処理では、go-intl は go-i18n の **4.14 倍**（81.2 ns 対 336.5 ns）の速度でした。
+以下のベンチマークでは、同じキーを繰り返し検索したときの go-intl の処理速度は go-i18n の **8.08 倍**（13.87 ns 対 112.10 ns）でした。この検索では、どちらのライブラリもメモリを割り当てませんでした。英語の複数形の処理では、go-intl は go-i18n の **4.36 倍**（91.49 ns 対 399.30 ns）の速度でした。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/benchmark.dark.svg"/>
@@ -66,9 +66,9 @@ loc.MustLocalize(&i18n.LocalizeConfig{
   <img src="./assets/benchmark.svg" width="100%" alt="go-intl と go-i18n の 13 種類の翻訳ベンチマーク：実行時間、割り当てバイト数、割り当て回数、速度比、メモリ比"/>
 </picture>
 
-Apple M3 Pro、Go 1.27.1（darwin/arm64）で測定。10 種類の補間ケースは v0.1.1 の比較を 6 回実行した中央値です。2 種類の静的検索と英語の複数形は、元の 3 回実行の中央値を使用しています。各セルは `ns/op · B/op · allocs/op` を示します。速度比とメモリ比は、それぞれ go-i18n の `ns/op` と `B/op` を go-intl の値で割ったものです。ダッシュ（`—`）は両ライブラリとも割り当てがゼロであることを示します。
+Apple M3 Pro、Go 1.27.1（darwin/arm64）で論理プロセッサを 1 つに制限し、全 13 ケースで 7 回の測定の中央値を使用しました。各セルは `ns/op · B/op · allocs/op` を示します。速度比とメモリ比は、それぞれ go-i18n の `ns/op` と `B/op` を go-intl の値で割ったものです。ダッシュ（`—`）は両ライブラリとも割り当てがゼロであることを示します。
 
-[v0.1.1 のベンチマーク結果](https://github.com/Waterkyuu/go-intl/releases/tag/v0.1.1) · [元のベンチマークと測定方法](./PERFORMANCE.md)
+[ベンチマーク結果と測定方法](./benchmarks/results/translation-2026-12-20.md) · [測定データ](./benchmarks/results/translation-2026-12-20.txt)
 
 [go-intl の設計の背景](https://waterkyuu.hashnode.dev/the-definitive-answer-to-internationalization-in-go-behind-go-intl-s-high-performance-design)
 

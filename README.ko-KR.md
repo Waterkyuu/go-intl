@@ -58,7 +58,7 @@ loc.MustLocalize(&i18n.LocalizeConfig{
 
 ### 성능
 
-아래 벤치마크에서 같은 키를 반복해서 조회할 때 go-intl은 go-i18n보다 **9.05배** 빨랐습니다(12.9 ns 대 116.8 ns). 이때 두 라이브러리 모두 메모리를 할당하지 않았습니다. 영어 복수형을 처리할 때는 go-intl이 **4.14배** 빨랐습니다(81.2 ns 대 336.5 ns).
+아래 벤치마크에서 같은 키를 반복해서 조회할 때 go-intl은 go-i18n보다 **8.08배** 빨랐습니다(13.87 ns 대 112.10 ns). 이때 두 라이브러리 모두 메모리를 할당하지 않았습니다. 영어 복수형을 처리할 때는 go-intl이 **4.36배** 빨랐습니다(91.49 ns 대 399.30 ns).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/benchmark.dark.svg"/>
@@ -66,9 +66,9 @@ loc.MustLocalize(&i18n.LocalizeConfig{
   <img src="./assets/benchmark.svg" width="100%" alt="번역 벤치마크 13개에서 go-intl과 go-i18n의 실행 시간, 할당 바이트 수, 할당 횟수, 속도 비율, 메모리 비율 비교"/>
 </picture>
 
-Apple M3 Pro, Go 1.27.1(darwin/arm64)에서 측정했습니다. 보간 사례 10개는 v0.1.1 비교를 6회 실행한 중앙값을 사용합니다. 정적 조회 2개와 영어 복수형 사례는 기존 3회 실행의 중앙값을 유지합니다. 각 셀은 `ns/op · B/op · allocs/op`를 표시합니다. 속도 비율과 메모리 비율은 각각 go-i18n의 `ns/op`와 `B/op`를 go-intl의 값으로 나눈 것입니다. 대시(`—`)는 두 라이브러리 모두 메모리 할당이 없음을 뜻합니다.
+Apple M3 Pro, Go 1.27.1(darwin/arm64) 환경에서 논리 프로세서 하나로 13개 사례를 각각 7회 측정한 후 중앙값을 사용했습니다. 각 셀은 `ns/op · B/op · allocs/op`를 표시합니다. 속도 비율과 메모리 비율은 각각 go-i18n의 `ns/op`와 `B/op`를 go-intl의 값으로 나눈 것입니다. 대시(`—`)는 두 라이브러리 모두 메모리 할당이 없음을 뜻합니다.
 
-[v0.1.1 벤치마크 결과](https://github.com/Waterkyuu/go-intl/releases/tag/v0.1.1) · [기존 벤치마크와 측정 방법](./PERFORMANCE.md)
+[벤치마크 결과 및 측정 방법](./benchmarks/results/translation-2026-12-20.md) · [원본 측정 데이터](./benchmarks/results/translation-2026-12-20.txt)
 
 [go-intl 설계의 배경](https://waterkyuu.hashnode.dev/the-definitive-answer-to-internationalization-in-go-behind-go-intl-s-high-performance-design)
 

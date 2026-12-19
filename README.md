@@ -58,7 +58,7 @@ loc.MustLocalize(&i18n.LocalizeConfig{
 
 ### Performance
 
-In the benchmarks below, go-intl achieved a **9.05× speedup** over go-i18n for repeated lookups of the same key (12.9 vs. 116.8 ns) and a **4.14× speedup** for an English plural (81.2 vs. 336.5 ns). Both libraries made zero allocations for the repeated lookup.
+In the benchmarks below, go-intl achieved an **8.08× speedup** over go-i18n for repeated lookups of the same key (13.87 vs. 112.10 ns) and a **4.36× speedup** for an English plural (91.49 vs. 399.30 ns). Both libraries made zero allocations for the repeated lookup.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/benchmark.dark.svg"/>
@@ -66,9 +66,9 @@ In the benchmarks below, go-intl achieved a **9.05× speedup** over go-i18n for 
   <img src="./assets/benchmark.svg" width="100%" alt="13 translation benchmarks comparing go-intl and go-i18n by time, allocated bytes, allocation count, speedup, and memory ratio"/>
 </picture>
 
-Measured on an Apple M3 Pro with Go 1.27.1 (darwin/arm64). The ten interpolation cases use medians from the six-run v0.1.1 comparison. The two static lookups and the English plural use the original three-run medians. Each cell reports `ns/op · B/op · allocs/op`. Speedup and memory ratio are go-i18n divided by go-intl for `ns/op` and `B/op`, respectively. A dash (`—`) means both libraries allocate zero.
+Measured on an Apple M3 Pro with Go 1.27.1 (darwin/arm64). All 13 cases use the median of seven runs with one logical processor. Each cell reports `ns/op · B/op · allocs/op`. Speedup and memory ratio are go-i18n divided by go-intl for `ns/op` and `B/op`, respectively. A dash (`—`) means both libraries allocate zero.
 
-[v0.1.1 benchmark results](https://github.com/Waterkyuu/go-intl/releases/tag/v0.1.1) · [Original benchmarks and methodology](./PERFORMANCE.md)
+[Benchmark results and methodology](./benchmarks/results/translation-2026-12-20.md) · [Raw measurements](./benchmarks/results/translation-2026-12-20.txt)
 
 [The design behind go-intl](https://waterkyuu.hashnode.dev/the-definitive-answer-to-internationalization-in-go-behind-go-intl-s-high-performance-design)
 

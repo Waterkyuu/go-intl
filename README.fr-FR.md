@@ -58,7 +58,7 @@ loc.MustLocalize(&i18n.LocalizeConfig{
 
 ### Performances
 
-Dans les tests ci-dessous, go-intl a été **9,05 fois** plus rapide que go-i18n pour les recherches répétées d’une même clé (12,9 ns contre 116,8 ns). Aucune des deux bibliothèques n’a alloué de mémoire lors de ce test. Pour le traitement d’un pluriel en anglais, go-intl a été **4,14 fois** plus rapide (81,2 ns contre 336,5 ns).
+Dans les tests ci-dessous, go-intl a été **8,08 fois** plus rapide que go-i18n pour les recherches répétées d’une même clé (13,87 ns contre 112,10 ns). Aucune des deux bibliothèques n’a alloué de mémoire lors de ce test. Pour le traitement d’un pluriel en anglais, go-intl a été **4,36 fois** plus rapide (91,49 ns contre 399,30 ns).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/benchmark.dark.svg"/>
@@ -66,9 +66,9 @@ Dans les tests ci-dessous, go-intl a été **9,05 fois** plus rapide que go-i18n
   <img src="./assets/benchmark.svg" width="100%" alt="13 tests de traduction comparant go-intl et go-i18n : durée, octets alloués, nombre d’allocations, rapports de vitesse et de mémoire"/>
 </picture>
 
-Apple M3 Pro, Go 1.27.1 (darwin/arm64). Les dix cas d’interpolation utilisent les médianes de six exécutions de la comparaison v0.1.1. Les deux recherches statiques et le pluriel anglais conservent les médianes initiales de trois exécutions. Chaque cellule indique `ns/op · B/op · allocs/op`. Les rapports de vitesse et de mémoire correspondent aux valeurs de go-i18n divisées par celles de go-intl pour `ns/op` et `B/op`, respectivement. Un tiret (`—`) signifie que les deux bibliothèques n’effectuent aucune allocation.
+Mesures sur Apple M3 Pro avec Go 1.27.1 (darwin/arm64). Les 13 cas présentent la médiane de sept exécutions avec un seul processeur logique. Chaque cellule indique `ns/op · B/op · allocs/op`. Les rapports de vitesse et de mémoire correspondent aux valeurs de go-i18n divisées par celles de go-intl pour `ns/op` et `B/op`, respectivement. Un tiret (`—`) signifie que les deux bibliothèques n’effectuent aucune allocation.
 
-[Résultats des tests v0.1.1](https://github.com/Waterkyuu/go-intl/releases/tag/v0.1.1) · [Tests initiaux et méthodologie](./PERFORMANCE.md)
+[Résultats et méthodologie](./benchmarks/results/translation-2026-12-20.md) · [Mesures brutes](./benchmarks/results/translation-2026-12-20.txt)
 
 [La conception de go-intl](https://waterkyuu.hashnode.dev/the-definitive-answer-to-internationalization-in-go-behind-go-intl-s-high-performance-design)
 

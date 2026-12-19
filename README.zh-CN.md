@@ -58,7 +58,7 @@ loc.MustLocalize(&i18n.LocalizeConfig{
 
 ### 性能
 
-在下方的基准测试中，go-intl 重复查询同一个键的速度是 go-i18n 的 **9.05 倍**（12.9 ns 对 116.8 ns）。这项测试中，两个库都没有分配内存。处理英文复数时，go-intl 的速度是 go-i18n 的 **4.14 倍**（81.2 ns 对 336.5 ns）。
+在下方的基准测试中，go-intl 重复查询同一个键的速度是 go-i18n 的 **8.08 倍**（13.87 ns 对 112.10 ns）。这项测试中，两个库都没有分配内存。处理英文复数时，go-intl 的速度是 go-i18n 的 **4.36 倍**（91.49 ns 对 399.30 ns）。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/benchmark.zh-CN.dark.svg"/>
@@ -66,9 +66,9 @@ loc.MustLocalize(&i18n.LocalizeConfig{
   <img src="./assets/benchmark.zh-CN.svg" width="100%" alt="go-intl 与 go-i18n 在 13 个翻译场景中的耗时、分配字节数、分配次数、加速倍数及分配字节倍数"/>
 </picture>
 
-测试平台为 Apple M3 Pro，Go 1.27.1（darwin/arm64）。10 组插值取 v0.1.1 六轮对照测试的中位数。两组静态查找和一组英文复数沿用原图的三轮中位数。每个单元格依次显示单次耗时、分配字节数和分配次数（`ns/op · B/op · allocs/op`）。加速倍数和分配字节倍数分别为 go-i18n 的 `ns/op` 和 `B/op` 除以 go-intl 对应值。破折号（`—`）表示两个库均为零分配。
+测试使用 Apple M3 Pro 和 Go 1.27.1（darwin/arm64），限定一个逻辑处理器。13 个场景均取七轮测试的中位数。每个单元格依次显示单次耗时、分配字节数和分配次数（`ns/op · B/op · allocs/op`）。加速倍数和分配字节倍数分别为 go-i18n 的 `ns/op` 和 `B/op` 除以 go-intl 对应值。破折号（`—`）表示两个库均为零分配。
 
-[v0.1.1 基准结果](https://github.com/Waterkyuu/go-intl/releases/tag/v0.1.1) · [原始基准数据与测试方法](./PERFORMANCE.md)
+[基准结果与测试方法](./benchmarks/results/translation-2026-12-20.md) · [原始测量数据](./benchmarks/results/translation-2026-12-20.txt)
 
 [go-intl 背后的设计思路](https://waterkyuu.hashnode.dev/the-definitive-answer-to-internationalization-in-go-behind-go-intl-s-high-performance-design)
 
