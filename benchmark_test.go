@@ -516,7 +516,7 @@ func messageSyntaxCases() []messageSyntaxCase {
 func (tc messageSyntaxCase) translator(t testing.TB) Translator {
 	t.Helper()
 	source := Define(tc.locale, map[string]string{"message": tc.pattern})
-	catalog, err := New(tc.locale, []Source{source}, WithDateTime())
+	catalog, err := New(tc.locale, []Source{source}, WithTimeZoneNames())
 	if err != nil {
 		t.Fatal(err)
 	}

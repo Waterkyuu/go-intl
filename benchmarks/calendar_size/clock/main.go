@@ -7,7 +7,7 @@ import (
 	intl "github.com/waterkyuu/go-intl"
 )
 
-// main adds a standalone clock with a full zone name to the single-key translation probe.
+// main adds a standalone clock with a localized zone offset to the single-key translation probe.
 func main() {
 	catalog, err := intl.New("en", []intl.Source{intl.Define("en", map[string]string{"ready": "Ready"})})
 	if err != nil {

@@ -7,13 +7,13 @@ import (
 	intl "github.com/waterkyuu/go-intl"
 )
 
-// main enables both calendar formatters and renders a message using both.
+// main renders a date and a clock with the default zone offset.
 func main() {
 	source := intl.Define("en", map[string]string{
 		"ready": "Ready",
 		"event": "{v, date, full} {v, time, full}",
 	})
-	catalog, err := intl.New("en", []intl.Source{source}, intl.WithDateTime())
+	catalog, err := intl.New("en", []intl.Source{source})
 	if err != nil {
 		panic(err)
 	}

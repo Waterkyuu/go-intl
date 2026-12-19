@@ -39,7 +39,7 @@ func BenchmarkParallelTime(b *testing.B) {
 	for i, tag := range tags {
 		sources[i] = Define(tag, map[string]string{"clock": "{when, time, full}"})
 	}
-	catalog, err := New("en", sources, WithDateTime())
+	catalog, err := New("en", sources, WithTimeZoneNames())
 	if err != nil {
 		b.Fatal(err)
 	}

@@ -364,7 +364,7 @@ func formattingComparisons(t testing.TB) []syntaxComparison {
 		0,
 		time.FixedZone("BENCH", 3600),
 	)
-	catalog, err := intl.New("en", []intl.Source{intl.Define("en", nil)}, intl.WithDateTime())
+	catalog, err := intl.New("en", []intl.Source{intl.Define("en", nil)}, intl.WithTimeZoneNames())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -411,7 +411,7 @@ func formattingComparisons(t testing.TB) []syntaxComparison {
 func (tc syntaxComparison) prepare(t testing.TB) (intl.Translator, *i18n.Localizer, *i18n.LocalizeConfig) {
 	t.Helper()
 	source := intl.Define(tc.locale, map[string]string{"message": tc.pattern})
-	catalog, err := intl.New(tc.locale, []intl.Source{source}, intl.WithDateTime())
+	catalog, err := intl.New(tc.locale, []intl.Source{source}, intl.WithTimeZoneNames())
 	if err != nil {
 		t.Fatal(err)
 	}
