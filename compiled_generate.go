@@ -14,7 +14,7 @@ import (
 // packageName and functionName must be Go identifiers other than the blank identifier;
 // the constructor cannot shadow its return type or use the names init, main or intl.
 // The constructor returns (*intl.Catalog, error) and never parses ICU patterns.
-// Runtime fallback options are not serialized; supply them when calling the constructor.
+// Supply fallback options and WithDateTime when calling the generated constructor.
 // Output is deterministic for the same catalog and preserves locale matching priority.
 func (c *Catalog) GenerateGo(out io.Writer, packageName, functionName string) error {
 	if !token.IsIdentifier(packageName) || packageName == "_" {

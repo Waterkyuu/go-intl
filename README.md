@@ -289,7 +289,21 @@ For a terminal or desktop app, store `catalog.Translations(preference, "Inbox")`
 
 Each `select`, `plural` or `selectordinal` requires an `other` case. Each case can contain nested messages. Exact plural selectors use the original count. The category and `#` use the adjusted count. Only the selected branch needs values. Rich-text callbacks return strings, so a UI can apply terminal styles or other presentation. For HTML output, pass translated text through the escaping appropriate to its output context.
 
-Standalone locale helpers include `Number`, `Percent`, `Currency`, `Date`, `Time`, `LanguageName`, `List` and `RelativeTime`. Dates retain the location on the supplied `time.Time`. Currency accepts an ISO 4217 code and returns an error for unknown codes. `List` uses long conjunction patterns. `RelativeTime` uses elapsed durations with 24-hour days and months of one twelfth of a 365-day year.
+### Optional formatting data
+
+Ordinary translations need no extra options. Applications that only translate text can [leave date and language name tables out of the executable](benchmarks/README.md#executable-size).
+
+If any message contains a `date` or `time` placeholder, pass `intl.WithDateTime()` when constructing the catalog.
+
+```go
+catalog, err := intl.New("en", sources, intl.WithDateTime())
+```
+
+The same option applies to `intl.NewCompiled`, `intl.LoadCompiled` and generated constructors. Without it, construction fails with the locale and key, even for a placeholder inside a nested branch. The CLI handles these patterns automatically.
+
+For language names, import `github.com/waterkyuu/go-intl/display` from the same module. Replace `locale.LanguageName(tag)` with `display.LanguageName(locale, tag)`.
+
+Standalone locale helpers include `Number`, `Percent`, `Currency`, `Date`, `Time`, `List` and `RelativeTime`. Standalone `Date` and `Time` work without the option and retain the location on the supplied `time.Time`. Currency accepts an ISO 4217 code and returns an error for unknown codes. `List` uses long conjunction patterns. `RelativeTime` uses elapsed durations with 24-hour days and months of one twelfth of a 365-day year.
 
 Use `locale.RightToLeft()` to choose the layout direction for the selected language and script.
 

@@ -42,7 +42,7 @@ func main() {
             "day":     "Published: {when, date, long}",
             "literal": "Write '{name}' and ''quoted''.",
             "rich":    "Read <strong>{title}</strong>",
-        })})
+        })}, intl.WithDateTime())
     if err != nil {
         log.Fatal(err)
     }
@@ -112,6 +112,8 @@ Branches can contain interpolation or nested selections. Only the selected branc
 `selectordinal` uses ordinal categories. English `22` selects `two` and produces `22nd`. Keep the suffixes inside the translated pattern; other languages have different ordinal rules.
 
 ## Format numbers, dates, and times inside messages
+
+Pass `intl.WithDateTime()` to `intl.New` if any translation uses a date or time placeholder. A missing option produces an error with the locale and key at construction, even if the placeholder occurs inside a nested branch. Number and percent patterns work without this option.
 
 | Pattern                | Value       | Behavior                                  |
 | ---------------------- | ----------- | ----------------------------------------- |

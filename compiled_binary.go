@@ -34,7 +34,7 @@ const (
 // WriteCompiled writes a deterministic, versioned binary catalog containing compiled messages.
 // The result can be loaded with LoadCompiled, read from disk or embedded with go:embed.
 // Source templates are retained for Raw, but are not parsed by LoadCompiled.
-// Runtime fallback options are not serialized; supply them again when loading.
+// Runtime options are not serialized. Supply fallback options and WithDateTime again when loading.
 func (c *Catalog) WriteCompiled(out io.Writer) error {
 	data := encodeCompiledCatalog(c.compiledData())
 	n, err := out.Write(data)

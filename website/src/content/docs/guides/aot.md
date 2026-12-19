@@ -9,6 +9,8 @@ sidebar:
 
 Ahead-of-time compilation parses translation files and compiles ICU patterns during your build. The application loads compiled data instead of compiling source patterns at startup. It keeps the same translation calls, namespaces, language matching, per-key fallback, empty translations, `Has`, and `Raw`.
 
+Runtime options are separate from the compiled data. For messages with date or time placeholders, use `locales.NewCatalog(intl.WithDateTime())` or `intl.LoadCompiled(data, intl.WithDateTime())`. The CLI recognizes these patterns automatically.
+
 Choose the deployment model based on how you update translations:
 
 | Model                   | Runtime loading                            | Update procedure                                      |
