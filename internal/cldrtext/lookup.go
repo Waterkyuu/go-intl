@@ -1,4 +1,4 @@
-// Package cldrtext exposes read-only CLDR list and relative-time patterns.
+// Package cldrtext provides read-only CLDR calendar, currency, list and relative-time data.
 package cldrtext
 
 import (

@@ -1,0 +1,104 @@
+package cldrtext
+
+import (
+	"slices"
+	"strings"
+	"testing"
+	"time"
+	_ "time/tzdata"
+	"unicode/utf8"
+
+	"golang.org/x/text/language"
+)
+
+// TestCalendarNames checks names that require inheritance, context, or era selection.
+func TestCalendarNames(t *testing.T) {
+	v := time.Date(2026, time.January, 2, 0, 4, 5, 0, time.UTC)
+	for _, tc := range []struct {
+		// tag selects a calendar through the public locale parser.
+		tag string
+		// width is the message instruction's width ID.
+		width int
+		// want is independent of the generated tables.
+		want string
+	}{
+		{tag: "aa", width: 2, want: "02 Qunxa Garablu 2026"},
+		{tag: "ak", width: 0, want: "2, Ɔpɛpɔn, 2026"},
+		{tag: "ann", width: 2, want: "2026 01 2"},
+		{tag: "fr", width: 2, want: "2 janvier 2026"},
+		{tag: "fi", width: 3, want: "perjantai 2. tammikuuta 2026"},
+		{tag: "th", width: 2, want: "2 มกราคม ค.ศ. 2026"},
+		{tag: "es", width: 2, want: "2 de enero de 2026"},
+		{tag: "und", width: 1, want: "1/2/26"},
+		{tag: "en-US-u-nu-latn", width: 0, want: "Jan 2, 2026"},
+	} {
+		if got := CalendarFor(language.MustParse(tc.tag)).Date(v, tc.width); got != tc.want {
+			t.Errorf("%s: got %q, want %q", tc.tag, got, tc.want)
+		}
+	}
+}
+
+// TestCalendarTimes checks day period boundaries, local clock time and custom zones.
+func TestCalendarTimes(t *testing.T) {
+	en := CalendarFor(language.English)
+	zh := CalendarFor(language.TraditionalChinese)
+	for h, want := range map[int]string{0: "凌晨12:04", 5: "清晨5:04", 8: "上午8:04", 12: "中午12:04", 13: "下午1:04", 19: "晚上7:04"} {
+		v := time.Date(2026, 1, 2, h, 4, 5, 0, time.UTC)
+		if got := zh.Time(v, 1); got != want {
+			t.Errorf("hour %d = %q, want %q", h, got, want)
+		}
+	}
+	for h, want := range map[int]string{0: "12:04\u202fam", 12: "12:04\u202fpm", 23: "11:04\u202fpm"} {
+		v := time.Date(2026, 1, 2, h, 4, 5, 0, time.UTC)
+		if got := en.Time(v, 1); got != want {
+			t.Errorf("hour %d = %q, want %q", h, got, want)
+		}
+	}
+	zone := strings.Repeat("custom", 30)
+	v := time.Date(2026, 1, 2, 23, 4, 5, 0, time.FixedZone(zone, -9*3600))
+	if got := en.Time(v, 3); got != "11:04:05\u202fpm "+zone {
+		t.Fatalf("long custom zone = %q", got)
+	}
+}
+
+// TestCalendarDST checks the transition from standard to daylight time in a single location.
+func TestCalendarDST(t *testing.T) {
+	location, err := time.LoadLocation("America/New_York")
+	if err != nil {
+		t.Fatal(err)
+	}
+	c := CalendarFor(language.English)
+	for h, want := range map[int]string{6: "1:30:00\u202fam Eastern Standard Time", 7: "3:30:00\u202fam Eastern Daylight Time"} {
+		v := time.Date(2026, 3, 8, h, 30, 0, 0, time.UTC).In(location)
+		if got := c.Time(v, 3); got != want {
+			t.Errorf("UTC hour %d = %q, want %q", h, got, want)
+		}
+	}
+}
+
+// TestGeneratedCalendars exercises every emitted row, width and time zone name reference.
+func TestGeneratedCalendars(t *testing.T) {
+	if !slices.IsSorted(calendarTags[:]) || !slices.IsSorted(locations[:]) {
+		t.Fatal("calendar indexes must be sorted")
+	}
+	v := time.Date(2024, 2, 29, 23, 59, 59, 0, time.FixedZone("America/New_York", -5*3600))
+	for i, name := range calendarTags {
+		c := Calendar(i)
+		for width := range 4 {
+			for _, got := range []string{c.Date(v, width), c.Time(v, width)} {
+				if got == "" || !utf8.ValidString(got) || strings.Contains(got, "↑↑↑") {
+					t.Errorf("invalid %s width %d = %q", name, width, got)
+				}
+			}
+		}
+	}
+	for _, row := range zoneNames {
+		for _, id := range row {
+			for _, part := range zoneParts[id] {
+				if !utf8.ValidString(zoneText[zoneOffsets[part]:zoneOffsets[int(part)+1]]) {
+					t.Fatalf("invalid zone name part %d", part)
+				}
+			}
+		}
+	}
+}
