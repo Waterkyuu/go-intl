@@ -22,14 +22,15 @@ func TestCalendarNames(t *testing.T) {
 		// want is independent of the generated tables.
 		want string
 	}{
-		{tag: "aa", width: 2, want: "02 Qunxa Garablu 2026"},
+		// The Afar translation is unconfirmed. Published CLDR inherits the root month.
+		{tag: "aa", width: 2, want: "2026 M01 2"},
 		{tag: "ak", width: 0, want: "2, Ɔpɛpɔn, 2026"},
-		{tag: "ann", width: 2, want: "2026 01 2"},
+		{tag: "ann", width: 2, want: "2026 M01 2"},
 		{tag: "fr", width: 2, want: "2 janvier 2026"},
 		{tag: "fi", width: 3, want: "perjantai 2. tammikuuta 2026"},
 		{tag: "th", width: 2, want: "2 มกราคม ค.ศ. 2026"},
 		{tag: "es", width: 2, want: "2 de enero de 2026"},
-		{tag: "und", width: 1, want: "1/2/26"},
+		{tag: "und", width: 1, want: "2026-01-02"},
 		{tag: "en-US-u-nu-latn", width: 0, want: "Jan 2, 2026"},
 	} {
 		if got := CalendarFor(language.MustParse(tc.tag)).Date(v, tc.width); got != tc.want {
@@ -99,6 +100,64 @@ func TestGeneratedCalendars(t *testing.T) {
 					t.Fatalf("invalid zone name part %d", part)
 				}
 			}
+		}
+	}
+}
+
+// TestCalendarMonthNames covers every month, including the last day of a leap February.
+func TestCalendarMonthNames(t *testing.T) {
+	fr := CalendarFor(language.French)
+	haw := CalendarFor(language.MustParse("haw"))
+	months := []string{
+		"janvier", "février", "mars", "avril", "mai", "juin",
+		"juillet", "août", "septembre", "octobre", "novembre", "décembre",
+	}
+	roman := []string{"i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii"}
+	for i, name := range months {
+		v := time.Date(2024, time.Month(i+1), 29, 0, 0, 0, 0, time.UTC)
+		if got, want := fr.Date(v, 2), "29 "+name+" 2024"; got != want {
+			t.Errorf("%v long = %q, want %q", v, got, want)
+		}
+		if got, want := haw.Date(v, 1), "29/"+roman[i]+"/24"; got != want {
+			t.Errorf("%v short = %q, want %q", v, got, want)
+		}
+	}
+}
+
+// TestCalendarWeekdays checks Sunday-first indexing across a year boundary.
+func TestCalendarWeekdays(t *testing.T) {
+	fr := CalendarFor(language.French)
+	start := time.Date(2023, 12, 31, 23, 59, 59, 0, time.UTC)
+	for i, want := range []string{
+		"dimanche 31 décembre 2023", "lundi 1 janvier 2024", "mardi 2 janvier 2024",
+		"mercredi 3 janvier 2024", "jeudi 4 janvier 2024", "vendredi 5 janvier 2024", "samedi 6 janvier 2024",
+	} {
+		if got := fr.Date(start.AddDate(0, 0, i), 3); got != want {
+			t.Errorf("weekday %d = %q, want %q", i, got, want)
+		}
+	}
+}
+
+// TestCalendarGMTFallback covers offset signs, fractional hours and the zero pattern.
+func TestCalendarGMTFallback(t *testing.T) {
+	c := CalendarFor(language.MustParse("yue-Hant"))
+	for _, tc := range []struct {
+		// seconds is the signed UTC offset.
+		seconds int
+		// short excludes redundant leading zeros and minutes.
+		short string
+		// long keeps the padded hour and minute fields.
+		long string
+	}{
+		{seconds: 0, short: "GMT", long: "GMT"},
+		{seconds: -5 * 3600, short: "GMT-5", long: "GMT-05:00"},
+		{seconds: 5*3600 + 45*60, short: "GMT+5:45", long: "GMT+05:45"},
+	} {
+		if got := string(c.appendGMT(nil, tc.seconds, false)); got != tc.short {
+			t.Errorf("short %d = %q", tc.seconds, got)
+		}
+		if got := string(c.appendGMT(nil, tc.seconds, true)); got != tc.long {
+			t.Errorf("long %d = %q", tc.seconds, got)
 		}
 	}
 }

@@ -440,7 +440,8 @@ func TestDateTimeArguments(t *testing.T) {
 	d.dates = dateLocale(d.tag)
 	when := time.Date(2026, time.May, 4, 18, 15, 0, 0, time.UTC)
 	for kind, expected := range map[string][5]string{
-		"date": {"4 mai 2026", "04/05/26", "4 mai 2026", "4 mai 2026", "lundi 4 mai 2026"},
+		// The French short pattern uses dd/MM/y, so the year retains all digits.
+		"date": {"4 mai 2026", "04/05/2026", "4 mai 2026", "4 mai 2026", "lundi 4 mai 2026"},
 		"time": {"18:15:00", "18:15", "18:15:00", "18:15:00 UTC", "18:15:00 UTC"},
 	} {
 		for i, style := range []string{"", "short", "medium", "long", "full"} {

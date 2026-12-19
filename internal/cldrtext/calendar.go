@@ -4,6 +4,7 @@ import (
 	"slices"
 	"strconv"
 	"time"
+	"unicode/utf8"
 
 	"golang.org/x/text/language"
 )
@@ -13,6 +14,10 @@ type Calendar uint16
 
 // CalendarFor follows the same parent chain as the public date helpers.
 func CalendarFor(tag language.Tag) Calendar {
+	if tag == language.Und {
+		index, _ := slices.BinarySearch(calendarTags[:], "root")
+		return Calendar(index)
+	}
 	for tag != language.Und {
 		if index, ok := slices.BinarySearch(calendarTags[:], tag.String()); ok {
 			return Calendar(index)
@@ -35,6 +40,8 @@ const (
 	month
 	// paddedMonth pads a numeric month to two digits.
 	paddedMonth
+	// romanMonth formats a month using CLDR's M=romanlow override.
+	romanMonth
 	// shortMonth emits an abbreviated month name.
 	shortMonth
 	// longMonth emits a full month name.
@@ -67,11 +74,11 @@ const (
 	second
 	// paddedSecond pads the second to two digits.
 	paddedSecond
-	// amPM uses go-intl's lowercase half-day markers.
+	// amPM selects the localized half-day marker.
 	amPM
 	// flexPeriod selects a localized part of the day by hour.
 	flexPeriod
-	// shortZone uses the supplied zone abbreviation.
+	// shortZone selects the short standard or daylight name.
 	shortZone
 	// fullZone requests a localized standard or daylight name.
 	fullZone
@@ -97,6 +104,8 @@ type clockFormat struct {
 	patterns [4]uint16
 	// period indexes the hourly names, or is -1 for clocks without a B field.
 	period int
+	// halfDay stores the abbreviated morning and afternoon labels.
+	halfDay [2]string
 }
 
 // label returns a zero-copy view of a calendar name.
@@ -104,8 +113,19 @@ func label(id uint16) string {
 	return calendarText[calendarOffsets[id]:calendarOffsets[int(id)+1]]
 }
 
-// decimal appends a calendar number, optionally padded to at least two digits.
-func decimal(dst []byte, n int, pad bool) []byte {
+// decimal localizes numeric fields only. Literal text such as M01 stays intact.
+func (c Calendar) decimal(dst []byte, n int, pad bool) []byte {
+	zero := calendarZeros[c]
+	if zero != '0' {
+		if pad && n < 10 {
+			dst = utf8.AppendRune(dst, zero)
+		}
+		var buf [20]byte
+		for _, d := range strconv.AppendInt(buf[:0], int64(n), 10) {
+			dst = utf8.AppendRune(dst, zero+rune(d-'0'))
+		}
+		return dst
+	}
 	if pad && n < 10 {
 		dst = append(dst, '0')
 	}
@@ -128,13 +148,16 @@ func (c Calendar) Date(value time.Time, width int) string {
 			if op == shortYear {
 				n %= 100
 			}
-			dst = decimal(dst, n, op == shortYear)
+			dst = c.decimal(dst, n, op == shortYear)
 		case month, paddedMonth:
-			dst = decimal(dst, int(m), op == paddedMonth)
+			dst = c.decimal(dst, int(m), op == paddedMonth)
+		case romanMonth:
+			roman := [...]string{"i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii"}
+			dst = append(dst, roman[m-1]...)
 		case shortMonth, longMonth:
 			dst = append(dst, label(row.months[op-shortMonth][m-1])...)
 		case day, paddedDay:
-			dst = decimal(dst, d, op == paddedDay)
+			dst = c.decimal(dst, d, op == paddedDay)
 		case shortWeekday, longWeekday, standaloneWeekday:
 			dst = append(dst, label(row.days[op-shortWeekday][value.Weekday()])...)
 		case era:
@@ -159,19 +182,15 @@ func (c Calendar) Time(value time.Time, width int) string {
 	for _, op := range calendarPrograms[row.patterns[width]] {
 		switch op {
 		case hour24, paddedHour24:
-			dst = decimal(dst, h, op == paddedHour24)
+			dst = c.decimal(dst, h, op == paddedHour24)
 		case hour12, paddedHour12:
-			dst = decimal(dst, (h+11)%12+1, op == paddedHour12)
+			dst = c.decimal(dst, (h+11)%12+1, op == paddedHour12)
 		case minute, paddedMinute:
-			dst = decimal(dst, m, op == paddedMinute)
+			dst = c.decimal(dst, m, op == paddedMinute)
 		case second, paddedSecond:
-			dst = decimal(dst, s, op == paddedSecond)
+			dst = c.decimal(dst, s, op == paddedSecond)
 		case amPM:
-			if h < 12 {
-				dst = append(dst, "am"...)
-			} else {
-				dst = append(dst, "pm"...)
-			}
+			dst = append(dst, row.halfDay[h/12]...)
 		case flexPeriod:
 			dst = append(dst, dayPeriods[row.period][h]...)
 		case shortZone, fullZone:
