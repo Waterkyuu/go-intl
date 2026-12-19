@@ -50,7 +50,7 @@ func WithLocaleFallbacks(rules map[string][]string) Option {
 
 // configure binds runtime formatters and precomputes lookup chains before publication.
 func (c *Catalog) configure(indices map[language.Tag]int, options []Option) error {
-	config := catalogOptions{dates: dateLocale}
+	var config catalogOptions
 	for i, option := range options {
 		if option == nil {
 			return fmt.Errorf("catalog option %d is nil", i)
@@ -77,14 +77,23 @@ func (c *Catalog) configure(indices map[language.Tag]int, options []Option) erro
 		rules[idx] = fallbacks
 	}
 	for i := range c.locales {
-		c.locales[i].dates = config.dates(c.locales[i].tag)
+		d := &c.locales[i]
+		if config.dates != nil {
+			d.dates = config.dates(d.tag)
+		} else if d.dateKey != "" {
+			return fmt.Errorf(
+				"locale %s key %q: date and time placeholders require intl.WithDateTime()",
+				d.tag,
+				d.dateKey,
+			)
+		}
 		chain := []int{i}
 		if fallbacks, exists := rules[i]; exists {
 			for _, idx := range fallbacks {
 				chain = c.appendFallback(chain, idx)
 			}
 		} else {
-			chain = c.appendFallbackParents(chain, c.locales[i].tag, indices)
+			chain = c.appendFallbackParents(chain, d.tag, indices)
 		}
 		for _, idx := range shared {
 			chain = c.appendFallback(chain, idx)
@@ -95,7 +104,7 @@ func (c *Catalog) configure(indices map[language.Tag]int, options []Option) erro
 			chain = c.appendFallbackParents(chain, c.locales[c.defaultIndex].tag, indices)
 			chain = append(chain, c.defaultIndex)
 		}
-		c.locales[i].chain = chain
+		d.chain = chain
 	}
 	return nil
 }

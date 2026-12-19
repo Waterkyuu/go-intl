@@ -23,6 +23,7 @@ const (
 )
 
 // WithDateTime enables ICU date and time placeholders in source and compiled catalogs.
+// Without it, constructors reject messages containing these placeholders, even in nested branches.
 // Standalone Locale.Date and Locale.Time calls work independently of this option.
 func WithDateTime() Option {
 	return func(options *catalogOptions) {

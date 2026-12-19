@@ -31,6 +31,8 @@ type dictionary struct {
 	printer *message.Printer
 	// dates holds the resolved CLDR patterns for date and time placeholders.
 	dates golocales.Translator
+	// dateKey identifies a message that requires date or time formatting, if any.
+	dateKey string
 	// keys maps full paths to positions in the packed program slice.
 	keys map[string]int
 	// namespaces indexes direct children by short key for allocation-free scoped calls.
@@ -43,7 +45,7 @@ type dictionary struct {
 
 // New validates and compiles all sources before returning a usable catalog.
 // Sources for one language may be split across files if their keys are disjoint.
-// Options configure fallback and date/time formatting without changing language negotiation.
+// Pass WithDateTime if any message uses a date or time placeholder.
 func New(defaultLocale string, sources []Source, options ...Option) (*Catalog, error) {
 	base, err := language.Parse(defaultLocale)
 	if err != nil {
@@ -129,6 +131,15 @@ func (d *dictionary) add(s Source) error {
 
 // addMessage stores a validated, unique key in the initialized full-key and namespace indexes.
 func (d *dictionary) addMessage(key string, program compiledMessage) {
+	// Nested branches share the instruction stream. Quoted literals have no date opcodes.
+	if d.dateKey == "" {
+		for _, op := range program.code {
+			if op.kind == opDate || op.kind == opTime {
+				d.dateKey = key
+				break
+			}
+		}
+	}
 	idx := len(d.programs)
 	d.programs = append(d.programs, program)
 	d.keys[key] = idx
