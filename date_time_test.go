@@ -77,3 +77,33 @@ func TestCalendarFallback(t *testing.T) {
 		t.Errorf("unknown date style = %q", got)
 	}
 }
+
+// TestRegionalCalendarTags guards the CLDR likely-script mapping for language
+// and region pairs. Dropping the region first selects a different calendar.
+func TestRegionalCalendarTags(t *testing.T) {
+	when := time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC)
+	for _, tc := range []struct {
+		// tag omits the default script for the region.
+		tag string
+		// date is the published regional short date.
+		date string
+		// clock is the published regional short time.
+		clock string
+	}{
+		{"zh-HK", "2/1/2026", "上午3:04"},
+		{"zh-SG", "02/01/26", "上午3:04"},
+		{"zh-MY", "2026/1/2", "上午3:04"},
+		{"zh-Hant", "2026/1/2", "凌晨3:04"},
+		{"zh", "2026/1/2", "03:04"},
+	} {
+		source := Define(tc.tag, map[string]string{"event": "{v, date, short} {v, time, short}"})
+		catalog, err := New(tc.tag, []Source{source}, WithDateTime())
+		if err != nil {
+			t.Fatal(err)
+		}
+		l := catalog.Locale(tc.tag)
+		if got := l.Text("event", Values{"v": when}); got != tc.date+" "+tc.clock {
+			t.Errorf("%s event = %q, want %s %s", tc.tag, got, tc.date, tc.clock)
+		}
+	}
+}

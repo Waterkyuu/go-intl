@@ -178,23 +178,6 @@ func readCalendars() (*cldr.CLDR, map[string]string, *zoneTable, error) {
 	if err != nil {
 		return nil, nil, nil, fmt.Errorf("decode CLDR parents: %w", err)
 	}
-	// The nonlikelyScript rule also applies to scripts omitted from the
-	// explicit list, such as Latin-script Chinese.
-	scripts := make(map[string]string)
-	for _, likely := range db.Supplemental().LikelySubtags.LikelySubtag {
-		if strings.Contains(likely.From, "_") {
-			continue
-		}
-		_, tail, _ := strings.Cut(likely.To, "_")
-		script, _, _ := strings.Cut(tail, "_")
-		scripts[likely.From] = script
-	}
-	for _, name := range db.Locales() {
-		base, suffix, _ := strings.Cut(name, "_")
-		if len(suffix) == 4 && parents[name] == "" && scripts[base] != "" && scripts[base] != suffix {
-			parents[name] = "root"
-		}
-	}
 	// x/text's BCP47 accessor returns nil. Decode the timezone file directly.
 	zones, err := archive.Open("common/bcp47/timezone.xml")
 	if err != nil {

@@ -165,11 +165,14 @@ func firstLabel(value, fallback string) string {
 	return fallback
 }
 
-// writeCalendars creates immutable programs and separate date, clock and time zone indexes.
-func writeCalendars(out *bytes.Buffer) error {
-	db, parents, zones, err := readCalendars()
-	if err != nil {
-		return err
+// calendarLocales applies CLDR likely scripts to parent overrides and
+// indexes regional calendars under both full and scriptless tags.
+func calendarLocales(db *cldr.CLDR, parents map[string]string) map[string]string {
+	scripts := make(map[string]string)
+	for _, rule := range db.Supplemental().LikelySubtags.LikelySubtag {
+		_, rest, _ := strings.Cut(rule.To, "_")
+		script, _, _ := strings.Cut(rest, "_")
+		scripts[rule.From] = script
 	}
 	locales := make(map[string]string)
 	for _, name := range db.Locales() {
@@ -181,7 +184,37 @@ func writeCalendars(out *bytes.Buffer) error {
 			}
 		}
 		locales[strings.Join(parts, "-")] = name
+		// A non-default script such as zh-Latn inherits from root unless
+		// CLDR specifies an explicit parent.
+		if len(parts) == 2 && len(parts[1]) == 4 && parents[name] == "" {
+			if likely := scripts[parts[0]]; likely != "" && likely != parts[1] {
+				parents[name] = "root"
+			}
+		}
+		if len(parts) != 3 || len(parts[1]) != 4 || len(parts[2]) > 3 {
+			continue
+		}
+		lang, script, region := parts[0], parts[1], parts[2]
+		likely := scripts[lang+"_"+region]
+		if likely == "" {
+			likely = scripts[lang]
+		}
+		tag := lang + "-" + region
+		// Explicit regional data takes priority regardless of iteration order.
+		if script == likely && locales[tag] == "" {
+			locales[tag] = name
+		}
 	}
+	return locales
+}
+
+// writeCalendars creates immutable programs and separate date, clock and time zone indexes.
+func writeCalendars(out *bytes.Buffer) error {
+	db, parents, zones, err := readCalendars()
+	if err != nil {
+		return err
+	}
+	locales := calendarLocales(db, parents)
 	tags := slices.Sorted(maps.Keys(locales))
 	digits := make(map[string][]rune)
 	for _, system := range db.Supplemental().NumberingSystems.NumberingSystem {
