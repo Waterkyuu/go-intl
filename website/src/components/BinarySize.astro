@@ -1,7 +1,7 @@
 ---
 // Stripped executable sizes in bytes from benchmarks/size (Go 1.27.1).
 const targets = [
-  { label: "macOS arm64", plain: 1571202, intl: 2921986, i18n: 3597842 },
+  { label: "macOS arm64", plain: 1571202, intl: 2921762, i18n: 3597842 },
   { label: "Linux amd64", plain: 1507488, intl: 2986144, i18n: 3719328 },
 ];
 const maximum = Math.max(...targets.map((target) => target.i18n));

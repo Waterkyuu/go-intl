@@ -39,7 +39,7 @@ Stripped executable sizes in bytes with Go 1.27.1 and x/text v0.43.0
 | --- | ---: | ---: |
 | Plain Go | 1,571,202 | 1,507,488 |
 | go-intl before the split (`b48c1b6`) | 8,750,306 | 8,290,464 |
-| go-intl with default options | 2,921,986 | 2,986,144 |
+| go-intl with default options | 2,921,762 | 2,986,144 |
 | go-i18n (`93061b1f8a26`) | 3,597,842 | 3,719,328 |
 
 The Linux builds used `GOOS=linux GOARCH=amd64 CGO_ENABLED=0`.
@@ -51,7 +51,9 @@ some of the same code. File size does not measure runtime memory use.
 The default catalog supports date and time placeholders and uses localized GMT
 offsets. Passing `intl.WithTimeZoneNames()` links the zone name tables. See the
 [calendar size comparison](results/optional-zones-2026-12-20.md) for the cost
-of each mode and the change in the single-key baseline. Importing
+of each mode and the change in the single-key baseline. The [shared decimal
+engine report](results/decimal-engine-2026-12-20.md) covers number, percent
+and currency performance. Importing
 `github.com/waterkyuu/go-intl/display` adds localized language names.
 
 ## Suites and results
