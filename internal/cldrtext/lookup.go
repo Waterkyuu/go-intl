@@ -17,7 +17,7 @@ type Table uint16
 // For selects the language's table, following CLDR parent tags to the neutral root.
 func For(tag language.Tag) Table {
 	for {
-		name := tag.String()
+		name, _, _ := strings.Cut(tag.String(), "-u-")
 		if i, ok := slices.BinarySearch(locales[:], name); ok {
 			return Table(localeRows[i])
 		}
@@ -73,18 +73,18 @@ type CurrencyFormat struct {
 	Minimum int
 }
 
-// currencyRow selects a format and a symbol table, respecting numbering-system overrides.
-func currencyRow(tag language.Tag) [2]uint16 {
+// numericIndex selects a shared locale key while keeping currency symbols independently linkable.
+func numericIndex(tag language.Tag) int {
 	nu := tag.TypeForKey("nu")
 	for {
 		name, _, _ := strings.Cut(tag.String(), "-u-")
 		if nu != "" {
-			if i, ok := slices.BinarySearch(currencyLocales[:], name+"-u-nu-"+nu); ok {
-				return currencyRows[i]
+			if i, ok := slices.BinarySearch(numericLocales[:], name+"-u-nu-"+nu); ok {
+				return i
 			}
 		}
-		if i, ok := slices.BinarySearch(currencyLocales[:], name); ok {
-			return currencyRows[i]
+		if i, ok := slices.BinarySearch(numericLocales[:], name); ok {
+			return i
 		}
 		tag = tag.Parent()
 	}
@@ -107,7 +107,7 @@ func Currency(tag language.Tag, code string) (*CurrencyFormat, string, int) {
 	if !ok {
 		return nil, "", 0
 	}
-	row := currencyRow(tag)
+	row := currencyRows[numericIndex(tag)]
 	start := int(row[1])
 	entries := currencyExceptions[currencyStarts[start]:currencyStarts[start+1]]
 	id := currencyDefaults[unit]
@@ -121,4 +121,39 @@ func Currency(tag language.Tag, code string) (*CurrencyFormat, string, int) {
 		symbol = currencySymbolText[currencySymbolOffsets[id]:currencySymbolOffsets[int(id)+1]]
 	}
 	return &currencies[row[0]], symbol, int(currencyDigits[unit])
+}
+
+// numberPattern describes the field boundaries and grouping for one signed style.
+type numberPattern struct {
+	// prefix precedes the localized magnitude.
+	prefix string
+	// suffix follows the localized magnitude.
+	suffix string
+	// primary counts digits immediately left of the decimal point.
+	primary int
+	// secondary counts subsequent groups from right to left.
+	secondary int
+}
+
+// NumberFormat binds the decimal and percent styles for a single numbering system.
+type NumberFormat struct {
+	// digits translates ASCII digits, including nonconsecutive numbering systems.
+	digits [10]rune
+	// patterns holds positive and negative decimals followed by positive and negative percentages.
+	patterns [4]numberPattern
+	// group separates adjacent digit groups.
+	group string
+	// decimal precedes fraction digits.
+	decimal string
+	// infinity names an unbounded magnitude.
+	infinity string
+	// nan names an indeterminate value.
+	nan string
+	// minimum is the smallest leading digit count that enables grouping.
+	minimum int
+}
+
+// NumbersFor binds decimal and percent formatting once per dictionary.
+func NumbersFor(tag language.Tag) *NumberFormat {
+	return &numbers[numberRows[numericIndex(tag)]]
 }

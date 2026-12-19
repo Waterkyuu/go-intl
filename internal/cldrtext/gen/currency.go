@@ -126,12 +126,13 @@ func writeCurrencies(out *bytes.Buffer, license []byte) error {
 	if err != nil {
 		return err
 	}
-	aliases, err := currencyAliases(license, names)
+	aliases, err := regionalAliases(license, names)
 	if err != nil {
 		return err
 	}
-	var rows pool
+	var rows, decimals pool
 	locales := make(map[string]string)
+	decimalIDs := make(map[string]string)
 	for _, tag := range names {
 		numbers := docs[tag].Numbers
 		var defaultSystem, minDigits string
@@ -155,29 +156,40 @@ func writeCurrencies(out *bytes.Buffer, license []byte) error {
 				return fmt.Errorf("%s/%s: %w", tag, system, err)
 			}
 			idx := fmt.Sprintf("{%d,%d}", rows.add(record), symbols[tag])
+			decimal, err := decimalRecord(docs[tag], system, digits[system], minimum)
+			if err != nil {
+				return fmt.Errorf("%s/%s: %w", tag, system, err)
+			}
+			id := strconv.Itoa(decimals.add(decimal))
 			suffix := "-u-nu-" + system
 			if system == defaultSystem {
 				suffix = ""
 			}
 			locales[tag+suffix] = idx
+			decimalIDs[tag+suffix] = id
 			if alias := aliases[tag]; alias != "" {
 				locales[alias+suffix] = idx
+				decimalIDs[alias+suffix] = id
 			}
 		}
 		if locales[tag] == "" {
 			return fmt.Errorf("missing default currency format for %s", tag)
 		}
 	}
-	if len(rows.literals) > 1<<16 {
-		return errors.New("currency data exceeds uint16 index width")
+	if max(len(rows.literals), len(decimals.literals)) > 1<<16 {
+		return errors.New("number data exceeds uint16 index width")
 	}
 	tags := slices.Sorted(maps.Keys(locales))
 	indexes := make([]string, len(tags))
+	numeric := make([]string, len(tags))
 	for i, tag := range tags {
 		indexes[i] = locales[tag]
+		numeric[i] = decimalIDs[tag]
 		tags[i] = quote(tag)
 	}
-	writeArray(out, "currencyLocales", "string", tags)
+	writeArray(out, "numericLocales", "string", tags)
+	writePacked(out, "numberRows", "uint16", numeric)
+	writeArray(out, "numbers", "NumberFormat", decimals.literals)
 	writePacked(out, "currencyRows", "[2]uint16", indexes)
 	writeArray(out, "currencies", "CurrencyFormat", rows.literals)
 	return nil

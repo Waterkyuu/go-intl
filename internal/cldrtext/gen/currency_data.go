@@ -149,9 +149,9 @@ func writeSymbols(out *bytes.Buffer, license []byte, tags []string) (map[string]
 	return byTag, nil
 }
 
-// currencyAliases supplies short regional tags when the published locale
+// regionalAliases supplies short regional tags when the published locale
 // includes its likely script and there is no explicit short-tag definition.
-func currencyAliases(license []byte, tags []string) (map[string]string, error) {
+func regionalAliases(license []byte, tags []string) (map[string]string, error) {
 	var doc struct {
 		// Supplemental contains CLDR's tag expansion rules.
 		Supplemental struct {

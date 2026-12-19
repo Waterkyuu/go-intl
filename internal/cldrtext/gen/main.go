@@ -96,7 +96,7 @@ func phraseSlots(list listDoc, date dateDoc) ([]string, error) {
 			if !ok {
 				return nil, fmt.Errorf("missing %s relative-time pattern for other", unit)
 			}
-			// Form order matches golang.org/x/text/feature/plural.Form.
+			// Form order matches cldrtext.Form.
 			for _, form := range []string{"other", "zero", "one", "two", "few", "many"} {
 				s, ok := patterns["relativeTimePattern-count-"+form]
 				if !ok {
@@ -124,6 +124,15 @@ func writePhrases(out *bytes.Buffer, license []byte) error {
 	}
 	var words, rows pool
 	tags := slices.Sorted(maps.Keys(lists))
+	aliases, err := regionalAliases(license, tags)
+	if err != nil {
+		return err
+	}
+	for expanded, short := range aliases {
+		lists[short] = lists[expanded]
+		dates[short] = dates[expanded]
+	}
+	tags = slices.Sorted(maps.Keys(lists))
 	indexes := make([]string, len(tags))
 	for i, tag := range tags {
 		date, ok := dates[tag]
