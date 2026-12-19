@@ -74,14 +74,14 @@ Apple M3 Pro、Go 1.27.1（darwin/arm64）で測定。10 種類の補間ケー�
 
 ### 必要な書式データだけをリンクして実行ファイルを小さく
 
-1 つのキーを翻訳するサンプルでは、どちらの環境でも go-intl を使うと、go-i18n を使った場合に比べて実行ファイルのサイズが **約 21%** 小さくなりました。比較用の Go プログラムは、同じ文字列 `Ready` を直接出力します。
+1 つのキーを翻訳するサンプルでは、どちらの環境でも go-intl を使うと、go-i18n を使った場合に比べて実行ファイルのサイズが **約 19–20%** 小さくなりました。比較用の Go プログラムは、同じ文字列 `Ready` を直接出力します。
 
 | 対象環境 | 翻訳ライブラリなし | go-intl | go-i18n | go-intl 導入による増加分 |
 | --- | ---: | ---: | ---: | ---: |
-| macOS arm64 | 1.50 MiB | **2.71 MiB** | 3.43 MiB | +1.21 MiB |
-| Linux amd64 | 1.44 MiB | **2.79 MiB** | 3.55 MiB | +1.35 MiB |
+| macOS arm64 | 1.50 MiB | **2.79 MiB** | 3.43 MiB | +1.29 MiB |
+| Linux amd64 | 1.44 MiB | **2.85 MiB** | 3.55 MiB | +1.41 MiB |
 
-Go のリンカーは、使われていない日付と時刻の書式データを除外します。メッセージに `date` または `time` のプレースホルダーがある場合は、カタログの作成時に `intl.WithDateTime()` を渡します。`Locale.Date` と `Locale.Time` を直接呼び出す場合、このオプションは不要です。言語名をユーザーの言語で表示する場合にのみ `github.com/waterkyuu/go-intl/display` をインポートします。
+日付と時刻は追加設定なしで書式化できます。タイムゾーンは既定でローカライズされた GMT オフセットで表示されます。タイムゾーン名を表示するには `intl.WithTimeZoneNames()` を指定します。言語名を表示する場合は `github.com/waterkyuu/go-intl/display` をインポートします。
 
 表の値は Go 1.27.1 と `-trimpath -ldflags='-s -w'` でビルドした実行ファイル全体のサイズです。実際の増加分は、アプリケーションがすでにリンクしているライブラリによって異なります。[測定コードと再現手順](./benchmarks/README.md#executable-size)
 
@@ -273,7 +273,7 @@ func Inbox(catalog *intl.Catalog) http.HandlerFunc {
 | 序数 | `{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}` |
 | オフセット | `{n, plural, offset:1 =1 {Just you} one {You and one guest} other {You and # guests}}` |
 | 数値 | `{price, number}`、`{n, number, integer}`、`{share, number, percent}` |
-| 日付と時刻 | `{when, date, long}`、`{when, time, short}` に Go の `time.Time` を渡す ([`intl.WithDateTime()`](README.md#optional-formatting-data)) |
+| 日付と時刻 | `{when, date, long}`、`{when, time, short}` に Go の `time.Time` を渡す |
 | リッチテキスト | `Read <strong>{title}</strong>` と `intl.Values{"title": "Inbox", "strong": func(s string) string { return "**" + s + "**" }}` |
 | リテラル構文 | `'{name}'` は波括弧をそのまま表示。`''` はアポストロフィを 1 つ表示 |
 

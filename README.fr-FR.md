@@ -74,14 +74,14 @@ Apple M3 Pro, Go 1.27.1 (darwin/arm64). Les dix cas d’interpolation utilisent 
 
 ### Des exécutables plus légers grâce aux données de formatage facultatives
 
-Dans l’exemple qui traduit une seule clé, l’exécutable compilé avec go-intl occupe **environ 21 % d’espace en moins** que celui compilé avec go-i18n sur les deux plateformes. Le programme Go de référence affiche directement le même texte, `Ready`.
+Dans l’exemple qui traduit une seule clé, l’exécutable compilé avec go-intl occupe **environ 19–20 % d’espace en moins** que celui compilé avec go-i18n sur les deux plateformes. Le programme Go de référence affiche directement le même texte, `Ready`.
 
 | Plateforme | Go de référence | go-intl | go-i18n | Taille ajoutée par go-intl |
 | --- | ---: | ---: | ---: | ---: |
-| macOS arm64 | 1,50 MiB | **2,71 MiB** | 3,43 MiB | +1,21 MiB |
-| Linux amd64 | 1,44 MiB | **2,79 MiB** | 3,55 MiB | +1,35 MiB |
+| macOS arm64 | 1,50 MiB | **2,79 MiB** | 3,43 MiB | +1,29 MiB |
+| Linux amd64 | 1,44 MiB | **2,85 MiB** | 3,55 MiB | +1,41 MiB |
 
-L’éditeur de liens de Go exclut les tables de dates et d’heures inutilisées. Si vos messages contiennent des paramètres `date` ou `time`, passez `intl.WithDateTime()` à la création du catalogue. Les appels directs à `Locale.Date` et `Locale.Time` ne nécessitent pas cette option. Importez `github.com/waterkyuu/go-intl/display` uniquement pour afficher les noms des langues dans la langue de l’utilisateur.
+Les dates et les heures fonctionnent sans configuration. Par défaut, le décalage par rapport à GMT suit le format local. Pour afficher les noms de fuseaux horaires, passez `intl.WithTimeZoneNames()`. Pour les noms de langues, importez `github.com/waterkyuu/go-intl/display`.
 
 Vous pouvez [reproduire la comparaison](./benchmarks/README.md#executable-size) avec Go 1.27.1 et `-trimpath -ldflags='-s -w'`. Les tailles indiquées sont celles des exécutables complets. L’augmentation de taille dépend des bibliothèques déjà liées à votre application.
 
@@ -273,7 +273,7 @@ Dans une application de terminal ou de bureau, conservez `catalog.Translations(p
 | Ordinal | `{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}` |
 | Décalage | `{n, plural, offset:1 =1 {Just you} one {You and one guest} other {You and # guests}}` |
 | Nombre | `{price, number}`, `{n, number, integer}`, `{share, number, percent}` |
-| Date et heure | `{when, date, long}`, `{when, time, short}` avec un `time.Time` Go ([`intl.WithDateTime()`](README.md#optional-formatting-data)) |
+| Date et heure | `{when, date, long}`, `{when, time, short}` avec un `time.Time` Go |
 | Texte enrichi | `Read <strong>{title}</strong>` avec `intl.Values{"title": "Inbox", "strong": func(s string) string { return "**" + s + "**" }}` |
 | Syntaxe littérale | `'{name}'` affiche les accolades littéralement. `''` affiche une apostrophe |
 

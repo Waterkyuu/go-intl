@@ -74,14 +74,14 @@ Measured on an Apple M3 Pro with Go 1.27.1 (darwin/arm64). The ten interpolation
 
 ### Smaller binaries with optional formatting data
 
-For a program that translates one key, the go-intl executable was **about 21% smaller** than the go-i18n executable on both targets. The plain Go baseline prints the same `Ready` string directly.
+For a program that translates one key, the go-intl executable was **about 19–20% smaller** than the go-i18n executable on both targets. The plain Go baseline prints the same `Ready` string directly.
 
 | Target | Plain Go | go-intl | go-i18n | go-intl increase over plain Go |
 | --- | ---: | ---: | ---: | ---: |
-| macOS arm64 | 1.50 MiB | **2.71 MiB** | 3.43 MiB | +1.21 MiB |
-| Linux amd64 | 1.44 MiB | **2.79 MiB** | 3.55 MiB | +1.35 MiB |
+| macOS arm64 | 1.50 MiB | **2.79 MiB** | 3.43 MiB | +1.29 MiB |
+| Linux amd64 | 1.44 MiB | **2.85 MiB** | 3.55 MiB | +1.41 MiB |
 
-The Go linker leaves out unused date and time tables. Pass `intl.WithDateTime()` for `date` and `time` placeholders. Standalone calls to `Locale.Date` and `Locale.Time` need no option. Import `github.com/waterkyuu/go-intl/display` only when you need localized language names.
+Date and time formatting works by default. Zone fields use localized GMT offsets. Pass `intl.WithTimeZoneNames()` for localized time zone names. Import `github.com/waterkyuu/go-intl/display` for localized language names.
 
 [Reproduce the size comparison](./benchmarks/README.md#executable-size) with Go 1.27.1 and `-trimpath -ldflags='-s -w'`. The figures measure complete executables. The incremental cost depends on what your application already links.
 
@@ -304,15 +304,13 @@ Each `select`, `plural` or `selectordinal` requires an `other` case. Each case c
 
 ### Optional formatting data
 
-Ordinary translations need no extra options. Applications that only translate text can [leave date and language name tables out of the executable](benchmarks/README.md#executable-size).
-
-If any message contains a `date` or `time` placeholder, pass `intl.WithDateTime()` when constructing the catalog.
+Date and time placeholders work in every catalog. Remove `intl.WithDateTime()` when upgrading. To preserve localized time zone names, replace it with `intl.WithTimeZoneNames()`.
 
 ```go
-catalog, err := intl.New("en", sources, intl.WithDateTime())
+catalog, err := intl.New("en", sources, intl.WithTimeZoneNames())
 ```
 
-The same option applies to `intl.NewCompiled`, `intl.LoadCompiled` and generated constructors. Without it, construction fails with the locale and key, even for a placeholder inside a nested branch. The CLI handles these patterns automatically.
+For a January instant in New York, an English full clock shows `GMT-05:00` by default and `Eastern Standard Time` with the option. The same setting applies to `Locale.Time` and time placeholders. Pass it at load time to `intl.NewCompiled`, `intl.LoadCompiled` or a generated constructor. The [size report](benchmarks/results/optional-zones-2026-12-20.md) compares both modes.
 
 For language names, import `github.com/waterkyuu/go-intl/display` from the same module. Replace `locale.LanguageName(tag)` with `display.LanguageName(locale, tag)`.
 

@@ -74,14 +74,14 @@ loc.MustLocalize(&i18n.LocalizeConfig{
 
 ### 按需链接，减小可执行文件体积
 
-在只翻译一个键的示例中，使用 go-intl 构建的可执行文件在两个平台上都比使用 go-i18n 时**小约 21%**。三个程序都输出 `Ready`，其中原生 Go 程序直接打印字符串。
+在只翻译一个键的示例中，使用 go-intl 构建的可执行文件在两个平台上都比使用 go-i18n 时**小约 19–20%**。三个程序都输出 `Ready`，其中原生 Go 程序直接打印字符串。
 
 | 目标平台 | 原生 Go | go-intl | go-i18n | go-intl 相对原生 Go 的增量 |
 | --- | ---: | ---: | ---: | ---: |
-| macOS arm64 | 1.50 MiB | **2.71 MiB** | 3.43 MiB | +1.21 MiB |
-| Linux amd64 | 1.44 MiB | **2.79 MiB** | 3.55 MiB | +1.35 MiB |
+| macOS arm64 | 1.50 MiB | **2.79 MiB** | 3.43 MiB | +1.29 MiB |
+| Linux amd64 | 1.44 MiB | **2.85 MiB** | 3.55 MiB | +1.41 MiB |
 
-只做普通翻译时，Go 链接器会裁掉日期和时间格式数据。消息中有日期或时间占位符时，传入 `intl.WithDateTime()` 即可。单独格式化日期和时间仍可直接调用 `Locale.Date` 和 `Locale.Time`。需要显示本地化语言名称时，再导入 `github.com/waterkyuu/go-intl/display`。
+日期和时间默认可用。时间格式包含时区时，默认显示本地化的 GMT 偏移量。需要显示“北美东部标准时间”等时区名称时，传入 `intl.WithTimeZoneNames()`。需要显示本地化语言名称时，再导入 `github.com/waterkyuu/go-intl/display`。
 
 以上为 Go 1.27.1 使用 `-trimpath -ldflags='-s -w'` 构建的完整可执行文件大小。实际增量取决于应用已链接的依赖。[查看测试代码与复现步骤](./benchmarks/README.md#executable-size)
 
@@ -273,7 +273,7 @@ func Inbox(catalog *intl.Catalog) http.HandlerFunc {
 | 序数 | `{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}` |
 | 复数偏移量 | `{n, plural, offset:1 =1 {Just you} one {You and one guest} other {You and # guests}}` |
 | 数字 | `{price, number}`、`{n, number, integer}`、`{share, number, percent}` |
-| 日期和时间 | 向 `{when, date, long}` 或 `{when, time, short}` 传入 Go 的 `time.Time` 值 ([`intl.WithDateTime()`](README.md#optional-formatting-data)) |
+| 日期和时间 | 向 `{when, date, long}` 或 `{when, time, short}` 传入 Go 的 `time.Time` 值 |
 | 富文本 | `Read <strong>{title}</strong>` 配合 `intl.Values{"title": "Inbox", "strong": func(s string) string { return "**" + s + "**" }}` |
 | 转义 | `'{name}'` 输出带花括号的字面文本，`''` 输出一个单引号 |
 

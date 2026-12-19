@@ -74,14 +74,14 @@ Apple M3 Pro, Go 1.27.1(darwin/arm64)에서 측정했습니다. 보간 사례 10
 
 ### 필요한 서식 데이터만 링크해 실행 파일 크기 줄이기
 
-키 하나를 번역하는 예제에서 go-intl로 빌드한 실행 파일은 두 플랫폼 모두에서 go-i18n으로 빌드한 실행 파일보다 **약 21% 작았습니다**. 비교 기준으로 사용한 Go 프로그램은 같은 문자열 `Ready`를 직접 출력합니다.
+키 하나를 번역하는 예제에서 go-intl로 빌드한 실행 파일은 두 플랫폼 모두에서 go-i18n으로 빌드한 실행 파일보다 **약 19–20% 작았습니다**. 비교 기준으로 사용한 Go 프로그램은 같은 문자열 `Ready`를 직접 출력합니다.
 
 | 대상 플랫폼 | 번역 라이브러리 없이 빌드 | go-intl | go-i18n | go-intl 사용 시 증가량 |
 | --- | ---: | ---: | ---: | ---: |
-| macOS arm64 | 1.50 MiB | **2.71 MiB** | 3.43 MiB | +1.21 MiB |
-| Linux amd64 | 1.44 MiB | **2.79 MiB** | 3.55 MiB | +1.35 MiB |
+| macOS arm64 | 1.50 MiB | **2.79 MiB** | 3.43 MiB | +1.29 MiB |
+| Linux amd64 | 1.44 MiB | **2.85 MiB** | 3.55 MiB | +1.41 MiB |
 
-Go 링커는 사용하지 않는 날짜와 시간 서식 데이터를 제외합니다. 메시지에 `date` 또는 `time` 자리표시자가 있으면 카탈로그를 생성할 때 `intl.WithDateTime()`을 전달하세요. `Locale.Date`와 `Locale.Time`을 직접 호출할 때는 이 옵션이 필요 없습니다. 언어 이름을 사용자의 언어로 표시할 때만 `github.com/waterkyuu/go-intl/display`를 가져오세요.
+날짜와 시간은 별도 설정 없이 사용할 수 있습니다. 시간대는 기본적으로 각 언어에 맞는 GMT 오프셋으로 표시됩니다. 현지화된 시간대 이름을 표시하려면 `intl.WithTimeZoneNames()`을 전달하세요. 언어 이름이 필요할 때는 `github.com/waterkyuu/go-intl/display`를 가져오세요.
 
 표의 수치는 Go 1.27.1에서 `-trimpath -ldflags='-s -w'`로 빌드한 실행 파일 전체의 크기입니다. 실제 증가량은 애플리케이션에 이미 링크된 라이브러리에 따라 달라집니다. [측정 코드와 재현 방법](./benchmarks/README.md#executable-size)
 
@@ -273,7 +273,7 @@ func Inbox(catalog *intl.Catalog) http.HandlerFunc {
 | 서수 | `{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}` |
 | 오프셋 | `{n, plural, offset:1 =1 {Just you} one {You and one guest} other {You and # guests}}` |
 | 숫자 | `{price, number}`, `{n, number, integer}`, `{share, number, percent}` |
-| 날짜와 시간 | `{when, date, long}`, `{when, time, short}`에 Go의 `time.Time` 전달 ([`intl.WithDateTime()`](README.md#optional-formatting-data)) |
+| 날짜와 시간 | `{when, date, long}`, `{when, time, short}`에 Go의 `time.Time` 전달 |
 | 서식 있는 텍스트 | `Read <strong>{title}</strong>`와 `intl.Values{"title": "Inbox", "strong": func(s string) string { return "**" + s + "**" }}` 사용 |
 | 리터럴 문법 | `'{name}'`은 중괄호를 그대로 출력하고, `''`는 작은따옴표 하나를 출력 |
 
