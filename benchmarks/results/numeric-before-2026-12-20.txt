@@ -1,0 +1,224 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkNumeric/en/decimal         	  779401	       373.4 ns/op	     392 B/op	      10 allocs/op
+BenchmarkNumeric/en/percent         	 1000000	       296.1 ns/op	     368 B/op	       9 allocs/op
+BenchmarkNumeric/en/relative        	  760351	       388.0 ns/op	     376 B/op	       9 allocs/op
+BenchmarkNumeric/en/cardinal        	 4102813	        71.60 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/en/ordinal         	 3693494	        81.15 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/en/pound           	  794035	       391.0 ns/op	     400 B/op	      12 allocs/op
+BenchmarkNumeric/ar-EG/decimal      	  838711	       368.7 ns/op	     432 B/op	      11 allocs/op
+BenchmarkNumeric/ar-EG/percent      	 1000000	       304.2 ns/op	     392 B/op	      10 allocs/op
+BenchmarkNumeric/ar-EG/relative     	  724112	       425.8 ns/op	     392 B/op	      10 allocs/op
+BenchmarkNumeric/ar-EG/cardinal     	 3800050	        79.21 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/ar-EG/ordinal      	 4319187	        69.65 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/ar-EG/pound        	  779709	       394.4 ns/op	     400 B/op	      12 allocs/op
+BenchmarkNumeric/ru/decimal         	  855127	       355.2 ns/op	     392 B/op	      10 allocs/op
+BenchmarkNumeric/ru/percent         	 1000000	       296.2 ns/op	     368 B/op	       9 allocs/op
+BenchmarkNumeric/ru/relative        	  764533	       395.0 ns/op	     384 B/op	       9 allocs/op
+BenchmarkNumeric/ru/cardinal        	 3627360	        83.20 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/ru/ordinal         	 4278369	        69.82 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/ru/pound           	  781995	       397.6 ns/op	     400 B/op	      12 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkTranslate/hot         	24428556	        12.25 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslate/interpolate 	 5726588	        51.84 ns/op	      24 B/op	       2 allocs/op
+BenchmarkTranslate/plural      	 3367704	        91.04 ns/op	      16 B/op	       2 allocs/op
+BenchmarkTranslate/parallel-hot         	21733748	        13.69 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkNumeric/en/decimal         	  888132	       354.6 ns/op	     392 B/op	      10 allocs/op
+BenchmarkNumeric/en/percent         	 1000000	       291.3 ns/op	     368 B/op	       9 allocs/op
+BenchmarkNumeric/en/relative        	  793886	       390.3 ns/op	     376 B/op	       9 allocs/op
+BenchmarkNumeric/en/cardinal        	 4054610	        73.51 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/en/ordinal         	 3709887	        80.78 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/en/pound           	  797341	       388.0 ns/op	     400 B/op	      12 allocs/op
+BenchmarkNumeric/ar-EG/decimal      	  843070	       370.5 ns/op	     432 B/op	      11 allocs/op
+BenchmarkNumeric/ar-EG/percent      	 1000000	       300.4 ns/op	     392 B/op	      10 allocs/op
+BenchmarkNumeric/ar-EG/relative     	  723138	       425.8 ns/op	     392 B/op	      10 allocs/op
+BenchmarkNumeric/ar-EG/cardinal     	 3679893	        80.16 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/ar-EG/ordinal      	 4281450	        70.65 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/ar-EG/pound        	  790548	       395.0 ns/op	     400 B/op	      12 allocs/op
+BenchmarkNumeric/ru/decimal         	  878401	       374.0 ns/op	     392 B/op	      10 allocs/op
+BenchmarkNumeric/ru/percent         	 1000000	       299.4 ns/op	     368 B/op	       9 allocs/op
+BenchmarkNumeric/ru/relative        	  768770	       399.2 ns/op	     384 B/op	       9 allocs/op
+BenchmarkNumeric/ru/cardinal        	 3616126	        83.17 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/ru/ordinal         	 4266481	        70.28 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/ru/pound           	  794823	       399.2 ns/op	     400 B/op	      12 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkTranslate/hot         	21705836	        13.99 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslate/interpolate 	 5763549	        51.51 ns/op	      24 B/op	       2 allocs/op
+BenchmarkTranslate/plural      	 3453613	        88.37 ns/op	      16 B/op	       2 allocs/op
+BenchmarkTranslate/parallel-hot         	23216368	        13.38 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkNumeric/en/decimal         	  922000	       357.0 ns/op	     392 B/op	      10 allocs/op
+BenchmarkNumeric/en/percent         	 1000000	       291.9 ns/op	     368 B/op	       9 allocs/op
+BenchmarkNumeric/en/relative        	  788720	       388.3 ns/op	     376 B/op	       9 allocs/op
+BenchmarkNumeric/en/cardinal        	 4193826	        71.53 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/en/ordinal         	 3651111	        81.06 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/en/pound           	  801817	       391.7 ns/op	     400 B/op	      12 allocs/op
+BenchmarkNumeric/ar-EG/decimal      	  857816	       368.3 ns/op	     432 B/op	      11 allocs/op
+BenchmarkNumeric/ar-EG/percent      	 1000000	       301.2 ns/op	     392 B/op	      10 allocs/op
+BenchmarkNumeric/ar-EG/relative     	  734094	       424.3 ns/op	     392 B/op	      10 allocs/op
+BenchmarkNumeric/ar-EG/cardinal     	 3708147	        81.20 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/ar-EG/ordinal      	 4358899	        68.66 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/ar-EG/pound        	  812062	       389.3 ns/op	     400 B/op	      12 allocs/op
+BenchmarkNumeric/ru/decimal         	  877962	       352.5 ns/op	     392 B/op	      10 allocs/op
+BenchmarkNumeric/ru/percent         	 1000000	       298.6 ns/op	     368 B/op	       9 allocs/op
+BenchmarkNumeric/ru/relative        	  764940	       402.7 ns/op	     384 B/op	       9 allocs/op
+BenchmarkNumeric/ru/cardinal        	 3574814	        83.09 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/ru/ordinal         	 4303699	        69.64 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/ru/pound           	  797271	       395.2 ns/op	     400 B/op	      12 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkTranslate/hot         	24432123	        12.34 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslate/interpolate 	 5747910	        52.06 ns/op	      24 B/op	       2 allocs/op
+BenchmarkTranslate/plural      	 3229064	        93.45 ns/op	      16 B/op	       2 allocs/op
+BenchmarkTranslate/parallel-hot         	24306421	        12.49 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkNumeric/en/decimal         	  909079	       355.3 ns/op	     392 B/op	      10 allocs/op
+BenchmarkNumeric/en/percent         	 1000000	       291.4 ns/op	     368 B/op	       9 allocs/op
+BenchmarkNumeric/en/relative        	  794140	       392.2 ns/op	     376 B/op	       9 allocs/op
+BenchmarkNumeric/en/cardinal        	 4148707	        71.76 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/en/ordinal         	 3705405	        81.04 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/en/pound           	  808970	       390.3 ns/op	     400 B/op	      12 allocs/op
+BenchmarkNumeric/ar-EG/decimal      	  821860	       370.7 ns/op	     432 B/op	      11 allocs/op
+BenchmarkNumeric/ar-EG/percent      	 1000000	       300.6 ns/op	     392 B/op	      10 allocs/op
+BenchmarkNumeric/ar-EG/relative     	  730096	       427.5 ns/op	     392 B/op	      10 allocs/op
+BenchmarkNumeric/ar-EG/cardinal     	 3805970	        79.49 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/ar-EG/ordinal      	 4302151	        69.50 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/ar-EG/pound        	  794473	       391.9 ns/op	     400 B/op	      12 allocs/op
+BenchmarkNumeric/ru/decimal         	  832138	       353.7 ns/op	     392 B/op	      10 allocs/op
+BenchmarkNumeric/ru/percent         	 1000000	       328.1 ns/op	     368 B/op	       9 allocs/op
+BenchmarkNumeric/ru/relative        	  710311	       405.1 ns/op	     384 B/op	       9 allocs/op
+BenchmarkNumeric/ru/cardinal        	 3608226	        83.10 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/ru/ordinal         	 4370252	        69.00 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/ru/pound           	  791634	       397.7 ns/op	     400 B/op	      12 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkTranslate/hot         	19956261	        14.80 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslate/interpolate 	 5675980	        52.47 ns/op	      24 B/op	       2 allocs/op
+BenchmarkTranslate/plural      	 3328167	        90.36 ns/op	      16 B/op	       2 allocs/op
+BenchmarkTranslate/parallel-hot         	22393838	        13.62 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkNumeric/en/decimal         	  885945	       357.2 ns/op	     392 B/op	      10 allocs/op
+BenchmarkNumeric/en/percent         	  995629	       290.5 ns/op	     368 B/op	       9 allocs/op
+BenchmarkNumeric/en/relative        	  773668	       389.7 ns/op	     376 B/op	       9 allocs/op
+BenchmarkNumeric/en/cardinal        	 4127576	        71.46 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/en/ordinal         	 3687146	        80.75 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/en/pound           	  817856	       390.6 ns/op	     400 B/op	      12 allocs/op
+BenchmarkNumeric/ar-EG/decimal      	  859824	       371.1 ns/op	     432 B/op	      11 allocs/op
+BenchmarkNumeric/ar-EG/percent      	  987884	       302.1 ns/op	     392 B/op	      10 allocs/op
+BenchmarkNumeric/ar-EG/relative     	  711370	       422.2 ns/op	     392 B/op	      10 allocs/op
+BenchmarkNumeric/ar-EG/cardinal     	 3824145	        78.61 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/ar-EG/ordinal      	 4326129	        69.66 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/ar-EG/pound        	  774667	       394.2 ns/op	     400 B/op	      12 allocs/op
+BenchmarkNumeric/ru/decimal         	  867573	       355.2 ns/op	     392 B/op	      10 allocs/op
+BenchmarkNumeric/ru/percent         	 1000000	       296.7 ns/op	     368 B/op	       9 allocs/op
+BenchmarkNumeric/ru/relative        	  757998	       402.4 ns/op	     384 B/op	       9 allocs/op
+BenchmarkNumeric/ru/cardinal        	 3574105	        83.75 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/ru/ordinal         	 4280190	        69.95 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/ru/pound           	  800497	       393.6 ns/op	     400 B/op	      12 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkTranslate/hot         	21580467	        13.44 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslate/interpolate 	 5721205	        52.34 ns/op	      24 B/op	       2 allocs/op
+BenchmarkTranslate/plural      	 3258121	        93.37 ns/op	      16 B/op	       2 allocs/op
+BenchmarkTranslate/parallel-hot         	23770456	        12.38 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkNumeric/en/decimal         	  888932	       358.9 ns/op	     392 B/op	      10 allocs/op
+BenchmarkNumeric/en/percent         	 1000000	       292.5 ns/op	     368 B/op	       9 allocs/op
+BenchmarkNumeric/en/relative        	  779887	       390.0 ns/op	     376 B/op	       9 allocs/op
+BenchmarkNumeric/en/cardinal        	 4198735	        71.03 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/en/ordinal         	 3744210	        80.63 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/en/pound           	  807853	       392.8 ns/op	     400 B/op	      12 allocs/op
+BenchmarkNumeric/ar-EG/decimal      	  835149	       371.0 ns/op	     432 B/op	      11 allocs/op
+BenchmarkNumeric/ar-EG/percent      	 1000000	       303.2 ns/op	     392 B/op	      10 allocs/op
+BenchmarkNumeric/ar-EG/relative     	  723675	       426.6 ns/op	     392 B/op	      10 allocs/op
+BenchmarkNumeric/ar-EG/cardinal     	 3778178	        79.44 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/ar-EG/ordinal      	 4352006	        69.19 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/ar-EG/pound        	  767132	       396.2 ns/op	     400 B/op	      12 allocs/op
+BenchmarkNumeric/ru/decimal         	  844218	       359.6 ns/op	     392 B/op	      10 allocs/op
+BenchmarkNumeric/ru/percent         	  967676	       308.7 ns/op	     368 B/op	       9 allocs/op
+BenchmarkNumeric/ru/relative        	  736203	       426.4 ns/op	     384 B/op	       9 allocs/op
+BenchmarkNumeric/ru/cardinal        	 3534324	        84.29 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/ru/ordinal         	 4227954	        71.32 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/ru/pound           	  802629	       396.0 ns/op	     400 B/op	      12 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkTranslate/hot         	23475478	        12.53 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslate/interpolate 	 5828198	        51.44 ns/op	      24 B/op	       2 allocs/op
+BenchmarkTranslate/plural      	 3273895	        91.38 ns/op	      16 B/op	       2 allocs/op
+BenchmarkTranslate/parallel-hot         	23023569	        12.96 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkNumeric/en/decimal         	  887005	       353.9 ns/op	     392 B/op	      10 allocs/op
+BenchmarkNumeric/en/percent         	 1000000	       291.4 ns/op	     368 B/op	       9 allocs/op
+BenchmarkNumeric/en/relative        	  782914	       388.3 ns/op	     376 B/op	       9 allocs/op
+BenchmarkNumeric/en/cardinal        	 4131256	        72.89 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/en/ordinal         	 3711670	        80.43 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/en/pound           	  770110	       394.7 ns/op	     400 B/op	      12 allocs/op
+BenchmarkNumeric/ar-EG/decimal      	  805233	       367.5 ns/op	     432 B/op	      11 allocs/op
+BenchmarkNumeric/ar-EG/percent      	 1000000	       301.4 ns/op	     392 B/op	      10 allocs/op
+BenchmarkNumeric/ar-EG/relative     	  722463	       486.3 ns/op	     392 B/op	      10 allocs/op
+BenchmarkNumeric/ar-EG/cardinal     	 3767719	        80.35 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/ar-EG/ordinal      	 4236741	        70.91 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/ar-EG/pound        	  798304	       401.8 ns/op	     400 B/op	      12 allocs/op
+BenchmarkNumeric/ru/decimal         	  871342	       373.8 ns/op	     392 B/op	      10 allocs/op
+BenchmarkNumeric/ru/percent         	 1000000	       299.0 ns/op	     368 B/op	       9 allocs/op
+BenchmarkNumeric/ru/relative        	  750421	       401.2 ns/op	     384 B/op	       9 allocs/op
+BenchmarkNumeric/ru/cardinal        	 3631418	        83.42 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/ru/ordinal         	 4313685	        68.97 ns/op	      13 B/op	       2 allocs/op
+BenchmarkNumeric/ru/pound           	  780190	       399.5 ns/op	     400 B/op	      12 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkTranslate/hot         	23949385	        12.22 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslate/interpolate 	 5694332	        52.62 ns/op	      24 B/op	       2 allocs/op
+BenchmarkTranslate/plural      	 3358960	        89.82 ns/op	      16 B/op	       2 allocs/op
+BenchmarkTranslate/parallel-hot         	21454622	        13.38 ns/op	       0 B/op	       0 allocs/op
+PASS

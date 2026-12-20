@@ -8,9 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"golang.org/x/text/feature/plural"
-	"golang.org/x/text/language"
-	"golang.org/x/text/number"
+	"github.com/waterkyuu/go-intl/internal/cldrtext"
 )
 
 // render evaluates only the selected alternatives. An error discards partial output.
@@ -26,7 +24,7 @@ func (m *compiledMessage) render(locale *dictionary, values Values) (string, err
 	}
 	r := messageRender{code: m.code, locale: locale, values: values}
 	start, end := 0, len(m.code)
-	var pound any
+	var pound string
 	// A branch occupying the whole result can return its interpolation without an intermediate builder.
 branches:
 	for start < end && r.code[start].end == end {
@@ -49,8 +47,19 @@ branches:
 		}
 		start, end, pound = branch+1, r.code[branch].end, adjusted
 	}
-	if end-start == 1 && r.code[start].kind == opText {
-		return r.code[start].text, nil
+	if end-start == 1 {
+		op := r.code[start]
+		switch op.kind {
+		case opText:
+			return op.text, nil
+		case opTime, opDate:
+			// A single formatted value is already the entire result.
+			value := values[op.text]
+			if value == nil {
+				return "", fmt.Errorf("missing value for %q", op.text)
+			}
+			return r.format(op, value)
+		}
 	}
 	var b strings.Builder
 	if err := r.body(&b, start, end, pound); err != nil {
@@ -118,7 +127,7 @@ type messageRender struct {
 }
 
 // body traverses one contiguous range of instructions.
-func (r *messageRender) body(b *strings.Builder, start, end int, pound any) error {
+func (r *messageRender) body(b *strings.Builder, start, end int, pound string) error {
 	for i := start; i < end; {
 		op := r.code[i]
 		i++
@@ -141,7 +150,7 @@ func (r *messageRender) body(b *strings.Builder, start, end int, pound any) erro
 			}
 			b.WriteString(messageString(value))
 		case opPound:
-			b.WriteString(localizedNumber(r.locale, pound, opNumber))
+			b.WriteString(r.locale.numbers.Text(pound, cldrtext.Decimal))
 		default:
 			value, ok := r.values[op.text]
 			if !ok || value == nil {
@@ -204,16 +213,23 @@ func (r *messageRender) format(op instruction, value any) (string, error) {
 		if !ok {
 			return "", fmt.Errorf("argument %q requires time.Time", op.text)
 		}
-		kind := "date"
 		if op.kind == opTime {
-			kind = "time"
+			return r.locale.dates.Time(t, op.end, r.locale.zones), nil
 		}
-		return formatDateTime(r.locale.dates, t, kind, dateStyles[op.end]), nil
+		return r.locale.dates.Date(t, op.end), nil
 	default:
-		if _, err := numberText(value); err != nil {
+		text, err := numberText(value)
+		if err != nil {
 			return "", fmt.Errorf("argument %q: %w", op.text, err)
 		}
-		return localizedNumber(r.locale, value, op.kind), nil
+		style := cldrtext.Decimal
+		switch op.kind {
+		case opInteger:
+			style = cldrtext.Integer
+		case opPercent:
+			style = cldrtext.Percent
+		}
+		return r.locale.numbers.Text(text, style), nil
 	}
 }
 
@@ -225,57 +241,28 @@ func messageString(value any) string {
 	return fmt.Sprint(value)
 }
 
-// negativeMagnitude holds the exact result of subtracting an offset below math.MinInt64.
-type negativeMagnitude uint64
-
-// localizedNumber delegates grouping, digits, percent signs, and rounding to the locale.
-func localizedNumber(locale *dictionary, value any, kind messageOp) string {
-	if magnitude, ok := value.(negativeMagnitude); ok {
-		// Obtain the locale's minus sign, bidi marks, and digit placement from -1.
-		negative := localizedNumber(locale, -1, kind)
-		positive := localizedNumber(locale, 1, kind)
-		return strings.Replace(negative, positive, localizedNumber(locale, uint64(magnitude), kind), 1)
-	}
-	// Ungrouped ASCII integers below 1000 have identical output in these locales.
-	if kind == opNumber && (locale.tag == language.English || locale.tag == language.AmericanEnglish) {
-		if n, ok := value.(int); ok && n > -1000 && n < 1000 {
-			return strconv.Itoa(n)
-		}
-	}
-	var f number.Formatter
-	switch kind {
-	case opInteger:
-		f = number.Decimal(value, number.MaxFractionDigits(0))
-	case opPercent:
-		f = number.Percent(value)
-	default:
-		f = number.Decimal(value)
-	}
-	return locale.printer.Sprint(f)
-}
-
 // choose gives exact matches precedence over plural categories, then falls back to other.
-func (r *messageRender) choose(start int, op instruction, value any) (int, any, error) {
+func (r *messageRender) choose(start int, op instruction, value any) (int, string, error) {
 	var selector, original string
-	var adjusted any
+	var adjusted string
 	if op.kind == opSelect {
 		selector = messageString(value)
 	} else {
 		n, err := numberText(value)
 		if err != nil {
-			return 0, nil, err
+			return 0, "", err
 		}
 		original = n
-		adjusted = value
+		// Exact zero selectors ignore the sign, while pound and decimal output preserve it.
+		if original == "-0" {
+			original = "0"
+		}
+		adjusted = n
 		if offset := r.code[start]; offset.kind == opOffset {
 			start++
-			n, adjusted = subtractOffset(n, offset.text)
+			adjusted = subtractOffset(n, offset.text)
 		}
-		rules := plural.Cardinal
-		if op.kind == opOrdinal {
-			rules = plural.Ordinal
-		}
-		selector = pluralCategory(r.locale.tag, rules, n)
+		selector = r.locale.rules.Select(adjusted, op.kind == opOrdinal).String()
 	}
 	var choice, fallback int
 	for i := start; i < op.end; i = r.code[i].end {
@@ -332,65 +319,13 @@ func floatText(n float64, bits int) (string, error) {
 	if math.IsNaN(n) || math.IsInf(n, 0) {
 		return "", fmt.Errorf("expected a finite number")
 	}
-	if n == 0 {
-		return "0", nil
-	}
 	return strconv.FormatFloat(n, 'f', -1, bits), nil
 }
 
 // subtractOffset uses exact decimal arithmetic on the uncommon offset path.
-func subtractOffset(n, offset string) (string, any) {
+func subtractOffset(n, offset string) string {
 	value, _ := new(big.Rat).SetString(n)
 	amount, _ := new(big.Rat).SetString(offset)
 	_, frac, _ := strings.Cut(n, ".")
-	adjusted := value.Sub(value, amount).FloatString(len(frac))
-	if i, err := strconv.ParseInt(adjusted, 10, 64); err == nil {
-		return adjusted, i
-	}
-	if i, err := strconv.ParseUint(adjusted, 10, 64); err == nil {
-		return adjusted, i
-	}
-	if magnitude, negative := strings.CutPrefix(adjusted, "-"); negative {
-		if i, err := strconv.ParseUint(magnitude, 10, 64); err == nil {
-			return adjusted, negativeMagnitude(i)
-		}
-	}
-	f, _ := strconv.ParseFloat(adjusted, 64)
-	return adjusted, f
-}
-
-// pluralCategory derives the operands for the selected locale from an exact decimal.
-func pluralCategory(tag language.Tag, rules *plural.Rules, s string) string {
-	integer, fraction, _ := strings.Cut(strings.TrimPrefix(s, "-"), ".")
-	i := pluralOperand(integer)
-	f := pluralOperand(fraction)
-	form := rules.MatchPlural(tag, i, len(fraction), len(fraction), f, f)
-	switch form {
-	case plural.Zero:
-		return "zero"
-	case plural.One:
-		return "one"
-	case plural.Two:
-		return "two"
-	case plural.Few:
-		return "few"
-	case plural.Many:
-		return "many"
-	default:
-		return "other"
-	}
-}
-
-// pluralOperand preserves the last seven digits and keeps large values away from exact rules.
-func pluralOperand(s string) int {
-	s = strings.TrimLeft(s, "0")
-	var n int
-	if len(s) > 7 {
-		n = 1
-		s = s[len(s)-7:]
-	}
-	for i := range len(s) {
-		n = 10*n + int(s[i]-'0')
-	}
-	return n
+	return value.Sub(value, amount).FloatString(len(frac))
 }

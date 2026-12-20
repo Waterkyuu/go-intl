@@ -1,0 +1,231 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkCurrency/en/USD         	 1403614	       209.7 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/zh/CNY         	 1420921	       211.2 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/de/EUR         	 1545792	       197.3 ns/op	      24 B/op	       1 allocs/op
+BenchmarkCurrency/hi/INR         	 1358320	       219.9 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/ar-EG/USD      	 1238695	       242.2 ns/op	      53 B/op	       2 allocs/op
+BenchmarkCurrency/ja/JPY         	 1526868	       198.5 ns/op	       8 B/op	       1 allocs/op
+BenchmarkCurrency/en/KWD         	 1459027	       202.2 ns/op	      16 B/op	       1 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkNumeric/en/decimal         	 3987019	        73.41 ns/op	      16 B/op	       1 allocs/op
+BenchmarkNumeric/en/percent         	 5814948	        53.50 ns/op	       3 B/op	       1 allocs/op
+BenchmarkNumeric/en/pound           	 2179225	       135.8 ns/op	      48 B/op	       5 allocs/op
+BenchmarkNumeric/ar-EG/decimal      	 3796184	        81.66 ns/op	      32 B/op	       1 allocs/op
+BenchmarkNumeric/ar-EG/percent      	 5437930	        55.00 ns/op	       8 B/op	       1 allocs/op
+BenchmarkNumeric/ar-EG/pound        	 1959135	       151.5 ns/op	      77 B/op	       5 allocs/op
+BenchmarkNumeric/ru/decimal         	 4179268	        72.66 ns/op	      16 B/op	       1 allocs/op
+BenchmarkNumeric/ru/percent         	 5872334	        56.26 ns/op	       5 B/op	       1 allocs/op
+BenchmarkNumeric/ru/pound           	 2119020	       143.2 ns/op	      48 B/op	       5 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkTranslate/hot         	22366011	        13.05 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslate/plural      	 3847024	        83.94 ns/op	      16 B/op	       2 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkCurrency/en/USD         	 1476786	       200.5 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/zh/CNY         	 1504408	       199.5 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/de/EUR         	 1599588	       188.2 ns/op	      24 B/op	       1 allocs/op
+BenchmarkCurrency/hi/INR         	 1427769	       211.2 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/ar-EG/USD      	 1322870	       229.6 ns/op	      53 B/op	       2 allocs/op
+BenchmarkCurrency/ja/JPY         	 1583443	       189.9 ns/op	       8 B/op	       1 allocs/op
+BenchmarkCurrency/en/KWD         	 1584526	       189.7 ns/op	      16 B/op	       1 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkNumeric/en/decimal         	 4153686	        72.00 ns/op	      16 B/op	       1 allocs/op
+BenchmarkNumeric/en/percent         	 5806797	        51.14 ns/op	       3 B/op	       1 allocs/op
+BenchmarkNumeric/en/pound           	 2144083	       138.6 ns/op	      48 B/op	       5 allocs/op
+BenchmarkNumeric/ar-EG/decimal      	 3879267	        78.71 ns/op	      32 B/op	       1 allocs/op
+BenchmarkNumeric/ar-EG/percent      	 5186788	        65.73 ns/op	       8 B/op	       1 allocs/op
+BenchmarkNumeric/ar-EG/pound        	 2096307	       144.0 ns/op	      77 B/op	       5 allocs/op
+BenchmarkNumeric/ru/decimal         	 4264942	        71.59 ns/op	      16 B/op	       1 allocs/op
+BenchmarkNumeric/ru/percent         	 5811531	        52.28 ns/op	       5 B/op	       1 allocs/op
+BenchmarkNumeric/ru/pound           	 2225319	       137.2 ns/op	      48 B/op	       5 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkTranslate/hot         	23848878	        12.57 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslate/plural      	 3713479	        86.04 ns/op	      16 B/op	       2 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkCurrency/en/USD         	 1591586	       188.0 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/zh/CNY         	 1491126	       202.6 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/de/EUR         	 1535601	       192.7 ns/op	      24 B/op	       1 allocs/op
+BenchmarkCurrency/hi/INR         	 1339896	       226.0 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/ar-EG/USD      	 1301358	       229.7 ns/op	      53 B/op	       2 allocs/op
+BenchmarkCurrency/ja/JPY         	 1608880	       187.6 ns/op	       8 B/op	       1 allocs/op
+BenchmarkCurrency/en/KWD         	 1623996	       191.0 ns/op	      16 B/op	       1 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkNumeric/en/decimal         	 4145418	        72.25 ns/op	      16 B/op	       1 allocs/op
+BenchmarkNumeric/en/percent         	 5862670	        66.66 ns/op	       3 B/op	       1 allocs/op
+BenchmarkNumeric/en/pound           	 2191142	       139.3 ns/op	      48 B/op	       5 allocs/op
+BenchmarkNumeric/ar-EG/decimal      	 3519148	        82.32 ns/op	      32 B/op	       1 allocs/op
+BenchmarkNumeric/ar-EG/percent      	 5291436	        55.18 ns/op	       8 B/op	       1 allocs/op
+BenchmarkNumeric/ar-EG/pound        	 2110539	       144.0 ns/op	      77 B/op	       5 allocs/op
+BenchmarkNumeric/ru/decimal         	 4193040	        72.53 ns/op	      16 B/op	       1 allocs/op
+BenchmarkNumeric/ru/percent         	 5789548	        52.13 ns/op	       5 B/op	       1 allocs/op
+BenchmarkNumeric/ru/pound           	 2116969	       140.8 ns/op	      48 B/op	       5 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkTranslate/hot         	19479780	        15.78 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslate/plural      	 2679254	        94.86 ns/op	      16 B/op	       2 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkCurrency/en/USD         	 1625610	       185.1 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/zh/CNY         	 1527746	       195.6 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/de/EUR         	 1619236	       184.5 ns/op	      24 B/op	       1 allocs/op
+BenchmarkCurrency/hi/INR         	 1410782	       211.5 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/ar-EG/USD      	 1297826	       227.8 ns/op	      53 B/op	       2 allocs/op
+BenchmarkCurrency/ja/JPY         	 1624762	       187.0 ns/op	       8 B/op	       1 allocs/op
+BenchmarkCurrency/en/KWD         	 1602544	       185.8 ns/op	      16 B/op	       1 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkNumeric/en/decimal         	 4322377	        70.26 ns/op	      16 B/op	       1 allocs/op
+BenchmarkNumeric/en/percent         	 6194836	        49.37 ns/op	       3 B/op	       1 allocs/op
+BenchmarkNumeric/en/pound           	 2241258	       133.3 ns/op	      48 B/op	       5 allocs/op
+BenchmarkNumeric/ar-EG/decimal      	 3671338	        83.61 ns/op	      32 B/op	       1 allocs/op
+BenchmarkNumeric/ar-EG/percent      	 5510928	        57.93 ns/op	       8 B/op	       1 allocs/op
+BenchmarkNumeric/ar-EG/pound        	 2147630	       145.2 ns/op	      77 B/op	       5 allocs/op
+BenchmarkNumeric/ru/decimal         	 4158397	        72.49 ns/op	      16 B/op	       1 allocs/op
+BenchmarkNumeric/ru/percent         	 5588239	        54.91 ns/op	       5 B/op	       1 allocs/op
+BenchmarkNumeric/ru/pound           	 2248172	       133.7 ns/op	      48 B/op	       5 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkTranslate/hot         	23475326	        12.49 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslate/plural      	 3888746	        81.23 ns/op	      16 B/op	       2 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkCurrency/en/USD         	 1618207	       184.9 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/zh/CNY         	 1532416	       195.4 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/de/EUR         	 1660602	       185.6 ns/op	      24 B/op	       1 allocs/op
+BenchmarkCurrency/hi/INR         	 1335189	       223.9 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/ar-EG/USD      	 1388907	       215.5 ns/op	      53 B/op	       2 allocs/op
+BenchmarkCurrency/ja/JPY         	 1603029	       187.1 ns/op	       8 B/op	       1 allocs/op
+BenchmarkCurrency/en/KWD         	 1641568	       188.4 ns/op	      16 B/op	       1 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkNumeric/en/decimal         	 4413946	        69.15 ns/op	      16 B/op	       1 allocs/op
+BenchmarkNumeric/en/percent         	 6058489	        49.25 ns/op	       3 B/op	       1 allocs/op
+BenchmarkNumeric/en/pound           	 2271267	       130.6 ns/op	      48 B/op	       5 allocs/op
+BenchmarkNumeric/ar-EG/decimal      	 3791155	        79.07 ns/op	      32 B/op	       1 allocs/op
+BenchmarkNumeric/ar-EG/percent      	 5642889	        52.95 ns/op	       8 B/op	       1 allocs/op
+BenchmarkNumeric/ar-EG/pound        	 2197168	       137.7 ns/op	      77 B/op	       5 allocs/op
+BenchmarkNumeric/ru/decimal         	 3903730	        71.68 ns/op	      16 B/op	       1 allocs/op
+BenchmarkNumeric/ru/percent         	 5763531	        51.28 ns/op	       5 B/op	       1 allocs/op
+BenchmarkNumeric/ru/pound           	 2274973	       131.6 ns/op	      48 B/op	       5 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkTranslate/hot         	23245677	        12.86 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslate/plural      	 3786891	        82.65 ns/op	      16 B/op	       2 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkCurrency/en/USD         	 1612696	       185.7 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/zh/CNY         	 1498885	       197.7 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/de/EUR         	 1646794	       182.1 ns/op	      24 B/op	       1 allocs/op
+BenchmarkCurrency/hi/INR         	 1437558	       211.1 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/ar-EG/USD      	 1390987	       215.0 ns/op	      53 B/op	       2 allocs/op
+BenchmarkCurrency/ja/JPY         	 1622456	       184.8 ns/op	       8 B/op	       1 allocs/op
+BenchmarkCurrency/en/KWD         	 1648093	       184.6 ns/op	      16 B/op	       1 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkNumeric/en/decimal         	 4378153	        71.15 ns/op	      16 B/op	       1 allocs/op
+BenchmarkNumeric/en/percent         	 5590959	        50.48 ns/op	       3 B/op	       1 allocs/op
+BenchmarkNumeric/en/pound           	 2271490	       132.9 ns/op	      48 B/op	       5 allocs/op
+BenchmarkNumeric/ar-EG/decimal      	 3841530	        81.73 ns/op	      32 B/op	       1 allocs/op
+BenchmarkNumeric/ar-EG/percent      	 5056612	        59.17 ns/op	       8 B/op	       1 allocs/op
+BenchmarkNumeric/ar-EG/pound        	 2121399	       141.6 ns/op	      77 B/op	       5 allocs/op
+BenchmarkNumeric/ru/decimal         	 4256847	        70.77 ns/op	      16 B/op	       1 allocs/op
+BenchmarkNumeric/ru/percent         	 5859932	        52.56 ns/op	       5 B/op	       1 allocs/op
+BenchmarkNumeric/ru/pound           	 2263159	       132.2 ns/op	      48 B/op	       5 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkTranslate/hot         	21097910	        13.67 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslate/plural      	 3848976	        83.29 ns/op	      16 B/op	       2 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkCurrency/en/USD         	 1564770	       190.6 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/zh/CNY         	 1530306	       196.4 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/de/EUR         	 1631280	       184.8 ns/op	      24 B/op	       1 allocs/op
+BenchmarkCurrency/hi/INR         	 1437175	       208.7 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/ar-EG/USD      	 1296519	       232.0 ns/op	      53 B/op	       2 allocs/op
+BenchmarkCurrency/ja/JPY         	 1617158	       184.6 ns/op	       8 B/op	       1 allocs/op
+BenchmarkCurrency/en/KWD         	 1632418	       184.9 ns/op	      16 B/op	       1 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkNumeric/en/decimal         	 4315674	        72.44 ns/op	      16 B/op	       1 allocs/op
+BenchmarkNumeric/en/percent         	 5815202	        51.80 ns/op	       3 B/op	       1 allocs/op
+BenchmarkNumeric/en/pound           	 2272963	       131.9 ns/op	      48 B/op	       5 allocs/op
+BenchmarkNumeric/ar-EG/decimal      	 3784581	        79.66 ns/op	      32 B/op	       1 allocs/op
+BenchmarkNumeric/ar-EG/percent      	 5438032	        54.95 ns/op	       8 B/op	       1 allocs/op
+BenchmarkNumeric/ar-EG/pound        	 2160565	       138.1 ns/op	      77 B/op	       5 allocs/op
+BenchmarkNumeric/ru/decimal         	 4309070	        70.76 ns/op	      16 B/op	       1 allocs/op
+BenchmarkNumeric/ru/percent         	 5968332	        51.62 ns/op	       5 B/op	       1 allocs/op
+BenchmarkNumeric/ru/pound           	 2256466	       132.1 ns/op	      48 B/op	       5 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkTranslate/hot         	23423470	        12.66 ns/op	       0 B/op	       0 allocs/op
+BenchmarkTranslate/plural      	 3714210	        83.33 ns/op	      16 B/op	       2 allocs/op
+PASS

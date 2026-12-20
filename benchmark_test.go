@@ -181,7 +181,7 @@ func BenchmarkCatalogInterpolation1024(b *testing.B) {
 
 // BenchmarkLocalizedPlural exercises localized digits and grouping across the formatting path.
 func BenchmarkLocalizedPlural(b *testing.B) {
-	for locale, want := range map[string]string{"en": "12,345", "fr": "12\u00a0345", "ar": "١٢٬٣٤٥"} {
+	for locale, want := range map[string]string{"en": "12,345", "fr": "12\u202f345", "ar": "12,345", "ar-EG": "١٢٬٣٤٥"} {
 		b.Run(locale, func(b *testing.B) {
 			source := Define(locale, map[string]string{"items": "{count, plural, other {#}}"})
 			catalog, err := New(locale, []Source{source})
@@ -441,8 +441,9 @@ func messageSyntaxCases() []messageSyntaxCase {
 		percent string
 	}{
 		{locale: "en", grouped: "12,345", decimal: "1,234.5", percent: "25%"},
-		{locale: "fr", grouped: "12\u00a0345", decimal: "1\u00a0234,5", percent: "25\u00a0%"},
-		{locale: "ar", grouped: "١٢٬٣٤٥", decimal: "١٬٢٣٤٫٥", percent: "٢٥٪\u061c"},
+		{locale: "fr", grouped: "12\u202f345", decimal: "1\u202f234,5", percent: "25\u00a0%"},
+		{locale: "ar", grouped: "12,345", decimal: "1,234.5", percent: "25\u200e%\u200e"},
+		{locale: "ar-EG", grouped: "١٢٬٣٤٥", decimal: "١٬٢٣٤٫٥", percent: "٢٥٪\u061c"},
 	} {
 		for _, numeric := range []struct {
 			// name identifies the numeric syntax and input shape.
@@ -455,7 +456,7 @@ func messageSyntaxCases() []messageSyntaxCase {
 			want string
 		}{
 			{name: "number/small-int", pattern: "{n, number}", value: 7,
-				want: map[string]string{"en": "7", "fr": "7", "ar": "٧"}[localized.locale]},
+				want: map[string]string{"en": "7", "fr": "7", "ar": "7", "ar-EG": "٧"}[localized.locale]},
 			{name: "number/grouped", pattern: "{n, number}", value: 12345, want: localized.grouped},
 			{name: "number/decimal", pattern: "{n, number}", value: 1234.5, want: localized.decimal},
 			{name: "number/percent", pattern: "{n, number, percent}", value: 0.25, want: localized.percent},
@@ -491,11 +492,11 @@ func messageSyntaxCases() []messageSyntaxCase {
 		{kind: "date", style: "medium", want: "May 4, 2026"},
 		{kind: "date", style: "long", want: "May 4, 2026"},
 		{kind: "date", style: "full", want: "Monday, May 4, 2026"},
-		{kind: "time", want: "6:15:09\u202fpm"},
-		{kind: "time", style: "short", want: "6:15\u202fpm"},
-		{kind: "time", style: "medium", want: "6:15:09\u202fpm"},
-		{kind: "time", style: "long", want: "6:15:09\u202fpm BENCH"},
-		{kind: "time", style: "full", want: "6:15:09\u202fpm BENCH"},
+		{kind: "time", want: "6:15:09\u202fPM"},
+		{kind: "time", style: "short", want: "6:15\u202fPM"},
+		{kind: "time", style: "medium", want: "6:15:09\u202fPM"},
+		{kind: "time", style: "long", want: "6:15:09\u202fPM BENCH"},
+		{kind: "time", style: "full", want: "6:15:09\u202fPM BENCH"},
 	} {
 		style, suffix := calendar.style, ""
 		if style == "" {
@@ -514,7 +515,8 @@ func messageSyntaxCases() []messageSyntaxCase {
 // translator constructs a catalog and validates output before benchmark timing begins.
 func (tc messageSyntaxCase) translator(t testing.TB) Translator {
 	t.Helper()
-	catalog, err := New(tc.locale, []Source{Define(tc.locale, map[string]string{"message": tc.pattern})})
+	source := Define(tc.locale, map[string]string{"message": tc.pattern})
+	catalog, err := New(tc.locale, []Source{source}, WithTimeZoneNames())
 	if err != nil {
 		t.Fatal(err)
 	}

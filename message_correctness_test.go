@@ -83,9 +83,9 @@ type translationTestCatalog struct {
 }
 
 // translationTestCatalogs builds the runtime, Go AOT and binary AOT variants of the same messages.
-func translationTestCatalogs(t testing.TB, catalog *Catalog) []translationTestCatalog {
+func translationTestCatalogs(t testing.TB, catalog *Catalog, options ...Option) []translationTestCatalog {
 	t.Helper()
-	compiled, err := NewCompiled(catalog.compiledData())
+	compiled, err := NewCompiled(catalog.compiledData(), options...)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -93,7 +93,7 @@ func translationTestCatalogs(t testing.TB, catalog *Catalog) []translationTestCa
 	if err := catalog.WriteCompiled(&data); err != nil {
 		t.Fatal(err)
 	}
-	binary, err := LoadCompiled(data.Bytes())
+	binary, err := LoadCompiled(data.Bytes(), options...)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -141,14 +141,16 @@ func mockNumbers() []mockNumber {
 }
 
 // mockDecimal formats the fixture's exact ASCII decimal using independent, fixed locale conventions.
-// It deliberately does not call localizedNumber, numberText, x/text or any production formatter.
+// It deliberately does not call numberText or any production formatter.
 func mockDecimal(raw, locale string) string {
 	group, decimal, minus := ",", ".", "-"
 	switch locale {
-	case "fr", "ru":
+	case "fr":
+		group, decimal = "\u202f", ","
+	case "ru":
 		group, decimal = "\u00a0", ","
 	case "ar":
-		group, decimal, minus = "٬", "٫", "\u061c-"
+		minus = "\u200e-"
 	}
 	negative := strings.HasPrefix(raw, "-")
 	integer, fraction, _ := strings.Cut(strings.TrimPrefix(raw, "-"), ".")
@@ -160,17 +162,11 @@ func mockDecimal(raw, locale string) string {
 		if i > 0 && (len(integer)-i)%3 == 0 {
 			out.WriteString(group)
 		}
-		if locale == "ar" {
-			digit = '٠' + digit - '0'
-		}
 		out.WriteRune(digit)
 	}
 	if fraction != "" {
 		out.WriteString(decimal)
 		for _, digit := range fraction {
-			if locale == "ar" {
-				digit = '٠' + digit - '0'
-			}
 			out.WriteRune(digit)
 		}
 	}
@@ -353,7 +349,7 @@ func mockTranslations() []mockTranslation {
 					case "fr", "ru":
 						percent = "25\u00a0%"
 					case "ar":
-						percent = "٢٥٪\u061c"
+						percent = "25\u200e%\u200e"
 					}
 					r.Pattern, r.Expected, r.ExpectedTrace = "{name}: {ratio, number, percent}", name+": "+percent, oneName
 				case "date-fallback":
@@ -361,7 +357,7 @@ func mockTranslations() []mockTranslation {
 					r.Pattern, r.Expected, r.ExpectedTrace = "When {when, date, long}: {name}", "When May 4, 2026: "+name, oneName
 				case "time-fallback":
 					r.SourceLocale = "en"
-					r.Pattern, r.Expected, r.ExpectedTrace = "At {when, time, short}: {name}", "At 6:15\u202fpm: "+name, oneName
+					r.Pattern, r.Expected, r.ExpectedTrace = "At {when, time, short}: {name}", "At 6:15\u202fPM: "+name, oneName
 				case "empty-argument":
 					r.Pattern, r.Expected = "{s, select, yes {{empty}{name}{empty}} other {{missing}}}", name
 					r.ExpectedTrace = oneName
@@ -509,7 +505,7 @@ func TestTranslationMock2000(t *testing.T) {
 		reference := mockObserve(row, "interpreter", func(values Values) (string, error) {
 			var out strings.Builder
 			renderer := messageRender{code: parser.code, locale: dictionary, values: values}
-			if err := renderer.body(&out, 0, len(parser.code), nil); err != nil {
+			if err := renderer.body(&out, 0, len(parser.code), ""); err != nil {
 				return "", fmt.Errorf("format %s %q: %w", dictionary.tag, row.record.ID, err)
 			}
 			return out.String(), nil

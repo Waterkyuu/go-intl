@@ -10,6 +10,7 @@ import (
 	"io"
 	"net/http"
 	"path"
+	"strings"
 	"time"
 )
 
@@ -18,6 +19,7 @@ const version = "48.2.0"
 
 // digests pins the exact upstream archives used to generate the tables.
 var digests = map[string]string{
+	"cldr-common":       "d2844f9dbf6124d11a7b047f5381a467902d82a673be3d658f4c0791ffa0b83b",
 	"cldr-core":         "5310e0c7a06c1feb83dc8e54c8584bbe0b9c2ea8320172a18d541986b124585d",
 	"cldr-dates-full":   "0256f1cefeca14f7d515be4872dda48fcdd7e75381430f25aafd0143eae5b430",
 	"cldr-misc-full":    "c6ba8384d7ea8701cf86935db0461379231ddd970cc41c249f4a33b9857ded3c",
@@ -27,6 +29,10 @@ var digests = map[string]string{
 // download verifies the checksum before any archive content is decoded.
 func download(pkg string) ([]byte, error) {
 	url := fmt.Sprintf("https://registry.npmjs.org/%s/-/%s-%s.tgz", pkg, pkg, version)
+	if pkg == "cldr-common" {
+		release := strings.TrimSuffix(version, ".0")
+		url = fmt.Sprintf("https://unicode.org/Public/cldr/%s/cldr-common-%s.zip", release, release)
+	}
 	client := http.Client{Timeout: 60 * time.Second}
 	resp, err := client.Get(url)
 	if err != nil {

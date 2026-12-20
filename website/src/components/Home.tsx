@@ -24,12 +24,14 @@ export default function Home({
             Latest release <span aria-hidden="true">↗</span>
           </a>
           <h1 id="hero-title" className="hero-title text-balance">
-            The ultimate answer to{" "}
-            <span className="block text-primary">Go internationalization.</span>
+            Go internationalization.{" "}
+            <span className="block text-primary">
+              Simple. Fast. Lightweight.
+            </span>
           </h1>
           <p className="max-w-[580px] text-lg leading-[1.4] text-balance text-secondary sm:text-[21px]">
-            One translation catalog for your terminal, desktop, and server
-            applications.
+            Share one translation catalog across your CLI, desktop app, and
+            server.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 pt-2">
             <a href={sitePath("guides/get-started/")} className="button">
@@ -50,15 +52,16 @@ export default function Home({
         <div className="frame py-16 md:py-20">
           <h2
             id="bench-title"
-            className="text-[40px] leading-[1.1] font-semibold tracking-tight"
+            className="text-[32px] leading-[1.1] font-semibold tracking-tight md:text-[40px]"
           >
-            Translation benchmarks
+            <span className="text-[#85c4ff]">Faster</span> lookups.
           </h2>
           <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-muted">
-            Median time (ns/op), allocated bytes (B/op), and allocation count
-            (allocs/op) per English translation. Speedup and memory ratio
-            compare go-i18n to go-intl by time and allocated bytes,
-            respectively.
+            Repeated lookups of one static key took{" "}
+            <strong className="text-white">13.87 ns</strong> with go-intl and
+            112.10 ns with go-i18n, an{" "}
+            <strong className="text-white">8.08× speedup</strong>. Both made
+            zero allocations. Compare all 13 cases below.
           </p>
           <BenchmarkResults />
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4">

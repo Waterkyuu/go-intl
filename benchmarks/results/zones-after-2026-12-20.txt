@@ -1,0 +1,161 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl/internal/cldrtext
+cpu: Apple M3 Pro
+BenchmarkZoneClock/standard         	 2703282	       115.8 ns/op	      48 B/op	       1 allocs/op
+BenchmarkZoneClock/daylight         	 2833778	       104.3 ns/op	      64 B/op	       1 allocs/op
+BenchmarkZoneClock/short            	 2916838	       110.5 ns/op	      24 B/op	       1 allocs/op
+BenchmarkZoneClock/GMT              	 2600751	       113.6 ns/op	      16 B/op	       1 allocs/op
+BenchmarkZoneClock/custom           	 3387069	        85.57 ns/op	      24 B/op	       1 allocs/op
+BenchmarkZoneClock/UTC              	 4571797	        70.69 ns/op	      16 B/op	       1 allocs/op
+BenchmarkZoneClock/spread           	 2320083	       134.1 ns/op	      46 B/op	       1 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkParallelTime/hot           	 1944039	       151.6 ns/op	      56 B/op	       2 allocs/op
+BenchmarkParallelTime/hot-4         	 7066256	        38.80 ns/op	      56 B/op	       2 allocs/op
+BenchmarkParallelTime/hot-8         	 8259655	        37.07 ns/op	      56 B/op	       2 allocs/op
+BenchmarkParallelTime/spread        	 1917859	       174.8 ns/op	      89 B/op	       2 allocs/op
+BenchmarkParallelTime/spread-4      	 5395776	        54.59 ns/op	      89 B/op	       2 allocs/op
+BenchmarkParallelTime/spread-8      	 6515547	        48.54 ns/op	      89 B/op	       2 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl/internal/cldrtext
+cpu: Apple M3 Pro
+BenchmarkZoneClock/standard         	 2857050	       103.7 ns/op	      48 B/op	       1 allocs/op
+BenchmarkZoneClock/daylight         	 3066729	       111.6 ns/op	      64 B/op	       1 allocs/op
+BenchmarkZoneClock/short            	 1310841	       214.4 ns/op	      24 B/op	       1 allocs/op
+BenchmarkZoneClock/GMT              	 2725118	       109.3 ns/op	      16 B/op	       1 allocs/op
+BenchmarkZoneClock/custom           	 3622232	        84.71 ns/op	      24 B/op	       1 allocs/op
+BenchmarkZoneClock/UTC              	 4289193	        71.63 ns/op	      16 B/op	       1 allocs/op
+BenchmarkZoneClock/spread           	 2244202	       133.3 ns/op	      46 B/op	       1 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkParallelTime/hot           	 2088229	       144.7 ns/op	      56 B/op	       2 allocs/op
+BenchmarkParallelTime/hot-4         	 5780611	        53.60 ns/op	      56 B/op	       2 allocs/op
+BenchmarkParallelTime/hot-8         	 6675411	        46.37 ns/op	      56 B/op	       2 allocs/op
+BenchmarkParallelTime/spread        	 1840407	       171.5 ns/op	      89 B/op	       2 allocs/op
+BenchmarkParallelTime/spread-4      	 4414011	        68.66 ns/op	      89 B/op	       2 allocs/op
+BenchmarkParallelTime/spread-8      	 5411937	        56.59 ns/op	      89 B/op	       2 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl/internal/cldrtext
+cpu: Apple M3 Pro
+BenchmarkZoneClock/standard         	 2154488	       120.3 ns/op	      48 B/op	       1 allocs/op
+BenchmarkZoneClock/daylight         	 3025785	        96.03 ns/op	      64 B/op	       1 allocs/op
+BenchmarkZoneClock/short            	 3022900	       101.6 ns/op	      24 B/op	       1 allocs/op
+BenchmarkZoneClock/GMT              	 2777368	       130.4 ns/op	      16 B/op	       1 allocs/op
+BenchmarkZoneClock/custom           	 3737977	        90.81 ns/op	      24 B/op	       1 allocs/op
+BenchmarkZoneClock/UTC              	 4224721	        76.37 ns/op	      16 B/op	       1 allocs/op
+BenchmarkZoneClock/spread           	 2243365	       133.0 ns/op	      46 B/op	       1 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkParallelTime/hot           	 1919671	       175.5 ns/op	      56 B/op	       2 allocs/op
+BenchmarkParallelTime/hot-4         	 5109784	        59.76 ns/op	      56 B/op	       2 allocs/op
+BenchmarkParallelTime/hot-8         	 5388645	        56.02 ns/op	      56 B/op	       2 allocs/op
+BenchmarkParallelTime/spread        	 1421781	       212.3 ns/op	      89 B/op	       2 allocs/op
+BenchmarkParallelTime/spread-4      	 4060269	        75.39 ns/op	      89 B/op	       2 allocs/op
+BenchmarkParallelTime/spread-8      	 4235077	        68.32 ns/op	      89 B/op	       2 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl/internal/cldrtext
+cpu: Apple M3 Pro
+BenchmarkZoneClock/standard         	 2516296	       117.5 ns/op	      48 B/op	       1 allocs/op
+BenchmarkZoneClock/daylight         	 2720505	       112.8 ns/op	      64 B/op	       1 allocs/op
+BenchmarkZoneClock/short            	 2584369	       121.2 ns/op	      24 B/op	       1 allocs/op
+BenchmarkZoneClock/GMT              	 2642274	       114.9 ns/op	      16 B/op	       1 allocs/op
+BenchmarkZoneClock/custom           	 3489218	        86.43 ns/op	      24 B/op	       1 allocs/op
+BenchmarkZoneClock/UTC              	 4261988	        70.32 ns/op	      16 B/op	       1 allocs/op
+BenchmarkZoneClock/spread           	 2224948	       134.5 ns/op	      46 B/op	       1 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkParallelTime/hot           	 2040196	       146.7 ns/op	      56 B/op	       2 allocs/op
+BenchmarkParallelTime/hot-4         	 4749847	        57.64 ns/op	      56 B/op	       2 allocs/op
+BenchmarkParallelTime/hot-8         	 6729349	        43.60 ns/op	      56 B/op	       2 allocs/op
+BenchmarkParallelTime/spread        	 1711818	       173.1 ns/op	      88 B/op	       2 allocs/op
+BenchmarkParallelTime/spread-4      	 5530407	        52.50 ns/op	      89 B/op	       2 allocs/op
+BenchmarkParallelTime/spread-8      	 5641558	        50.56 ns/op	      89 B/op	       2 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl/internal/cldrtext
+cpu: Apple M3 Pro
+BenchmarkZoneClock/standard         	 3061057	        97.82 ns/op	      48 B/op	       1 allocs/op
+BenchmarkZoneClock/daylight         	 3236440	       100.4 ns/op	      64 B/op	       1 allocs/op
+BenchmarkZoneClock/short            	 3008052	       101.3 ns/op	      24 B/op	       1 allocs/op
+BenchmarkZoneClock/GMT              	 2893388	       103.7 ns/op	      16 B/op	       1 allocs/op
+BenchmarkZoneClock/custom           	 3788034	        77.39 ns/op	      24 B/op	       1 allocs/op
+BenchmarkZoneClock/UTC              	 4575884	        64.80 ns/op	      16 B/op	       1 allocs/op
+BenchmarkZoneClock/spread           	 2218488	       134.4 ns/op	      46 B/op	       1 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkParallelTime/hot           	 2110406	       145.0 ns/op	      56 B/op	       2 allocs/op
+BenchmarkParallelTime/hot-4         	 7703863	        36.88 ns/op	      56 B/op	       2 allocs/op
+BenchmarkParallelTime/hot-8         	 9236132	        35.11 ns/op	      56 B/op	       2 allocs/op
+BenchmarkParallelTime/spread        	 1926826	       169.8 ns/op	      88 B/op	       2 allocs/op
+BenchmarkParallelTime/spread-4      	 6930120	        47.64 ns/op	      89 B/op	       2 allocs/op
+BenchmarkParallelTime/spread-8      	 6006817	        46.74 ns/op	      89 B/op	       2 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl/internal/cldrtext
+cpu: Apple M3 Pro
+BenchmarkZoneClock/standard         	 2172896	       155.9 ns/op	      48 B/op	       1 allocs/op
+BenchmarkZoneClock/daylight         	 2911701	       100.2 ns/op	      64 B/op	       1 allocs/op
+BenchmarkZoneClock/short            	 3063586	        98.76 ns/op	      24 B/op	       1 allocs/op
+BenchmarkZoneClock/GMT              	 2847624	       105.2 ns/op	      16 B/op	       1 allocs/op
+BenchmarkZoneClock/custom           	 3775802	        78.77 ns/op	      24 B/op	       1 allocs/op
+BenchmarkZoneClock/UTC              	 4393080	        68.21 ns/op	      16 B/op	       1 allocs/op
+BenchmarkZoneClock/spread           	 2344861	       127.9 ns/op	      46 B/op	       1 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkParallelTime/hot           	 2116810	       145.5 ns/op	      56 B/op	       2 allocs/op
+BenchmarkParallelTime/hot-4         	 7868396	        37.83 ns/op	      56 B/op	       2 allocs/op
+BenchmarkParallelTime/hot-8         	 9090541	        33.92 ns/op	      56 B/op	       2 allocs/op
+BenchmarkParallelTime/spread        	 1910660	       158.4 ns/op	      89 B/op	       2 allocs/op
+BenchmarkParallelTime/spread-4      	 6182310	        44.76 ns/op	      89 B/op	       2 allocs/op
+BenchmarkParallelTime/spread-8      	 6663075	        46.39 ns/op	      89 B/op	       2 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl/internal/cldrtext
+cpu: Apple M3 Pro
+BenchmarkZoneClock/standard         	 3174699	        98.29 ns/op	      48 B/op	       1 allocs/op
+BenchmarkZoneClock/daylight         	 3264534	        89.19 ns/op	      64 B/op	       1 allocs/op
+BenchmarkZoneClock/short            	 3139189	        97.09 ns/op	      24 B/op	       1 allocs/op
+BenchmarkZoneClock/GMT              	 2821857	       102.4 ns/op	      16 B/op	       1 allocs/op
+BenchmarkZoneClock/custom           	 3810664	        77.24 ns/op	      24 B/op	       1 allocs/op
+BenchmarkZoneClock/UTC              	 4766067	        64.95 ns/op	      16 B/op	       1 allocs/op
+BenchmarkZoneClock/spread           	 2424000	       123.4 ns/op	      46 B/op	       1 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkParallelTime/hot           	 2288708	       130.2 ns/op	      56 B/op	       2 allocs/op
+BenchmarkParallelTime/hot-4         	 8313856	        35.52 ns/op	      56 B/op	       2 allocs/op
+BenchmarkParallelTime/hot-8         	 9702889	        29.81 ns/op	      56 B/op	       2 allocs/op
+BenchmarkParallelTime/spread        	 1808377	       217.1 ns/op	      88 B/op	       2 allocs/op
+BenchmarkParallelTime/spread-4      	 6187527	        53.99 ns/op	      89 B/op	       2 allocs/op
+BenchmarkParallelTime/spread-8      	 6547138	        47.48 ns/op	      89 B/op	       2 allocs/op
+PASS

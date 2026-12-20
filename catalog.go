@@ -8,9 +8,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/bep/golocales"
+	"github.com/waterkyuu/go-intl/internal/cldrtext"
 	"golang.org/x/text/language"
-	"golang.org/x/text/message"
 )
 
 // Catalog owns compiled messages and can be shared by goroutines after New returns.
@@ -27,10 +26,14 @@ type Catalog struct {
 type dictionary struct {
 	// tag applies the message author's language rules when a fallback is rendered.
 	tag language.Tag
-	// printer holds immutable numeric formatting rules shared by renders in this locale.
-	printer *message.Printer
-	// dates holds the locale’s resolved CLDR date and currency patterns.
-	dates golocales.Translator
+	// numbers selects decimal, percent and currency rules for this locale.
+	numbers cldrtext.Numbers
+	// rules holds the locale cardinal and ordinal programs.
+	rules cldrtext.Rules
+	// dates holds the resolved CLDR patterns for date and time placeholders.
+	dates cldrtext.Calendar
+	// zones is nil for localized numeric offsets.
+	zones cldrtext.ZoneLookup
 	// keys maps full paths to positions in the packed program slice.
 	keys map[string]int
 	// namespaces indexes direct children by short key for allocation-free scoped calls.
@@ -43,7 +46,7 @@ type dictionary struct {
 
 // New validates and compiles all sources before returning a usable catalog.
 // Sources for one language may be split across files if their keys are disjoint.
-// Options configure message fallback without changing language negotiation.
+// Date and time placeholders work by default. WithTimeZoneNames enables localized zone names.
 func New(defaultLocale string, sources []Source, options ...Option) (*Catalog, error) {
 	base, err := language.Parse(defaultLocale)
 	if err != nil {
@@ -90,7 +93,7 @@ func assembleCatalog(base language.Tag, locales []dictionary, options ...Option)
 		indices[tags[i]] = i
 	}
 	catalog := &Catalog{locales: locales, matcher: language.NewMatcher(tags), defaultIndex: indices[base]}
-	if err := catalog.configureFallbacks(indices, options); err != nil {
+	if err := catalog.configure(indices, options); err != nil {
 		return nil, err
 	}
 	return catalog, nil
@@ -100,8 +103,9 @@ func assembleCatalog(base language.Tag, locales []dictionary, options ...Option)
 func newDictionary(tag language.Tag) dictionary {
 	return dictionary{
 		tag:        tag,
-		printer:    message.NewPrinter(tag),
-		dates:      dateLocale(tag),
+		numbers:    cldrtext.NumbersFor(tag),
+		rules:      cldrtext.RulesFor(tag),
+		dates:      cldrtext.CalendarFor(tag),
 		namespaces: make(map[string]map[string]int),
 	}
 }

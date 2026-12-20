@@ -27,6 +27,7 @@ import (
     "time"
 
     "github.com/waterkyuu/go-intl"
+    "github.com/waterkyuu/go-intl/display"
     "golang.org/x/text/language"
 )
 
@@ -56,7 +57,7 @@ func main() {
     fmt.Println(en.Time(when, intl.Short))
     fmt.Println(en.List([]string{"Ada", "Grace", "Linus"}))
     fmt.Println(en.RelativeTime(when.Add(-2*time.Hour), when))
-    fmt.Println(en.LanguageName(language.French))
+    fmt.Println(display.LanguageName(en, language.French))
     fmt.Println("English RTL:", en.RightToLeft())
     fmt.Println("Arabic RTL:", catalog.Locale("ar").RightToLeft())
 }
@@ -76,7 +77,7 @@ Output:
 25%
 $1,234.50
 January 2, 2026
-3:04 pm
+3:04 PM
 Ada, Grace, and Linus
 2 hours ago
 French
@@ -84,7 +85,7 @@ English RTL: false
 Arabic RTL: true
 ```
 
-English clock output contains a narrow no-break space (`U+202F`) before `pm`, as defined by its locale data.
+The `en` clock output contains a narrow no-break space (`U+202F`) before `PM`. Day period labels follow the locale. For example, `en-AU` uses lowercase `pm`.
 
 Empty sources register supported locales even when no messages are needed. Requesting a locale absent from the catalog can select another supported locale, so register the locales your UI offers.
 
@@ -106,10 +107,12 @@ For example, add this after `when` is defined in the complete program:
 
 ```go
 zone := time.FixedZone("UTC+02", 2*60*60)
-fmt.Println(en.Time(when.In(zone), intl.Short)) // 5:04 pm
+fmt.Println(en.Time(when.In(zone), intl.Short)) // 5:04 PM
 ```
 
-Use `time.LoadLocation` for a real IANA timezone and handle its error. Parse timestamps into `time.Time` before formatting; the helpers do not parse arbitrary date strings.
+Use `time.LoadLocation` for a real IANA timezone and handle its error. Parse timestamps into `time.Time` before formatting.
+
+When a pattern includes a time zone, the default output uses the offset at that instant. For example, in English, `intl.Full` shows `GMT-05:00` in New York in January and `GMT-04:00` in July. Construct the catalog with `intl.New("en", sources, intl.WithTimeZoneNames())` to show `Eastern Standard Time` and `Eastern Daylight Time` instead. This option also applies to time placeholders in messages. If CLDR lacks a name for a mapped zone, the formatter uses the localized offset.
 
 ## Lists
 
@@ -121,4 +124,6 @@ Use `time.LoadLocation` for a real IANA timezone and handle its error. Parse tim
 
 ## Language names and writing direction
 
-`LanguageName(language.Tag)` gives a display name in the selected UI language. `RightToLeft()` reports the selected writing system's direction, including explicit script subtags. Apply the result to the UI's layout direction; go-intl returns text and does not rearrange application widgets or HTML elements.
+`display.LanguageName(en, language.French)` gives a display name in the selected UI language. The optional `display` package lives in the same Go module. Import it only when you need the name tables.
+
+`RightToLeft()` reports the selected writing system's direction, including explicit script subtags. Apply the result to the UI's layout direction. The application controls the layout of widgets and HTML elements.

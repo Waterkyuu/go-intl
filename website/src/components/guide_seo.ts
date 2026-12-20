@@ -73,9 +73,9 @@ export const guideSeo: Record<
     ],
   },
   "guides/performance": {
-    title: "go-intl vs go-i18n benchmarks for Go localization",
+    title: "go-intl vs go-i18n benchmarks and binary size",
     description:
-      "Compare go-intl and go-i18n in 13 benchmarks. See time and allocations for Go translation lookups, interpolation and plurals, then run the tests locally.",
+      "Compare go-intl and go-i18n executable sizes on macOS and Linux. Reproduce 13 Go translation benchmarks for lookups, interpolation and plurals.",
     keywords: [
       "go-intl vs go-i18n",
       "Go i18n benchmarks",

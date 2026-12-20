@@ -113,6 +113,8 @@ Branches can contain interpolation or nested selections. Only the selected branc
 
 ## Format numbers, dates, and times inside messages
 
+Date and time placeholders work by default, including inside nested branches. Time patterns with zone fields use localized GMT offsets. Pass `intl.WithTimeZoneNames()` to the catalog constructor for names such as `Eastern Standard Time`.
+
 | Pattern                | Value       | Behavior                                  |
 | ---------------------- | ----------- | ----------------------------------------- |
 | `{n, number}`          | Number      | Localized grouping and decimal separators |

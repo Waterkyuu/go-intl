@@ -1,12 +1,13 @@
 <div align="center">
   <img src="./assets/logo-go-intl.png" width="300" alt="go-intl 标志"/>
   <h1>go-intl</h1>
-  <p><em>高性能 Go 国际化库，用更简单的 API 让终端、桌面和服务端应用共用一套翻译。</em></p>
+  <p><em>轻量、高性能的 Go 国际化库，用简单的 API 让终端、桌面和服务端应用共用一套翻译。</em></p>
   <p style="color: #2879c9"><strong><em>The ultimate answer to Go internationalization</em></strong></p>
   <p>
     <a href="https://waterkyuu.github.io/go-intl/"><img src="https://img.shields.io/badge/Docs-go--intl-ff8c1a.svg" alt="Docs"/></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License"/></a>
     <a href="https://pkg.go.dev/github.com/waterkyuu/go-intl"><img src="https://pkg.go.dev/badge/github.com/waterkyuu/go-intl.svg" alt="Go Reference"/></a>
+    <a href="./internal/cldrtext/testdata/README.md"><img src="https://img.shields.io/badge/Unicode_CLDR-48.2-2563eb.svg" alt="Unicode CLDR 48.2"/></a>
   </p>
   <p><a href="./README.md">English</a> · <strong>简体中文</strong> · <a href="./README.ja-JP.md">日本語</a> · <a href="./README.ko-KR.md">한국어</a> · <a href="./README.es-ES.md">Español</a> · <a href="./README.fr-FR.md">Français</a></p>
 </div>
@@ -58,7 +59,7 @@ loc.MustLocalize(&i18n.LocalizeConfig{
 
 ### 性能
 
-在下方的基准测试中，go-intl 重复查询同一个键的速度是 go-i18n 的 **9.05 倍**（12.9 ns 对 116.8 ns）。这项测试中，两个库都没有分配内存。处理英文复数时，go-intl 的速度是 go-i18n 的 **4.14 倍**（81.2 ns 对 336.5 ns）。
+在下方的基准测试中，go-intl 重复查询同一个键的速度是 go-i18n 的 **8.08 倍**（13.87 ns 对 112.10 ns）。这项测试中，两个库都没有分配内存。处理英文复数时，go-intl 的速度是 go-i18n 的 **4.36 倍**（91.49 ns 对 399.30 ns）。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/benchmark.zh-CN.dark.svg"/>
@@ -66,13 +67,28 @@ loc.MustLocalize(&i18n.LocalizeConfig{
   <img src="./assets/benchmark.zh-CN.svg" width="100%" alt="go-intl 与 go-i18n 在 13 个翻译场景中的耗时、分配字节数、分配次数、加速倍数及分配字节倍数"/>
 </picture>
 
-测试平台为 Apple M3 Pro，Go 1.27.1（darwin/arm64）。10 组插值取 v0.1.1 六轮对照测试的中位数。两组静态查找和一组英文复数沿用原图的三轮中位数。每个单元格依次显示单次耗时、分配字节数和分配次数（`ns/op · B/op · allocs/op`）。加速倍数和分配字节倍数分别为 go-i18n 的 `ns/op` 和 `B/op` 除以 go-intl 对应值。破折号（`—`）表示两个库均为零分配。
+测试使用 Apple M3 Pro 和 Go 1.27.1（darwin/arm64），限定一个逻辑处理器。13 个场景均取七轮测试的中位数。每个单元格依次显示单次耗时、分配字节数和分配次数（`ns/op · B/op · allocs/op`）。加速倍数和分配字节倍数分别为 go-i18n 的 `ns/op` 和 `B/op` 除以 go-intl 对应值。破折号（`—`）表示两个库均为零分配。
 
-[v0.1.1 基准结果](https://github.com/Waterkyuu/go-intl/releases/tag/v0.1.1) · [原始基准数据与测试方法](./PERFORMANCE.md)
+[基准结果与测试方法](./benchmarks/results/translation-2026-12-20.md) · [原始测量数据](./benchmarks/results/translation-2026-12-20.txt)
 
 [go-intl 背后的设计思路](https://waterkyuu.hashnode.dev/the-definitive-answer-to-internationalization-in-go-behind-go-intl-s-high-performance-design)
 
+### 可执行文件体积
+
+三个程序都输出 `Ready`。原生 Go 程序直接打印字符串，另外两个程序分别用 go-intl 和 go-i18n 在代码中定义一条英文翻译，再按键读取。
+
+| 目标平台 | 原生 Go | go-intl | go-i18n | go-intl 相对原生 Go 的增量 |
+| --- | ---: | ---: | ---: | ---: |
+| macOS arm64 | 1.50 MiB | **2.53 MiB** | 3.43 MiB | +1.03 MiB |
+| Linux amd64 | 1.44 MiB | **2.58 MiB** | 3.55 MiB | +1.14 MiB |
+
+在这个示例中，与 go-i18n 相比，go-intl 生成的可执行文件在 macOS 上小 **26.3%**，在 Linux 上小 **27.2%**。
+
+以上为 Go 1.27.1 使用 `-trimpath -ldflags='-s -w'` 构建的完整可执行文件大小。实际增量取决于应用已链接的依赖。[查看测试代码与复现步骤](./benchmarks/README.md#executable-size)
+
 ## 快速开始
+
+[从 v0.2 升级到 v0.3](./MIGRATING-v0.3.md)
 
 核心库需要 Go 1.25 或更高版本。运行以下命令创建示例模块。如果项目已有 `go.mod`，在项目目录执行最后一行 `go get` 即可。
 
@@ -266,7 +282,7 @@ func Inbox(catalog *intl.Catalog) http.HandlerFunc {
 
 `select`、`plural` 和 `selectordinal` 都需要提供 `other` 分支，分支内可以继续嵌套消息。精确匹配（如 `=1`）使用原始数量，复数类别和 `#` 使用扣除偏移量后的数量。只需提供实际选中分支所用的参数。富文本回调返回字符串，适合添加终端样式。输出 HTML 时，应按插入位置对文本做相应的转义。
 
-选定语言后，也可以直接调用 `Number`、`Percent`、`Currency`、`Date`、`Time`、`LanguageName`、`List` 和 `RelativeTime`。日期保留传入 `time.Time` 的时区。`Currency` 接受 ISO 4217 货币代码，遇到未知代码会返回错误。`List` 使用完整形式的连词连接各项。`RelativeTime` 按经过的时间计算，一天取 24 小时，一个月取 365 天的十二分之一。
+选定语言后，也可以直接调用 `Number`、`Percent`、`Currency`、`Date`、`Time`、[`display.LanguageName(locale, tag)`](README.md#optional-formatting-data)、`List` 和 `RelativeTime`。日期保留传入 `time.Time` 的时区。`Currency` 接受 ISO 4217 货币代码，遇到未知代码会返回错误。`List` 使用完整形式的连词连接各项。`RelativeTime` 按经过的时间计算，一天取 24 小时，一个月取 365 天的十二分之一。
 
 用 `locale.RightToLeft()` 判断当前语言和书写系统是否需要从右向左布局。
 

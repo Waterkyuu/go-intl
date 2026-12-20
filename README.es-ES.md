@@ -1,12 +1,13 @@
 <div align="center">
   <img src="./assets/logo-go-intl.png" width="300" alt="Logotipo de go-intl"/>
   <h1>go-intl</h1>
-  <p><em>Una biblioteca de internacionalización para Go de alto rendimiento, con una API sencilla para compartir traducciones entre aplicaciones de terminal, escritorio y servidor.</em></p>
+  <p><em>Una biblioteca de internacionalización para Go, ligera y de alto rendimiento, con una API sencilla para compartir traducciones entre aplicaciones de terminal, escritorio y servidor.</em></p>
   <p style="color: #2879c9"><strong><em>La respuesta definitiva a la internacionalización en Go</em></strong></p>
   <p>
     <a href="https://waterkyuu.github.io/go-intl/"><img src="https://img.shields.io/badge/Docs-go--intl-ff8c1a.svg" alt="Docs"/></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License"/></a>
     <a href="https://pkg.go.dev/github.com/waterkyuu/go-intl"><img src="https://pkg.go.dev/badge/github.com/waterkyuu/go-intl.svg" alt="Go Reference"/></a>
+    <a href="./internal/cldrtext/testdata/README.md"><img src="https://img.shields.io/badge/Unicode_CLDR-48.2-2563eb.svg" alt="Unicode CLDR 48.2"/></a>
   </p>
   <p><a href="./README.md">English</a> · <a href="./README.zh-CN.md">简体中文</a> · <a href="./README.ja-JP.md">日本語</a> · <a href="./README.ko-KR.md">한국어</a> · <strong>Español</strong> · <a href="./README.fr-FR.md">Français</a></p>
 </div>
@@ -58,7 +59,7 @@ loc.MustLocalize(&i18n.LocalizeConfig{
 
 ### Rendimiento
 
-En las pruebas siguientes, go-intl fue **9,05 veces** más rápido que go-i18n al consultar repetidamente la misma clave (12,9 ns frente a 116,8 ns). Ninguna de las dos bibliotecas asignó memoria en esa prueba. Al procesar un plural en inglés, go-intl fue **4,14 veces** más rápido (81,2 ns frente a 336,5 ns).
+En las pruebas siguientes, go-intl fue **8,08 veces** más rápido que go-i18n al consultar repetidamente la misma clave (13,87 ns frente a 112,10 ns). Ninguna de las dos bibliotecas asignó memoria en esa prueba. Al procesar un plural en inglés, go-intl fue **4,36 veces** más rápido (91,49 ns frente a 399,30 ns).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/benchmark.dark.svg"/>
@@ -66,13 +67,28 @@ En las pruebas siguientes, go-intl fue **9,05 veces** más rápido que go-i18n a
   <img src="./assets/benchmark.svg" width="100%" alt="13 pruebas de traducción que comparan go-intl y go-i18n en tiempo, bytes asignados, número de asignaciones y factores de velocidad y memoria"/>
 </picture>
 
-Apple M3 Pro, Go 1.27.1 (darwin/arm64). Los diez casos de interpolación usan las medianas de seis ejecuciones de la comparación de v0.1.1. Las dos búsquedas estáticas y el plural en inglés conservan las medianas originales de tres ejecuciones. Cada celda muestra `ns/op · B/op · allocs/op`. Los factores de velocidad y memoria se calculan dividiendo los valores de go-i18n entre los de go-intl para `ns/op` y `B/op`, respectivamente. Un guion (`—`) indica que ambas bibliotecas realizan cero asignaciones.
+Mediciones en un Apple M3 Pro con Go 1.27.1 (darwin/arm64). Los 13 casos muestran la mediana de siete ejecuciones con un solo procesador lógico. Cada celda muestra `ns/op · B/op · allocs/op`. Los factores de velocidad y memoria se calculan dividiendo los valores de go-i18n entre los de go-intl para `ns/op` y `B/op`, respectivamente. Un guion (`—`) indica que ambas bibliotecas realizan cero asignaciones.
 
-[Resultados de rendimiento de v0.1.1](https://github.com/Waterkyuu/go-intl/releases/tag/v0.1.1) · [Pruebas originales y metodología](./PERFORMANCE.md)
+[Resultados y metodología](./benchmarks/results/translation-2026-12-20.md) · [Mediciones originales](./benchmarks/results/translation-2026-12-20.txt)
 
 [El diseño de go-intl](https://waterkyuu.hashnode.dev/the-definitive-answer-to-internationalization-in-go-behind-go-intl-s-high-performance-design)
 
+### Tamaño del ejecutable
+
+Los tres programas imprimen `Ready`. El programa de referencia en Go imprime el texto directamente. Los otros dos definen un mensaje en inglés en el código Go y lo buscan por clave.
+
+| Plataforma | Go de referencia | go-intl | go-i18n | Aumento con go-intl |
+| --- | ---: | ---: | ---: | ---: |
+| macOS arm64 | 1,50 MiB | **2,53 MiB** | 3,43 MiB | +1,03 MiB |
+| Linux amd64 | 1,44 MiB | **2,58 MiB** | 3,55 MiB | +1,14 MiB |
+
+En este ejemplo, el ejecutable de go-intl ocupó **un 26,3 % menos en macOS y un 27,2 % menos en Linux** que el de go-i18n.
+
+Puedes [reproducir la comparación](./benchmarks/README.md#executable-size) con Go 1.27.1 y `-trimpath -ldflags='-s -w'`. Las cifras corresponden a los ejecutables completos. El aumento de tamaño depende de las bibliotecas que ya estén enlazadas en tu aplicación.
+
 ## Primeros pasos
+
+[Guía de migración de v0.2 a v0.3](./MIGRATING-v0.3.md)
 
 El paquete principal requiere Go 1.25 o posterior. Para probar el ejemplo en un módulo nuevo, ejecuta estos comandos. En un módulo Go existente, ejecuta solo `go get`.
 
@@ -266,7 +282,7 @@ En una aplicación de terminal o escritorio, guarda `catalog.Translations(prefer
 
 Cada `select`, `plural` o `selectordinal` requiere un caso `other`. Los casos pueden contener mensajes anidados. Los selectores de plural exactos usan la cantidad original; la categoría y `#` usan la cantidad ajustada. Solo la rama seleccionada necesita valores. Las funciones de texto enriquecido devuelven cadenas, por lo que la interfaz puede aplicar estilos de terminal u otra presentación. Al generar HTML, escapa el texto traducido según el contexto de salida.
 
-Las funciones auxiliares del idioma incluyen `Number`, `Percent`, `Currency`, `Date`, `Time`, `LanguageName`, `List` y `RelativeTime`. Las fechas conservan la zona horaria del `time.Time` proporcionado. `Currency` acepta un código ISO 4217 y devuelve un error para códigos desconocidos. `List` usa patrones largos de conjunción. `RelativeTime` usa duraciones transcurridas con días de 24 horas y meses de una doceava parte de un año de 365 días.
+Las funciones auxiliares del idioma incluyen `Number`, `Percent`, `Currency`, `Date`, `Time`, [`display.LanguageName(locale, tag)`](README.md#optional-formatting-data), `List` y `RelativeTime`. Las fechas conservan la zona horaria del `time.Time` proporcionado. `Currency` acepta un código ISO 4217 y devuelve un error para códigos desconocidos. `List` usa patrones largos de conjunción. `RelativeTime` usa duraciones transcurridas con días de 24 horas y meses de una doceava parte de un año de 365 días.
 
 Usa `locale.RightToLeft()` para elegir la dirección del diseño según el idioma y el sistema de escritura seleccionados.
 

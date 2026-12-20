@@ -1,12 +1,10 @@
 package intl
 
 import (
+	"slices"
 	"time"
 
-	"github.com/bep/golocales"
-	"golang.org/x/text/language"
-	"golang.org/x/text/language/display"
-	"golang.org/x/text/number"
+	"github.com/waterkyuu/go-intl/internal/cldrtext"
 )
 
 // DateStyle selects a locale's CLDR date or time pattern.
@@ -23,64 +21,37 @@ const (
 	Full DateStyle = "full"
 )
 
-// dateLocale resolves the formatting tables, including CLDR parent fallback.
-func dateLocale(tag language.Tag) golocales.Translator {
-	for tag != language.Und {
-		if tr := golocales.New(tag.String()); tr != nil {
-			return tr
-		}
-		tag = tag.Parent()
-	}
-	return golocales.New("en")
+// width uses the compiled message order, with Medium at index zero for unknown styles.
+func (s DateStyle) width() int {
+	return max(0, slices.Index(dateStyles[:], string(s)))
 }
 
 // Date formats a date in the supplied time's location. The default style is Medium.
 func (l Locale) Date(value time.Time, style DateStyle) string {
-	return formatDateTime(l.catalog.locales[l.chain[0]].dates, value, "date", string(style))
+	d := &l.catalog.locales[l.chain[0]]
+	return d.dates.Date(value, style.width())
 }
 
 // Time formats a clock time in the supplied time's location.
+// Zone fields use localized GMT offsets unless WithTimeZoneNames is set.
 func (l Locale) Time(value time.Time, style DateStyle) string {
-	return formatDateTime(l.catalog.locales[l.chain[0]].dates, value, "time", string(style))
+	d := &l.catalog.locales[l.chain[0]]
+	return d.dates.Time(value, style.width(), d.zones)
 }
 
-// formatDateTime shares CLDR formatting between message placeholders and public methods.
-func formatDateTime(tr golocales.Translator, value time.Time, kind, style string) string {
-	if kind == "time" {
-		switch DateStyle(style) {
-		case Short:
-			return tr.FormatTimeShort(value)
-		case Long:
-			return tr.FormatTimeLong(value)
-		case Full:
-			return tr.FormatTimeFull(value)
-		default:
-			return tr.FormatTimeMedium(value)
-		}
-	}
-	switch DateStyle(style) {
-	case Short:
-		return tr.FormatDateShort(value)
-	case Long:
-		return tr.FormatDateLong(value)
-	case Full:
-		return tr.FormatDateFull(value)
-	default:
-		return tr.FormatDateMedium(value)
-	}
-}
-
-// Number formats a decimal using local digits, grouping and decimal separators.
+// Number uses local digits and grouping, rounding to at most three decimals with ties to even.
 func (l Locale) Number(value float64) string {
-	return l.catalog.locales[l.chain[0]].printer.Sprint(number.Decimal(value))
+	return l.catalog.locales[l.chain[0]].numbers.Float(value, cldrtext.Decimal)
 }
 
-// Percent displays a ratio as a percentage, so 0.25 denotes 25 percent.
+// Percent rounds a ratio to a whole percentage with ties to even, so 0.25 denotes 25 percent.
 func (l Locale) Percent(ratio float64) string {
-	return l.catalog.locales[l.chain[0]].printer.Sprint(number.Percent(ratio))
+	return l.catalog.locales[l.chain[0]].numbers.Float(ratio, cldrtext.Percent)
 }
 
-// LanguageName gives the name of a language in the selected UI language.
-func (l Locale) LanguageName(tag language.Tag) string {
-	return display.Tags(l.Tag()).Name(tag)
+// WithTimeZoneNames enables localized short and full zone names for clock fields
+// in messages and Locale.Time. The default is a localized numeric GMT offset.
+// Supply this option again when loading a compiled catalog.
+func WithTimeZoneNames() Option {
+	return func(options *catalogOptions) { options.zones = cldrtext.ZoneName }
 }

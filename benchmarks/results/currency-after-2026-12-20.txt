@@ -1,0 +1,84 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkCurrency/en/USD         	 1429682	       206.0 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/zh/CNY         	 1275121	       231.9 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/de/EUR         	 1473303	       203.6 ns/op	      24 B/op	       1 allocs/op
+BenchmarkCurrency/hi/INR         	 1260091	       237.3 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/ar-EG/USD      	 1233265	       243.3 ns/op	      53 B/op	       2 allocs/op
+BenchmarkCurrency/ja/JPY         	 1326480	       220.5 ns/op	       8 B/op	       1 allocs/op
+BenchmarkCurrency/en/KWD         	 1492548	       200.2 ns/op	      16 B/op	       1 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkCurrency/en/USD         	 1418385	       212.1 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/zh/CNY         	 1337446	       225.2 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/de/EUR         	 1000000	       289.0 ns/op	      24 B/op	       1 allocs/op
+BenchmarkCurrency/hi/INR         	 1000000	       252.9 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/ar-EG/USD      	 1000000	       258.4 ns/op	      53 B/op	       2 allocs/op
+BenchmarkCurrency/ja/JPY         	 1422132	       206.5 ns/op	       8 B/op	       1 allocs/op
+BenchmarkCurrency/en/KWD         	 1486338	       202.8 ns/op	      16 B/op	       1 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkCurrency/en/USD         	 1297779	       228.2 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/zh/CNY         	 1446726	       209.1 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/de/EUR         	 1522262	       201.7 ns/op	      24 B/op	       1 allocs/op
+BenchmarkCurrency/hi/INR         	 1292544	       232.1 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/ar-EG/USD      	 1000000	       257.9 ns/op	      53 B/op	       2 allocs/op
+BenchmarkCurrency/ja/JPY         	 1000000	       277.9 ns/op	       8 B/op	       1 allocs/op
+BenchmarkCurrency/en/KWD         	 1408502	       208.9 ns/op	      16 B/op	       1 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkCurrency/en/USD         	 1310197	       225.9 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/zh/CNY         	 1254234	       266.5 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/de/EUR         	 1461807	       202.3 ns/op	      24 B/op	       1 allocs/op
+BenchmarkCurrency/hi/INR         	 1000000	       263.2 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/ar-EG/USD      	 1000000	       311.3 ns/op	      53 B/op	       2 allocs/op
+BenchmarkCurrency/ja/JPY         	 1425544	       208.9 ns/op	       8 B/op	       1 allocs/op
+BenchmarkCurrency/en/KWD         	 1551030	       194.4 ns/op	      16 B/op	       1 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkCurrency/en/USD         	 1584450	       188.3 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/zh/CNY         	 1367245	       215.8 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/de/EUR         	 1617178	       195.0 ns/op	      24 B/op	       1 allocs/op
+BenchmarkCurrency/hi/INR         	 1411598	       210.7 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/ar-EG/USD      	 1358730	       220.2 ns/op	      53 B/op	       2 allocs/op
+BenchmarkCurrency/ja/JPY         	 1632277	       219.6 ns/op	       8 B/op	       1 allocs/op
+BenchmarkCurrency/en/KWD         	 1664644	       179.3 ns/op	      16 B/op	       1 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkCurrency/en/USD         	 1489093	       200.2 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/zh/CNY         	 1515157	       199.6 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/de/EUR         	 1523113	       196.7 ns/op	      24 B/op	       1 allocs/op
+BenchmarkCurrency/hi/INR         	 1253652	       238.2 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/ar-EG/USD      	 1000000	       257.0 ns/op	      53 B/op	       2 allocs/op
+BenchmarkCurrency/ja/JPY         	 1513977	       202.3 ns/op	       8 B/op	       1 allocs/op
+BenchmarkCurrency/en/KWD         	 1555442	       190.5 ns/op	      16 B/op	       1 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: github.com/waterkyuu/go-intl
+cpu: Apple M3 Pro
+BenchmarkCurrency/en/USD         	 1412802	       212.9 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/zh/CNY         	 1434627	       211.3 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/de/EUR         	 1509553	       204.3 ns/op	      24 B/op	       1 allocs/op
+BenchmarkCurrency/hi/INR         	 1279004	       232.1 ns/op	      16 B/op	       1 allocs/op
+BenchmarkCurrency/ar-EG/USD      	 1281246	       236.0 ns/op	      53 B/op	       2 allocs/op
+BenchmarkCurrency/ja/JPY         	 1577539	       187.1 ns/op	       8 B/op	       1 allocs/op
+BenchmarkCurrency/en/KWD         	 1672069	       190.3 ns/op	      16 B/op	       1 allocs/op
+PASS

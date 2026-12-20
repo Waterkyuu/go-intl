@@ -5,7 +5,6 @@ import (
 	"time"
 
 	"github.com/waterkyuu/go-intl"
-	"golang.org/x/text/language"
 )
 
 // TestLocaleFormatting checks separators, currency precision, date styles and timezone preservation.
@@ -31,9 +30,6 @@ func TestLocaleFormatting(t *testing.T) {
 	}
 	if got := fr.Time(when, intl.Short); got != "17:42" {
 		t.Errorf("French time = %q", got)
-	}
-	if got := en.LanguageName(language.French); got != "French" {
-		t.Errorf("English language name = %q", got)
 	}
 }
 

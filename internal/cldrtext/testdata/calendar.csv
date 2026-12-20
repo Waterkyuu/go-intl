@@ -1,0 +1,528 @@
+locale,instant,kind,width,pattern,numbering_system,golocales_v0.2.0,go_intl_ee0f08c,cldr_48.2,matched_before
+ak,2026-01-02T03:04:05-05:00,date,medium,"d, MMM, y",latn,"2, , 2026","2, Ɔpɛpɔn, 2026","2, Ɔpɛpɔn, 2026",intl
+ak,2026-07-18T20:25:38-04:00,date,medium,"d, MMM, y",latn,"18, , 2026","18, Kutawonsa, 2026","18, Kutawonsa, 2026",intl
+ann,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+ann,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+ann,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+ann,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+ann,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+ann,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+apc,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 كانون التاني 2,2026 M01 2,neither
+apc,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 تموز 18,2026 M07 18,neither
+arn,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+arn,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+arn,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+arn,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+arn,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+arn,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+az-Arab,2026-01-02T03:04:05-05:00,date,medium,y MMM d,arabext,2026  2,2026 01 2,۲۰۲۶ M01 ۲,neither
+az-Arab,2026-01-02T03:04:05-05:00,date,long,y MMMM d,arabext,2026 M01 2,2026 01 2,۲۰۲۶ M01 ۲,neither
+az-Arab,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",arabext,"2026 M01 2, Fri","2026 01 2, Fri","۲۰۲۶ M01 ۲, Fri",neither
+az-Arab,2026-07-18T20:25:38-04:00,date,medium,y MMM d,arabext,2026  18,2026 07 18,۲۰۲۶ M07 ۱۸,neither
+az-Arab,2026-07-18T20:25:38-04:00,date,long,y MMMM d,arabext,2026 M07 18,2026 07 18,۲۰۲۶ M07 ۱۸,neither
+az-Arab,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",arabext,"2026 M07 18, Sat","2026 07 18, Sat","۲۰۲۶ M07 ۱۸, Sat",neither
+az-Arab-IQ,2026-01-02T03:04:05-05:00,date,medium,y MMM d,arabext,2026  2,2026 01 2,۲۰۲۶ M01 ۲,neither
+az-Arab-IQ,2026-01-02T03:04:05-05:00,date,long,y MMMM d,arabext,2026 M01 2,2026 01 2,۲۰۲۶ M01 ۲,neither
+az-Arab-IQ,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",arabext,"2026 M01 2, Fri","2026 01 2, Fri","۲۰۲۶ M01 ۲, Fri",neither
+az-Arab-IQ,2026-07-18T20:25:38-04:00,date,medium,y MMM d,arabext,2026  18,2026 07 18,۲۰۲۶ M07 ۱۸,neither
+az-Arab-IQ,2026-07-18T20:25:38-04:00,date,long,y MMMM d,arabext,2026 M07 18,2026 07 18,۲۰۲۶ M07 ۱۸,neither
+az-Arab-IQ,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",arabext,"2026 M07 18, Sat","2026 07 18, Sat","۲۰۲۶ M07 ۱۸, Sat",neither
+az-Arab-TR,2026-01-02T03:04:05-05:00,date,medium,y MMM d,arabext,2026  2,2026 01 2,۲۰۲۶ M01 ۲,neither
+az-Arab-TR,2026-01-02T03:04:05-05:00,date,long,y MMMM d,arabext,2026 M01 2,2026 01 2,۲۰۲۶ M01 ۲,neither
+az-Arab-TR,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",arabext,"2026 M01 2, Fri","2026 01 2, Fri","۲۰۲۶ M01 ۲, Fri",neither
+az-Arab-TR,2026-07-18T20:25:38-04:00,date,medium,y MMM d,arabext,2026  18,2026 07 18,۲۰۲۶ M07 ۱۸,neither
+az-Arab-TR,2026-07-18T20:25:38-04:00,date,long,y MMMM d,arabext,2026 M07 18,2026 07 18,۲۰۲۶ M07 ۱۸,neither
+az-Arab-TR,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",arabext,"2026 M07 18, Sat","2026 07 18, Sat","۲۰۲۶ M07 ۱۸, Sat",neither
+bgc,2026-01-02T03:04:05-05:00,date,medium,y MMM d,deva,2026  2,2026 जनवरी 2,२०२६ जनवरी २,neither
+bgc,2026-07-18T20:25:38-04:00,date,medium,y MMM d,deva,2026  18,2026 जुलाई 18,२०२६ जुलाई १८,neither
+bgn,2026-01-02T03:04:05-05:00,date,medium,y MMM d,arabext,2026  2,2026 01 2,۲۰۲۶ M01 ۲,neither
+bgn,2026-01-02T03:04:05-05:00,date,long,y MMMM d,arabext,2026 M01 2,2026 01 2,۲۰۲۶ M01 ۲,neither
+bgn,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",arabext,"2026 M01 2, Fri","2026 01 2, Fri","۲۰۲۶ M01 ۲, Fri",neither
+bgn,2026-07-18T20:25:38-04:00,date,medium,y MMM d,arabext,2026  18,2026 07 18,۲۰۲۶ M07 ۱۸,neither
+bgn,2026-07-18T20:25:38-04:00,date,long,y MMMM d,arabext,2026 M07 18,2026 07 18,۲۰۲۶ M07 ۱۸,neither
+bgn,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",arabext,"2026 M07 18, Sat","2026 07 18, Sat","۲۰۲۶ M07 ۱۸, Sat",neither
+bgn-AE,2026-01-02T03:04:05-05:00,date,medium,y MMM d,arabext,2026  2,2026 01 2,۲۰۲۶ M01 ۲,neither
+bgn-AE,2026-01-02T03:04:05-05:00,date,long,y MMMM d,arabext,2026 M01 2,2026 01 2,۲۰۲۶ M01 ۲,neither
+bgn-AE,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",arabext,"2026 M01 2, Fri","2026 01 2, Fri","۲۰۲۶ M01 ۲, Fri",neither
+bgn-AE,2026-07-18T20:25:38-04:00,date,medium,y MMM d,arabext,2026  18,2026 07 18,۲۰۲۶ M07 ۱۸,neither
+bgn-AE,2026-07-18T20:25:38-04:00,date,long,y MMMM d,arabext,2026 M07 18,2026 07 18,۲۰۲۶ M07 ۱۸,neither
+bgn-AE,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",arabext,"2026 M07 18, Sat","2026 07 18, Sat","۲۰۲۶ M07 ۱۸, Sat",neither
+bgn-AF,2026-01-02T03:04:05-05:00,date,medium,y MMM d,arabext,2026  2,2026 01 2,۲۰۲۶ M01 ۲,neither
+bgn-AF,2026-01-02T03:04:05-05:00,date,long,y MMMM d,arabext,2026 M01 2,2026 01 2,۲۰۲۶ M01 ۲,neither
+bgn-AF,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",arabext,"2026 M01 2, Fri","2026 01 2, Fri","۲۰۲۶ M01 ۲, Fri",neither
+bgn-AF,2026-07-18T20:25:38-04:00,date,medium,y MMM d,arabext,2026  18,2026 07 18,۲۰۲۶ M07 ۱۸,neither
+bgn-AF,2026-07-18T20:25:38-04:00,date,long,y MMMM d,arabext,2026 M07 18,2026 07 18,۲۰۲۶ M07 ۱۸,neither
+bgn-AF,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",arabext,"2026 M07 18, Sat","2026 07 18, Sat","۲۰۲۶ M07 ۱۸, Sat",neither
+bgn-IR,2026-01-02T03:04:05-05:00,date,medium,y MMM d,arabext,2026  2,2026 01 2,۲۰۲۶ M01 ۲,neither
+bgn-IR,2026-01-02T03:04:05-05:00,date,long,y MMMM d,arabext,2026 M01 2,2026 01 2,۲۰۲۶ M01 ۲,neither
+bgn-IR,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",arabext,"2026 M01 2, Fri","2026 01 2, Fri","۲۰۲۶ M01 ۲, Fri",neither
+bgn-IR,2026-07-18T20:25:38-04:00,date,medium,y MMM d,arabext,2026  18,2026 07 18,۲۰۲۶ M07 ۱۸,neither
+bgn-IR,2026-07-18T20:25:38-04:00,date,long,y MMMM d,arabext,2026 M07 18,2026 07 18,۲۰۲۶ M07 ۱۸,neither
+bgn-IR,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",arabext,"2026 M07 18, Sat","2026 07 18, Sat","۲۰۲۶ M07 ۱۸, Sat",neither
+bgn-OM,2026-01-02T03:04:05-05:00,date,medium,y MMM d,arabext,2026  2,2026 01 2,۲۰۲۶ M01 ۲,neither
+bgn-OM,2026-01-02T03:04:05-05:00,date,long,y MMMM d,arabext,2026 M01 2,2026 01 2,۲۰۲۶ M01 ۲,neither
+bgn-OM,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",arabext,"2026 M01 2, Fri","2026 01 2, Fri","۲۰۲۶ M01 ۲, Fri",neither
+bgn-OM,2026-07-18T20:25:38-04:00,date,medium,y MMM d,arabext,2026  18,2026 07 18,۲۰۲۶ M07 ۱۸,neither
+bgn-OM,2026-07-18T20:25:38-04:00,date,long,y MMMM d,arabext,2026 M07 18,2026 07 18,۲۰۲۶ M07 ۱۸,neither
+bgn-OM,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",arabext,"2026 M07 18, Sat","2026 07 18, Sat","۲۰۲۶ M07 ۱۸, Sat",neither
+bho,2026-01-02T03:04:05-05:00,date,medium,y MMM d,deva,2026  2,2026 जनवरी 2,२०२६ जनवरी २,neither
+bho,2026-07-18T20:25:38-04:00,date,medium,y MMM d,deva,2026  18,2026 जुलाई 18,२०२६ जुलाई १८,neither
+blt,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+blt,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+blt,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+blt,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+blt,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+blt,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+bm-Nkoo,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,"2 , 2026","2 01, 2026",2026 M01 2,neither
+bm-Nkoo,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2 M01 2026,2 01 2026,2026 M01 2,neither
+bm-Nkoo,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,Fri 2 M01 2026,Fri 2 01 2026,"2026 M01 2, Fri",neither
+bm-Nkoo,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,"18 , 2026","18 07, 2026",2026 M07 18,neither
+bm-Nkoo,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,18 M07 2026,18 07 2026,2026 M07 18,neither
+bm-Nkoo,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,Sat 18 M07 2026,Sat 18 07 2026,"2026 M07 18, Sat",neither
+bqi,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 ژانویه 2,2026 M01 2,neither
+bqi,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 ژوئیه 18,2026 M07 18,neither
+bss,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+bss,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+bss,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+bss,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+bss,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+bss,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+bua,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 нэгэдүгээр һара 2,2026 нэгэдүгээр һара 2,intl
+bua,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 долодугаар һара 18,2026 долодугаар һара 18,intl
+byn,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,ኣርብ፡ 02 ልደትሪ ግርጋ 2026 G,ኣርብ፡ 02 ልደትሪ ግርጋ 2026 ኣድ,"2026 M01 2, Fri",neither
+byn,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,ሰንበር ሽጓዅ፡ 18 ኰርኩ ግርጋ 2026 G,ሰንበር ሽጓዅ፡ 18 ኰርኩ ግርጋ 2026 ኣድ,"2026 M07 18, Sat",neither
+cad,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn," 2, 2026","Cháykáhday Haˀimay 2, 2026",2026 Cháykáhday Haˀimay 2,neither
+cad,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn," 18, 2026","Násˀahˀatsus 18, 2026",2026 Násˀahˀatsus 18,neither
+cho,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+cho,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+cho,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+cho,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+cho,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+cho,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+cic,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn," 2, 2026","Hashiʼ Ammoʼnaʼ 2, 2026",2026 Hashiʼ Ammoʼnaʼ 2,neither
+cic,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn," 18, 2026","Choola 18, 2026",2026 Choola 18,neither
+ckb,2026-01-02T03:04:05-05:00,date,medium,y MMM d,arab,2026  2,2026 کانوونی دووەم 2,٢٠٢٦ کانوونی دووەم ٢,neither
+ckb,2026-07-18T20:25:38-04:00,date,medium,y MMM d,arab,2026  18,2026 تەمووز 18,٢٠٢٦ تەمووز ١٨,neither
+ckb-IR,2026-01-02T03:04:05-05:00,date,medium,y MMM d,arab,2026  2,2026 کانوونی دووەم 2,٢٠٢٦ کانوونی دووەم ٢,neither
+ckb-IR,2026-07-18T20:25:38-04:00,date,medium,y MMM d,arab,2026  18,2026 تەمووز 18,٢٠٢٦ تەمووز ١٨,neither
+dv,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2 M01 2026,2 01 2026,2026 M01 2,neither
+dv,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,Fri 2 M01 2026,Fri 2 01 2026,"2026 M01 2, Fri",neither
+dv,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,18 M07 2026,18 07 2026,2026 M07 18,neither
+dv,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,Sat 18 M07 2026,Sat 18 07 2026,"2026 M07 18, Sat",neither
+ff-Adlm,2026-01-02T03:04:05-05:00,date,medium,d MMM⹁ y,adlm,2 ⹁ 2026,2 𞤅𞤭𞥅𞤤𞤮⹁ 2026,𞥒 𞤅𞤭𞥅𞤤𞤮⹁ 𞥒𞥐𞥒𞥖,neither
+ff-Adlm,2026-07-18T20:25:38-04:00,date,medium,d MMM⹁ y,adlm,18 ⹁ 2026,18 𞤃𞤮𞤪𞤧𞤮⹁ 2026,𞥑𞥘 𞤃𞤮𞤪𞤧𞤮⹁ 𞥒𞥐𞥒𞥖,neither
+ff-Adlm-BF,2026-01-02T03:04:05-05:00,date,medium,d MMM⹁ y,adlm,2 ⹁ 2026,2 𞤅𞤭𞥅𞤤𞤮⹁ 2026,𞥒 𞤅𞤭𞥅𞤤𞤮⹁ 𞥒𞥐𞥒𞥖,neither
+ff-Adlm-BF,2026-07-18T20:25:38-04:00,date,medium,d MMM⹁ y,adlm,18 ⹁ 2026,18 𞤃𞤮𞤪𞤧𞤮⹁ 2026,𞥑𞥘 𞤃𞤮𞤪𞤧𞤮⹁ 𞥒𞥐𞥒𞥖,neither
+ff-Adlm-CM,2026-01-02T03:04:05-05:00,date,medium,d MMM⹁ y,adlm,2 ⹁ 2026,2 𞤅𞤭𞥅𞤤𞤮⹁ 2026,𞥒 𞤅𞤭𞥅𞤤𞤮⹁ 𞥒𞥐𞥒𞥖,neither
+ff-Adlm-CM,2026-07-18T20:25:38-04:00,date,medium,d MMM⹁ y,adlm,18 ⹁ 2026,18 𞤃𞤮𞤪𞤧𞤮⹁ 2026,𞥑𞥘 𞤃𞤮𞤪𞤧𞤮⹁ 𞥒𞥐𞥒𞥖,neither
+ff-Adlm-GH,2026-01-02T03:04:05-05:00,date,medium,d MMM⹁ y,adlm,2 ⹁ 2026,2 𞤅𞤭𞥅𞤤𞤮⹁ 2026,𞥒 𞤅𞤭𞥅𞤤𞤮⹁ 𞥒𞥐𞥒𞥖,neither
+ff-Adlm-GH,2026-07-18T20:25:38-04:00,date,medium,d MMM⹁ y,adlm,18 ⹁ 2026,18 𞤃𞤮𞤪𞤧𞤮⹁ 2026,𞥑𞥘 𞤃𞤮𞤪𞤧𞤮⹁ 𞥒𞥐𞥒𞥖,neither
+ff-Adlm-GM,2026-01-02T03:04:05-05:00,date,medium,d MMM⹁ y,adlm,2 ⹁ 2026,2 𞤅𞤭𞥅𞤤𞤮⹁ 2026,𞥒 𞤅𞤭𞥅𞤤𞤮⹁ 𞥒𞥐𞥒𞥖,neither
+ff-Adlm-GM,2026-07-18T20:25:38-04:00,date,medium,d MMM⹁ y,adlm,18 ⹁ 2026,18 𞤃𞤮𞤪𞤧𞤮⹁ 2026,𞥑𞥘 𞤃𞤮𞤪𞤧𞤮⹁ 𞥒𞥐𞥒𞥖,neither
+ff-Adlm-GW,2026-01-02T03:04:05-05:00,date,medium,d MMM⹁ y,adlm,2 ⹁ 2026,2 𞤅𞤭𞥅𞤤𞤮⹁ 2026,𞥒 𞤅𞤭𞥅𞤤𞤮⹁ 𞥒𞥐𞥒𞥖,neither
+ff-Adlm-GW,2026-07-18T20:25:38-04:00,date,medium,d MMM⹁ y,adlm,18 ⹁ 2026,18 𞤃𞤮𞤪𞤧𞤮⹁ 2026,𞥑𞥘 𞤃𞤮𞤪𞤧𞤮⹁ 𞥒𞥐𞥒𞥖,neither
+ff-Adlm-LR,2026-01-02T03:04:05-05:00,date,medium,d MMM⹁ y,adlm,2 ⹁ 2026,2 𞤅𞤭𞥅𞤤𞤮⹁ 2026,𞥒 𞤅𞤭𞥅𞤤𞤮⹁ 𞥒𞥐𞥒𞥖,neither
+ff-Adlm-LR,2026-07-18T20:25:38-04:00,date,medium,d MMM⹁ y,adlm,18 ⹁ 2026,18 𞤃𞤮𞤪𞤧𞤮⹁ 2026,𞥑𞥘 𞤃𞤮𞤪𞤧𞤮⹁ 𞥒𞥐𞥒𞥖,neither
+ff-Adlm-MR,2026-01-02T03:04:05-05:00,date,medium,d MMM⹁ y,adlm,2 ⹁ 2026,2 𞤅𞤭𞥅𞤤𞤮⹁ 2026,𞥒 𞤅𞤭𞥅𞤤𞤮⹁ 𞥒𞥐𞥒𞥖,neither
+ff-Adlm-MR,2026-07-18T20:25:38-04:00,date,medium,d MMM⹁ y,adlm,18 ⹁ 2026,18 𞤃𞤮𞤪𞤧𞤮⹁ 2026,𞥑𞥘 𞤃𞤮𞤪𞤧𞤮⹁ 𞥒𞥐𞥒𞥖,neither
+ff-Adlm-NE,2026-01-02T03:04:05-05:00,date,medium,d MMM⹁ y,adlm,2 ⹁ 2026,2 𞤅𞤭𞥅𞤤𞤮⹁ 2026,𞥒 𞤅𞤭𞥅𞤤𞤮⹁ 𞥒𞥐𞥒𞥖,neither
+ff-Adlm-NE,2026-07-18T20:25:38-04:00,date,medium,d MMM⹁ y,adlm,18 ⹁ 2026,18 𞤃𞤮𞤪𞤧𞤮⹁ 2026,𞥑𞥘 𞤃𞤮𞤪𞤧𞤮⹁ 𞥒𞥐𞥒𞥖,neither
+ff-Adlm-NG,2026-01-02T03:04:05-05:00,date,medium,d MMM⹁ y,adlm,2 ⹁ 2026,2 𞤅𞤭𞥅𞤤𞤮⹁ 2026,𞥒 𞤅𞤭𞥅𞤤𞤮⹁ 𞥒𞥐𞥒𞥖,neither
+ff-Adlm-NG,2026-07-18T20:25:38-04:00,date,medium,d MMM⹁ y,adlm,18 ⹁ 2026,18 𞤃𞤮𞤪𞤧𞤮⹁ 2026,𞥑𞥘 𞤃𞤮𞤪𞤧𞤮⹁ 𞥒𞥐𞥒𞥖,neither
+ff-Adlm-SL,2026-01-02T03:04:05-05:00,date,medium,d MMM⹁ y,adlm,2 ⹁ 2026,2 𞤅𞤭𞥅𞤤𞤮⹁ 2026,𞥒 𞤅𞤭𞥅𞤤𞤮⹁ 𞥒𞥐𞥒𞥖,neither
+ff-Adlm-SL,2026-07-18T20:25:38-04:00,date,medium,d MMM⹁ y,adlm,18 ⹁ 2026,18 𞤃𞤮𞤪𞤧𞤮⹁ 2026,𞥑𞥘 𞤃𞤮𞤪𞤧𞤮⹁ 𞥒𞥐𞥒𞥖,neither
+ff-Adlm-SN,2026-01-02T03:04:05-05:00,date,medium,d MMM⹁ y,adlm,2 ⹁ 2026,2 𞤅𞤭𞥅𞤤𞤮⹁ 2026,𞥒 𞤅𞤭𞥅𞤤𞤮⹁ 𞥒𞥐𞥒𞥖,neither
+ff-Adlm-SN,2026-07-18T20:25:38-04:00,date,medium,d MMM⹁ y,adlm,18 ⹁ 2026,18 𞤃𞤮𞤪𞤧𞤮⹁ 2026,𞥑𞥘 𞤃𞤮𞤪𞤧𞤮⹁ 𞥒𞥐𞥒𞥖,neither
+fi,2026-01-02T03:04:05-05:00,date,full,cccc d. MMMM y,latn,cccc 2. tammikuuta 2026,perjantai 2. tammikuuta 2026,perjantai 2. tammikuuta 2026,intl
+fi,2026-07-18T20:25:38-04:00,date,full,cccc d. MMMM y,latn,cccc 18. heinäkuuta 2026,lauantai 18. heinäkuuta 2026,lauantai 18. heinäkuuta 2026,intl
+gez,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,02--2026,02-ጠሐረ-2026,2026 M01 2,neither
+gez,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,ዓርበ፥ 02 ጠሐረ መዓልት 2026 G,ዓርበ፥ 02 ጠሐረ መዓልት 2026 ዓ/ም,"2026 M01 2, Fri",neither
+gez,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,18--2026,18-ሐመለ-2026,2026 M07 18,neither
+gez,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,ቀዳሚት፥ 18 ሐመለ መዓልት 2026 G,ቀዳሚት፥ 18 ሐመለ መዓልት 2026 ዓ/ም,"2026 M07 18, Sat",neither
+gez-ER,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,02--2026,02-ጠሐረ-2026,2026 M01 2,neither
+gez-ER,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,ዓርበ፥ 02 ጠሐረ መዓልት 2026 G,ዓርበ፥ 02 ጠሐረ መዓልት 2026 ዓ/ም,"2026 M01 2, Fri",neither
+gez-ER,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,18--2026,18-ሐመለ-2026,2026 M07 18,neither
+gez-ER,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,ቀዳሚት፥ 18 ሐመለ መዓልት 2026 G,ቀዳሚት፥ 18 ሐመለ መዓልት 2026 ዓ/ም,"2026 M07 18, Sat",neither
+gn,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 Jasyteĩ 2,2026 Jasyteĩ 2,intl
+gn,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 Jasypokõi 18,2026 Jasypokõi 18,intl
+hnj,2026-01-02T03:04:05-05:00,date,medium,y MMM d,hmnp,2026  2,2026 𞄆𞄬 2,𞅂𞅀𞅂𞅆 𞄆𞄬 𞅂,neither
+hnj,2026-07-18T20:25:38-04:00,date,medium,y MMM d,hmnp,2026  18,2026 𞄔𞄩𞄴𞄆𞄨𞄰 18,𞅂𞅀𞅂𞅆 𞄔𞄩𞄴𞄆𞄨𞄰 𞅁𞅈,neither
+hnj-Hmnp,2026-01-02T03:04:05-05:00,date,medium,y MMM d,hmnp,2026  2,2026 𞄆𞄬 2,𞅂𞅀𞅂𞅆 𞄆𞄬 𞅂,neither
+hnj-Hmnp,2026-07-18T20:25:38-04:00,date,medium,y MMM d,hmnp,2026  18,2026 𞄔𞄩𞄴𞄆𞄨𞄰 18,𞅂𞅀𞅂𞅆 𞄔𞄩𞄴𞄆𞄨𞄰 𞅁𞅈,neither
+ii,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 ꋍꆪ 2,2026 ꋍꆪ 2,intl
+ii,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 ꏃꆪ 18,2026 ꏃꆪ 18,intl
+io,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+io,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+io,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+io,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+io,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+io,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+iu,2026-01-02T03:04:05-05:00,date,medium,"MMM d, y",latn," 2, 2026","ᔭᓐᓄᐊᓕ 2, 2026","M01 2, 2026",neither
+iu,2026-07-18T20:25:38-04:00,date,medium,"MMM d, y",latn," 18, 2026","ᔪᓚᐃ 18, 2026","M07 18, 2026",neither
+iu-Latn,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+iu-Latn,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+iu-Latn,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+iu-Latn,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+iu-Latn,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+iu-Latn,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+jbo,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+jbo,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+jbo,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+jbo,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+jbo,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+jbo,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+jgo,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 Nduŋmbi Saŋ 2,2026 Nduŋmbi Saŋ 2,intl
+jgo,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 Pɛsaŋ Saambá 18,2026 Pɛsaŋ Saambá 18,intl
+kaa-Latn,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+kaa-Latn,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+kaa-Latn,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+kaa-Latn,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+kaa-Latn,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+kaa-Latn,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+kek,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 Xbʼeen Po 2,2026 Xbʼeen Po 2,intl
+kek,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 Xwuuq Po 18,2026 Xwuuq Po 18,intl
+ken,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+ken,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+ken,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+ken,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+ken,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+ken,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+kk-Arab,2026-01-02T03:04:05-05:00,date,medium,y، d- MMM,latn,2026، 2- ,2026، 2- قاڭتار,2026، 2- قاڭتار,intl
+kk-Arab,2026-07-18T20:25:38-04:00,date,medium,y، d- MMM,latn,2026، 18- ,2026، 18- شىلدە,2026، 18- شىلدە,intl
+kkj,2026-01-02T03:04:05-05:00,date,medium,d MMM y,latn,2  2026,2 pamba 2026,2 pamba 2026,intl
+kkj,2026-07-18T20:25:38-04:00,date,medium,d MMM y,latn,18  2026,18 kuŋgwɛ 2026,18 kuŋgwɛ 2026,intl
+km,2026-01-02T03:04:05-05:00,date,medium,d MMM y,latn,2  2026,2 មករា 2026,2 មករា 2026,intl
+km,2026-07-18T20:25:38-04:00,date,medium,d MMM y,latn,18  2026,18 កក្កដា 2026,18 កក្កដា 2026,intl
+kpe,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+kpe,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+kpe,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+kpe,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+kpe,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+kpe,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+kpe-GN,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+kpe-GN,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+kpe-GN,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+kpe-GN,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+kpe-GN,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+kpe-GN,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+ku-Arab,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+ku-Arab,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+ku-Arab,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+ku-Arab,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+ku-Arab,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+ku-Arab,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+ku-Arab-IR,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+ku-Arab-IR,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+ku-Arab-IR,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+ku-Arab-IR,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+ku-Arab-IR,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+ku-Arab-IR,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+kxv-Telu,2026-01-02T03:04:05-05:00,date,medium,d MMM y,latn,2  2026,2 మాగ 2026,2 మాగ 2026,intl
+kxv-Telu,2026-07-18T20:25:38-04:00,date,medium,d MMM y,latn,18  2026,18 బాన్దపాణా 2026,18 బాన్దపాణా 2026,intl
+la,2026-01-02T03:04:05-05:00,date,short,y-MM-dd,latn,2 1 26 G,2 1 26 p.C.n.,2026-01-02,neither
+la,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,die 2 Ian 2026 G,die 2 Ian 2026 p.C.n.,2026 M01 2,neither
+la,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,die 2 Ianuarii 2026 G,die 2 Ianuarii 2026 p.C.n.,2026 M01 2,neither
+la,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"dies Veneris, die 2 Ianuarii 2026 G","dies Veneris, die 2 Ianuarii 2026 p.C.n.","2026 M01 2, Fri",neither
+la,2026-07-18T20:25:38-04:00,date,short,y-MM-dd,latn,18 7 26 G,18 7 26 p.C.n.,2026-07-18,neither
+la,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,die 18 Iul 2026 G,die 18 Iul 2026 p.C.n.,2026 M07 18,neither
+la,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,die 18 Iulii 2026 G,die 18 Iulii 2026 p.C.n.,2026 M07 18,neither
+la,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"dies Sabbati, die 18 Iulii 2026 G","dies Saturni, die 18 Iulii 2026 p.C.n.","2026 M07 18, Sat",neither
+lkt,2026-01-02T03:04:05-05:00,date,medium,"MMM d, y",latn," 2, 2026","Wiótheȟika Wí 2, 2026","Wiótheȟika Wí 2, 2026",intl
+lkt,2026-07-18T20:25:38-04:00,date,medium,"MMM d, y",latn," 18, 2026","Čhaŋpȟásapa Wí 18, 2026","Čhaŋpȟásapa Wí 18, 2026",intl
+lld,2026-01-02T03:04:05-05:00,date,medium,d MMM y,latn,2  2026,2 de jená 2026,2 de jená 2026,intl
+lld,2026-07-18T20:25:38-04:00,date,medium,d MMM y,latn,18  2026,18 de messé 2026,18 de messé 2026,intl
+lmo,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 sginer 2,2026 sginer 2,intl
+lmo,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 luj 18,2026 luj 18,intl
+lrc,2026-01-02T03:04:05-05:00,date,medium,y MMM d,arabext,2026  2,2026 جانڤیە 2,۲۰۲۶ جانڤیە ۲,neither
+lrc,2026-07-18T20:25:38-04:00,date,medium,y MMM d,arabext,2026  18,2026 جوٙلا 18,۲۰۲۶ جوٙلا ۱۸,neither
+lrc-IQ,2026-01-02T03:04:05-05:00,date,medium,y MMM d,arabext,2026  2,2026 جانڤیە 2,۲۰۲۶ جانڤیە ۲,neither
+lrc-IQ,2026-07-18T20:25:38-04:00,date,medium,y MMM d,arabext,2026  18,2026 جوٙلا 18,۲۰۲۶ جوٙلا ۱۸,neither
+ltg,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 janvars 2,2026 M01 2,neither
+ltg,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 juļs 18,2026 M07 18,neither
+lzz,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+lzz,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+lzz,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+lzz,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+lzz,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+lzz,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+mdf,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+mdf,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+mdf,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+mdf,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+mdf,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+mdf,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+mhn,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+mhn,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+mhn,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+mhn,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+mhn,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+mhn,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+mic,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn," 2, 2026","01 2, 2026",2026 M01 2,neither
+mic,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,"M01 2, 2026","01 2, 2026",2026 M01 2,neither
+mic,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"Fri, M01 2, 2026","Fri, 01 2, 2026","2026 M01 2, Fri",neither
+mic,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn," 18, 2026","07 18, 2026",2026 M07 18,neither
+mic,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,"M07 18, 2026","07 18, 2026",2026 M07 18,neither
+mic,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"Sat, M07 18, 2026","Sat, 07 18, 2026","2026 M07 18, Sat",neither
+mn-Mong,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+mn-Mong,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+mn-Mong,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+mn-Mong,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+mn-Mong,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+mn-Mong,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+mni-Mtei,2026-01-02T03:04:05-05:00,date,long,y MMMM d,mtei,"2 M01, 2026","2 01, 2026",꯲꯰꯲꯶ M01 ꯲,neither
+mni-Mtei,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",mtei,"Fri, 2 M01, 2026","Fri, 2 01, 2026","꯲꯰꯲꯶ M01 ꯲, Fri",neither
+mni-Mtei,2026-07-18T20:25:38-04:00,date,long,y MMMM d,mtei,"18 M07, 2026","18 07, 2026",꯲꯰꯲꯶ M07 ꯱꯸,neither
+mni-Mtei,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",mtei,"Sat, 18 M07, 2026","Sat, 18 07, 2026","꯲꯰꯲꯶ M07 ꯱꯸, Sat",neither
+moh,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+moh,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+moh,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+moh,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+moh,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+moh,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+mus,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn," 2, 2026","Rvfo Cuse 2, 2026",2026 Rvfo Cuse 2,neither
+mus,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn," 18, 2026","Hiyuce 18, 2026",2026 Hiyuce 18,neither
+mww,2026-01-02T03:04:05-05:00,date,medium,y MMM d,hmnp,2026  2,2026 𞄆𞄬 2,𞅂𞅀𞅂𞅆 M01 𞅂,neither
+mww,2026-07-18T20:25:38-04:00,date,medium,y MMM d,hmnp,2026  18,2026 𞄔𞄩𞄴𞄆𞄨𞄰 18,𞅂𞅀𞅂𞅆 M07 𞅁𞅈,neither
+mww-Hmnp,2026-01-02T03:04:05-05:00,date,medium,y MMM d,hmnp,2026  2,2026 𞄆𞄬 2,𞅂𞅀𞅂𞅆 M01 𞅂,neither
+mww-Hmnp,2026-07-18T20:25:38-04:00,date,medium,y MMM d,hmnp,2026  18,2026 𞄔𞄩𞄴𞄆𞄨𞄰 18,𞅂𞅀𞅂𞅆 M07 𞅁𞅈,neither
+myv,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 якшамков 2,2026 M01 2,neither
+myv,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 медьков 18,2026 M07 18,neither
+mzn,2026-01-02T03:04:05-05:00,date,medium,y MMM d,arabext,2026  2,2026 ژانویه 2,۲۰۲۶ ژانویه ۲,neither
+mzn,2026-07-18T20:25:38-04:00,date,medium,y MMM d,arabext,2026  18,2026 ژوئیه 18,۲۰۲۶ ژوئیه ۱۸,neither
+ne,2026-01-02T03:04:05-05:00,date,medium,y MMM d,deva,2026  2,2026 जनवरी 2,२०२६ जनवरी २,neither
+ne,2026-07-18T20:25:38-04:00,date,medium,y MMM d,deva,2026  18,2026 जुलाई 18,२०२६ जुलाई १८,neither
+ne-IN,2026-01-02T03:04:05-05:00,date,medium,y MMM d,deva,2026  2,2026 जनवरी 2,२०२६ जनवरी २,neither
+ne-IN,2026-07-18T20:25:38-04:00,date,medium,y MMM d,deva,2026  18,2026 जुलाई 18,२०२६ जुलाई १८,neither
+nnh,2026-01-02T03:04:05-05:00,date,medium,"d MMM, y",latn,"2 , 2026","2 saŋ tsetsɛ̀ɛ lùm, 2026","2 saŋ tsetsɛ̀ɛ lùm, 2026",intl
+nnh,2026-07-18T20:25:38-04:00,date,medium,"d MMM, y",latn,"18 , 2026","18 saŋ tyɛ̀b tyɛ̀b mbʉ̀ŋ, 2026","18 saŋ tyɛ̀b tyɛ̀b mbʉ̀ŋ, 2026",intl
+nv,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+nv,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+nv,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+nv,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+nv,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+nv,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+oka,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+oka,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+oka,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+oka,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+oka,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+oka,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+oka-US,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+oka-US,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+oka-US,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+oka-US,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+oka-US,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+oka-US,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+or,2026-01-02T03:04:05-05:00,date,medium,"MMM d, y",latn," 2, 2026","ଜାନୁଆରୀ 2, 2026","ଜାନୁଆରୀ 2, 2026",intl
+or,2026-07-18T20:25:38-04:00,date,medium,"MMM d, y",latn," 18, 2026","ଜୁଲାଇ 18, 2026","ଜୁଲାଇ 18, 2026",intl
+pa-Arab,2026-01-02T03:04:05-05:00,date,medium,d MMM y,arabext,2  2026,2 جنوری 2026,۲ جنوری ۲۰۲۶,neither
+pa-Arab,2026-07-18T20:25:38-04:00,date,medium,d MMM y,arabext,18  2026,18 جولائی 2026,۱۸ جولائی ۲۰۲۶,neither
+pi,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+pi,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+pi,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+pi,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+pi,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+pi,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+pi-Latn,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+pi-Latn,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+pi-Latn,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+pi-Latn,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+pi-Latn,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+pi-Latn,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+pis,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 Januare 2,2026 Januare 2,intl
+pis,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 Julae 18,2026 Julae 18,intl
+pms,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 gené 2,2026 gené 2,intl
+pms,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 lugn 18,2026 lugn 18,intl
+ps,2026-01-02T03:04:05-05:00,date,medium,y MMM d,arabext,2026  2,2026 جنوري 2,۲۰۲۶ جنوري ۲,neither
+ps,2026-07-18T20:25:38-04:00,date,medium,y MMM d,arabext,2026  18,2026 جولای 18,۲۰۲۶ جولای ۱۸,neither
+ps-PK,2026-01-02T03:04:05-05:00,date,medium,y MMM d,arabext,2026  2,2026 جنوري 2,۲۰۲۶ جنوري ۲,neither
+ps-PK,2026-01-02T03:04:05-05:00,time,full,h:mm:ss a zzzz,arabext,3:04:05 am EST,3:04:05 am ختيځ معياري وخت,۳:۰۴:۰۵ غ.م. ختيځ معياري وخت,neither
+ps-PK,2026-07-18T20:25:38-04:00,date,medium,y MMM d,arabext,2026  18,2026 جولای 18,۲۰۲۶ جولای ۱۸,neither
+quc,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+quc,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+quc,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+quc,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+quc,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+quc,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+raj,2026-01-02T03:04:05-05:00,date,medium,y MMM d,deva,2026  2,2026 जनवरी 2,२०२६ जनवरी २,neither
+raj,2026-07-18T20:25:38-04:00,date,medium,y MMM d,deva,2026  18,2026 जुलाई 18,२०२६ जुलाई १८,neither
+rhg,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+rhg,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+rhg,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+rhg,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+rhg,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+rhg,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+rhg-Rohg,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+rhg-Rohg,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+rhg-Rohg,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+rhg-Rohg,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+rhg-Rohg,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+rhg-Rohg,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+rhg-Rohg-BD,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+rhg-Rohg-BD,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+rhg-Rohg-BD,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+rhg-Rohg-BD,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+rhg-Rohg-BD,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+rhg-Rohg-BD,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+sat-Deva,2026-01-02T03:04:05-05:00,date,medium,y MMM d,deva,2  2026,2 01 2026,२०२६ M01 २,neither
+sat-Deva,2026-01-02T03:04:05-05:00,date,long,y MMMM d,deva,2 M01 2026,2 01 2026,२०२६ M01 २,neither
+sat-Deva,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",deva,"Fri, 2 M01 2026","Fri, 2 01 2026","२०२६ M01 २, Fri",neither
+sat-Deva,2026-07-18T20:25:38-04:00,date,medium,y MMM d,deva,18  2026,18 07 2026,२०२६ M07 १८,neither
+sat-Deva,2026-07-18T20:25:38-04:00,date,long,y MMMM d,deva,18 M07 2026,18 07 2026,२०२६ M07 १८,neither
+sat-Deva,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",deva,"Sat, 18 M07 2026","Sat, 18 07 2026","२०२६ M07 १८, Sat",neither
+sd,2026-01-02T03:04:05-05:00,date,medium,y MMM d,arab,2026  2,2026 جنوري 2,٢٠٢٦ جنوري ٢,neither
+sd,2026-07-18T20:25:38-04:00,date,medium,y MMM d,arab,2026  18,2026 جولاءِ 18,٢٠٢٦ جولاءِ ١٨,neither
+sd-Arab,2026-01-02T03:04:05-05:00,date,medium,y MMM d,arab,2026  2,2026 جنوري 2,٢٠٢٦ جنوري ٢,neither
+sd-Arab,2026-07-18T20:25:38-04:00,date,medium,y MMM d,arab,2026  18,2026 جولاءِ 18,٢٠٢٦ جولاءِ ١٨,neither
+sdh,2026-01-02T03:04:05-05:00,date,medium,y MMM d,arab,2026  2,2026 01 2,٢٠٢٦ M01 ٢,neither
+sdh,2026-01-02T03:04:05-05:00,date,long,y MMMM d,arab,2026 M01 2,2026 01 2,٢٠٢٦ M01 ٢,neither
+sdh,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",arab,"2026 M01 2, Fri","2026 01 2, Fri","٢٠٢٦ M01 ٢, Fri",neither
+sdh,2026-07-18T20:25:38-04:00,date,medium,y MMM d,arab,2026  18,2026 07 18,٢٠٢٦ M07 ١٨,neither
+sdh,2026-07-18T20:25:38-04:00,date,long,y MMMM d,arab,2026 M07 18,2026 07 18,٢٠٢٦ M07 ١٨,neither
+sdh,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",arab,"2026 M07 18, Sat","2026 07 18, Sat","٢٠٢٦ M07 ١٨, Sat",neither
+sdh-IQ,2026-01-02T03:04:05-05:00,date,medium,y MMM d,arab,2026  2,2026 01 2,٢٠٢٦ M01 ٢,neither
+sdh-IQ,2026-01-02T03:04:05-05:00,date,long,y MMMM d,arab,2026 M01 2,2026 01 2,٢٠٢٦ M01 ٢,neither
+sdh-IQ,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",arab,"2026 M01 2, Fri","2026 01 2, Fri","٢٠٢٦ M01 ٢, Fri",neither
+sdh-IQ,2026-07-18T20:25:38-04:00,date,medium,y MMM d,arab,2026  18,2026 07 18,٢٠٢٦ M07 ١٨,neither
+sdh-IQ,2026-07-18T20:25:38-04:00,date,long,y MMMM d,arab,2026 M07 18,2026 07 18,٢٠٢٦ M07 ١٨,neither
+sdh-IQ,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",arab,"2026 M07 18, Sat","2026 07 18, Sat","٢٠٢٦ M07 ١٨, Sat",neither
+sgs,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+sgs,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+sgs,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+sgs,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+sgs,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+sgs,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+sid,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,02--2026,02-01-2026,2026 M01 2,neither
+sid,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,02 M01 2026,02 01 2026,2026 M01 2,neither
+sid,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"Arbe, M01 02, 2026","Arbe, 01 02, 2026","2026 M01 2, Fri",neither
+sid,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,18--2026,18-07-2026,2026 M07 18,neither
+sid,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,18 M07 2026,18 07 2026,2026 M07 18,neither
+sid,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"Qidaame, M07 18, 2026","Qidaame, 07 18, 2026","2026 M07 18, Sat",neither
+skr,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 جنوری 2,2026 M01 2,neither
+skr,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 جولائی 18,2026 M07 18,neither
+sma,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+sma,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+sma,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+sma,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+sma,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+sma,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+sma-NO,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+sma-NO,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+sma-NO,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+sma-NO,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+sma-NO,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+sma-NO,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+smj,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+smj,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+smj,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+smj,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+smj,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+smj,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+smj-NO,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+smj-NO,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+smj-NO,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+smj-NO,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+smj-NO,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+smj-NO,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+smn,2026-01-02T03:04:05-05:00,date,full,"cccc, MMMM d. y",latn,"cccc, uđđâivemáánu 2. 2026","vástuppeivi, uđđâivemáánu 2. 2026","vástuppeivi, uđđâivemáánu 2. 2026",intl
+smn,2026-07-18T20:25:38-04:00,date,full,"cccc, MMMM d. y",latn,"cccc, syeinimáánu 18. 2026","lávurdâh, syeinimáánu 18. 2026","lávurdâh, syeinimáánu 18. 2026",intl
+sms,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+sms,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+sms,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+sms,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+sms,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+sms,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+suz,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+suz,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+suz,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+suz,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+suz,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+suz,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+suz-Deva,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+suz-Deva,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+suz-Deva,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+suz-Deva,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+suz-Deva,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+suz-Deva,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+suz-Sunu,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+suz-Sunu,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+suz-Sunu,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+suz-Sunu,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+suz-Sunu,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+suz-Sunu,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+th,2026-01-02T03:04:05-05:00,date,long,d MMMM G y,latn,2 มกราคม G 2026,2 มกราคม ค.ศ. 2026,2 มกราคม ค.ศ. 2026,intl
+th,2026-01-02T03:04:05-05:00,date,full,EEEEที่ d MMMM G y,latn,วันศุกร์ที่ 2 มกราคม G 2026,วันศุกร์ที่ 2 มกราคม ค.ศ. 2026,วันศุกร์ที่ 2 มกราคม ค.ศ. 2026,intl
+th,2026-07-18T20:25:38-04:00,date,long,d MMMM G y,latn,18 กรกฎาคม G 2026,18 กรกฎาคม ค.ศ. 2026,18 กรกฎาคม ค.ศ. 2026,intl
+th,2026-07-18T20:25:38-04:00,date,full,EEEEที่ d MMMM G y,latn,วันเสาร์ที่ 18 กรกฎาคม G 2026,วันเสาร์ที่ 18 กรกฎาคม ค.ศ. 2026,วันเสาร์ที่ 18 กรกฎาคม ค.ศ. 2026,intl
+tig,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,ጅምዓት፡ 02 ጃንዩወሪ ዮም 2026 G,ጅምዓት፡ 02 ጃንዩወሪ ዮም 2026 ዓ/ም,"2026 M01 2, Fri",neither
+tig,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,ሰንበት ንኢሽ፡ 18 ጁላይ ዮም 2026 G,ሰንበት ንኢሽ፡ 18 ጁላይ ዮም 2026 ዓ/ም,"2026 M07 18, Sat",neither
+tok,2026-01-02T03:04:05-05:00,date,medium,'sike' #y 'la' MMM 'la' 'suno' #d,latn,sike #2026 la  la suno #2,sike #2026 la tenpo mun #1 la suno #2,sike #2026 la tenpo mun #1 la suno #2,intl
+tok,2026-01-02T03:04:05-05:00,date,full,'sike' #y 'la' MMM 'la' 'suno' #d,latn,sike #2026 la  la suno #2,sike #2026 la tenpo mun #1 la suno #2,sike #2026 la tenpo mun #1 la suno #2,intl
+tok,2026-07-18T20:25:38-04:00,date,medium,'sike' #y 'la' MMM 'la' 'suno' #d,latn,sike #2026 la  la suno #18,sike #2026 la tenpo mun #7 la suno #18,sike #2026 la tenpo mun #7 la suno #18,intl
+tok,2026-07-18T20:25:38-04:00,date,full,'sike' #y 'la' MMM 'la' 'suno' #d,latn,sike #2026 la  la suno #18,sike #2026 la tenpo mun #7 la suno #18,sike #2026 la tenpo mun #7 la suno #18,intl
+trw,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2 ، 2026,2 جنوری، 2026,2026 M01 2,neither
+trw,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,18 ، 2026,18 جولائی، 2026,2026 M07 18,neither
+ug,2026-01-02T03:04:05-05:00,date,medium,d-MMM، y,latn,2-، 2026,2-يانۋار، 2026,2-يانۋار، 2026,intl
+ug,2026-07-18T20:25:38-04:00,date,medium,d-MMM، y,latn,18-، 2026,18-ئىيۇل، 2026,18-ئىيۇل، 2026,intl
+ur,2026-01-02T03:04:05-05:00,date,medium,d MMM، y,latn,2 ، 2026,2 جنوری، 2026,2 جنوری، 2026,intl
+ur,2026-07-18T20:25:38-04:00,date,medium,d MMM، y,latn,18 ، 2026,18 جولائی، 2026,18 جولائی، 2026,intl
+ur-IN,2026-01-02T03:04:05-05:00,date,medium,d MMM، y,arabext,2 ، 2026,2 جنوری، 2026,۲ جنوری، ۲۰۲۶,neither
+ur-IN,2026-07-18T20:25:38-04:00,date,medium,d MMM، y,arabext,18 ، 2026,18 جولائی، 2026,۱۸ جولائی، ۲۰۲۶,neither
+vai-Latn,2026-01-02T03:04:05-05:00,date,medium,d MMM y,latn,2  2026,2 01 2026,2 M01 2026,neither
+vai-Latn,2026-01-02T03:04:05-05:00,date,long,d MMMM y,latn,2 M01 2026,2 01 2026,2 M01 2026,golocales
+vai-Latn,2026-01-02T03:04:05-05:00,date,full,"EEEE, d MMMM y",latn,"aijima, 2 M01 2026","aijima, 2 01 2026","aijima, 2 M01 2026",golocales
+vai-Latn,2026-07-18T20:25:38-04:00,date,medium,d MMM y,latn,18  2026,18 07 2026,18 M07 2026,neither
+vai-Latn,2026-07-18T20:25:38-04:00,date,long,d MMMM y,latn,18 M07 2026,18 07 2026,18 M07 2026,golocales
+vai-Latn,2026-07-18T20:25:38-04:00,date,full,"EEEE, d MMMM y",latn,"siɓiti, 18 M07 2026","siɓiti, 18 07 2026","siɓiti, 18 M07 2026",golocales
+vmw,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 janeiru 2,2026 janeiru 2,intl
+vmw,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 julyu 18,2026 julyu 18,intl
+wa,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+wa,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+wa,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+wa,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+wa,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+wa,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+wal,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,አርባ፥ 02 ጃንዩወሪ ጋላሳ 2026 G,አርባ፥ 02 ጃንዩወሪ ጋላሳ 2026 ግሮተታ ላይታ,"2026 M01 2, Fri",neither
+wal,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,ቄራ፥ 18 ጁላይ ጋላሳ 2026 G,ቄራ፥ 18 ጁላይ ጋላሳ 2026 ግሮተታ ላይታ,"2026 M07 18, Sat",neither
+wbp,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 01 2,2026 M01 2,neither
+wbp,2026-01-02T03:04:05-05:00,date,long,y MMMM d,latn,2026 M01 2,2026 01 2,2026 M01 2,golocales
+wbp,2026-01-02T03:04:05-05:00,date,full,"y MMMM d, EEEE",latn,"2026 M01 2, Fri","2026 01 2, Fri","2026 M01 2, Fri",golocales
+wbp,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 07 18,2026 M07 18,neither
+wbp,2026-07-18T20:25:38-04:00,date,long,y MMMM d,latn,2026 M07 18,2026 07 18,2026 M07 18,golocales
+wbp,2026-07-18T20:25:38-04:00,date,full,"y MMMM d, EEEE",latn,"2026 M07 18, Sat","2026 07 18, Sat","2026 M07 18, Sat",golocales
+yi,2026-01-02T03:04:05-05:00,date,medium,dטן MMM y,latn,2טן  2026,2טן יאַנואַר 2026,2טן יאַנואַר 2026,intl
+yi,2026-07-18T20:25:38-04:00,date,medium,dטן MMM y,latn,18טן  2026,18טן יולי 2026,18טן יולי 2026,intl
+yo,2026-01-02T03:04:05-05:00,date,long,d MMM y,latn,2  2026,2 Oṣù Ṣẹ́rẹ́ 2026,2 Oṣù Ṣẹ́rẹ́ 2026,intl
+yo,2026-01-02T03:04:05-05:00,date,full,"EEEE, d MMM y",latn,"Ọjọ́ Ẹtì, 2  2026","Ọjọ́ Ẹtì, 2 Oṣù Ṣẹ́rẹ́ 2026","Ọjọ́ Ẹtì, 2 Oṣù Ṣẹ́rẹ́ 2026",intl
+yo,2026-07-18T20:25:38-04:00,date,long,d MMM y,latn,18  2026,18 Oṣù Agẹmọ 2026,18 Oṣù Agẹmọ 2026,intl
+yo,2026-07-18T20:25:38-04:00,date,full,"EEEE, d MMM y",latn,"Ọjọ́ Àbámẹ́ta, 18  2026","Ọjọ́ Àbámẹ́ta, 18 Oṣù Agẹmọ 2026","Ọjọ́ Àbámẹ́ta, 18 Oṣù Agẹmọ 2026",intl
+yo-BJ,2026-01-02T03:04:05-05:00,date,long,d MMM y,latn,2  2026,2 Oshù Shɛ́rɛ́ 2026,2 Oshù Shɛ́rɛ́ 2026,intl
+yo-BJ,2026-01-02T03:04:05-05:00,date,full,"EEEE, d MMM y",latn,"Ɔjɔ́ Ɛtì, 2  2026","Ɔjɔ́ Ɛtì, 2 Oshù Shɛ́rɛ́ 2026","Ɔjɔ́ Ɛtì, 2 Oshù Shɛ́rɛ́ 2026",intl
+yo-BJ,2026-07-18T20:25:38-04:00,date,long,d MMM y,latn,18  2026,18 Oshù Agɛmɔ 2026,18 Oshù Agɛmɔ 2026,intl
+yo-BJ,2026-07-18T20:25:38-04:00,date,full,"EEEE, d MMM y",latn,"Ɔjɔ́ Àbámɛ́ta, 18  2026","Ɔjɔ́ Àbámɛ́ta, 18 Oshù Agɛmɔ 2026","Ɔjɔ́ Àbámɛ́ta, 18 Oshù Agɛmɔ 2026",intl
+yue-Hant,2026-01-02T03:04:05-05:00,time,short,ah:mm,latn,B3:04,凌晨3:04,上晝3:04,neither
+yue-Hant,2026-01-02T03:04:05-05:00,time,medium,ah:mm:ss,latn,B3:04:05,凌晨3:04:05,上晝3:04:05,neither
+yue-Hant,2026-01-02T03:04:05-05:00,time,long,ah:mm:ss [z],latn,B3:04:05 [EST],凌晨3:04:05 [EST],上晝3:04:05 [GMT-5],neither
+yue-Hant,2026-01-02T03:04:05-05:00,time,full,ah:mm:ss [zzzz],latn,B3:04:05 [東部標準時間],凌晨3:04:05 [東部標準時間],上晝3:04:05 [東部標準時間],neither
+yue-Hant,2026-07-18T20:25:38-04:00,time,short,ah:mm,latn,B8:25,晚上8:25,下晝8:25,neither
+yue-Hant,2026-07-18T20:25:38-04:00,time,medium,ah:mm:ss,latn,B8:25:38,晚上8:25:38,下晝8:25:38,neither
+yue-Hant,2026-07-18T20:25:38-04:00,time,long,ah:mm:ss [z],latn,B8:25:38 [EDT],晚上8:25:38 [EDT],下晝8:25:38 [GMT-4],neither
+yue-Hant,2026-07-18T20:25:38-04:00,time,full,ah:mm:ss [zzzz],latn,B8:25:38 [東部夏令時間],晚上8:25:38 [東部夏令時間],下晝8:25:38 [東部夏令時間],neither
+yue-Hant-MO,2026-01-02T03:04:05-05:00,time,short,ah:mm,latn,B3:04,凌晨3:04,上晝3:04,neither
+yue-Hant-MO,2026-01-02T03:04:05-05:00,time,medium,ah:mm:ss,latn,B3:04:05,凌晨3:04:05,上晝3:04:05,neither
+yue-Hant-MO,2026-01-02T03:04:05-05:00,time,long,ah:mm:ss [z],latn,B3:04:05 [EST],凌晨3:04:05 [EST],上晝3:04:05 [GMT-5],neither
+yue-Hant-MO,2026-01-02T03:04:05-05:00,time,full,ah:mm:ss [zzzz],latn,B3:04:05 [東部標準時間],凌晨3:04:05 [東部標準時間],上晝3:04:05 [東部標準時間],neither
+yue-Hant-MO,2026-07-18T20:25:38-04:00,time,short,ah:mm,latn,B8:25,晚上8:25,下晝8:25,neither
+yue-Hant-MO,2026-07-18T20:25:38-04:00,time,medium,ah:mm:ss,latn,B8:25:38,晚上8:25:38,下晝8:25:38,neither
+yue-Hant-MO,2026-07-18T20:25:38-04:00,time,long,ah:mm:ss [z],latn,B8:25:38 [EDT],晚上8:25:38 [EDT],下晝8:25:38 [GMT-4],neither
+yue-Hant-MO,2026-07-18T20:25:38-04:00,time,full,ah:mm:ss [zzzz],latn,B8:25:38 [東部夏令時間],晚上8:25:38 [東部夏令時間],下晝8:25:38 [東部夏令時間],neither
+za,2026-01-02T03:04:05-05:00,date,medium,y MMM d,latn,2026  2,2026 ndwenit 2,2026 ndwenit 2,intl
+za,2026-07-18T20:25:38-04:00,date,medium,y MMM d,latn,2026  18,2026 ndwencaet 18,2026 ndwencaet 18,intl
+zh-Hant,2026-01-02T03:04:05-05:00,time,short,Bh:mm,latn,B3:04,凌晨3:04,凌晨3:04,intl
+zh-Hant,2026-01-02T03:04:05-05:00,time,medium,Bh:mm:ss,latn,B3:04:05,凌晨3:04:05,凌晨3:04:05,intl
+zh-Hant,2026-01-02T03:04:05-05:00,time,long,Bh:mm:ss [z],latn,B3:04:05 [EST],凌晨3:04:05 [EST],凌晨3:04:05 [EST],intl
+zh-Hant,2026-01-02T03:04:05-05:00,time,full,Bh:mm:ss [zzzz],latn,B3:04:05 [東部標準時間],凌晨3:04:05 [東部標準時間],凌晨3:04:05 [東部標準時間],intl
+zh-Hant,2026-07-18T20:25:38-04:00,time,short,Bh:mm,latn,B8:25,晚上8:25,晚上8:25,intl
+zh-Hant,2026-07-18T20:25:38-04:00,time,medium,Bh:mm:ss,latn,B8:25:38,晚上8:25:38,晚上8:25:38,intl
+zh-Hant,2026-07-18T20:25:38-04:00,time,long,Bh:mm:ss [z],latn,B8:25:38 [EDT],晚上8:25:38 [EDT],晚上8:25:38 [EDT],intl
+zh-Hant,2026-07-18T20:25:38-04:00,time,full,Bh:mm:ss [zzzz],latn,B8:25:38 [東部夏令時間],晚上8:25:38 [東部夏令時間],晚上8:25:38 [東部夏令時間],intl
