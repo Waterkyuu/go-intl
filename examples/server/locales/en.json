@@ -1,0 +1,7 @@
+{
+  "ticket": {
+    "invalid": "Enter a valid number of tickets.",
+    "booked": "{n, plural, one {You booked # ticket.} other {You booked # tickets.}}",
+    "short": "{n, plural, =0 {Sold out.} one {Only # ticket left.} other {Only # tickets left.}}"
+  }
+}
