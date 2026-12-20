@@ -24,14 +24,12 @@ export default function Home({
             Latest release <span aria-hidden="true">↗</span>
           </a>
           <h1 id="hero-title" className="hero-title text-balance">
-            Go internationalization.{" "}
-            <span className="block text-primary">
-              Simple. Fast. Lightweight.
-            </span>
+            The ultimate answer to{" "}
+            <span className="block text-primary">Go internationalization.</span>
           </h1>
           <p className="max-w-[580px] text-lg leading-[1.4] text-balance text-secondary sm:text-[21px]">
-            Share one translation catalog across your CLI, desktop app, and
-            server.
+            Simple, fast, lightweight translations for CLI, desktop, and server
+            apps.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 pt-2">
             <a href={sitePath("guides/get-started/")} className="button">
