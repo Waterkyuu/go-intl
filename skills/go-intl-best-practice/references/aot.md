@@ -2,9 +2,7 @@
 
 AOT compiles translation files and ICU patterns during the build. Runtime loading still validates compiled data and constructs catalog indexes and locale formatters. It uses the existing renderer and preserves language matching, per-key fallback, namespaces, empty translations, `Raw`, and `Has`.
 
-## Load existing catalogs with v0.3.0
-
-The v0.2 compiled format remains compatible. Keep existing artifacts when upgrading. If an older generated constructor takes no arguments, regenerate it with the application's compiler before passing options.
+## Configure a compiled catalog at load time
 
 `GenerateGo` and `WriteCompiled` omit runtime options. If the application uses `intl.WithFallbacks` or `intl.WithLocaleFallbacks`, reapply those options at load time. Zone fields default to localized GMT offsets. To retain localized names, use the call matching your artifact.
 
@@ -163,6 +161,6 @@ Applications with native `intl.Define` sources can use a separate build-time gen
 ## Validate and regenerate
 
 - Check generated and dynamically compiled catalogs against representative messages, including interpolation, plurals, namespace lookup, missing-key fallback and empty translations. Compare `Raw` and `Has` when the application relies on them.
-- Keep the compiler and runtime aligned when upgrading go-intl. Compiled catalogs carry format versions; an incompatible runtime returns an error asking for regeneration. Treat the public `Compiled*` types as generator-owned data, not a hand-authored instruction API.
+- If loading reports an incompatible format, regenerate the catalog with the application's version of the CLI. Let the compiler produce the `Compiled*` records.
 - Loaders retain their input-isolation contract: callers can reuse or change supplied byte buffers or compiled Go records after loading returns. AOT loading still performs validation and allocation.
 - Measure loading through the first translation separately from warmed rendering. Cumulative allocated bytes are not retained heap or peak process memory. Go-data startup benchmarks can exclude static input storage that is already present before measurement.

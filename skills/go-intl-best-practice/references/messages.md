@@ -19,7 +19,6 @@
 - Plural categories follow the CLDR rules of the language supplying the message. Provide the categories needed for that language in the pattern.
 - Exact selectors such as `=0` compare the original count. With an offset, category selection and `#` use the count minus the offset. Offsets are nonnegative integers.
 - Pass Go numeric values for numbers and plurals, and `time.Time` values for dates and times.
-- Date and time placeholders work by default. Zone fields use localized GMT offsets. For names, pass `intl.WithTimeZoneNames()` to `intl.New`, `intl.NewCompiled`, `intl.LoadCompiled` or the generated constructor. This also affects `Locale.Time`.
 - `{name}` converts its argument to text. Use `number` or a Locale helper for localized numeric formatting.
 - Number patterns support no style, `integer`, or `percent`. Date/time patterns support no style, `short`, `medium`, `long`, or `full`. Use `Locale.Currency` for currency.
 
@@ -51,22 +50,26 @@ These signatures are methods on a bound `intl.Locale`:
 | `RelativeTime(target, reference time.Time) string` | Describe relative time using elapsed duration |
 | `RightToLeft() bool` | Determine layout direction from the selected language and script |
 
-Date width constants are `intl.Short`, `intl.Medium`, `intl.Long`, and `intl.Full`. Date/Time require the second argument. An empty style uses Medium. Formatting preserves the location of the supplied `time.Time`. To use the user's time zone, first convert with `value.In(userLocation)`.
-
 RelativeTime uses the elapsed duration between target and reference. A day is 24 hours, and a month is one twelfth of a 365-day year.
 
 Use `locale.RightToLeft()` to select the UI layout direction.
 
 ## Display language names
 
-In v0.3.0, import `github.com/waterkyuu/go-intl/display` for the name tables and `golang.org/x/text/language` for language tags. The first argument selects the UI language. The second is the language being named. With English loaded, this example returns `"French"`.
+For a language picker, import `github.com/waterkyuu/go-intl/display` and `golang.org/x/text/language`. Pass the UI locale first and the language to name second. With English loaded, this example returns `"French"`.
 
 ```go
 name := display.LanguageName(catalog.Locale("en"), language.French)
 ```
 
-## Check localized output on upgrade
+## Format dates and times
 
-The v0.3.0 formatters use Unicode CLDR 48.2. Review exact strings for dates, day periods, spacing, currency symbols, cardinal and ordinal plurals, lists and relative time. For example, `Currency(12.34, "CNY")` in `zh-CN` changed from `￥12.34` (U+FFE5) to `¥12.34` (U+00A5).
+Pass `intl.Short`, `intl.Medium`, `intl.Long` or `intl.Full` as the second argument to `locale.Date` and `locale.Time`. An empty style selects `intl.Medium`. Formatting preserves the location of the supplied `time.Time`. Convert the instant to the user's time zone before formatting it.
 
-Test zone fields with a fixed instant and location. For an English full clock in `America/New_York` on January 2, 2026, expect `GMT-05:00` by default or `Eastern Standard Time` with `intl.WithTimeZoneNames()`. This option only changes zone fields. Remove any `intl.WithDateTime()` calls left over from development builds.
+```go
+local := when.In(userLocation)
+date := locale.Date(local, intl.Long)
+clock := locale.Time(local, intl.Full)
+```
+
+Zone fields in `locale.Time` and `{when, time, full}` use localized GMT offsets by default. To display localized zone names, construct the catalog with `intl.New("en", sources, intl.WithTimeZoneNames())`. For [compiled catalogs](aot.md#configure-a-compiled-catalog-at-load-time), pass the option at load time.

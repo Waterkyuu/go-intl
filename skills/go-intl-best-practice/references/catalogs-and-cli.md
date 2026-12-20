@@ -18,11 +18,7 @@ JSON, TOML, and YAML accept nested objects or dotted keys with string leaves. Qu
 
 Duplicate keys, including identical values, collisions between flattened nested and dotted keys, and invalid patterns cause errors. Multiple sources do not override one another in load order. Catalog construction errors include the language, key, and applicable source file information.
 
-## Check TOML and YAML on upgrade
-
-In v0.3.0, `LoadFS` and `LoadNamespacesFS` use built-in Go decoders for TOML 1.1 and YAML. Keep the existing file layout and loader calls. No external parser dependency is needed. Reload the application's files and check both diagnostics and decoded message text before rebuilding AOT artifacts.
-
-Both decoders require string keys and string leaves and limit nesting to 256 levels. YAML accepts one mapping document, supports anchors and merge keys, and limits alias expansion. Leave a space before an inline comment, as in `title: "Inbox" # heading`. Check anchor punctuation and trailing whitespace in multiline messages if text changes.
+Both loaders read TOML 1.1 and YAML directly. Use string keys and keep nesting within 256 levels. For YAML, use one mapping document per file. Anchors and merge keys are supported. Leave a space before inline comments, as in `title: "Inbox" # heading`.
 
 ## Split native Go messages and assemble sources
 
