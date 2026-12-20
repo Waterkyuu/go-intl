@@ -18,6 +18,12 @@ JSON, TOML, and YAML accept nested objects or dotted keys with string leaves. Qu
 
 Duplicate keys, including identical values, collisions between flattened nested and dotted keys, and invalid patterns cause errors. Multiple sources do not override one another in load order. Catalog construction errors include the language, key, and applicable source file information.
 
+## Check TOML and YAML on upgrade
+
+In v0.3.0, `LoadFS` and `LoadNamespacesFS` use built-in Go decoders for TOML 1.1 and YAML. Keep the existing file layout and loader calls. No external parser dependency is needed. Reload the application's files and check both diagnostics and decoded message text before rebuilding AOT artifacts.
+
+Both decoders require string keys and string leaves and limit nesting to 256 levels. YAML accepts one mapping document, supports anchors and merge keys, and limits alias expansion. Leave a space before an inline comment, as in `title: "Inbox" # heading`. Check anchor punctuation and trailing whitespace in multiline messages if text changes.
+
 ## Split native Go messages and assemble sources
 
 Keep native Go translations in one package and split `intl.Define` declarations into files by language and business namespace. Assemble the returned `Source` values into a slice before passing them to `intl.New`:
@@ -207,7 +213,7 @@ After moving messages into new files, remove their old copies from any monolithi
 
 ## CLI: extract, check, and merge
 
-Install with `go install github.com/waterkyuu/go-intl/cmd/go-intl@latest`.
+For go-intl v0.3.0, install the matching CLI with `go install github.com/waterkyuu/go-intl/cmd/go-intl@v0.3.0`. To use the application's selected version directly, replace `go-intl` in the commands below with `go run github.com/waterkyuu/go-intl/cmd/go-intl` from the module root.
 
 ```sh
 go-intl extract -locale en ./internal/translations > en.json

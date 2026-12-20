@@ -1,19 +1,28 @@
 ---
 name: go-intl-best-practice
-description: Implement, migrate, or review internationalization in Go applications with github.com/waterkyuu/go-intl. Covers catalog setup, AOT compilation, locale negotiation, namespaces, ICU-style messages, formatting, translation files, and the go-intl CLI. Use when the user specifies go-intl or the project already depends on it.
+description: Implement, migrate, or review internationalization in Go applications using github.com/waterkyuu/go-intl. Covers v0.3.0 migration, language names, time zones, catalogs, AOT compilation, locale negotiation, namespaces, ICU-style messages, formatting, and the go-intl CLI.
 metadata:
-  version: "0.3"
+  version: "0.4"
 ---
 
 # go-intl Best Practices
 
-Use go-intl to localize Go applications. The import path is `github.com/waterkyuu/go-intl`, and the package name is `intl`. The core module requires Go 1.25 or later.
+This skill targets [go-intl v0.3.0](https://github.com/Waterkyuu/go-intl/releases/tag/v0.3.0) and Go 1.25 or later. The import path is `github.com/waterkyuu/go-intl` and the package name is `intl`. Check the application's selected version with `go list -m github.com/waterkyuu/go-intl` before changing existing code. For a new installation or a requested upgrade to this release, run `go get github.com/waterkyuu/go-intl@v0.3.0`.
 
-Read the reference relevant to the task:
+## Upgrade from v0.2
 
-- For plurals, branches, rich text, or localized numbers and dates, read [Messages and formatting](references/messages.md).
-- For loading, embedding, splitting native Go messages or translation files, extracting, or checking translation coverage and cross-language arguments against an explicit base, read [Catalogs and CLI](references/catalogs-and-cli.md).
-- When AOT is needed, read [AOT practices](references/aot.md).
+- **Breaking API change.** Replace `locale.LanguageName(tag)` with `display.LanguageName(locale, tag)`. Import `github.com/waterkyuu/go-intl/display` from the same module. Update interfaces and method values that relied on the removed method. Only applications that display language names need these tables.
+- **Time zone output.** Zone fields in `Locale.Time` and message placeholders now default to localized GMT offsets. To retain localized names, pass `intl.WithTimeZoneNames()` when constructing or loading the catalog. Dates and times work without options.
+- **Localized output.** Review [formatting snapshots](references/messages.md#check-localized-output-on-upgrade) against CLDR 48.2 and reload existing [TOML and YAML catalogs](references/catalogs-and-cli.md#check-toml-and-yaml-on-upgrade) with the new decoders.
+- **Compatibility.** Keep the v0.2 source slice, fallback options and compiled catalogs. The compiled format is unchanged. For v0.1.x callers, first replace `intl.New("en", sources...)` with `intl.New("en", sources)` and review the default-last fallback order below.
+
+See the [v0.3 migration guide](https://github.com/Waterkyuu/go-intl/blob/v0.3.0/MIGRATING-v0.3.md) for before-and-after output.
+
+## Task references
+
+- [Messages and formatting](references/messages.md) covers plurals, branches, rich text, language names, numbers, dates and time zones.
+- [Catalogs and CLI](references/catalogs-and-cli.md) covers loading and splitting sources, embedding files, extracting messages and checking coverage and arguments across languages.
+- [AOT practices](references/aot.md) covers generating Go or binary catalogs and applying runtime options at load time.
 
 ## Lifecycle: build a catalog, then bind a locale
 
@@ -57,8 +66,6 @@ func main() {
 }
 ```
 
-Install with `go get github.com/waterkyuu/go-intl`.
-
 When the user changes language, bind a new translator from the existing catalog. When translation resources change, build a new catalog and rebind locales and translators; existing bindings still reference the original catalog.
 
 Catalogs can be shared concurrently. During rendering, `intl.Values` remains owned by the caller; the library only reads its values.
@@ -77,7 +84,7 @@ Catalogs can be shared concurrently. During rendering, `intl.Values` remains own
 - Pass sources as a `[]intl.Source` slice to `intl.New(defaultLocale, sources, options...)`.
 - Without fallback options, resolve each key through the selected language, its loaded CLDR parents, the default's loaded parents, and finally the default language. A selected default stays first.
 - Use `intl.WithFallbacks("fr", "de")` for shared fallback languages before the default. Use `intl.WithLocaleFallbacks(map[string][]string{"es-MX": {"es-ES", "es"}})` to replace automatic parents for a selected locale; these rules precede shared fallbacks. Explicit lists are literal and do not recurse or expand parents. All rule keys and targets must be loaded; empty locale lists skip automatic parents. The default is deferred to the end and duplicates are removed.
-- `NewCompiled`, `LoadCompiled`, and regenerated Go constructors accept the same options. Options are runtime policy and are not stored by `WriteCompiled` or `GenerateGo`; supply them again after loading. Regenerate Go output with the v0.2 compiler to pass options to generated constructors.
+- `NewCompiled`, `LoadCompiled` and generated Go constructors accept the same options. Supply fallback rules and `intl.WithTimeZoneNames()` as needed at load time. Neither `WriteCompiled` nor `GenerateGo` stores these options.
 - Plurals and number/date placeholders use **the language that supplies the message**. Standalone helpers such as `locale.Number` use the selected locale.
 - An empty string is a valid translation: `Has` returns true, and fallback stops for that key. Omit the key when a translation is missing.
 - `locale.Tag()` returns the matched supported tag. It can differ from the original preference and from the language supplying an individual message.

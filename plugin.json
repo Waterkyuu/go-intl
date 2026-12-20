@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "go-intl",
-  "version": "0.1.0",
+  "version": "0.4.0",
   "description": "Teach agents how to use go-intl for internationalization in Go applications.",
   "author": {
     "name": "Waterkyuu"

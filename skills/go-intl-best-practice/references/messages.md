@@ -42,19 +42,31 @@ These signatures are methods on a bound `intl.Locale`:
 
 | Method | Behavior |
 | --- | --- |
-| `Number(value float64) string` | Localize a decimal number |
-| `Percent(ratio float64) string` | Format a ratio as a percentage |
-| `Currency(value float64, code string) (string, error)` | Format an ISO 4217 currency; unknown codes return an error |
+| `Number(value float64) string` | Round to at most three decimal places with ties to even |
+| `Percent(ratio float64) string` | Round a ratio to a whole percentage with ties to even |
+| `Currency(value float64, code string) (string, error)` | Format major units at the currency's standard precision with ties away from zero. Unknown codes return an error |
 | `Date(value time.Time, style intl.DateStyle) string` | Format a date |
 | `Time(value time.Time, style intl.DateStyle) string` | Format a time |
 | `List(items []string) string` | Join items with long conjunction patterns, preserving each item verbatim |
 | `RelativeTime(target, reference time.Time) string` | Describe relative time using elapsed duration |
 | `RightToLeft() bool` | Determine layout direction from the selected language and script |
 
-For language names, import `github.com/waterkyuu/go-intl/display` and call `display.LanguageName(locale, tag)` with a `language.Tag` from `golang.org/x/text/language`.
-
 Date width constants are `intl.Short`, `intl.Medium`, `intl.Long`, and `intl.Full`. Date/Time require the second argument. An empty style uses Medium. Formatting preserves the location of the supplied `time.Time`. To use the user's time zone, first convert with `value.In(userLocation)`.
 
 RelativeTime uses the elapsed duration between target and reference. A day is 24 hours, and a month is one twelfth of a 365-day year.
 
 Use `locale.RightToLeft()` to select the UI layout direction.
+
+## Display language names
+
+In v0.3.0, import `github.com/waterkyuu/go-intl/display` for the name tables and `golang.org/x/text/language` for language tags. The first argument selects the UI language. The second is the language being named. With English loaded, this example returns `"French"`.
+
+```go
+name := display.LanguageName(catalog.Locale("en"), language.French)
+```
+
+## Check localized output on upgrade
+
+The v0.3.0 formatters use Unicode CLDR 48.2. Review exact strings for dates, day periods, spacing, currency symbols, cardinal and ordinal plurals, lists and relative time. For example, `Currency(12.34, "CNY")` in `zh-CN` changed from `￥12.34` (U+FFE5) to `¥12.34` (U+00A5).
+
+Test zone fields with a fixed instant and location. For an English full clock in `America/New_York` on January 2, 2026, expect `GMT-05:00` by default or `Eastern Standard Time` with `intl.WithTimeZoneNames()`. This option only changes zone fields. Remove any `intl.WithDateTime()` calls left over from development builds.
