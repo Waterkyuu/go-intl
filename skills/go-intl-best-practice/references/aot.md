@@ -2,7 +2,15 @@
 
 AOT compiles translation files and ICU patterns during the build. Runtime loading still validates compiled data and constructs catalog indexes and locale formatters. It uses the existing renderer and preserves language matching, per-key fallback, namespaces, empty translations, `Raw`, and `Has`.
 
-In v0.2, `NewCompiled(data, options...)`, `LoadCompiled(data, options...)`, and regenerated Go constructors accept `WithFallbacks` and `WithLocaleFallbacks`. These options are runtime policy: they are not serialized by `GenerateGo` or `WriteCompiled` and must be supplied when loading. Existing artifact formats remain compatible. Without options, the default language is still added automatically as the final fallback; a selected default is checked first. Regenerate Go output with the v0.2 compiler before passing options to its generated constructor.
+## Configure a compiled catalog at load time
+
+`GenerateGo` and `WriteCompiled` omit runtime options. If the application uses `intl.WithFallbacks` or `intl.WithLocaleFallbacks`, reapply those options at load time. Zone fields default to localized GMT offsets. To retain localized names, use the call matching your artifact.
+
+| Artifact | Load with localized zone names |
+| --- | --- |
+| Generated Go package | `locales.NewCatalog(intl.WithTimeZoneNames())` |
+| Compiled Go records | `intl.NewCompiled(data, intl.WithTimeZoneNames())` |
+| Binary bytes | `intl.LoadCompiled(blob, intl.WithTimeZoneNames())` |
 
 ## Choose a deployment model
 
@@ -17,12 +25,10 @@ Use AOT when build-time translation validation or startup work matters. It does 
 
 ## Prepare sources and align versions
 
-AOT requires a version of go-intl that includes the compiler APIs, starting with `v0.1.3-alpha.1`. The examples use an application module named `example.com/intl-demo`; replace that module path in imports with the application's actual module path.
-
-Use the same go-intl module version for generation and runtime loading. For this preview:
+The examples use an application module named `example.com/intl-demo`. Substitute the application's actual module path in imports. Use the same go-intl version for generation and runtime loading. The following command selects v0.3.0 for both.
 
 ```sh
-go get github.com/waterkyuu/go-intl@v0.1.3-alpha.1
+go get github.com/waterkyuu/go-intl@v0.3.0
 ```
 
 Run the following generation commands from the application module root. `go run github.com/waterkyuu/go-intl/cmd/go-intl` uses the version selected by that module, rather than an unrelated globally installed CLI.
@@ -155,6 +161,6 @@ Applications with native `intl.Define` sources can use a separate build-time gen
 ## Validate and regenerate
 
 - Check generated and dynamically compiled catalogs against representative messages, including interpolation, plurals, namespace lookup, missing-key fallback and empty translations. Compare `Raw` and `Has` when the application relies on them.
-- Keep the compiler and runtime aligned when upgrading go-intl. Compiled catalogs carry format versions; an incompatible runtime returns an error asking for regeneration. Treat the public `Compiled*` types as generator-owned data, not a hand-authored instruction API.
+- If loading reports an incompatible format, regenerate the catalog with the application's version of the CLI. Let the compiler produce the `Compiled*` records.
 - Loaders retain their input-isolation contract: callers can reuse or change supplied byte buffers or compiled Go records after loading returns. AOT loading still performs validation and allocation.
 - Measure loading through the first translation separately from warmed rendering. Cumulative allocated bytes are not retained heap or peak process memory. Go-data startup benchmarks can exclude static input storage that is already present before measurement.

@@ -19,7 +19,6 @@
 - Plural categories follow the CLDR rules of the language supplying the message. Provide the categories needed for that language in the pattern.
 - Exact selectors such as `=0` compare the original count. With an offset, category selection and `#` use the count minus the offset. Offsets are nonnegative integers.
 - Pass Go numeric values for numbers and plurals, and `time.Time` values for dates and times.
-- Date and time placeholders work by default. Zone fields use localized GMT offsets. For names, pass `intl.WithTimeZoneNames()` to `intl.New`, `intl.NewCompiled`, `intl.LoadCompiled` or the generated constructor. This also affects `Locale.Time`.
 - `{name}` converts its argument to text. Use `number` or a Locale helper for localized numeric formatting.
 - Number patterns support no style, `integer`, or `percent`. Date/time patterns support no style, `short`, `medium`, `long`, or `full`. Use `Locale.Currency` for currency.
 
@@ -42,19 +41,35 @@ These signatures are methods on a bound `intl.Locale`:
 
 | Method | Behavior |
 | --- | --- |
-| `Number(value float64) string` | Localize a decimal number |
-| `Percent(ratio float64) string` | Format a ratio as a percentage |
-| `Currency(value float64, code string) (string, error)` | Format an ISO 4217 currency; unknown codes return an error |
+| `Number(value float64) string` | Round to at most three decimal places with ties to even |
+| `Percent(ratio float64) string` | Round a ratio to a whole percentage with ties to even |
+| `Currency(value float64, code string) (string, error)` | Format major units at the currency's standard precision with ties away from zero. Unknown codes return an error |
 | `Date(value time.Time, style intl.DateStyle) string` | Format a date |
 | `Time(value time.Time, style intl.DateStyle) string` | Format a time |
 | `List(items []string) string` | Join items with long conjunction patterns, preserving each item verbatim |
 | `RelativeTime(target, reference time.Time) string` | Describe relative time using elapsed duration |
 | `RightToLeft() bool` | Determine layout direction from the selected language and script |
 
-For language names, import `github.com/waterkyuu/go-intl/display` and call `display.LanguageName(locale, tag)` with a `language.Tag` from `golang.org/x/text/language`.
-
-Date width constants are `intl.Short`, `intl.Medium`, `intl.Long`, and `intl.Full`. Date/Time require the second argument. An empty style uses Medium. Formatting preserves the location of the supplied `time.Time`. To use the user's time zone, first convert with `value.In(userLocation)`.
-
 RelativeTime uses the elapsed duration between target and reference. A day is 24 hours, and a month is one twelfth of a 365-day year.
 
 Use `locale.RightToLeft()` to select the UI layout direction.
+
+## Display language names
+
+For a language picker, import `github.com/waterkyuu/go-intl/display` and `golang.org/x/text/language`. Pass the UI locale first and the language to name second. With English loaded, this example returns `"French"`.
+
+```go
+name := display.LanguageName(catalog.Locale("en"), language.French)
+```
+
+## Format dates and times
+
+Pass `intl.Short`, `intl.Medium`, `intl.Long` or `intl.Full` as the second argument to `locale.Date` and `locale.Time`. An empty style selects `intl.Medium`. Formatting preserves the location of the supplied `time.Time`. Convert the instant to the user's time zone before formatting it.
+
+```go
+local := when.In(userLocation)
+date := locale.Date(local, intl.Long)
+clock := locale.Time(local, intl.Full)
+```
+
+Zone fields in `locale.Time` and `{when, time, full}` use localized GMT offsets by default. To display localized zone names, construct the catalog with `intl.New("en", sources, intl.WithTimeZoneNames())`. For [compiled catalogs](aot.md#configure-a-compiled-catalog-at-load-time), pass the option at load time.
