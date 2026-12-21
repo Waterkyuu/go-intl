@@ -466,8 +466,6 @@ Pour un fichier JSON unique de 19.35 MiB contenant 100 000 clés, AOT avec donn�
   <img src="./assets/aot-benchmark.svg" width="100%" alt="Durée du chargement jusqu’à la première traduction et allocations au démarrage pour JSON, AOT avec données Go et AOT avec fichier binaire, avec 100 000 clés"/>
 </picture>
 
-Le README sélectionne automatiquement le SVG clair ou sombre selon le thème de l’appareil.
-
 Ces durées comprennent le chargement du catalogue et la première traduction, avec un cache de système de fichiers chaud. Elles excluent la compilation Go et le démarrage du processus, et ne représentent pas l’accélération du formatage d’une clé après échauffement. Consultez [PERFORMANCE.md](./PERFORMANCE.md#large-file-aot-first-translation) pour les mesures complètes et les commandes de reproduction.
 
 ## Exemples d’intégration exécutables

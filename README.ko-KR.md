@@ -466,8 +466,6 @@ AOT의 주된 효과는 시작 시간과 시작 시 메모리 할당을 줄이�
   <img src="./assets/aot-benchmark.svg" width="100%" alt="키 100,000개에서 JSON, Go 데이터 AOT, 바이너리 파일 AOT의 로딩부터 첫 번역까지의 시간과 시작 시 메모리 할당 비교"/>
 </picture>
 
-README는 기기 테마에 맞춰 밝은 테마 또는 어두운 테마의 SVG를 자동으로 선택합니다.
-
 측정 시간에는 파일 시스템 캐시에 데이터가 이미 올라온 상태에서 카탈로그 로딩과 첫 번역이 포함됩니다. Go 컴파일과 프로세스 시작은 포함하지 않으며, 워밍업 후 단일 키의 메시지를 생성하는 속도 향상을 나타내지는 않습니다. 전체 측정 결과와 재현 명령은 [PERFORMANCE.md](./PERFORMANCE.md#large-file-aot-first-translation)를 참고하세요.
 
 ## 실행 가능한 연동 예제
