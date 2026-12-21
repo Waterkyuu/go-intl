@@ -514,8 +514,6 @@ For a single 19.35 MiB JSON file with 100,000 keys, Go-data AOT made loading thr
   <img src="./assets/aot-benchmark.svg" width="100%" alt="Loading through first translation and startup allocations for JSON, Go-data AOT and binary-file AOT with 100,000 keys"/>
 </picture>
 
-The README automatically selects the light or dark SVG to match your device's theme.
-
 These timings include catalog loading and the first translation, with a warm filesystem cache. They exclude Go compilation and process startup, and do not represent warmed single-key rendering speedups. See [PERFORMANCE.md](./PERFORMANCE.md#large-file-aot-first-translation) for full measurements and reproduction commands.
 
 ## Runnable integrations

@@ -479,8 +479,6 @@ AOT 的主要收益是减少启动耗时和启动分配，渲染仍由现有引�
   <img src="./assets/aot-benchmark.zh-CN.svg" width="100%" alt="10 万个 key 下普通 JSON、Go 数据 AOT 和独立文件 AOT 的加载到首次翻译耗时及启动分配对比"/>
 </picture>
 
-README 会根据设备的浅色或深色主题自动选择对应 SVG。
-
 图中耗时包含 Catalog 加载和第一次翻译，文件缓存已预热；不含 Go 编译或进程启动，也不表示预热后的单次 key 渲染加速倍数。[完整数据与复现命令](./PERFORMANCE.md#large-file-aot-first-translation)。
 
 ## 运行客户端和服务端示例

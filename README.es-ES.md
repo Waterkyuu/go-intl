@@ -466,8 +466,6 @@ Con un único archivo JSON de 19.35 MiB y 100 000 claves, AOT con datos Go acele
   <img src="./assets/aot-benchmark.svg" width="100%" alt="Tiempo de carga hasta la primera traducción y asignaciones de memoria al arrancar para JSON, AOT con datos Go y AOT con archivo binario con 100 000 claves"/>
 </picture>
 
-El README selecciona automáticamente el SVG claro u oscuro según el tema del dispositivo.
-
 Estos tiempos incluyen la carga del catálogo y la primera traducción, con la caché del sistema de archivos precargada. Excluyen la compilación de Go y el arranque del proceso, y no representan la aceleración de una traducción individual tras el calentamiento. Consulta [PERFORMANCE.md](./PERFORMANCE.md#large-file-aot-first-translation) para ver las mediciones completas y los comandos para reproducirlas.
 
 ## Integraciones ejecutables
