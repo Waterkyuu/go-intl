@@ -73,6 +73,8 @@ language. The [English catalog](./locales/en.json) selects the wording for
 zero, one, or many tickets. To add another language, create a JSON file named
 after its language tag, preserve the same keys and placeholders, and rebuild.
 
+Arabic (`ar.json`) is included as well; its messages use all six CLDR plural categories (`zero`, `one`, `two`, `few`, `many`, `other`).
+
 ## Contributing
 
 See the [contributing guide](../../CONTRIBUTING.md).
