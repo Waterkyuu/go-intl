@@ -71,7 +71,7 @@ Apple M3 Pro, Go 1.27.1(darwin/arm64) 환경에서 논리 프로세서 하나로
 
 [벤치마크 결과 및 측정 방법](./benchmarks/results/translation-2026-12-20.md) · [원본 측정 데이터](./benchmarks/results/translation-2026-12-20.txt)
 
-[go-intl 설계의 배경](https://waterkyuu.hashnode.dev/the-definitive-answer-to-internationalization-in-go-behind-go-intl-s-high-performance-design)
+[go-intl 설계의 배경](https://engineering.waterkyuu.com/go-intl/)
 
 ### 실행 파일 크기
 

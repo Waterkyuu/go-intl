@@ -71,7 +71,7 @@ loc.MustLocalize(&i18n.LocalizeConfig{
 
 [基准结果与测试方法](./benchmarks/results/translation-2026-12-20.md) · [原始测量数据](./benchmarks/results/translation-2026-12-20.txt)
 
-[go-intl 背后的设计思路](https://waterkyuu.hashnode.dev/the-definitive-answer-to-internationalization-in-go-behind-go-intl-s-high-performance-design)
+[go-intl 背后的设计思路](https://engineering.waterkyuu.com/go-intl/)
 
 ### 可执行文件体积
 
