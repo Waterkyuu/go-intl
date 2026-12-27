@@ -71,7 +71,7 @@ Mediciones en un Apple M3 Pro con Go 1.27.1 (darwin/arm64). Los 13 casos muestra
 
 [Resultados y metodología](./benchmarks/results/translation-2026-12-20.md) · [Mediciones originales](./benchmarks/results/translation-2026-12-20.txt)
 
-[El diseño de go-intl](https://waterkyuu.hashnode.dev/the-definitive-answer-to-internationalization-in-go-behind-go-intl-s-high-performance-design)
+[El diseño de go-intl](https://engineering.waterkyuu.com/go-intl/)
 
 ### Tamaño del ejecutable
 

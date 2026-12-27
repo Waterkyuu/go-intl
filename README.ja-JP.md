@@ -71,7 +71,7 @@ Apple M3 Pro、Go 1.27.1（darwin/arm64）で論理プロセッサを 1 つに�
 
 [ベンチマーク結果と測定方法](./benchmarks/results/translation-2026-12-20.md) · [測定データ](./benchmarks/results/translation-2026-12-20.txt)
 
-[go-intl の設計の背景](https://waterkyuu.hashnode.dev/the-definitive-answer-to-internationalization-in-go-behind-go-intl-s-high-performance-design)
+[go-intl の設計の背景](https://engineering.waterkyuu.com/go-intl/)
 
 ### 実行ファイルのサイズ
 

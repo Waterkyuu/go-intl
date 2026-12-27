@@ -71,7 +71,7 @@ Measured on an Apple M3 Pro with Go 1.27.1 (darwin/arm64). All 13 cases use the 
 
 [Benchmark results and methodology](./benchmarks/results/translation-2026-12-20.md) · [Raw measurements](./benchmarks/results/translation-2026-12-20.txt)
 
-[The design behind go-intl](https://waterkyuu.hashnode.dev/the-definitive-answer-to-internationalization-in-go-behind-go-intl-s-high-performance-design)
+[The design behind go-intl](https://engineering.waterkyuu.com/go-intl/)
 
 ### Executable size
 
