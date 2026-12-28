@@ -487,7 +487,7 @@ go test ./...
 
 ## エージェントスキル
 
-[go-intl-best-practice](skills/go-intl-best-practice/SKILL.md) をインストールして、エージェントに go-intl の使い方を教えられます。
+[go-intl-best-practice](plugins/go-intl/skills/go-intl-best-practice/SKILL.md) をインストールして、エージェントに go-intl の使い方を教えられます。
 
 [Codex Marketplace](https://developers.openai.com/plugins/build/plugins#add-a-marketplace-from-the-cli)：
 

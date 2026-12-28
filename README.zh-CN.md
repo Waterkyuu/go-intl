@@ -500,7 +500,7 @@ go test ./...
 
 ## Agent Skill
 
-安装 [go-intl-best-practice](skills/go-intl-best-practice/SKILL.md)，让 Agent 学习如何使用 go-intl。
+安装 [go-intl-best-practice](plugins/go-intl/skills/go-intl-best-practice/SKILL.md)，让 Agent 学习如何使用 go-intl。
 
 [Codex Marketplace](https://developers.openai.com/plugins/build/plugins#add-a-marketplace-from-the-cli)：
 

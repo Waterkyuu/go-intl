@@ -487,7 +487,7 @@ Le traducteur appelable comme une fonction et les conventions de message suivent
 
 ## Compétence pour agents
 
-Installez [go-intl-best-practice](skills/go-intl-best-practice/SKILL.md) pour apprendre à votre agent à utiliser go-intl.
+Installez [go-intl-best-practice](plugins/go-intl/skills/go-intl-best-practice/SKILL.md) pour apprendre à votre agent à utiliser go-intl.
 
 [Codex Marketplace](https://developers.openai.com/plugins/build/plugins#add-a-marketplace-from-the-cli) :
 

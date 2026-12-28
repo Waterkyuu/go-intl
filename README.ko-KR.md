@@ -487,7 +487,7 @@ go test ./...
 
 ## 에이전트 스킬
 
-[go-intl-best-practice](skills/go-intl-best-practice/SKILL.md)를 설치해 에이전트가 go-intl 사용법을 배우도록 할 수 있습니다.
+[go-intl-best-practice](plugins/go-intl/skills/go-intl-best-practice/SKILL.md)를 설치해 에이전트가 go-intl 사용법을 배우도록 할 수 있습니다.
 
 [Codex Marketplace](https://developers.openai.com/plugins/build/plugins#add-a-marketplace-from-the-cli):
 
