@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "go-intl",
-      "source": "./",
+      "source": "./plugins/go-intl",
       "description": "Teach agents how to use go-intl for internationalization in Go applications."
     }
   ]

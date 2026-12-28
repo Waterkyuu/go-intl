@@ -8,7 +8,7 @@
       "name": "go-intl",
       "source": {
         "source": "local",
-        "path": "./"
+        "path": "./plugins/go-intl"
       },
       "policy": {
         "installation": "AVAILABLE",
