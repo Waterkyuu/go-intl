@@ -535,7 +535,7 @@ The callable translator and message conventions follow next-intl. Go catalog ext
 
 ## Agent skill
 
-Install [go-intl-best-practice](skills/go-intl-best-practice/SKILL.md) to teach your agent how to use go-intl.
+Install [go-intl-best-practice](plugins/go-intl/skills/go-intl-best-practice/SKILL.md) to teach your agent how to use go-intl.
 
 [Codex Marketplace](https://developers.openai.com/plugins/build/plugins#add-a-marketplace-from-the-cli):
 

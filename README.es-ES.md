@@ -487,7 +487,7 @@ El traductor invocable y las convenciones de los mensajes siguen el modelo de ne
 
 ## Habilidad para agentes
 
-Instala [go-intl-best-practice](skills/go-intl-best-practice/SKILL.md) para enseñar a tu agente a usar go-intl.
+Instala [go-intl-best-practice](plugins/go-intl/skills/go-intl-best-practice/SKILL.md) para enseñar a tu agente a usar go-intl.
 
 [Codex Marketplace](https://developers.openai.com/plugins/build/plugins#add-a-marketplace-from-the-cli):
 
