@@ -35,7 +35,7 @@ jobs:
           cache: false
 
       - name: Lint Go packages
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@v10
         with:
           version: v2.13.2
 
